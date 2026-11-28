@@ -3,6 +3,7 @@ import { Component, inject, input, signal } from '@angular/core';
 import { priceText } from '../../../core/course-display';
 import { errorMessage } from '../../../core/error-message';
 import { isWaitingForTeacher, PaymentInfo, PaymentMethod, PurchaseService } from '../../../core/purchase.service';
+import { UploadService } from '../../../core/upload.service';
 
 // The "join this course" card on the course page.
 // The money moves outside the site, so the steps are: ask to join, pay the teacher,
@@ -13,6 +14,7 @@ import { isWaitingForTeacher, PaymentInfo, PaymentMethod, PurchaseService } from
 })
 export class CourseEnroll {
   private purchases = inject(PurchaseService);
+  private uploads = inject(UploadService);
 
   courseId = input.required<number>();
   price = input.required<number>();
@@ -129,19 +131,35 @@ export class CourseEnroll {
 
     this.formError.set('');
     this.sending.set(true);
-    this.purchases.sendProof(this.courseId(), this.method(), this.transactionId().trim(), screenshot).subscribe({
-      next: () => {
-        this.sending.set(false);
-        this.step.set('review');
+    // the screenshot goes straight to Cloudinary first; only its public_id is sent to the backend
+    this.uploads.signAndUpload('proof', screenshot).subscribe({
+      next: (r) => {
+        if (!r.done) return;
+        this.purchases.sendProof(this.courseId(), this.method(), this.transactionId().trim(), r.publicId).subscribe({
+          next: () => {
+            this.sending.set(false);
+            this.step.set('review');
+          },
+          error: (err: HttpErrorResponse) => this.proofFailed(err),
+        });
       },
-      error: (err: HttpErrorResponse) => {
-        this.sending.set(false);
-        this.formError.set(
-          err.status === 500
-            ? 'الصورة مش راضية تترفع دلوقتي. جرّب تاني بعد شوية، ولو المشكلة كملت كلّم المدرّس.'
-            : errorMessage(err),
-        );
+      error: (err: unknown) => {
+        if (err instanceof Error && err.message === 'too-big') {
+          this.sending.set(false);
+          this.formError.set('الصورة كبيرة أوي، أكبر حجم 10 ميجا.');
+          return;
+        }
+        this.proofFailed(err as HttpErrorResponse);
       },
     });
+  }
+
+  private proofFailed(err: HttpErrorResponse) {
+    this.sending.set(false);
+    this.formError.set(
+      err.status === 500
+        ? 'الصورة مش راضية تترفع دلوقتي. جرّب تاني بعد شوية، ولو المشكلة كملت كلّم المدرّس.'
+        : errorMessage(err),
+    );
   }
 }

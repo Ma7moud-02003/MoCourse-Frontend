@@ -102,9 +102,9 @@ export class CourseService {
     return this.http.get<Category[]>(`${API_URL}/category/all`);
   }
 
-  // POST /api/course — a new course with its picture. Every field goes as text,
-  // except the thumbnail which is the file itself.
-  create(course: NewCourse, thumbnail: File) {
+  // POST /api/course — a new course. The picture was already uploaded straight to Cloudinary
+  // (direct upload), so only its public_id travels here and big images never hit the API limit.
+  create(course: NewCourse, thumbnailPublicId: string) {
     const form = new FormData();
     form.append('title', course.title);
     form.append('describtion', course.describtion);
@@ -120,7 +120,7 @@ export class CourseService {
     // The name ends with [] so that a list with ONE line is still read as a list.
     for (const cover of course.covers) form.append('covers[]', cover);
     for (const requirement of course.requirements) form.append('requirements[]', requirement);
-    form.append('thumbnail', thumbnail);
+    form.append('thumbnailPublicId', thumbnailPublicId);
 
     return this.http.post<CourseDetails>(`${API_URL}/course`, form);
   }
@@ -128,7 +128,7 @@ export class CourseService {
   // PATCH /api/course/update/:id — changes a course. The picture is optional:
   // when he did not pick a new one, the old one stays.
   // The backend cannot clear a discount, so an empty discount keeps the old one.
-  update(id: number, course: NewCourse, thumbnail: File | null, isPublished?: boolean) {
+  update(id: number, course: NewCourse, thumbnailPublicId: string | null, isPublished?: boolean) {
     const form = new FormData();
     form.append('title', course.title);
     form.append('describtion', course.describtion);
@@ -139,7 +139,7 @@ export class CourseService {
     if (course.discountPrice) form.append('discountPrice', String(course.discountPrice));
     for (const cover of course.covers) form.append('covers[]', cover);
     for (const requirement of course.requirements) form.append('requirements[]', requirement);
-    if (thumbnail) form.append('thumbnail', thumbnail);
+    if (thumbnailPublicId) form.append('thumbnailPublicId', thumbnailPublicId);
     // the update (unlike the create) understands "false", so this is how a course becomes a draft
     if (isPublished !== undefined) form.append('isPublished', String(isPublished));
 

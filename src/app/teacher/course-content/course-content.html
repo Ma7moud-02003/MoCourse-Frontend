@@ -272,7 +272,11 @@
                     }
                     @if (addingLesson()) {
                       <p class="text-[13px] text-muted">
-                        بنحفظ الدرس، رفع الفيديو ممكن ياخد وقت...
+                        @if (uploadProgress() !== null) {
+                          بنرفع الملف... {{ uploadProgress() }}%
+                        } @else {
+                          بنحفظ الدرس، رفع الفيديو ممكن ياخد وقت...
+                        }
                       </p>
                     }
 

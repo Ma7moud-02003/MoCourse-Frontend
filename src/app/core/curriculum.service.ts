@@ -77,6 +77,12 @@ export class CurriculumService {
     return this.http.patch<Lesson>(`${API_URL}/lesson/uploadFile/${lessonId}`, body);
   }
 
+  // PATCH /api/lesson/attachFile/:id — the file already went straight to Cloudinary (direct upload);
+  // the backend checks it there and saves it on the lesson
+  attachFile(lessonId: number, publicId: string) {
+    return this.http.patch<Lesson>(`${API_URL}/lesson/attachFile/${lessonId}`, { publicId });
+  }
+
   // PATCH /api/lesson/update/:id — changes the name, the text or the free-preview switch of a lesson
   updateLesson(
     lessonId: number,
