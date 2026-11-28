@@ -35,12 +35,13 @@ export class PurchaseService {
   }
 
   // PATCH /api/buy/confirm/:courseId
-  // The proof: how he paid, the transfer number, and the screenshot itself.
-  sendProof(courseId: number, method: PaymentMethod, transactionId: string, screenshot: File) {
+  // The proof: how he paid, the transfer number, and the screenshot's public_id
+  // (the screenshot itself already went straight to Cloudinary, so big images work too).
+  sendProof(courseId: number, method: PaymentMethod, transactionId: string, proofPublicId: string) {
     const form = new FormData();
     form.append('paymentMethod', method);
     form.append('transactionId', transactionId);
-    form.append('thumbnail', screenshot);
+    form.append('proofPublicId', proofPublicId);
     return this.http.patch(`${API_URL}/buy/confirm/${courseId}`, form);
   }
 
