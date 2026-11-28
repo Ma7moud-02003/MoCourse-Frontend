@@ -3,6 +3,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CourseService } from '../../core/course.service';
 import { CurriculumService, Lesson, Section } from '../../core/curriculum.service';
+import { UploadService } from '../../core/upload.service';
 import { errorMessage } from '../../core/error-message';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
@@ -20,6 +21,7 @@ export class CourseContent implements OnInit {
   private route = inject(ActivatedRoute);
   private curriculum = inject(CurriculumService);
   private courses = inject(CourseService);
+  private uploads = inject(UploadService);
 
   courseId = 0;
   courseTitle = signal('');
@@ -123,6 +125,8 @@ export class CourseContent implements OnInit {
   lessonText = signal('');
   lessonPreview = signal(false);
   lessonFile = signal<File | null>(null);
+  // 0-100 while a video/PDF goes straight to Cloudinary; null when no upload is running
+  uploadProgress = signal<number | null>(null);
   lessonError = signal('');
   addingLesson = signal(false);
 
@@ -262,21 +266,49 @@ export class CourseContent implements OnInit {
           // text lessons are complete now; video and PDF lessons still need their file
           const file = this.lessonFile();
           if (kind === 'text' || !file) return this.lessonDone(section);
-          this.curriculum.uploadFile(lesson.id, file).subscribe({
-            next: () => this.lessonDone(section),
-            error: (err: HttpErrorResponse) => {
-              // the lesson exists already, so we say that, and show the list again
-              this.addingLesson.set(false);
-              this.loadLessons(section.id);
-              this.lessonError.set('الدرس اتحفظ، بس الملف ما اترفعش. ' + this.saveError(err));
-            },
-          });
+          this.uploadLessonFile(lesson.id, kind, file, section);
         },
         error: (err: HttpErrorResponse) => {
           this.addingLesson.set(false);
           this.lessonError.set(this.saveError(err));
         },
       });
+  }
+
+  // the file goes straight to Cloudinary (the API only signs and later verifies),
+  // so even a big video is not stopped by the API's request-size limit
+  private uploadLessonFile(lessonId: number, kind: LessonKind, file: File, section: Section) {
+    this.uploadProgress.set(0);
+    this.uploads.signAndUpload(kind === 'pdf' ? 'pdf' : 'video', file).subscribe({
+      next: (r) => {
+        if (!r.done) {
+          this.uploadProgress.set(r.progress);
+          return;
+        }
+        this.curriculum.attachFile(lessonId, r.publicId).subscribe({
+          next: () => {
+            this.uploadProgress.set(null);
+            this.lessonDone(section);
+          },
+          error: (err: HttpErrorResponse) => this.lessonFileFailed(section, err),
+        });
+      },
+      error: (err: unknown) =>
+        this.lessonFileFailed(
+          section,
+          err instanceof Error && err.message === 'too-big'
+            ? ({ status: 413 } as HttpErrorResponse)
+            : (err as HttpErrorResponse),
+        ),
+    });
+  }
+
+  private lessonFileFailed(section: Section, err: HttpErrorResponse) {
+    // the lesson exists already, so we say that, and show the list again
+    this.uploadProgress.set(null);
+    this.addingLesson.set(false);
+    this.loadLessons(section.id);
+    this.lessonError.set('الدرس اتحفظ، بس الملف ما اترفعش. ' + this.saveError(err));
   }
 
   private lessonDone(section: Section) {
