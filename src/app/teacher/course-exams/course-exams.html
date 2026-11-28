@@ -123,7 +123,7 @@
                 <p class="mt-0.5 text-[12.5px] text-muted">
                   {{ exam.isPublished ? 'منشور' : 'مسودة' }} · من {{ when(exam.opensAt) }} لحد
                   {{ when(exam.closesAt) }} · {{ exam.totalMarks }} درجة ·
-                  {{ exam.timeLimit }} دقيقة
+                  {{ limitText(exam.timeLimit) }}
                 </p>
               </div>
               <button
@@ -141,7 +141,7 @@
 
     <!-- ===== questions of the open exam ===== -->
     @if (openExam(); as exam) {
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+      <section #questionsSection class="mt-4 scroll-mt-20 rounded-[22px] border border-line bg-white p-5 md:p-6">
         <h2 class="text-[17px] font-bold">أسئلة: {{ exam.title }}</h2>
 
         <!-- ===== edit the exam (the backend refuses once a student started it) ===== -->
@@ -304,7 +304,7 @@
           <div class="mt-4 flex flex-wrap items-end gap-3">
             <label class="block max-w-[260px]">
               <span class="text-[13px] font-medium"
-                >المدة الحالية {{ exam.timeLimit }} دقيقة. تغيّرها لـ</span
+                >المدة الحالية: {{ limitText(exam.timeLimit) }}. تغيّرها بالدقايق لـ</span
               >
               <input
                 type="number"

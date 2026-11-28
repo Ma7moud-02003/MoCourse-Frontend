@@ -12,6 +12,8 @@ import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { CourseEnroll } from './course-enroll/course-enroll';
 import { CourseReviews } from './course-reviews/course-reviews';
+import { realAvatar } from '../../core/avatar';
+import { examLimitText } from '../../core/exam-display';
 
 // One course page: what the course is about, who teaches it, and its content
 // (sections, and the lessons inside each section).
@@ -21,6 +23,8 @@ import { CourseReviews } from './course-reviews/course-reviews';
   templateUrl: './course-details.html',
 })
 export class CourseDetailsPage implements OnInit {
+  readonly limitText = examLimitText;
+  readonly realAvatar = realAvatar;
   private route = inject(ActivatedRoute);
   private courseService = inject(CourseService);
   private curriculum = inject(CurriculumService);

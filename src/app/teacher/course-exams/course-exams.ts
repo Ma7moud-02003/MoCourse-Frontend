@@ -1,11 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CourseService } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
 import { ExamQuestion, ExamService, QuestionKind, TeacherExam } from '../../core/exam.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { examLimitText } from '../../core/exam-display';
 
 // The teacher makes an exam for his course in three steps:
 // 1. create the exam (title, pass mark, when it opens and closes)
@@ -17,6 +18,7 @@ import { AppHeader } from '../../layout/app-header/app-header';
   templateUrl: './course-exams.html',
 })
 export class CourseExams implements OnInit {
+  readonly limitText = examLimitText;
   private route = inject(ActivatedRoute);
   private exams = inject(ExamService);
   private courses = inject(CourseService);
@@ -154,8 +156,16 @@ export class CourseExams implements OnInit {
 
   // ----- step 2: the questions -----
 
+  // the questions block, so we can bring it into view when it opens
+  @ViewChild('questionsSection', { read: ElementRef })
+  questionsSection?: ElementRef<HTMLElement>;
+
   showQuestions(exam: TeacherExam) {
     this.openExam.set(exam);
+    // the questions open further down the page; scroll there so the change is seen
+    setTimeout(() =>
+      this.questionsSection?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    );
     this.editTitle.set(exam.title);
     this.editDescription.set(exam.description ?? '');
     this.editPassMark.set(String(exam.passMark));

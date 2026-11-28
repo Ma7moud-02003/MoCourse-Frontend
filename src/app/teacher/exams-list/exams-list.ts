@@ -6,6 +6,7 @@ import { ExamService, TeacherExam } from '../../core/exam.service';
 import { TeacherCourse, TeacherService } from '../../core/teacher.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { examLimitText } from '../../core/exam-display';
 
 // One group of the page: a course and its exams.
 interface Group {
@@ -21,6 +22,7 @@ interface Group {
   templateUrl: './exams-list.html',
 })
 export class ExamsList implements OnInit {
+  readonly limitText = examLimitText;
   private exams = inject(ExamService);
   private teacher = inject(TeacherService);
   private router = inject(Router);

@@ -4,6 +4,7 @@ import { AuthService } from '../../core/auth.service';
 import { NotificationService } from '../../core/notification.service';
 import { TeacherService } from '../../core/teacher.service';
 import { Profile, UserService } from '../../core/user.service';
+import { realAvatar } from '../../core/avatar';
 
 // One link of the side menu (desktop) and of the bottom tabs (phone).
 interface NavItem {
@@ -23,6 +24,7 @@ const ICONS = {
   students: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M18 15c2 .5 3 2 3 5',
   exams: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
   wallet: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13h3',
+  stats: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6',
 };
 
@@ -36,12 +38,17 @@ const STUDENT_LINKS: NavItem[] = [
 
 const TEACHER_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true },
+  { label: 'الإحصائيات', path: '/teacher/dashboard', icon: ICONS.stats },
   { label: 'الطلبات', path: '/teacher/requests', icon: ICONS.requests, badge: true },
   { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
   { label: 'الدفع', path: '/teacher/payment-info', icon: ICONS.wallet },
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
 ];
+
+// The bottom tabs on a phone: too many items get cramped, so the stats page
+// stays in the desktop side menu only.
+const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter((item) => item.path !== '/teacher/dashboard');
 
 // The frame around every page a logged-in user sees:
 // a top bar (logo, bell, his name), a side menu on desktop and tabs at the bottom on a phone.
@@ -88,8 +95,8 @@ const TEACHER_LINKS: NavItem[] = [
               <span class="block text-[13px] font-semibold">{{ p.fullName || 'حسابي' }}</span>
               <span class="block text-[11px] text-muted">{{ roleLabel() }}</span>
             </span>
-            @if (p.avatar) {
-              <img [src]="p.avatar" alt="" class="size-10 rounded-full object-cover" />
+            @if (realAvatar(p.avatar); as pic) {
+              <img [src]="pic" alt="" class="size-10 rounded-full object-cover" />
             } @else {
               <span class="flex size-10 items-center justify-center rounded-full bg-plum text-[14px] font-bold text-white">
                 {{ (p.fullName || '؟').charAt(0) }}
@@ -144,7 +151,7 @@ const TEACHER_LINKS: NavItem[] = [
       class="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-white lg:hidden"
       aria-label="التنقل السفلي"
     >
-      @for (item of links(); track item.path) {
+      @for (item of tabs(); track item.path) {
         <a
           [routerLink]="item.path"
           routerLinkActive="text-plum"
@@ -170,9 +177,12 @@ export class AppHeader implements OnInit, OnDestroy {
   private teacher = inject(TeacherService);
 
   me = signal<Profile | null>(null);
+  // hides the generated placeholder pictures, shows the name's first letter instead
+  readonly realAvatar = realAvatar;
   // how many join requests wait for the teacher (the badge on the menu)
   waiting = signal(0);
   links = computed(() => (this.auth.role() === 'student' ? STUDENT_LINKS : TEACHER_LINKS));
+  tabs = computed(() => (this.auth.role() === 'student' ? STUDENT_LINKS : TEACHER_TABS));
   roleLabel = computed(() => (this.auth.role() === 'student' ? 'طالب' : 'مدرّس'));
 
   ngOnInit() {

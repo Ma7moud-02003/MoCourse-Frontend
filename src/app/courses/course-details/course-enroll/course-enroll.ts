@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { priceText } from '../../../core/course-display';
 import { errorMessage } from '../../../core/error-message';
 import { isWaitingForTeacher, PaymentInfo, PaymentMethod, PurchaseService } from '../../../core/purchase.service';
@@ -12,12 +12,30 @@ import { UploadService } from '../../../core/upload.service';
   selector: 'app-course-enroll',
   templateUrl: './course-enroll.html',
 })
-export class CourseEnroll {
+export class CourseEnroll implements OnInit {
   private purchases = inject(PurchaseService);
   private uploads = inject(UploadService);
 
   courseId = input.required<number>();
   price = input.required<number>();
+
+  ngOnInit() {
+    // Ask where his request stands, so a refresh does not lose his place:
+    // waiting to pay, waiting for the teacher, or rejected and free to try again.
+    this.purchases.status(this.courseId()).subscribe({
+      next: (answer) => {
+        if (answer.status === 'PENDING') {
+          this.step.set('pay');
+          this.loadPaymentInfo();
+        } else if (answer.status === 'WAITING_APPROVAL') {
+          this.step.set('review');
+        } else if (answer.status === 'FAILED') {
+          this.note.set('المدرّس رفض الطلب ده. راجِع بيانات الدفع وقدّم طلب جديد.');
+        }
+      },
+      error: () => undefined, // no status: he just sees the subscribe button
+    });
+  }
 
   // idle   = we did not ask the backend anything yet
   // pay    = the request is open, he still has to pay and send the proof

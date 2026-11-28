@@ -3,6 +3,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { AuthService } from '../core/auth.service';
 import { errorMessage } from '../core/error-message';
 import { Profile, UserService } from '../core/user.service';
+import { realAvatar } from '../core/avatar';
 import { RouterLink } from '@angular/router';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
@@ -26,6 +27,7 @@ function profileError(err: HttpErrorResponse): string {
   templateUrl: './profile.html',
 })
 export class ProfilePage implements OnInit {
+  readonly realAvatar = realAvatar;
   private users = inject(UserService);
   private auth = inject(AuthService);
 

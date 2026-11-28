@@ -1,4 +1,4 @@
-import { homeForRole, roleFromToken } from './auth-role';
+import { homeForRole, roleFromToken, tokenIsExpired } from './auth-role';
 
 // A token is three parts; only the middle one matters here.
 // This builds a fake one so the test does not need a real login.
@@ -43,5 +43,26 @@ describe('homeForRole', () => {
   it('falls back to the courses page when the role is missing', () => {
     expect(homeForRole(null)).toBe('/courses');
     expect(homeForRole('something-new')).toBe('/courses');
+  });
+});
+
+describe('tokenIsExpired', () => {
+  it('sees a token whose time passed as expired', () => {
+    const past = Math.floor(Date.now() / 1000) - 60;
+    expect(tokenIsExpired(tokenWith({ role: 'student', exp: past }))).toBe(true);
+  });
+
+  it('sees a token with time left as valid', () => {
+    const future = Math.floor(Date.now() / 1000) + 3600;
+    expect(tokenIsExpired(tokenWith({ role: 'student', exp: future }))).toBe(false);
+  });
+
+  it('treats a missing or broken token as expired', () => {
+    expect(tokenIsExpired(null)).toBe(true);
+    expect(tokenIsExpired('not-a-token')).toBe(true);
+  });
+
+  it('lets a token without an expiry inside through for the backend to judge', () => {
+    expect(tokenIsExpired(tokenWith({ role: 'student' }))).toBe(false);
   });
 });

@@ -98,7 +98,7 @@
                 </div>
                 <p class="mt-1 text-[12.5px] text-muted">
                   النجاح <b class="text-ink">{{ exam.passMark }}%</b> ·
-                  <b class="text-ink">{{ exam.timeLimit }}</b> دقيقة
+                  <b class="text-ink">{{ limitText(exam.timeLimit) }}</b>
                 </p>
 
                 @if (confirming() === exam.id) {

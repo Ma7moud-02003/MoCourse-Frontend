@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs';
-import { homeForRole, roleFromToken } from './auth-role';
+import { homeForRole, roleFromToken, tokenIsExpired } from './auth-role';
 import { API_URL } from './config';
 
 // What we send to the backend. The names must match the backend DTOs exactly,
@@ -34,7 +34,12 @@ export class AuthService {
   private tokenSignal = signal<string | null>(localStorage.getItem(TOKEN_KEY));
 
   token = this.tokenSignal.asReadonly();
-  isLoggedIn = computed(() => this.tokenSignal() !== null);
+  // A token whose time passed counts as logged out: without this check the app
+  // kept showing the pages with every request failing and no way to recover.
+  isLoggedIn = computed(() => {
+    const token = this.tokenSignal();
+    return token !== null && !tokenIsExpired(token);
+  });
 
   // The role inside the token: 'student', 'Instructor' or 'admin'.
   role = computed(() => roleFromToken(this.tokenSignal()));

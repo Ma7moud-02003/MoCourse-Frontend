@@ -12,6 +12,7 @@ import {
 import { ExamArt } from '../../shared/art/student-art';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { examLimitText } from '../../core/exam-display';
 
 // Taking one exam: one question at a time, an answer saved as soon as it is picked,
 // then the score at the end.
@@ -21,6 +22,7 @@ import { AppHeader } from '../../layout/app-header/app-header';
   templateUrl: './quiz-page.html',
 })
 export class QuizPage implements OnInit, OnDestroy {
+  readonly limitText = examLimitText;
   private route = inject(ActivatedRoute);
   private quizzes = inject(QuizService);
 

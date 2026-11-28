@@ -20,6 +20,16 @@ export function isWaitingForTeacher(message: string): boolean {
   return message.includes('مراجعة');
 }
 
+// Where his join request for one course stands, straight from the backend.
+export type PurchaseStatus = 'NONE' | 'PENDING' | 'WAITING_APPROVAL' | 'PAID' | 'FAILED';
+
+export interface PurchaseStatusAnswer {
+  courseId: number;
+  purchaseId?: number;
+  status: PurchaseStatus;
+  canRetry?: boolean;
+}
+
 // Joining a course. The money moves outside the site (InstaPay, Vodafone Cash, ...),
 // so the student sends a screenshot of the transfer and the teacher approves it.
 // Only after that approval does the backend enroll him.
@@ -43,6 +53,12 @@ export class PurchaseService {
     form.append('transactionId', transactionId);
     form.append('proofPublicId', proofPublicId);
     return this.http.patch(`${API_URL}/buy/confirm/${courseId}`, form);
+  }
+
+  // GET /api/buy/status/:courseId
+  // Where his request stands, so the page can show the right step after a refresh.
+  status(courseId: number) {
+    return this.http.get<PurchaseStatusAnswer>(`${API_URL}/buy/status/${courseId}`);
   }
 
   // GET /api/paymentinfo/course/:courseId

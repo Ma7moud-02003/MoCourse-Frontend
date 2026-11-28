@@ -115,7 +115,7 @@
                       [disabled]="opening() === item.course.id"
                       class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13px] font-semibold text-white hover:bg-plum-dark disabled:opacity-60"
                     >
-                      {{ item.progressPercent > 0 ? 'كمّلي التعلّم' : 'ابدئي الكورس' }}
+                      {{ item.progressPercent > 0 ? 'كمّل التعلّم' : 'ابدأ الكورس' }}
                     </button>
                     <a
                       [routerLink]="['/courses', item.course.id]"

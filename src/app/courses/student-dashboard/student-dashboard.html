@@ -29,7 +29,7 @@
           <p class="text-[13px] text-muted">أهلًا يا {{ firstName() || 'صديقي' }}</p>
           @if (d.coursesNumDetails.total > 0 && d.lastCourses.length > 0) {
             <h1 class="mt-1 text-[24px] font-bold leading-10 text-plum md:text-[28px]">
-              كمّلي من آخر مكان وقفتي فيه
+              كمّل من آخر مكان وقفت فيه
             </h1>
             <p class="mt-1 text-[13px] text-muted">درس واحد النهارده بيفرق. افتح درسك وكمّل.</p>
 
@@ -68,7 +68,7 @@
               (click)="continueLearning(d.lastCourses[0].course.id)"
               class="mt-5 rounded-full bg-plum px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark"
             >
-              كمّلي الدرس
+              كمّل الدرس
             </button>
           } @else {
             <h1 class="mt-1 text-[24px] font-bold leading-10 text-plum md:text-[28px]">

@@ -51,8 +51,8 @@
               <p class="text-[12px] text-muted">درجة النجاح</p>
             </div>
             <div class="rounded-[14px] bg-bg px-4 py-3">
-              <p class="text-[26px] font-bold text-plum">{{ q.timeLimit }}</p>
-              <p class="text-[12px] text-muted">دقيقة</p>
+              <p class="text-[20px] font-bold leading-8 text-plum">{{ limitText(q.timeLimit) }}</p>
+              <p class="text-[12px] text-muted">مدة كل طالب</p>
             </div>
             <div class="rounded-[14px] bg-bg px-4 py-3">
               <p class="text-[26px] font-bold text-plum">1</p>
@@ -211,7 +211,7 @@
                 <span class="rounded-full bg-bg px-3 py-1">{{ questions().length }} أسئلة</span>
                 <span class="rounded-full bg-bg px-3 py-1">{{ info.totalMarks }} درجات</span>
                 <span class="rounded-full bg-bg px-3 py-1"
-                  >مدة الامتحان {{ info.timeLimit }} دقيقة</span
+                  >مدة الامتحان {{ limitText(info.timeLimit) }}</span
                 >
                 <span class="rounded-full bg-bg px-3 py-1"> النجاح {{ info.passMark }}% </span>
               </div>

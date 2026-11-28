@@ -126,7 +126,7 @@
                 [routerLink]="['/courses', c.id, 'lessons', free.id]"
                 class="mt-4 block rounded-full border border-plum px-5 py-3 text-center text-[14px] font-semibold text-plum hover:bg-art"
               >
-                شوفي الدرس المجاني
+                شوف الدرس المجاني
               </a>
             }
 
@@ -163,7 +163,7 @@
         <div class="min-w-0 space-y-5 md:order-1">
           @if (c.covers?.length) {
             <section class="rounded-[22px] border border-line bg-white p-5">
-              <h2 class="mb-3 text-[18px] font-bold">هتتعلّمي إيه</h2>
+              <h2 class="mb-3 text-[18px] font-bold">هتتعلّم إيه</h2>
               <ul class="grid gap-x-6 gap-y-2.5 md:grid-cols-2">
                 @for (cover of c.covers; track cover) {
                   <li class="flex items-start gap-2 text-[14px] leading-[1.7]">
@@ -389,7 +389,7 @@
                         >من {{ quiz.totalMarks }} درجة</span
                       >
                       <span class="rounded-full bg-bg px-2.5 py-0.5"
-                        >{{ quiz.timeLimit }} دقيقة</span
+                        >{{ limitText(quiz.timeLimit) }}</span
                       >
                     </div>
                   </li>
@@ -401,9 +401,9 @@
           <section class="rounded-[22px] border border-line bg-white p-5">
             <h2 class="text-[18px] font-bold">المدرّس</h2>
             <div class="mt-4 flex items-center gap-4">
-              @if (c.Instractor?.avatar) {
+              @if (realAvatar(c.Instractor?.avatar); as pic) {
                 <img
-                  [src]="c.Instractor?.avatar"
+                  [src]="pic"
                   alt=""
                   class="size-16 rounded-full object-cover"
                 />

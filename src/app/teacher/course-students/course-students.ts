@@ -4,6 +4,7 @@ import { CourseService } from '../../core/course.service';
 import { CourseStudent, TeacherService } from '../../core/teacher.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { realAvatar } from '../../core/avatar';
 
 // The students who joined one course of the teacher.
 @Component({
@@ -12,6 +13,7 @@ import { AppHeader } from '../../layout/app-header/app-header';
   templateUrl: './course-students.html',
 })
 export class CourseStudents implements OnInit {
+  readonly realAvatar = realAvatar;
   private route = inject(ActivatedRoute);
   private teacher = inject(TeacherService);
   private courses = inject(CourseService);
