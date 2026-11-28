@@ -3,6 +3,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Category, CourseLevel, CourseService } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
+import { UploadService } from '../../core/upload.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 
@@ -16,6 +17,7 @@ import { AppHeader } from '../../layout/app-header/app-header';
 })
 export class CourseForm implements OnInit {
   private courses = inject(CourseService);
+  private uploads = inject(UploadService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
@@ -195,16 +197,45 @@ export class CourseForm implements OnInit {
     // a new course follows the button he pressed; an old one follows the switch
     const visible = this.courseId === null ? kind === 'publish' : this.published();
 
+    // the picture goes straight to Cloudinary first; only its public_id is sent with the form
+    const picture = this.thumbnail();
+    if (picture) {
+      this.uploads.signAndUpload('cover', picture).subscribe({
+        next: (r) => {
+          if (r.done) this.submit(fields, visible, r.publicId);
+        },
+        error: (err: unknown) => {
+          if (err instanceof Error && err.message === 'too-big') {
+            this.saving.set(false);
+            this.errorText.set('الصورة كبيرة أوي، أكبر حجم 5 ميجا.');
+            return;
+          }
+          this.fail(err as HttpErrorResponse);
+        },
+      });
+      return;
+    }
+    this.submit(fields, visible, null);
+  }
+
+  private submit(
+    fields: {
+      title: string; describtion: string; price: number; discountPrice: number | null;
+      duration: number; level: CourseLevel; categoryId: number; covers: string[]; requirements: string[];
+    },
+    visible: boolean,
+    thumbnailPublicId: string | null,
+  ) {
     if (this.courseId !== null) {
       const id = this.courseId;
-      this.courses.update(id, fields, this.thumbnail(), visible).subscribe({
+      this.courses.update(id, fields, thumbnailPublicId, visible).subscribe({
         next: () => this.finish(id),
         error: (err: HttpErrorResponse) => this.fail(err),
       });
       return;
     }
 
-    this.courses.create(fields, this.thumbnail() as File).subscribe({
+    this.courses.create(fields, thumbnailPublicId as string).subscribe({
       next: (course) => {
         // the backend always creates a published course, so a draft is hidden right after
         if (visible) return this.finish(course.id);
