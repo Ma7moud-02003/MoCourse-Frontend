@@ -45,7 +45,7 @@ export class AssistantHome implements OnInit {
         this.loading.set(false);
         this.note.set(
           err.status === 403
-            ? 'حسابك مش مساعد لأي مدرّس دلوقتي. اطلب من المدرّس يضيفك، وسجّل دخول من جديد.'
+            ? 'حسابك مش مساعد لأي مدرّس دلوقتي. اطلب من المدرّس يضيفك.'
             : errorMessage(err),
         );
       },
