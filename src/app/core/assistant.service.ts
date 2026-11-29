@@ -58,7 +58,7 @@ export class AssistantService {
     return this.http.get<MyAssistant[]>(`${API_URL}/assistant`);
   }
 
-  // DELETE /api/assistant/:assistantId — the account goes back to a normal student
+  // DELETE /api/assistant/:assistantId — the link goes away, the account was a normal student all along
   remove(assistantUserId: number) {
     return this.http.delete<{ message: string }>(`${API_URL}/assistant/${assistantUserId}`);
   }
