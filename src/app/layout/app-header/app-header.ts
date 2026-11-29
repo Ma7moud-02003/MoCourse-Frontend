@@ -75,7 +75,7 @@ const ASSISTANT_LINKS: NavItem[] = [
   imports: [RouterLink, RouterLinkActive],
   template: `
     <!-- Top bar -->
-    <header class="sticky top-0 z-30 h-16 border-b border-line bg-white/90 backdrop-blur">
+    <header class="fixed inset-x-0 top-0 z-30 h-16 border-b border-line bg-white/90 backdrop-blur">
       <div class="mx-auto flex h-full w-full items-center gap-2.5 px-4 sm:px-6">
         <a routerLink="/" class="flex items-center gap-2 text-[19px] font-bold">
           <img src="logo.svg" alt="" width="34" height="34" />
