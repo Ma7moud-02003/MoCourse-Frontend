@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NgClass } from '@angular/common';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter } from 'rxjs';
 import { AuthService } from '../../core/auth.service';
 import { NotificationService } from '../../core/notification.service';
 import { TeacherService } from '../../core/teacher.service';
@@ -8,6 +10,7 @@ import { realAvatar } from '../../core/avatar';
 
 // One link of the side menu (desktop) and of the bottom tabs (phone).
 interface NavItem {
+  also?: string[]; // other pages that belong to this item (the menu item stays lit on them)
   label: string;
   path: string;
   icon: string; // the "d" of a simple line icon
@@ -27,6 +30,7 @@ const ICONS = {
   wallet: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13h3',
   stats: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   assistants: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+  settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6',
 };
 
@@ -44,10 +48,14 @@ const TEACHER_LINKS: NavItem[] = [
   { label: 'الطلبات', path: '/teacher/requests', icon: ICONS.requests, badge: true },
   { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer },
   { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
-  { label: 'المساعدين', path: '/teacher/assistants', icon: ICONS.assistants },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
-  { label: 'الدفع', path: '/teacher/payment-info', icon: ICONS.wallet },
-  { label: 'حسابي', path: '/profile', icon: ICONS.profile },
+  // account, payment numbers and assistants live together in the settings section
+  {
+    label: 'الإعدادات',
+    path: '/profile',
+    icon: ICONS.settings,
+    also: ['/profile', '/teacher/payment-info', '/teacher/assistants'],
+  },
 ];
 
 // The bottom tabs on a phone: too many items get cramped, so the stats page
@@ -72,7 +80,7 @@ const ASSISTANT_LINKS: NavItem[] = [
 // Every page reuses it with one line: <app-header />
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [NgClass, RouterLink, RouterLinkActive],
   template: `
     <!-- Top bar -->
     <header class="fixed inset-x-0 top-0 z-30 h-16 border-b border-line bg-white/90 backdrop-blur">
@@ -147,8 +155,7 @@ const ASSISTANT_LINKS: NavItem[] = [
       @for (item of links(); track item.path) {
         <a
           [routerLink]="item.path"
-          routerLinkActive="bg-[#efe6f5] text-plum font-semibold"
-          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          [ngClass]="isOn(item) ? 'bg-[#efe6f5] text-plum font-semibold' : ''"
           class="mb-1 flex items-center gap-3 rounded-xl px-3.5 py-3 text-[14px] font-medium text-muted transition-colors hover:text-plum"
         >
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -170,8 +177,7 @@ const ASSISTANT_LINKS: NavItem[] = [
       @for (item of tabs(); track item.path) {
         <a
           [routerLink]="item.path"
-          routerLinkActive="text-plum"
-          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          [ngClass]="isOn(item) ? 'text-plum' : ''"
           class="relative flex flex-1 flex-col items-center gap-1 px-1 pb-2 pt-2.5 text-[11px] font-medium text-muted"
         >
           @if (item.badge && waiting() > 0) {
@@ -191,6 +197,13 @@ export class AppHeader implements OnInit, OnDestroy {
   notifications = inject(NotificationService);
   private user = inject(UserService);
   private teacher = inject(TeacherService);
+  private router = inject(Router);
+  // the current address as a signal, so a menu item for several pages lights up when the page changes
+  private url = signal(this.router.currentNavigation()?.finalUrl?.toString() ?? this.router.url);
+  // starts listening while the page opens, so the end of this very navigation is not missed
+  private watchUrl = this.router.events
+    .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+    .subscribe((e) => this.url.set(e.urlAfterRedirects));
 
   me = signal<Profile | null>(null);
   // hides the generated placeholder pictures, shows the name's first letter instead
@@ -210,6 +223,13 @@ export class AppHeader implements OnInit, OnDestroy {
     return role === 'student' ? 'طالب' : role === 'assistant' ? 'مساعد' : 'مدرّس';
   });
 
+  // a menu item is lit on its own page, or on every page it covers (an item with "also")
+  isOn(item: NavItem): boolean {
+    const now = this.url().split('?')[0].split('#')[0];
+    if (item.exact) return now === item.path;
+    return (item.also ?? [item.path]).some((p) => now === p || now.startsWith(p + '/'));
+  }
+
   ngOnInit() {
     // styles.css uses this class to make room for the side menu and the bottom tabs
     document.body.classList.add('has-shell');
@@ -225,6 +245,7 @@ export class AppHeader implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.watchUrl.unsubscribe();
     document.body.classList.remove('has-shell');
   }
 }
