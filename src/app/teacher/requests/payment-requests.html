@@ -52,6 +52,11 @@
                   — رقم العملية {{ request.transactionId }}
                 }
               </p>
+              @if (request.suspicious) {
+                <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12.5px] leading-6 text-alert-ink">
+                  ⚠️ {{ request.suspiciousReason || 'الطلب ده محتاج مراجعة زيادة قبل القبول.' }}
+                </p>
+              }
               @if (request.thumbnail) {
                 <a
                   [href]="request.thumbnail"
