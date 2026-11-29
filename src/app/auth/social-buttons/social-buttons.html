@@ -6,7 +6,11 @@
 </div>
 
 <div class="mt-4 grid grid-cols-2 gap-3">
-  <!-- These buttons are placeholders: no click handler until the backend supports social sign-in -->
+  @if (googleEnabled) {
+    <!-- Google draws its own button here -->
+    <div #googleHost class="col-span-2 flex min-h-[44px] justify-center [direction:ltr]"></div>
+  } @else {
+    <!-- placeholder until GOOGLE_CLIENT_ID is set in core/config.ts -->
   <button
     type="button"
     class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-line bg-white py-3 font-medium text-ink"
@@ -20,8 +24,10 @@
     </svg>
     Google
   </button>
+  }
   <button
     type="button"
+    [class.col-span-2]="googleEnabled"
     class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-line bg-white py-3 font-medium text-ink"
   >
     <!-- Facebook logo -->
@@ -31,3 +37,7 @@
     Facebook
   </button>
 </div>
+
+@if (error()) {
+  <p class="mt-3 text-center text-[13px] text-coral" role="alert">{{ error() }}</p>
+}
