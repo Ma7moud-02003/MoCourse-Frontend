@@ -40,6 +40,13 @@ export class Login {
     this.auth.login(this.form.getRawValue()).subscribe({
       next: () => this.router.navigateByUrl(this.auth.home()),
       error: (err: HttpErrorResponse) => {
+        // right password but the email was never confirmed: go enter the code
+        if (err.status === 403 && err.error?.code === 'EMAIL_NOT_VERIFIED') {
+          this.router.navigate(['/verify-email'], {
+            queryParams: { email: this.form.controls.email.value },
+          });
+          return;
+        }
         this.serverError.set(errorMessage(err));
         this.loading.set(false);
       },
