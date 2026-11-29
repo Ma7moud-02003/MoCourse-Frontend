@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, ParamMap, RouterLink } from '@angular/router';
 import { CurriculumService, Lesson, Section } from '../../core/curriculum.service';
 import { lessonTime } from '../../core/course-display';
 import { errorMessage } from '../../core/error-message';
@@ -58,10 +58,24 @@ export class LessonPage implements OnInit {
   // helpers the template uses
   readonly lessonTime = lessonTime;
 
+  // The page stays alive when only the lesson number in the address changes
+  // (next / previous), so we listen to the address instead of reading it once.
   ngOnInit() {
-    this.courseId = Number(this.route.snapshot.paramMap.get('courseId'));
-    const id = Number(this.route.snapshot.paramMap.get('lessonId'));
+    this.route.paramMap.subscribe((params) => this.open(params));
+  }
+
+  private open(params: ParamMap) {
+    this.courseId = Number(params.get('courseId'));
+    const id = Number(params.get('lessonId'));
     this.lessonId = id;
+    this.lesson.set(null);
+    this.errorText.set('');
+    this.loading.set(true);
+    this.done.set(false);
+    this.startAt = 0;
+    this.lastSaved = 0;
+    this.doneIds.set([]);
+    this.courseProgress.set(null);
 
     if (!id) {
       this.loading.set(false);

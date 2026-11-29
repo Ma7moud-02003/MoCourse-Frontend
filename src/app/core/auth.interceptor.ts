@@ -22,8 +22,19 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((err: unknown) => {
       // A 401 on the login/register calls just means wrong data; the page shows
       // its own message for that. Any other 401 means the session is over.
+      // The backend also answers 401 for "you did not buy this course" (lessons,
+      // progress), so only a 401 about the token itself ends the session.
       const isAuthCall = req.url.includes('/user/auth/');
-      if (err instanceof HttpErrorResponse && err.status === 401 && !isAuthCall && auth.token()) {
+      const body: unknown = err instanceof HttpErrorResponse ? err.error : null;
+      const message = String((body as { message?: unknown } | null)?.message ?? '');
+      const tokenProblem = /token/i.test(message);
+      if (
+        err instanceof HttpErrorResponse &&
+        err.status === 401 &&
+        !isAuthCall &&
+        tokenProblem &&
+        auth.token()
+      ) {
         auth.logout();
       }
       return throwError(() => err);
