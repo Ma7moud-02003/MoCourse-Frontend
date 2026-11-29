@@ -4,13 +4,14 @@ import { AssistantService, MyAssistant } from '../../core/assistant.service';
 import { errorMessage } from '../../core/error-message';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { SettingsTabs } from '../settings-tabs/settings-tabs';
 
 // The teacher's assistants: add one by the email of an existing account, or remove him.
 // An assistant can check the students and accept or refuse transfers. He cannot touch
 // courses, payment numbers or the money totals.
 @Component({
   selector: 'app-assistants',
-  imports: [AppHeader, AppFooter],
+  imports: [AppHeader, AppFooter, SettingsTabs],
   templateUrl: './assistants.html',
 })
 export class AssistantsPage implements OnInit {

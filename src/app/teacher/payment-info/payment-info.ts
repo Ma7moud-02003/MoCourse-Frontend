@@ -5,11 +5,12 @@ import { errorMessage } from '../../core/error-message';
 import { MyPaymentInfo, PaymentInfoBody, TeacherService } from '../../core/teacher.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { SettingsTabs } from '../settings-tabs/settings-tabs';
 
 // The numbers his students send the money to (InstaPay, Vodafone Cash ...).
 @Component({
   selector: 'app-payment-info',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [RouterLink, AppHeader, AppFooter, SettingsTabs],
   templateUrl: './payment-info.html',
 })
 export class PaymentInfo implements OnInit {

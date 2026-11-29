@@ -7,6 +7,7 @@ import { realAvatar } from '../core/avatar';
 import { RouterLink } from '@angular/router';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
+import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024; // the backend refuses a bigger image
 
@@ -23,7 +24,7 @@ function profileError(err: HttpErrorResponse): string {
 // "حسابي": the photo, the name, the password, and deleting the account.
 @Component({
   selector: 'app-profile',
-  imports: [AppHeader, AppFooter, RouterLink],
+  imports: [AppHeader, AppFooter, RouterLink, SettingsTabs],
   templateUrl: './profile.html',
 })
 export class ProfilePage implements OnInit {
