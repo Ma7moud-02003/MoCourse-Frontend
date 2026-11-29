@@ -82,6 +82,14 @@ export class AuthService {
       .pipe(tap((res) => this.saveToken(res.token)));
   }
 
+  // Google gave the browser a signed token (credential); the backend checks it and answers with our own token.
+  // role only matters when this Google account is new.
+  googleLogin(credential: string, role?: RegisterBody['role']) {
+    return this.http
+      .post<AuthResponse>(`${API_URL}/user/auth/google`, role ? { credential, role } : { credential })
+      .pipe(tap((res) => this.saveToken(res.token)));
+  }
+
   resendCode(email: string) {
     return this.http.post<{ message: string }>(`${API_URL}/user/auth/resend-code`, { email });
   }
