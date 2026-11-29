@@ -21,6 +21,15 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/register/register').then((m) => m.Register),
   },
   {
+    // public pages Meta asks for when the Facebook app goes live
+    path: 'privacy',
+    loadComponent: () => import('./legal/privacy').then((m) => m.Privacy),
+  },
+  {
+    path: 'data-deletion',
+    loadComponent: () => import('./legal/data-deletion').then((m) => m.DataDeletion),
+  },
+  {
     // the 6-digit code from the confirmation email
     path: 'verify-email',
     loadComponent: () => import('./auth/verify-email/verify-email').then((m) => m.VerifyEmail),
