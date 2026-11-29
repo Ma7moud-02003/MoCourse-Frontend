@@ -74,7 +74,7 @@ export class SocialButtons implements AfterViewInit {
       text: 'continue_with',
       shape: 'rectangular',
       locale: 'ar',
-      width: Math.min(host.clientWidth || 300, 400),
+      width: Math.min(Math.max(host.clientWidth, 200), 400),
     });
   }
 
