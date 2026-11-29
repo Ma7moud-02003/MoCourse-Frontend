@@ -49,7 +49,14 @@ export class Register {
 
     // The backend logs us in directly after register (it sends a token), so go to the courses page.
     this.auth.register(this.form.getRawValue()).subscribe({
-      next: () => this.router.navigateByUrl(this.auth.home()),
+      next: (res) => {
+        // a confirmation code was emailed: ask for it before logging in
+        if ('requiresVerification' in res) {
+          this.router.navigate(['/verify-email'], { queryParams: { email: res.email } });
+          return;
+        }
+        this.router.navigateByUrl(this.auth.home());
+      },
       error: (err: HttpErrorResponse) => {
         this.serverError.set(errorMessage(err));
         this.loading.set(false);

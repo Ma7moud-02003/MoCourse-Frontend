@@ -1,0 +1,59 @@
+<app-auth-shell
+  image="images/6-register.jpg"
+  headline="خطوة أخيرة"
+  caption="بعتنالك كود من 6 أرقام على إيميلك. اكتبه هنا وحسابك يبقى جاهز."
+>
+  <h1 class="mb-1.5 text-[26px] font-bold">أكّد الإيميل</h1>
+  <p class="mb-6 text-muted">
+    بعتنا الكود على
+    <span class="[direction:ltr] inline-block font-medium text-ink">{{ email }}</span>
+  </p>
+  <p class="-mt-4 mb-6 text-sm text-muted">الكود شغال 10 دقايق.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (serverError()) {
+      <div role="alert" class="mb-[18px] rounded-xl bg-alert-bg px-3.5 py-3 text-sm text-alert-ink">
+        {{ serverError() }}
+      </div>
+    }
+    @if (info()) {
+      <div role="status" class="mb-[18px] rounded-xl bg-mint-light px-3.5 py-3 text-sm text-ink">
+        {{ info() }}
+      </div>
+    }
+
+    <label class="mb-[18px] block">
+      <span class="mb-1.5 block text-sm font-medium">الكود</span>
+      <input
+        type="text"
+        inputmode="numeric"
+        formControlName="code"
+        maxlength="6"
+        placeholder="123456"
+        autocomplete="one-time-code"
+        class="[direction:ltr] w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-center text-xl tracking-[0.4em] text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
+        [class.border-coral]="showCodeError()"
+        [class.border-line]="!showCodeError()"
+      />
+      @if (showCodeError()) {
+        <p class="mt-1.5 text-[13px] text-coral">اكتب الكود المكوّن من 6 أرقام.</p>
+      }
+    </label>
+
+    <button
+      type="submit"
+      [disabled]="loading()"
+      class="w-full cursor-pointer rounded-xl bg-plum p-3.5 font-bold text-white transition-colors not-disabled:hover:bg-plum-dark disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {{ loading() ? 'ثانية واحدة...' : 'تأكيد' }}
+    </button>
+  </form>
+
+  <p class="mt-5 text-center text-sm text-muted">
+    ما وصلكش الكود؟
+    <button type="button" (click)="resend()" class="cursor-pointer font-bold text-plum">ابعتلي كود جديد</button>
+  </p>
+  <p class="mt-2 text-center text-sm text-muted">
+    <a routerLink="/login" class="font-bold text-plum">رجوع لتسجيل الدخول</a>
+  </p>
+</app-auth-shell>

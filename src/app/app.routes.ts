@@ -21,6 +21,11 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/register/register').then((m) => m.Register),
   },
   {
+    // the 6-digit code from the confirmation email
+    path: 'verify-email',
+    loadComponent: () => import('./auth/verify-email/verify-email').then((m) => m.VerifyEmail),
+  },
+  {
     // only for logged-in users (the guard checks)
     path: 'courses',
     canActivate: [authGuard],
