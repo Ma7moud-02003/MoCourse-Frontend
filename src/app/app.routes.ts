@@ -170,6 +170,26 @@ export const routes: Routes = [
       import('./teacher/course-exams/course-exams').then((m) => m.CourseExams),
   },
   {
+    // the teacher adds or removes his assistants
+    path: 'teacher/assistants',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./teacher/assistants/assistants').then((m) => m.AssistantsPage),
+  },
+  {
+    // the assistant area: where an assistant lands after login (transfers waiting for an answer)
+    path: 'assistant',
+    canActivate: [authGuard],
+    loadComponent: () => import('./assistant/assistant-home').then((m) => m.AssistantHome),
+  },
+  {
+    // the teacher's students, for the assistant to review
+    path: 'assistant/students',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./assistant/assistant-students').then((m) => m.AssistantStudents),
+  },
+  {
     // the admin area: where an admin lands after login
     path: 'admin',
     canActivate: [authGuard],

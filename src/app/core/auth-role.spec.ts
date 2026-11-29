@@ -40,6 +40,10 @@ describe('homeForRole', () => {
     expect(homeForRole('admin')).toBe('/admin');
   });
 
+  it('sends an assistant to the assistant area', () => {
+    expect(homeForRole('assistant')).toBe('/assistant');
+  });
+
   it('falls back to the courses page when the role is missing', () => {
     expect(homeForRole(null)).toBe('/courses');
     expect(homeForRole('something-new')).toBe('/courses');

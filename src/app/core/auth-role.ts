@@ -45,6 +45,7 @@ export function tokenIsExpired(token: string | null): boolean {
 //   student    -> the courses page
 //   Instructor -> the teacher area (the backend writes it with a capital I)
 //   admin      -> the admin area
+//   assistant  -> the assistant's transfers page
 // Anything else goes to the courses page, so a missing role never leaves
 // someone stuck on a blank screen.
 export function homeForRole(role: string | null): string {
@@ -53,6 +54,8 @@ export function homeForRole(role: string | null): string {
       return '/teacher';
     case 'admin':
       return '/admin';
+    case 'assistant':
+      return '/assistant';
     default:
       return '/courses';
   }

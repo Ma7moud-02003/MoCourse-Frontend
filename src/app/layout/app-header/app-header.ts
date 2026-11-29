@@ -26,6 +26,7 @@ const ICONS = {
   exams: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
   wallet: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13h3',
   stats: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  assistants: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
   profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6',
 };
 
@@ -43,6 +44,7 @@ const TEACHER_LINKS: NavItem[] = [
   { label: 'الطلبات', path: '/teacher/requests', icon: ICONS.requests, badge: true },
   { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer },
   { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
+  { label: 'المساعدين', path: '/teacher/assistants', icon: ICONS.assistants },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
   { label: 'الدفع', path: '/teacher/payment-info', icon: ICONS.wallet },
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
@@ -51,8 +53,18 @@ const TEACHER_LINKS: NavItem[] = [
 // The bottom tabs on a phone: too many items get cramped, so the stats page
 // stays in the desktop side menu only.
 const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter(
-  (item) => item.path !== '/teacher/dashboard' && item.path !== '/teacher/transfers',
+  (item) =>
+    item.path !== '/teacher/dashboard' &&
+    item.path !== '/teacher/transfers' &&
+    item.path !== '/teacher/assistants',
 );
+
+// The assistant sees only the two things he is allowed to do.
+const ASSISTANT_LINKS: NavItem[] = [
+  { label: 'التحويلات', path: '/assistant', icon: ICONS.transfer, exact: true, badge: true },
+  { label: 'الطلاب', path: '/assistant/students', icon: ICONS.students },
+  { label: 'حسابي', path: '/profile', icon: ICONS.profile },
+];
 
 // The frame around every page a logged-in user sees:
 // a top bar (logo, bell, his name), a side menu on desktop and tabs at the bottom on a phone.
@@ -185,9 +197,18 @@ export class AppHeader implements OnInit, OnDestroy {
   readonly realAvatar = realAvatar;
   // how many join requests wait for the teacher (the badge on the menu)
   waiting = signal(0);
-  links = computed(() => (this.auth.role() === 'student' ? STUDENT_LINKS : TEACHER_LINKS));
-  tabs = computed(() => (this.auth.role() === 'student' ? STUDENT_LINKS : TEACHER_TABS));
-  roleLabel = computed(() => (this.auth.role() === 'student' ? 'طالب' : 'مدرّس'));
+  links = computed(() => {
+    const role = this.auth.role();
+    return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : TEACHER_LINKS;
+  });
+  tabs = computed(() => {
+    const role = this.auth.role();
+    return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : TEACHER_TABS;
+  });
+  roleLabel = computed(() => {
+    const role = this.auth.role();
+    return role === 'student' ? 'طالب' : role === 'assistant' ? 'مساعد' : 'مدرّس';
+  });
 
   ngOnInit() {
     // styles.css uses this class to make room for the side menu and the bottom tabs
