@@ -34,6 +34,8 @@ body {
    so the page content and the footer start after it (the menu is 220px wide).
    On a phone the tabs sit at the bottom, so the page gets room at the bottom. */
 body.has-shell {
+  /* the top bar is fixed (64px high), so the page starts below it */
+  padding-top: 64px;
   padding-bottom: 68px;
 }
 @media (min-width: 1024px) {
