@@ -64,6 +64,12 @@ export class Register {
     });
   }
 
+  // Facebook did not share an email: keep the name and ask for email + password in this same form
+  facebookNoEmail(name: string) {
+    if (name && !this.form.controls.fullName.value) this.form.controls.fullName.setValue(name.slice(0, 100));
+    this.serverError.set('فيسبوك مدّانيش إيميلك. اكتب إيميلك وكلمة سر فوق وكمّل إنشاء الحساب.');
+  }
+
   showError(name: 'fullName' | 'email' | 'password') {
     const c = this.form.controls[name];
     return c.invalid && c.touched;
