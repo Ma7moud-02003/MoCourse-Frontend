@@ -91,6 +91,13 @@ export const routes: Routes = [
       import('./teacher/requests/payment-requests').then((m) => m.PaymentRequests),
   },
   {
+    // every transfer proof that arrived today, with the day's total
+    path: 'teacher/transfers',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./teacher/transfers/today-transfers').then((m) => m.TodayTransfersPage),
+  },
+  {
     // the record of one student in one course
     path: 'teacher/students/:courseId/:studentId',
     canActivate: [authGuard],
