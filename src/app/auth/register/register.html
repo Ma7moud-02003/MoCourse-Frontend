@@ -85,8 +85,8 @@
     </button>
   </form>
 
-  <!-- Google sign-in works once GOOGLE_CLIENT_ID is set; the Facebook button is still only a look -->
-  <app-social-buttons [role]="form.controls.role.value" />
+  <!-- Google and Facebook sign-in (each works once its ID is set in core/config.ts) -->
+  <app-social-buttons [role]="form.controls.role.value" (needEmail)="facebookNoEmail($event)" />
 
   <p class="mt-5 text-center text-sm text-muted">
     عندك حساب؟ <a routerLink="/login" class="font-bold text-plum">سجّل دخولك</a>
