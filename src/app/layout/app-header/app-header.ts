@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular
 import { NgClass } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
+import { AssistantService } from '../../core/assistant.service';
 import { AuthService } from '../../core/auth.service';
 import { NotificationService } from '../../core/notification.service';
 import { TeacherService } from '../../core/teacher.service';
@@ -73,6 +74,17 @@ const ASSISTANT_LINKS: NavItem[] = [
   { label: 'الطلاب', path: '/assistant/students', icon: ICONS.students },
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
 ];
+
+// A student who is also an assistant keeps every student link and gets these on top.
+const ASSISTANT_EXTRA: NavItem[] = [
+  { label: 'تحويلات المساعد', path: '/assistant', icon: ICONS.transfer, exact: true, badge: true },
+  { label: 'طلاب المدرّس', path: '/assistant/students', icon: ICONS.students },
+];
+
+// Puts the assistant links before "حسابي" (the last student link).
+function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
+  return [...base.slice(0, -1), ...extra, base[base.length - 1]];
+}
 
 // The frame around every page a logged-in user sees:
 // a top bar (logo, bell, his name), a side menu on desktop and tabs at the bottom on a phone.
@@ -204,22 +216,29 @@ export class AppHeader implements OnInit, OnDestroy {
   private watchUrl = this.router.events
     .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
     .subscribe((e) => this.url.set(e.urlAfterRedirects));
+  private assistant = inject(AssistantService);
 
   me = signal<Profile | null>(null);
   // hides the generated placeholder pictures, shows the name's first letter instead
   readonly realAvatar = realAvatar;
   // how many join requests wait for the teacher (the badge on the menu)
   waiting = signal(0);
+  // true when this student is also the assistant of a teacher (he stays a student)
+  isAssistant = signal(false);
   links = computed(() => {
     const role = this.auth.role();
+    if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_LINKS, ASSISTANT_EXTRA);
     return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : TEACHER_LINKS;
   });
   tabs = computed(() => {
     const role = this.auth.role();
+    // on a phone only the transfers tab is added; the students list stays in the desktop menu
+    if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_LINKS, ASSISTANT_EXTRA.slice(0, 1));
     return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : TEACHER_TABS;
   });
   roleLabel = computed(() => {
     const role = this.auth.role();
+    if (role === 'student' && this.isAssistant()) return 'طالب ومساعد';
     return role === 'student' ? 'طالب' : role === 'assistant' ? 'مساعد' : 'مدرّس';
   });
 
@@ -236,12 +255,25 @@ export class AppHeader implements OnInit, OnDestroy {
     // Ask once how many notifications are unread each time a page with this header opens.
     this.notifications.refreshUnread();
     if (this.auth.role() !== 'student') {
-      this.teacher.joinRequests('WAITING_APPROVAL').subscribe({
-        next: (list) => this.waiting.set(list.length),
+      this.loadWaiting();
+    } else {
+      // a student is an assistant only when the backend has a link for him (403 means he is not)
+      this.assistant.myTeacher().subscribe({
+        next: () => {
+          this.isAssistant.set(true);
+          this.loadWaiting();
+        },
         error: () => undefined,
       });
     }
     this.user.me().subscribe({ next: (r) => this.me.set(r.personalInfo), error: () => undefined });
+  }
+
+  private loadWaiting() {
+    this.teacher.joinRequests('WAITING_APPROVAL').subscribe({
+      next: (list) => this.waiting.set(list.length),
+      error: () => undefined,
+    });
   }
 
   ngOnDestroy() {
