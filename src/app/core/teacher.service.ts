@@ -26,8 +26,35 @@ export interface JoinRequest {
   paymentMethod: string | null;
   thumbnail: string | null; // the screenshot the student sent as proof
   enrolledAt: string;
+  suspicious?: boolean; // the backend marks anything worth a second look
+  suspiciousReason?: string | null;
   user: { fullName: string; email: string };
   course: { id: number; title: string; price: number; discountPrice: number | null; thumbnail: string | null };
+}
+
+// One transfer that arrived today, as shown on the "today's transfers" page.
+export interface TodayTransfer {
+  purchaseId: number;
+  status: PurchaseStatus;
+  amount: number; // what the student says he sent (the request's amount)
+  expectedAmount: number; // what the course costs right now
+  amountMismatch: boolean; // the two differ: the price changed after the request
+  transactionId: string | null;
+  paymentMethod: string | null;
+  proofUrl: string | null;
+  suspicious: boolean;
+  suspiciousReason: string | null;
+  submittedAt: string;
+  student: { name: string; email: string };
+  course: { id: number; title: string };
+}
+
+export interface TodayTransfers {
+  date: string; // today's date in Cairo, YYYY-MM-DD
+  count: number;
+  totalAmount: number; // sum of everything sent today
+  paidTotal: number; // the part he already accepted
+  items: TodayTransfer[];
 }
 
 // The teacher's own numbers, as the backend returns them.
@@ -101,6 +128,11 @@ export class TeacherService {
   joinRequests(status?: PurchaseStatus) {
     const params = status ? new HttpParams().set('status', status) : new HttpParams();
     return this.http.get<JoinRequest[]>(`${API_URL}/buy/myPurchases`, { params });
+  }
+
+  // GET /api/buy/today — every transfer proof that arrived today, with the day's totals
+  todayTransfers() {
+    return this.http.get<TodayTransfers>(`${API_URL}/buy/today`);
   }
 
   // PATCH /api/buy/update/:id — the teacher accepts (PAID) or refuses (FAILED) one request.
