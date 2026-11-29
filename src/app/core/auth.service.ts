@@ -22,6 +22,13 @@ interface AuthResponse {
   token: string;
 }
 
+// Register with email codes switched on: no token yet, the backend emailed a code instead.
+export interface PendingVerification {
+  message: string;
+  requiresVerification: true;
+  email: string;
+}
+
 const TOKEN_KEY = 'mocourse_token';
 
 // Everything about "who is logged in" lives here, one place for the whole app.
@@ -56,11 +63,27 @@ export class AuthService {
       .pipe(tap((res) => this.saveToken(res.token)));
   }
 
-  // Register also returns a token, so the new user is logged in right away.
+  // Register returns a token (logged in right away) when email codes are off,
+  // or { requiresVerification: true } when a confirmation code was emailed.
   register(body: RegisterBody) {
     return this.http
-      .post<AuthResponse>(`${API_URL}/user/auth/register`, body)
+      .post<AuthResponse | PendingVerification>(`${API_URL}/user/auth/register`, body)
+      .pipe(
+        tap((res) => {
+          if ('token' in res) this.saveToken(res.token);
+        }),
+      );
+  }
+
+  // The 6-digit code from the email. On success the backend logs the user in (token).
+  verifyEmail(email: string, code: string) {
+    return this.http
+      .post<AuthResponse>(`${API_URL}/user/auth/verify-email`, { email, code })
       .pipe(tap((res) => this.saveToken(res.token)));
+  }
+
+  resendCode(email: string) {
+    return this.http.post<{ message: string }>(`${API_URL}/user/auth/resend-code`, { email });
   }
 
   logout() {
