@@ -161,6 +161,12 @@
             >
               {{ showPassword() ? 'إخفاء' : 'إظهار' }}
             </button>
+            <div class="mt-4 rounded-xl bg-bg p-3">
+              <p class="mb-2 text-[12px] leading-5 text-muted">
+                سجلت بجوجل ومعندكش باسورد؟ اكتب الباسورد الجديد فوق وأكّد بجوجل بدل الحالي.
+              </p>
+              <app-google-confirm (confirmed)="savePassword($event)" />
+            </div>
             @if (passwordNote(); as note) {
               <p
                 class="mt-2 text-[13px]"
@@ -251,6 +257,12 @@
                   (input)="deletePassword.set(text($event))"
                   class="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 text-[14px] outline-none focus:border-coral"
                 />
+                <div class="mt-4 rounded-xl bg-bg p-3">
+                  <p class="mb-2 text-[12px] leading-5 text-muted">
+                    سجلت بجوجل ومعندكش باسورد؟ أكّد بجوجل وهيتمسح الحساب فورًا.
+                  </p>
+                  <app-google-confirm (confirmed)="deleteAccount($event)" />
+                </div>
                 @if (deleteNote()) {
                   <p class="mt-2 text-[13px] text-coral" role="alert">{{ deleteNote() }}</p>
                 }
