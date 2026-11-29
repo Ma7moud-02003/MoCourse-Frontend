@@ -26,6 +26,10 @@ export const routes: Routes = [
     loadComponent: () => import('./legal/privacy').then((m) => m.Privacy),
   },
   {
+    path: 'terms',
+    loadComponent: () => import('./legal/terms').then((m) => m.Terms),
+  },
+  {
     path: 'data-deletion',
     loadComponent: () => import('./legal/data-deletion').then((m) => m.DataDeletion),
   },
