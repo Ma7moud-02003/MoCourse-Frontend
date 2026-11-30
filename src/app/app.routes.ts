@@ -126,15 +126,13 @@ export const routes: Routes = [
     // every student of every course
     path: 'teacher/students',
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./teacher/all-students/all-students').then((m) => m.AllStudents),
+    loadComponent: () => import('./teacher/all-students/all-students').then((m) => m.AllStudents),
   },
   {
     // where students send the money
     path: 'teacher/payment-info',
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./teacher/payment-info/payment-info').then((m) => m.PaymentInfo),
+    loadComponent: () => import('./teacher/payment-info/payment-info').then((m) => m.PaymentInfo),
   },
   {
     // the teacher's numbers and what happened lately
@@ -176,18 +174,42 @@ export const routes: Routes = [
     loadComponent: () => import('./teacher/exams-list/exams-list').then((m) => m.ExamsList),
   },
   {
-    // a teacher builds the exams of his course
+    // the exams of one course: just the list
     path: 'teacher/courses/:id/exams',
     canActivate: [authGuard],
+    loadComponent: () => import('./teacher/course-exams/course-exams').then((m) => m.CourseExams),
+  },
+  {
+    // a new exam
+    path: 'teacher/courses/:id/exams/new',
+    canActivate: [authGuard],
+    loadComponent: () => import('./teacher/exam-new/exam-new').then((m) => m.ExamNew),
+  },
+  {
+    // one exam: its settings, its questions, publishing
+    path: 'teacher/courses/:id/exams/:examId',
+    canActivate: [authGuard],
+    loadComponent: () => import('./teacher/exam-detail/exam-detail').then((m) => m.ExamDetail),
+  },
+  {
+    // a new question in an exam
+    path: 'teacher/courses/:id/exams/:examId/questions/new',
+    canActivate: [authGuard],
     loadComponent: () =>
-      import('./teacher/course-exams/course-exams').then((m) => m.CourseExams),
+      import('./teacher/question-form/question-form').then((m) => m.QuestionForm),
+  },
+  {
+    // edit one question
+    path: 'teacher/courses/:id/exams/:examId/questions/:questionId',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./teacher/question-form/question-form').then((m) => m.QuestionForm),
   },
   {
     // the teacher adds or removes his assistants
     path: 'teacher/assistants',
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./teacher/assistants/assistants').then((m) => m.AssistantsPage),
+    loadComponent: () => import('./teacher/assistants/assistants').then((m) => m.AssistantsPage),
   },
   {
     // the assistant area: where an assistant lands after login (transfers waiting for an answer)
@@ -199,8 +221,7 @@ export const routes: Routes = [
     // the teacher's students, for the assistant to review
     path: 'assistant/students',
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./assistant/assistant-students').then((m) => m.AssistantStudents),
+    loadComponent: () => import('./assistant/assistant-students').then((m) => m.AssistantStudents),
   },
   {
     // the admin area: where an admin lands after login
@@ -212,8 +233,7 @@ export const routes: Routes = [
     // one lesson: its video, its file, or its written text
     path: 'courses/:courseId/lessons/:lessonId',
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./courses/lesson-page/lesson-page').then((m) => m.LessonPage),
+    loadComponent: () => import('./courses/lesson-page/lesson-page').then((m) => m.LessonPage),
   },
   {
     // one exam: answer its questions and see the score

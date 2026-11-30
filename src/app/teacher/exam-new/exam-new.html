@@ -1,0 +1,108 @@
+<div class="flex min-h-dvh flex-col">
+  <app-header />
+
+  <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
+    <a
+      [routerLink]="['/teacher/courses', courseId, 'exams']"
+      class="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum"
+    >
+      رجوع لامتحانات الكورس
+    </a>
+
+    <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+      <h1 class="text-[21px] font-bold leading-9">امتحان جديد</h1>
+      @if (courseTitle()) {
+        <p class="mt-1 text-[14px] font-medium text-plum">{{ courseTitle() }}</p>
+      }
+      <p class="mt-1 text-[13.5px] leading-7 text-muted">
+        بعد ما تحفظ الامتحان هتفتحلك صفحته عشان تضيف الأسئلة وتنشره.
+      </p>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <label class="block md:col-span-2">
+          <span class="text-[13px] font-medium">اسم الامتحان</span>
+          <input
+            type="text"
+            [value]="title()"
+            (input)="title.set($any($event.target).value)"
+            placeholder="مثال: امتحان الوحدة الأولى"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+          />
+        </label>
+
+        <label class="block md:col-span-2">
+          <span class="text-[13px] font-medium">وصف أو تعليمات (اختياري)</span>
+          <textarea
+            rows="2"
+            [value]="description()"
+            (input)="description.set($any($event.target).value)"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] leading-7 outline-none focus:border-plum"
+          ></textarea>
+        </label>
+
+        <label class="block">
+          <span class="text-[13px] font-medium">بيتفتح في</span>
+          <input
+            type="datetime-local"
+            [value]="opensAt()"
+            (input)="opensAt.set($any($event.target).value)"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
+          />
+        </label>
+
+        <label class="block">
+          <span class="text-[13px] font-medium">بيتقفل في</span>
+          <input
+            type="datetime-local"
+            [value]="closesAt()"
+            (input)="closesAt.set($any($event.target).value)"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
+          />
+        </label>
+
+        <label class="block">
+          <span class="text-[13px] font-medium">درجة النجاح (من 100)</span>
+          <input
+            type="number"
+            min="0"
+            max="100"
+            [value]="passMark()"
+            (input)="passMark.set($any($event.target).value)"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
+          />
+        </label>
+
+        <label class="block">
+          <span class="text-[13px] font-medium">مدة الامتحان لكل طالب بالدقايق (اختياري)</span>
+          <input
+            type="number"
+            min="1"
+            [value]="timeLimit()"
+            (input)="timeLimit.set($any($event.target).value)"
+            placeholder="مثال: 30"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+          />
+        </label>
+      </div>
+
+      <p class="mt-3 text-[12.5px] leading-6 text-muted">
+        مدة الامتحان بتبدأ لكل طالب من لحظة ما يدخل الامتحان، ومبتعدّيش وقت القفل. لو سيبتها فاضية،
+        الطالب ياخد وقت الامتحان كله لحد القفل.
+      </p>
+
+      @if (examError()) {
+        <p class="mt-3 text-[13px] text-red-700" role="alert">{{ examError() }}</p>
+      }
+      <button
+        type="button"
+        (click)="createExam()"
+        [disabled]="creating()"
+        class="mt-4 cursor-pointer rounded-full bg-plum px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+      >
+        {{ creating() ? 'بنحفظ...' : 'اعمل الامتحان' }}
+      </button>
+    </section>
+  </main>
+
+  <app-footer />
+  </div>

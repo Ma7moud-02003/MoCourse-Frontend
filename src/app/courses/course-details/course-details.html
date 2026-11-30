@@ -121,6 +121,29 @@
               >
                 كمّل الكورس
               </button>
+              <button
+                type="button"
+                (click)="goToExams()"
+                class="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-plum px-5 py-3 text-[14px] font-semibold text-plum hover:bg-art"
+              >
+                <svg
+                  class="size-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z" />
+                  <path
+                    d="M16 6h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"
+                  />
+                  <path d="M8 12l2 2 4-4M8 17h8" />
+                </svg>
+                الامتحانات
+              </button>
             } @else if (previewLesson(); as free) {
               <a
                 [routerLink]="['/courses', c.id, 'lessons', free.id]"
@@ -348,7 +371,10 @@
           }
 
           <!-- ===== The exams of this course ===== -->
-          <section class="rounded-[22px] border border-line bg-white p-5">
+          <section
+            id="course-exams"
+            class="scroll-mt-20 rounded-[22px] border border-line bg-white p-5"
+          >
             <h2 class="text-[18px] font-bold">امتحانات الكورس</h2>
 
             @if (quizzesLoading()) {
@@ -374,12 +400,20 @@
                           </p>
                         }
                       </div>
-                      <a
-                        routerLink="/courses/{{ course()?.id }}/quizzes/{{ quiz.id }}"
-                        class="rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white"
-                      >
-                        ابدأ الامتحان
-                      </a>
+                      @if (notOpenYet(quiz)) {
+                        <span
+                          class="rounded-full bg-art px-4 py-2 text-[13px] font-semibold text-plum"
+                        >
+                          لسه مبدأش، بيبدأ {{ whenText(quiz.opensAt!) }}
+                        </span>
+                      } @else {
+                        <a
+                          routerLink="/courses/{{ course()?.id }}/quizzes/{{ quiz.id }}"
+                          class="rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white"
+                        >
+                          ابدأ الامتحان
+                        </a>
+                      }
                     </div>
                     <div class="mt-2 flex flex-wrap items-center gap-2 text-[12px] text-muted">
                       <span class="rounded-full bg-bg px-2.5 py-0.5"
@@ -388,9 +422,9 @@
                       <span class="rounded-full bg-bg px-2.5 py-0.5"
                         >من {{ quiz.totalMarks }} درجة</span
                       >
-                      <span class="rounded-full bg-bg px-2.5 py-0.5"
-                        >{{ limitText(quiz.timeLimit) }}</span
-                      >
+                      <span class="rounded-full bg-bg px-2.5 py-0.5">{{
+                        limitText(quiz.timeLimit)
+                      }}</span>
                     </div>
                   </li>
                 }
@@ -402,11 +436,7 @@
             <h2 class="text-[18px] font-bold">المدرّس</h2>
             <div class="mt-4 flex items-center gap-4">
               @if (realAvatar(c.Instractor?.avatar); as pic) {
-                <img
-                  [src]="pic"
-                  alt=""
-                  class="size-16 rounded-full object-cover"
-                />
+                <img [src]="pic" alt="" class="size-16 rounded-full object-cover" />
               } @else {
                 <span
                   aria-hidden="true"

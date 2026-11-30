@@ -59,13 +59,19 @@
               <p class="text-[12px] text-muted">محاولة واحدة</p>
             </div>
           </div>
-          <button
-            type="button"
-            (click)="begin()"
-            class="mt-5 cursor-pointer rounded-[14px] bg-plum px-8 py-3 text-[15px] font-bold text-white transition-colors hover:bg-plum-dark"
-          >
-            ابدأ الامتحان
-          </button>
+          @if (notOpenYet(q)) {
+            <p class="mt-5 rounded-[14px] bg-art px-5 py-3 text-[14px] font-semibold text-plum">
+              الامتحان لسه مبدأش. بيبدأ {{ whenText(q.opensAt!) }}.
+            </p>
+          } @else {
+            <button
+              type="button"
+              (click)="begin()"
+              class="mt-5 cursor-pointer rounded-[14px] bg-plum px-8 py-3 text-[15px] font-bold text-white transition-colors hover:bg-plum-dark"
+            >
+              ابدأ الامتحان
+            </button>
+          }
         </div>
       </section>
 
