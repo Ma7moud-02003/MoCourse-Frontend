@@ -190,6 +190,21 @@ export class CourseDetailsPage implements OnInit {
     });
   }
 
+  // The exam has an opening time that has not come yet.
+  notOpenYet(quiz: Quiz): boolean {
+    return !!quiz.opensAt && new Date(quiz.opensAt).getTime() > Date.now();
+  }
+
+  // An exam time in Arabic, in the user's local time.
+  whenText(iso: string): string {
+    return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  // The shortcut in the side card: scroll down to the exams of the course.
+  goToExams() {
+    document.getElementById('course-exams')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   // The join card is only for a student who is not in the course yet.
   canJoin(): boolean {
     const course = this.course();
