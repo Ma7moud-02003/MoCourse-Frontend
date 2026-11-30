@@ -90,13 +90,6 @@ export class AuthService {
       .pipe(tap((res) => this.saveToken(res.token)));
   }
 
-  // Facebook sign-in: the access token Facebook gave the browser. The backend checks it with Facebook.
-  facebookLogin(accessToken: string, role?: RegisterBody['role']) {
-    return this.http
-      .post<AuthResponse>(`${API_URL}/user/auth/facebook`, role ? { accessToken, role } : { accessToken })
-      .pipe(tap((res) => this.saveToken(res.token)));
-  }
-
   resendCode(email: string) {
     return this.http.post<{ message: string }>(`${API_URL}/user/auth/resend-code`, { email });
   }
