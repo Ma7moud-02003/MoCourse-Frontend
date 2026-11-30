@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Category, CourseLevel, CourseService } from '../../core/course.service';
+import { Category, COURSE_LEVELS, CourseLevel, CourseService } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
 import { ToastService } from '../../core/toast.service';
 import { UploadService } from '../../core/upload.service';
@@ -39,7 +39,7 @@ export class CourseForm implements OnInit {
   price = signal('');
   discountPrice = signal('');
   duration = signal('');
-  level = signal<CourseLevel>('beginner');
+  level = signal<CourseLevel | null>(null);
   categoryId = signal<number | null>(null);
   // the two lists: one text box per point, he can add and remove boxes
   covers = signal<string[]>(['']);
@@ -64,7 +64,7 @@ export class CourseForm implements OnInit {
   // The four checks of the progress card. Each one is a yes or no.
   checks = computed(() => [
     {
-      label: 'الاسم والتصنيف والمستوى',
+      label: 'الاسم والتصنيف والصف الدراسي',
       done: this.title().trim().length >= 5 && this.categoryId() !== null,
     },
     {
@@ -82,11 +82,7 @@ export class CourseForm implements OnInit {
   ]);
   percent = computed(() => Math.round((this.checks().filter((c) => c.done).length / 4) * 100));
 
-  readonly levels: { value: CourseLevel; label: string }[] = [
-    { value: 'beginner', label: 'مبتدئ' },
-    { value: 'intermediate', label: 'متوسط' },
-    { value: 'advanced', label: 'متقدم' },
-  ];
+  readonly levels = COURSE_LEVELS;
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
@@ -191,7 +187,7 @@ export class CourseForm implements OnInit {
       price: Number(this.price()),
       discountPrice: discount > 0 ? discount : null,
       duration: Number(this.duration()),
-      level: this.level(),
+      level: this.level() as CourseLevel,
       categoryId: this.categoryId() as number,
       covers: this.lines(this.covers()),
       requirements: this.lines(this.requirements()),
@@ -270,6 +266,8 @@ export class CourseForm implements OnInit {
     const describtion = this.describtion().trim();
     if (describtion.length < 20)
       return 'اكتب وصف للكورس 20 حرف على الأقل، عشان الطالب يعرف هو بياخد إيه.';
+
+    if (!this.level()) return 'اختار الصف الدراسي للكورس.';
 
     const price = Number(this.price());
     if (!price || price < 100 || price > 10000) return 'السعر لازم يكون بين 100 و10000 جنيه.';
