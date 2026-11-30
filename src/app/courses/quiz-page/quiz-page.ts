@@ -75,6 +75,16 @@ export class QuizPage implements OnInit, OnDestroy {
     });
   }
 
+  // The exam has an opening time that has not come yet.
+  notOpenYet(quiz: Quiz): boolean {
+    return !!quiz.opensAt && new Date(quiz.opensAt).getTime() > Date.now();
+  }
+
+  // An exam time in Arabic, in the user's local time.
+  whenText(iso: string): string {
+    return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
   // "ابدأ الامتحان": starting also tells us whether he already has an attempt:
   // open (continue it) or finished (show the score straight away).
   begin() {
@@ -164,7 +174,11 @@ export class QuizPage implements OnInit, OnDestroy {
       return;
     }
 
-    if (err.status === 403) {
+    // 403 also means "the exam has not opened yet": the backend sends the opening time with it.
+    const opens = (err.error as { opensAt?: string } | null)?.opensAt;
+    if (err.status === 403 && opens) {
+      this.errorText.set(`الامتحان لسه مبدأش. بيبدأ ${this.whenText(opens)}.`);
+    } else if (err.status === 403) {
       this.errorText.set('الامتحان ده للطلبة المشتركين في الكورس. اشترك الأول وبعدها تقدر تدخله.');
     } else if (err.status === 409) {
       this.errorText.set('الامتحان مش مفتوح دلوقتي. اسأل المدرّس عن ميعاده.');
