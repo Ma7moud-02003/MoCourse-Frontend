@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth.guard';
+import { adminGuard, authGuard } from './core/auth.guard';
 import { AuthService } from './core/auth.service';
 
 // Where the bare address (/) sends you: the page for your role when you are logged in.
@@ -224,10 +224,58 @@ export const routes: Routes = [
     loadComponent: () => import('./assistant/assistant-students').then((m) => m.AssistantStudents),
   },
   {
-    // the admin area: where an admin lands after login
+    // admin: where an admin lands after login: the numbers
     path: 'admin',
-    canActivate: [authGuard],
+    canActivate: [adminGuard],
     loadComponent: () => import('./admin/admin-home').then((m) => m.AdminHome),
+  },
+  {
+    // admin: all transfers of all teachers
+    path: 'admin/transfers',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-transfers').then((m) => m.AdminTransfers),
+  },
+  {
+    // admin: all accounts
+    path: 'admin/users',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-users').then((m) => m.AdminUsers),
+  },
+  {
+    // admin: teachers and their numbers
+    path: 'admin/teachers',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-teachers').then((m) => m.AdminTeachers),
+  },
+  {
+    // admin: all courses
+    path: 'admin/courses',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-courses').then((m) => m.AdminCourses),
+  },
+  {
+    // admin: the sections
+    path: 'admin/categories',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-categories').then((m) => m.AdminCategories),
+  },
+  {
+    // admin: all reviews
+    path: 'admin/reviews',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-reviews').then((m) => m.AdminReviews),
+  },
+  {
+    // admin: teacher assistants
+    path: 'admin/assistants',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-assistants').then((m) => m.AdminAssistants),
+  },
+  {
+    // admin: what the admins did
+    path: 'admin/logs',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-logs').then((m) => m.AdminLogs),
   },
   {
     // one lesson: its video, its file, or its written text
