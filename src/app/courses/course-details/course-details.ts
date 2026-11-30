@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
-import { CourseDetails, CourseService } from '../../core/course.service';
+import { CourseDetails, CourseService, levelLabel } from '../../core/course.service';
 import { CurriculumService, Lesson, Section } from '../../core/curriculum.service';
 import { finalPrice, hasDiscount, lessonTime, priceText } from '../../core/course-display';
 import { errorMessage } from '../../core/error-message';
@@ -132,8 +132,8 @@ export class CourseDetailsPage implements OnInit {
     return Math.round(((course.price - finalPrice(course)) / course.price) * 100);
   }
 
-  levelText(level: string): string {
-    return { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' }[level] ?? level;
+  levelText(level: string | null): string {
+    return levelLabel(level);
   }
 
   // A student who joined goes back to the lesson he stopped at.
