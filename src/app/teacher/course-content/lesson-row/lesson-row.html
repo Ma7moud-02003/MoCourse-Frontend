@@ -1,5 +1,5 @@
 <div class="py-3">
-  <div class="flex items-center gap-3">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap">
     <span class="w-5 shrink-0 text-center text-[12.5px] text-muted">{{ lesson().order }}</span>
     <span
       class="flex h-10 w-12 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold text-white"
@@ -8,7 +8,7 @@
       {{ iconText() }}
     </span>
 
-    <div class="min-w-0 flex-1">
+    <div class="min-w-0 flex-1 basis-40">
       <p class="truncate text-[14px] font-semibold">{{ lesson().title }}</p>
       <p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
         {{ subtitle() }}
@@ -29,7 +29,14 @@
       </p>
     </div>
 
-    <div class="flex shrink-0 gap-1.5">
+    <div class="flex w-full shrink-0 flex-wrap gap-1.5 sm:w-auto">
+      <!-- the teacher opens the lesson the way a student sees it -->
+      <a
+        [routerLink]="['/courses', courseId(), 'lessons', lesson().id]"
+        class="cursor-pointer rounded-full bg-plum px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-plum-dark"
+      >
+        مشاهدة
+      </a>
       <button
         type="button"
         (click)="editing() ? editing.set(false) : startEdit()"
@@ -100,6 +107,46 @@
             class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] leading-7 outline-none focus:border-plum"
           ></textarea>
         </label>
+      }
+      @if (lesson().type !== 'text') {
+        <div class="block">
+          <span class="text-[13px] font-medium">
+            {{ lesson().type === 'video' ? 'الفيديو الحالي' : 'الملف الحالي' }}
+          </span>
+          @if (needsFile()) {
+            <p class="mt-1.5 text-[13px] text-muted">لسه مفيش ملف مرفوع للدرس ده.</p>
+          } @else if (lesson().type === 'video') {
+            <video
+              class="mt-1.5 w-full max-w-md rounded-xl bg-[#2a1636]"
+              controls
+              playsinline
+              preload="metadata"
+              [src]="lesson().videoUrl"
+            ></video>
+          } @else {
+            <a
+              [href]="lesson().pdfUrl"
+              target="_blank"
+              rel="noopener"
+              class="mt-1.5 inline-block text-[13px] font-semibold text-plum underline"
+              >افتح الملف الحالي</a
+            >
+          }
+          <label class="mt-3 block">
+            <span class="text-[13px] font-medium">
+              {{ lesson().type === 'video' ? 'غيّر الفيديو (اختياري)' : 'غيّر الملف (اختياري)' }}
+            </span>
+            <input
+              type="file"
+              [accept]="lesson().type === 'video' ? 'video/*' : 'application/pdf'"
+              (change)="onFile($event)"
+              class="mt-1.5 block w-full text-[13px]"
+            />
+          </label>
+          @if (progress() !== null) {
+            <p class="mt-1.5 text-[13px] text-muted">بنرفع الملف... {{ progress() }}%</p>
+          }
+        </div>
       }
       <label class="flex items-center gap-2 text-[13.5px]">
         <input
