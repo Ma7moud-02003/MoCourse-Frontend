@@ -3,6 +3,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { errorMessage } from '../../core/error-message';
 import { MyPaymentInfo, PaymentInfoBody, TeacherService } from '../../core/teacher.service';
+import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { SettingsTabs } from '../settings-tabs/settings-tabs';
@@ -15,6 +16,7 @@ import { SettingsTabs } from '../settings-tabs/settings-tabs';
 })
 export class PaymentInfo implements OnInit {
   private teacher = inject(TeacherService);
+  private toasts = inject(ToastService);
 
   paymentInfo = signal<MyPaymentInfo | null>(null);
   paymentSaving = signal(false);
@@ -68,6 +70,7 @@ export class PaymentInfo implements OnInit {
       next: () => {
         this.paymentSaving.set(false);
         this.paymentSaved.set(true);
+        this.toasts.success('تم حفظ بيانات الدفع');
       },
       error: (err: HttpErrorResponse) => {
         this.paymentSaving.set(false);
