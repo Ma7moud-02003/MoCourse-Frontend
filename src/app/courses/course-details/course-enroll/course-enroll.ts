@@ -3,6 +3,7 @@ import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { priceText } from '../../../core/course-display';
 import { errorMessage } from '../../../core/error-message';
 import { isWaitingForTeacher, PaymentInfo, PaymentMethod, PurchaseService } from '../../../core/purchase.service';
+import { ToastService } from '../../../core/toast.service';
 import { UploadService } from '../../../core/upload.service';
 
 // The "join this course" card on the course page.
@@ -15,6 +16,7 @@ import { UploadService } from '../../../core/upload.service';
 export class CourseEnroll implements OnInit {
   private purchases = inject(PurchaseService);
   private uploads = inject(UploadService);
+  private toasts = inject(ToastService);
 
   courseId = input.required<number>();
   price = input.required<number>();
@@ -81,6 +83,7 @@ export class CourseEnroll implements OnInit {
           return;
         }
         this.step.set('pay');
+        this.toasts.success('تم إرسال طلب الاشتراك');
         this.loadPaymentInfo();
       },
       error: (err: HttpErrorResponse) => {
@@ -157,6 +160,7 @@ export class CourseEnroll implements OnInit {
           next: () => {
             this.sending.set(false);
             this.step.set('review');
+            this.toasts.success('تم إرسال إثبات الدفع، وهيوصل للمدرّس');
           },
           error: (err: HttpErrorResponse) => this.proofFailed(err),
         });
