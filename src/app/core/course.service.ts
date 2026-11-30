@@ -2,8 +2,25 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { API_URL } from './config';
 
-// The three levels the backend knows. We write them exactly as it does.
-export type CourseLevel = 'beginner' | 'intermediate' | 'advanced';
+// The school grades the backend knows. We write them exactly as it does.
+export type CourseLevel =
+  | 'prep_1' | 'prep_2' | 'prep_3'
+  | 'secondary_1' | 'secondary_2' | 'secondary_3';
+
+// One list for every screen: the value we send and the Arabic name we show.
+export const COURSE_LEVELS: { value: CourseLevel; label: string }[] = [
+  { value: 'prep_1', label: 'أولى إعدادي' },
+  { value: 'prep_2', label: 'تانية إعدادي' },
+  { value: 'prep_3', label: 'تالتة إعدادي' },
+  { value: 'secondary_1', label: 'أولى ثانوي' },
+  { value: 'secondary_2', label: 'تانية ثانوي' },
+  { value: 'secondary_3', label: 'تالتة ثانوي' },
+];
+
+// Old courses made before grades existed have no level (null).
+export function levelLabel(level: string | null | undefined): string {
+  return COURSE_LEVELS.find((item) => item.value === level)?.label ?? 'غير محدد';
+}
 
 // One course as GET /api/course/all sends it.
 // Note the name "Instractor" with that spelling: the backend sends it like this,
@@ -34,7 +51,7 @@ export interface Page<T> {
 export interface CourseDetails extends CourseCard {
   describtion: string;
   duration: number;
-  level: CourseLevel;
+  level: CourseLevel | null;
   covers: string[];
   requirements: string[];
   isPublished: boolean;

@@ -71,9 +71,11 @@
               c.category?.name
             }}</span>
           }
-          <span class="rounded-full bg-white/20 px-3 py-1 text-[12px] font-medium">{{
-            levelText(c.level)
-          }}</span>
+          @if (c.level) {
+            <span class="rounded-full bg-white/20 px-3 py-1 text-[12px] font-medium">{{
+              levelText(c.level)
+            }}</span>
+          }
         </div>
         <h1 class="relative mt-3 text-[26px] leading-[1.5] font-bold md:text-[32px]">
           {{ c.title }}
@@ -163,7 +165,7 @@
                 <dd class="font-semibold">{{ totalLessons() }}</dd>
               </div>
               <div class="flex justify-between py-2">
-                <dt class="text-muted">المستوى</dt>
+                <dt class="text-muted">الصف الدراسي</dt>
                 <dd class="font-semibold">{{ levelText(c.level) }}</dd>
               </div>
               <div class="flex justify-between py-2">

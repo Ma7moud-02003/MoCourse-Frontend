@@ -3,7 +3,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, debounceTime } from 'rxjs';
-import { Category, CourseCard, CourseLevel, CourseService } from '../../core/course.service';
+import { Category, COURSE_LEVELS, CourseCard, CourseLevel, CourseService } from '../../core/course.service';
 import {
   coursesCountText,
   finalPrice,
@@ -22,9 +22,7 @@ const PAGE_SIZE = 9;
 // The filter buttons at the top. The empty value means "no filter".
 const LEVELS: { value: CourseLevel | ''; label: string }[] = [
   { value: '', label: 'الكل' },
-  { value: 'beginner', label: 'مبتدئ' },
-  { value: 'intermediate', label: 'متوسط' },
-  { value: 'advanced', label: 'متقدم' },
+  ...COURSE_LEVELS,
 ];
 
 // The price slider goes from 0 to this number. At the top end it means "no upper limit".
