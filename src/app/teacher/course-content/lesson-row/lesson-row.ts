@@ -3,6 +3,7 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CurriculumService, Lesson } from '../../../core/curriculum.service';
 import { errorMessage } from '../../../core/error-message';
+import { ToastService } from '../../../core/toast.service';
 import { UploadService } from '../../../core/upload.service';
 
 // One lesson in the teacher's content list: its icon, name and badges,
@@ -15,6 +16,7 @@ import { UploadService } from '../../../core/upload.service';
 export class LessonRow {
   private curriculum = inject(CurriculumService);
   private uploads = inject(UploadService);
+  private toasts = inject(ToastService);
 
   lesson = input.required<Lesson>();
   // the course of this lesson, so the "view" button can open the lesson page
@@ -89,6 +91,7 @@ export class LessonRow {
   }
 
   private saved() {
+    this.toasts.success('تم حفظ التعديلات');
     this.busy.set(false);
     this.progress.set(null);
     this.newFile.set(null);
