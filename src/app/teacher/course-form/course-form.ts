@@ -3,6 +3,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Category, CourseLevel, CourseService } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
+import { ToastService } from '../../core/toast.service';
 import { UploadService } from '../../core/upload.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
@@ -20,6 +21,7 @@ export class CourseForm implements OnInit {
   private uploads = inject(UploadService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private toasts = inject(ToastService);
 
   // set when we are editing a course; null when we open a new one
   courseId: number | null = null;
@@ -250,6 +252,7 @@ export class CourseForm implements OnInit {
 
   // Saved: go to the course content, where he adds the sections and lessons.
   private finish(id: number) {
+    this.toasts.success(this.courseId === null ? 'تم إنشاء الكورس' : 'تم حفظ تعديلات الكورس');
     this.saving.set(false);
     this.router.navigate(['/teacher/courses', id, 'content']);
   }

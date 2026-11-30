@@ -5,6 +5,7 @@ import { CourseService } from '../../core/course.service';
 import { CurriculumService, Lesson, Section } from '../../core/curriculum.service';
 import { UploadService } from '../../core/upload.service';
 import { errorMessage } from '../../core/error-message';
+import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { LessonRow } from './lesson-row/lesson-row';
@@ -22,6 +23,7 @@ export class CourseContent implements OnInit {
   private curriculum = inject(CurriculumService);
   private courses = inject(CourseService);
   private uploads = inject(UploadService);
+  private toasts = inject(ToastService);
 
   courseId = 0;
   courseTitle = signal('');
@@ -312,6 +314,7 @@ export class CourseContent implements OnInit {
   }
 
   private lessonDone(section: Section) {
+    this.toasts.success('تم رفع الدرس');
     this.addingLesson.set(false);
     this.openSectionId.set(null);
     this.loadLessons(section.id);
