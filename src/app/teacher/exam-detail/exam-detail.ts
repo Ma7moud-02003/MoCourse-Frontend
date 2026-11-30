@@ -1,8 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ExamQuestion, ExamService, TeacherExam } from '../../core/exam.service';
 import { examLimitText, examSaveError } from '../../core/exam-display';
+import { errorMessage } from '../../core/error-message';
 import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
@@ -19,6 +20,7 @@ export class ExamDetail implements OnInit {
   private route = inject(ActivatedRoute);
   private exams = inject(ExamService);
   private toast = inject(ToastService);
+  private router = inject(Router);
 
   courseId = 0;
   examId = 0;
@@ -142,6 +144,30 @@ export class ExamDetail implements OnInit {
         this.loadExam(false); // the total marks changed
       },
       error: (err: HttpErrorResponse) => this.questionError.set(examSaveError(err)),
+    });
+  }
+
+  // ----- delete the whole exam (the backend says 409 once a student started it) -----
+
+  confirmingDelete = signal(false);
+  deleting = signal(false);
+
+  deleteExam() {
+    const exam = this.exam();
+    if (!exam) return;
+    this.deleting.set(true);
+    this.exams.delete(exam.id).subscribe({
+      next: () => {
+        this.toast.success('تم مسح الامتحان');
+        this.router.navigate(['/teacher/courses', this.courseId, 'exams']);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.deleting.set(false);
+        this.confirmingDelete.set(false);
+        this.toast.error(
+          err.status === 409 ? 'في طلاب بدأوا الامتحان ده، فمينفعش يتمسح.' : errorMessage(err),
+        );
+      },
     });
   }
 
