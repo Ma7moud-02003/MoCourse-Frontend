@@ -18,6 +18,22 @@ export class CertificateView implements OnInit {
   loading = signal(true);
   errorText = signal('');
 
+  downloading = signal(false);
+  downloadError = signal('');
+
+  // saves the designed PDF from the server
+  download(id: number) {
+    this.downloading.set(true);
+    this.downloadError.set('');
+    this.certificates.pdf(id).subscribe({
+      next: () => this.downloading.set(false),
+      error: () => {
+        this.downloading.set(false);
+        this.downloadError.set('مقدرناش ننزّل الملف. جرّب تاني بعد شوية.');
+      },
+    });
+  }
+
   ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!id) {

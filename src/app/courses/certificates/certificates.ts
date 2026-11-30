@@ -33,6 +33,22 @@ export class Certificates implements OnInit {
   checkResult = signal<CertificateCheck | null>(null);
   checkError = signal('');
 
+  downloading = signal(false);
+  downloadError = signal('');
+
+  // saves the designed PDF from the server
+  download(id: number) {
+    this.downloading.set(true);
+    this.downloadError.set('');
+    this.certificates.pdf(id).subscribe({
+      next: () => this.downloading.set(false),
+      error: () => {
+        this.downloading.set(false);
+        this.downloadError.set('مقدرناش ننزّل الملف. جرّب تاني بعد شوية.');
+      },
+    });
+  }
+
   ngOnInit() {
     this.certificates.mine().subscribe({
       next: (list) => {

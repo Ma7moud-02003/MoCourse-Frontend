@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { map } from 'rxjs';
 import { API_URL } from './config';
 
 // A certificate in the list: given to a student when he finishes a course.
@@ -43,6 +44,20 @@ export class CertificateService {
   // GET /api/certificate/:id (only the owner can read it)
   one(id: number) {
     return this.http.get<CertificateDetails>(`${API_URL}/certificate/${id}`);
+  }
+
+  // GET /api/certificate/:id/pdf: the designed PDF; we save it as a file in the browser
+  pdf(id: number) {
+    return this.http.get(`${API_URL}/certificate/${id}/pdf`, { responseType: 'blob' }).pipe(
+      map((blob) => {
+        const href = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = href;
+        link.download = `certificate-${id}.pdf`;
+        link.click();
+        URL.revokeObjectURL(href);
+      }),
+    );
   }
 
   // GET /api/certificate/verify/:number (any logged-in user can check a number)

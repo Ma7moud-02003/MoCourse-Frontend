@@ -1,18 +1,24 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, input, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CurriculumService, Lesson } from '../../../core/curriculum.service';
 import { errorMessage } from '../../../core/error-message';
+import { UploadService } from '../../../core/upload.service';
 
 // One lesson in the teacher's content list: its icon, name and badges,
 // with two buttons: edit (opens a small form right here) and delete (asks once more).
 @Component({
   selector: 'app-lesson-row',
+  imports: [RouterLink],
   templateUrl: './lesson-row.html',
 })
 export class LessonRow {
   private curriculum = inject(CurriculumService);
+  private uploads = inject(UploadService);
 
   lesson = input.required<Lesson>();
+  // the course of this lesson, so the "view" button can open the lesson page
+  courseId = input.required<number>();
   // tell the page that something changed, so it can load the list again
   changed = output<void>();
 
@@ -26,6 +32,24 @@ export class LessonRow {
   description = signal('');
   content = signal('');
   isPreview = signal(false);
+  // a new video or PDF that replaces the current one; progress is 0-100 while it uploads
+  newFile = signal<File | null>(null);
+  progress = signal<number | null>(null);
+
+  onFile(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.note.set('');
+    this.newFile.set(null);
+    if (!file) return;
+    const wanted = this.lesson().type === 'video' ? 'video/' : 'application/pdf';
+    if (!file.type.startsWith(wanted)) {
+      input.value = '';
+      this.note.set(this.lesson().type === 'video' ? 'اختار ملف فيديو.' : 'اختار ملف PDF.');
+      return;
+    }
+    this.newFile.set(file);
+  }
 
   startEdit() {
     const lesson = this.lesson();
@@ -33,6 +57,8 @@ export class LessonRow {
     this.description.set(lesson.description ?? '');
     this.content.set(lesson.content ?? '');
     this.isPreview.set(lesson.isPreview);
+    this.newFile.set(null);
+    this.progress.set(null);
     this.note.set('');
     this.editing.set(true);
   }
@@ -54,12 +80,53 @@ export class LessonRow {
 
     this.curriculum.updateLesson(this.lesson().id, changes).subscribe({
       next: () => {
-        this.busy.set(false);
-        this.editing.set(false);
-        this.changed.emit();
+        const file = this.newFile();
+        if (!file) return this.saved();
+        this.replaceFile(file);
       },
       error: (err: HttpErrorResponse) => this.fail(err),
     });
+  }
+
+  private saved() {
+    this.busy.set(false);
+    this.progress.set(null);
+    this.newFile.set(null);
+    this.editing.set(false);
+    this.changed.emit();
+  }
+
+  // the new file goes straight to Cloudinary, then the backend checks it and replaces the old one
+  private replaceFile(file: File) {
+    this.progress.set(0);
+    this.uploads.signAndUpload(this.lesson().type === 'pdf' ? 'pdf' : 'video', file).subscribe({
+      next: (r) => {
+        if (!r.done) {
+          this.progress.set(r.progress);
+          return;
+        }
+        this.curriculum.attachFile(this.lesson().id, r.publicId).subscribe({
+          next: () => this.saved(),
+          error: (err: HttpErrorResponse) => this.fileFailed(err),
+        });
+      },
+      error: (err: unknown) =>
+        this.fileFailed(
+          err instanceof Error && err.message === 'too-big'
+            ? ({ status: 413 } as HttpErrorResponse)
+            : (err as HttpErrorResponse),
+        ),
+    });
+  }
+
+  private fileFailed(err: HttpErrorResponse) {
+    this.progress.set(null);
+    this.busy.set(false);
+    this.note.set(
+      'التعديلات اتحفظت، بس الملف الجديد ما اترفعش. ' +
+        (err.status === 413 ? 'الملف كبير أوي.' : errorMessage(err)),
+    );
+    this.changed.emit();
   }
 
   remove() {
