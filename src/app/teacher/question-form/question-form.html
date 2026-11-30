@@ -1,0 +1,190 @@
+<div class="flex min-h-dvh flex-col">
+  <app-header />
+
+  <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
+    <a
+      [routerLink]="['/teacher/courses', courseId, 'exams', examId]"
+      class="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum"
+    >
+      رجوع للامتحان
+    </a>
+
+    <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+      <h1 class="text-[21px] font-bold leading-9">
+        {{ questionId ? 'تعديل السؤال' : 'سؤال جديد' }}
+      </h1>
+
+      @if (loading()) {
+        <p class="mt-3 text-[14px] text-muted">بنحمّل...</p>
+      } @else if (loadFailed()) {
+        <p class="mt-3 text-[14px] text-muted">مقدرناش نلاقي السؤال ده.</p>
+      } @else if (questionId && editing(); as question) {
+        <div class="mt-3 grid gap-3">
+          <input
+            type="text"
+            aria-label="نص السؤال"
+            [value]="questionText()"
+            (input)="questionText.set($any($event.target).value)"
+            class="w-full rounded-xl border-[1.5px] border-line px-3.5 py-2 text-[14px] outline-none focus:border-plum"
+          />
+          <label class="block max-w-[160px] text-[13px]">
+            الدرجة
+            <input
+              type="number"
+              min="1"
+              [value]="mark()"
+              (input)="mark.set($any($event.target).value)"
+              class="mt-1 w-full rounded-xl border-[1.5px] border-line px-3.5 py-2 text-[14px] outline-none focus:border-plum"
+            />
+          </label>
+          @for (choice of editChoices(); track choice.id) {
+            <div class="flex items-center gap-2">
+              <input
+                type="radio"
+                name="correct-{{ question.id }}"
+                aria-label="الإجابة الصح"
+                [checked]="editCorrect() === choice.id"
+                (change)="editCorrect.set(choice.id)"
+              />
+              <input
+                type="text"
+                [value]="choice.text"
+                [disabled]="question.type === 'true_false'"
+                (input)="setEditChoice(choice.id, $any($event.target).value)"
+                class="w-full rounded-xl border-[1.5px] border-line px-3.5 py-2 text-[14px] outline-none focus:border-plum disabled:bg-bg"
+              />
+            </div>
+          }
+
+          @if (error()) {
+            <p class="text-[13px] text-red-700" role="alert">{{ error() }}</p>
+          }
+          <div class="flex gap-2">
+            <button
+              type="button"
+              (click)="save()"
+              [disabled]="saving()"
+              class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white disabled:opacity-60"
+            >
+              {{ saving() ? 'بنحفظ...' : 'احفظ السؤال' }}
+            </button>
+            <a
+              [routerLink]="['/teacher/courses', courseId, 'exams', examId]"
+              class="rounded-full border border-line px-5 py-2 text-[13.5px] font-medium"
+            >
+              إلغاء
+            </a>
+          </div>
+        </div>
+      } @else {
+        <div class="mt-3 grid gap-3">
+          <div class="flex gap-2">
+            <button
+              type="button"
+              (click)="chooseKind('mcq')"
+              [class]="
+                kind() === 'mcq'
+                  ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[13px] font-semibold text-white'
+                  : 'cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[13px] font-medium'
+              "
+            >
+              اختيار من متعدد
+            </button>
+            <button
+              type="button"
+              (click)="chooseKind('true_false')"
+              [class]="
+                kind() === 'true_false'
+                  ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[13px] font-semibold text-white'
+                  : 'cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[13px] font-medium'
+              "
+            >
+              صح أو غلط
+            </button>
+          </div>
+
+          <label class="block">
+            <span class="text-[13px] font-medium">نص السؤال</span>
+            <textarea
+              rows="2"
+              [value]="questionText()"
+              (input)="questionText.set($any($event.target).value)"
+              class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] leading-7 outline-none focus:border-plum"
+            ></textarea>
+          </label>
+
+          <div class="grid gap-2">
+            <span class="text-[13px] font-medium">الاختيارات (علّم على الإجابة الصح)</span>
+            @if (kind() === 'true_false') {
+              @for (label of ['صح', 'غلط']; track label; let i = $index) {
+                <label class="flex items-center gap-2 text-[14px]">
+                  <input
+                    type="radio"
+                    name="correct"
+                    [checked]="correct() === i"
+                    (change)="correct.set(i)"
+                  />
+                  {{ label }}
+                </label>
+              }
+            } @else {
+              @for (text of choiceTexts(); track $index; let i = $index) {
+                <div class="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="correct"
+                    [checked]="correct() === i"
+                    (change)="correct.set(i)"
+                    [attr.aria-label]="'الإجابة الصح هي الاختيار ' + (i + 1)"
+                  />
+                  <input
+                    type="text"
+                    [value]="text"
+                    (input)="setChoice(i, $any($event.target).value)"
+                    [placeholder]="'الاختيار ' + (i + 1)"
+                    class="w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2 text-[14px] outline-none focus:border-plum"
+                  />
+                </div>
+              }
+            }
+          </div>
+
+          <label class="block max-w-[180px]">
+            <span class="text-[13px] font-medium">درجة السؤال</span>
+            <input
+              type="number"
+              min="1"
+              [value]="mark()"
+              (input)="mark.set($any($event.target).value)"
+              class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2 text-[14px] outline-none focus:border-plum"
+            />
+          </label>
+
+          @if (error()) {
+            <p class="text-[13px] text-red-700" role="alert">{{ error() }}</p>
+          }
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              (click)="save()"
+              [disabled]="saving()"
+              class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+            >
+              {{ saving() ? 'بنحفظ...' : 'احفظ السؤال' }}
+            </button>
+            <button
+              type="button"
+              (click)="save(true)"
+              [disabled]="saving()"
+              class="cursor-pointer rounded-full border border-plum px-5 py-2 text-[13.5px] font-semibold text-plum transition-colors hover:bg-art disabled:opacity-60"
+            >
+              احفظ وضيف سؤال تاني
+            </button>
+          </div>
+        </div>
+      }
+    </section>
+  </main>
+
+  <app-footer />
+  </div>
