@@ -1,0 +1,171 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ExamQuestion, ExamService, TeacherExam } from '../../core/exam.service';
+import { examLimitText, examSaveError } from '../../core/exam-display';
+import { ToastService } from '../../core/toast.service';
+import { AppFooter } from '../../layout/app-footer/app-footer';
+import { AppHeader } from '../../layout/app-header/app-header';
+
+// One exam on its own page: its settings, its questions, and publishing.
+// Adding or editing a question opens a separate page.
+@Component({
+  selector: 'app-exam-detail',
+  imports: [RouterLink, AppHeader, AppFooter],
+  templateUrl: './exam-detail.html',
+})
+export class ExamDetail implements OnInit {
+  readonly limitText = examLimitText;
+  private route = inject(ActivatedRoute);
+  private exams = inject(ExamService);
+  private toast = inject(ToastService);
+
+  courseId = 0;
+  examId = 0;
+  exam = signal<TeacherExam | null>(null);
+  questions = signal<ExamQuestion[]>([]);
+  loading = signal(true);
+  loadFailed = signal(false);
+
+  // the settings form
+  editTitle = signal('');
+  editDescription = signal('');
+  editPassMark = signal('');
+  newLimit = signal('');
+  settingsError = signal('');
+  savingExam = signal(false);
+
+  questionError = signal('');
+  publishError = signal('');
+  publishing = signal(false);
+
+  ngOnInit() {
+    this.courseId = Number(this.route.snapshot.paramMap.get('id'));
+    this.examId = Number(this.route.snapshot.paramMap.get('examId'));
+    this.loadExam(true);
+    this.loadQuestions();
+  }
+
+  private loadExam(fillForm: boolean) {
+    this.exams.forCourse(this.courseId).subscribe({
+      next: (list) => {
+        const exam = list.find((item) => item.id === this.examId) ?? null;
+        this.loading.set(false);
+        if (!exam) {
+          this.loadFailed.set(true);
+          return;
+        }
+        this.exam.set(exam);
+        if (fillForm) {
+          this.editTitle.set(exam.title);
+          this.editDescription.set(exam.description ?? '');
+          this.editPassMark.set(String(exam.passMark));
+        }
+      },
+      error: () => {
+        this.loading.set(false);
+        this.loadFailed.set(true);
+      },
+    });
+  }
+
+  private loadQuestions() {
+    this.exams.questions(this.examId).subscribe({
+      next: (list) => this.questions.set([...list].sort((a, b) => a.order - b.order)),
+      error: () => this.questions.set([]),
+    });
+  }
+
+  // Shows an exam time in Arabic, in the user's local time.
+  when(iso: string): string {
+    return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  // ----- the exam settings (the backend refuses once a student started it) -----
+
+  saveExam() {
+    const exam = this.exam();
+    if (!exam) return;
+    const title = this.editTitle().trim();
+    const passMark = Number(this.editPassMark());
+    if (title.length < 3 || title.length > 150) {
+      this.settingsError.set('اسم الامتحان لازم يكون بين 3 و150 حرف.');
+      return;
+    }
+    if (
+      this.editPassMark() === '' ||
+      !Number.isInteger(passMark) ||
+      passMark < 0 ||
+      passMark > 100
+    ) {
+      this.settingsError.set('درجة النجاح لازم تكون رقم صحيح بين 0 و100.');
+      return;
+    }
+    const changes: { title: string; description: string; passMark: number; timeLimit?: number } = {
+      title,
+      description: this.editDescription().trim(),
+      passMark,
+    };
+    if (this.newLimit() !== '') {
+      const minutes = Number(this.newLimit());
+      if (!Number.isInteger(minutes) || minutes < 1) {
+        this.settingsError.set('اكتب عدد دقايق صحيح من 1 فوق، أو سيب المدة فاضية.');
+        return;
+      }
+      changes.timeLimit = minutes;
+    }
+    this.settingsError.set('');
+    this.savingExam.set(true);
+    this.exams.update(exam.id, changes).subscribe({
+      next: () => {
+        this.savingExam.set(false);
+        this.newLimit.set('');
+        this.toast.success('تم حفظ تعديلات الامتحان');
+        this.loadExam(false);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.savingExam.set(false);
+        this.settingsError.set(examSaveError(err));
+      },
+    });
+  }
+
+  // ----- the questions -----
+
+  // Remove one question of a draft exam.
+  removeQuestion(question: ExamQuestion) {
+    this.questionError.set('');
+    this.exams.deleteQuestion(question.id).subscribe({
+      next: () => {
+        this.toast.success('تم مسح السؤال');
+        this.loadQuestions();
+        this.loadExam(false); // the total marks changed
+      },
+      error: (err: HttpErrorResponse) => this.questionError.set(examSaveError(err)),
+    });
+  }
+
+  // ----- publish -----
+
+  publish() {
+    const exam = this.exam();
+    if (!exam) return;
+    if (this.questions().length === 0) {
+      this.publishError.set('ضيف سؤال واحد على الأقل قبل ما تنشر الامتحان.');
+      return;
+    }
+    this.publishError.set('');
+    this.publishing.set(true);
+    this.exams.publish(exam.id).subscribe({
+      next: () => {
+        this.publishing.set(false);
+        this.toast.success('تم نشر الامتحان للطلاب');
+        this.loadExam(false);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.publishing.set(false);
+        this.publishError.set(examSaveError(err));
+      },
+    });
+  }
+}
