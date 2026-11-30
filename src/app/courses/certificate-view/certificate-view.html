@@ -23,29 +23,60 @@
 
     @if (certificate(); as c) {
       <!-- The certificate itself -->
-      <section class="mt-6 rounded-[22px] border-4 border-double border-plum/40 bg-white px-6 py-10 text-center md:px-14 md:py-16">
-        <p class="text-[13px] font-semibold tracking-wide text-mint">MoCourse</p>
-        <h1 class="mt-3 text-[30px] font-bold leading-10 text-plum md:text-[38px]">شهادة إتمام كورس</h1>
-        <p class="mt-8 text-[14px] text-muted">بتشهد منصة MoCourse إن</p>
-        <p class="mt-2 text-[26px] font-bold leading-10 md:text-[32px]">{{ c.student.fullName }}</p>
-        <p class="mt-6 text-[14px] text-muted">أتمّ بنجاح كورس</p>
-        <p class="mt-2 text-[20px] font-bold leading-9 md:text-[24px]">{{ c.courseTitle }}</p>
-        @if (c.course.Instractor) {
-          <p class="mt-4 text-[14px] text-muted">مع المدرّس {{ c.course.Instractor.fullName }}</p>
-        }
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-[13px] text-muted">
-          <p>تاريخ الإصدار: {{ dateText(c.issuedAt) }}</p>
-          <p>رقم الشهادة: <span dir="ltr">{{ c.certificateNumber }}</span></p>
+      <section class="mt-6 overflow-hidden rounded-[22px] border border-plum/30 bg-[#fbf9fd]">
+        <div class="h-3 bg-[#55226d]"></div>
+        <div class="m-3 rounded-[16px] border-2 border-double border-plum/40 bg-white px-4 py-8 text-center sm:px-8 md:m-5 md:px-14 md:py-12">
+          <p class="text-[13px] font-semibold tracking-widest text-mint">MoCourse</p>
+          <h1 class="mt-3 text-[26px] font-bold leading-10 text-plum sm:text-[32px] md:text-[38px]">شهادة إتمام كورس</h1>
+          <p class="mt-6 text-[14px] text-muted">بتشهد منصة MoCourse إن</p>
+          <p class="mt-2 break-words text-[24px] font-bold leading-10 md:text-[32px]">{{ c.student.fullName }}</p>
+          <p class="mt-5 text-[14px] text-muted">أتمّ بنجاح كورس</p>
+          <p class="mx-auto mt-2 max-w-full break-words rounded-2xl bg-art px-4 py-2 text-[18px] font-bold leading-9 text-plum md:text-[22px]">{{ c.courseTitle }}</p>
+          @if (c.course.duration) {
+            <p class="mt-3 text-[13px] text-muted">مدة الكورس: {{ c.course.duration }} ساعة</p>
+          }
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-1 text-[13px] text-muted">
+            @if (c.completedAt) {
+              <p>تاريخ الإتمام: {{ dateText(c.completedAt) }}</p>
+            }
+            <p>تاريخ الإصدار: {{ dateText(c.issuedAt) }}</p>
+          </div>
+          <div class="mt-10 grid grid-cols-2 gap-6 text-[12.5px] text-muted md:gap-16">
+            <div class="min-w-0 border-t border-ink/40 pt-2">
+              <p class="break-words font-semibold text-ink">{{ c.course.Instractor ? c.course.Instractor.fullName : '' }}</p>
+              <p>المدرّس</p>
+            </div>
+            <div class="min-w-0 border-t border-ink/40 pt-2">
+              <p class="font-semibold text-ink">MoCourse</p>
+              <p>المنصة</p>
+            </div>
+          </div>
+          <p class="mt-8 inline-block max-w-full break-all rounded-lg border border-mint bg-mint-light px-4 py-1.5 text-[12.5px] text-ink">
+            رقم الشهادة: <span dir="ltr" class="font-bold">{{ c.certificateNumber }}</span>
+          </p>
         </div>
       </section>
 
-      <button
-        type="button"
-        (click)="print()"
-        class="mt-5 rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white print:hidden"
-      >
-        اطبع أو احفظ PDF
-      </button>
+      <div class="mt-5 flex flex-wrap items-center gap-3 print:hidden">
+        <button
+          type="button"
+          (click)="download(c.id)"
+          [disabled]="downloading()"
+          class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white disabled:opacity-60"
+        >
+          {{ downloading() ? 'بنجهز الملف...' : 'تحميل الشهادة PDF' }}
+        </button>
+        <button
+          type="button"
+          (click)="print()"
+          class="cursor-pointer rounded-full border border-line bg-white px-5 py-2.5 text-[14px] font-medium"
+        >
+          طباعة
+        </button>
+      </div>
+      @if (downloadError()) {
+        <p class="mt-3 text-[13px] text-red-700" role="alert">{{ downloadError() }}</p>
+      }
     }
   </main>
 
