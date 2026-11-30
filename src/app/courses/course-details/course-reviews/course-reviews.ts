@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { errorMessage } from '../../../core/error-message';
 import { Review, ReviewService } from '../../../core/review.service';
+import { ToastService } from '../../../core/toast.service';
 
 const MIN_LENGTH = 5;
 const MAX_LENGTH = 200;
@@ -13,6 +14,7 @@ const MAX_LENGTH = 200;
 })
 export class CourseReviews implements OnInit {
   private reviews = inject(ReviewService);
+  private toasts = inject(ToastService);
 
   courseId = input.required<number>();
   // Only a student who joined the course may write a review.
@@ -87,6 +89,7 @@ export class CourseReviews implements OnInit {
     this.reviews.add(this.courseId(), text, this.rating()).subscribe({
       next: () => {
         this.sending.set(false);
+        this.toasts.success('تم إرسال تقييمك');
         this.alreadyReviewed.set(true);
         this.loadReviews(); // show his review in the list
       },
