@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular
 import { NgClass } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
+import { AdminService } from '../../core/admin.service';
 import { AssistantService } from '../../core/assistant.service';
 import { AuthService } from '../../core/auth.service';
 import { NotificationService } from '../../core/notification.service';
@@ -66,6 +67,24 @@ const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter(
     item.path !== '/teacher/dashboard' &&
     item.path !== '/teacher/transfers' &&
     item.path !== '/teacher/assistants',
+);
+
+// The admin's menu: the sections of the admin area.
+const ADMIN_LINKS: NavItem[] = [
+  { label: 'الرئيسية', path: '/admin', icon: ICONS.home, exact: true },
+  { label: 'التحويلات', path: '/admin/transfers', icon: ICONS.transfer, badge: true },
+  { label: 'المستخدمين', path: '/admin/users', icon: ICONS.students },
+  { label: 'المدرّسين', path: '/admin/teachers', icon: ICONS.wallet },
+  { label: 'الكورسات', path: '/admin/courses', icon: ICONS.courses },
+  { label: 'الأقسام', path: '/admin/categories', icon: ICONS.browse },
+  { label: 'التقييمات', path: '/admin/reviews', icon: ICONS.certificate },
+  { label: 'المساعدين', path: '/admin/assistants', icon: ICONS.assistants },
+  { label: 'السجل', path: '/admin/logs', icon: ICONS.exams },
+];
+
+// On a phone the admin gets the five main sections; the strip on top of each admin page reaches the rest.
+const ADMIN_TABS: NavItem[] = ADMIN_LINKS.filter((item) =>
+  ['/admin', '/admin/transfers', '/admin/users', '/admin/courses'].includes(item.path),
 );
 
 // The assistant sees only the two things he is allowed to do.
@@ -217,6 +236,7 @@ export class AppHeader implements OnInit, OnDestroy {
     .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
     .subscribe((e) => this.url.set(e.urlAfterRedirects));
   private assistant = inject(AssistantService);
+  private adminApi = inject(AdminService);
 
   me = signal<Profile | null>(null);
   // hides the generated placeholder pictures, shows the name's first letter instead
@@ -227,17 +247,20 @@ export class AppHeader implements OnInit, OnDestroy {
   isAssistant = signal(false);
   links = computed(() => {
     const role = this.auth.role();
+    if (role === 'admin') return ADMIN_LINKS;
     if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_LINKS, ASSISTANT_EXTRA);
     return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : TEACHER_LINKS;
   });
   tabs = computed(() => {
     const role = this.auth.role();
+    if (role === 'admin') return ADMIN_TABS;
     // on a phone only the transfers tab is added; the students list stays in the desktop menu
     if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_LINKS, ASSISTANT_EXTRA.slice(0, 1));
     return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : TEACHER_TABS;
   });
   roleLabel = computed(() => {
     const role = this.auth.role();
+    if (role === 'admin') return 'أدمن';
     if (role === 'student' && this.isAssistant()) return 'طالب ومساعد';
     return role === 'student' ? 'طالب' : role === 'assistant' ? 'مساعد' : 'مدرّس';
   });
@@ -254,7 +277,10 @@ export class AppHeader implements OnInit, OnDestroy {
     document.body.classList.add('has-shell');
     // Ask once how many notifications are unread each time a page with this header opens.
     this.notifications.refreshUnread();
-    if (this.auth.role() !== 'student') {
+    if (this.auth.role() === 'admin') {
+      // the badge on "التحويلات" counts the transfers waiting for a decision, from every teacher
+      this.adminApi.stats().subscribe({ next: (s) => this.waiting.set(s.pendingTransfers), error: () => undefined });
+    } else if (this.auth.role() !== 'student') {
       this.loadWaiting();
     } else {
       // a student is an assistant only when the backend has a link for him (403 means he is not)
