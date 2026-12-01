@@ -186,7 +186,9 @@
                   </span>
                 }
                 <div class="p-5" [class.pt-8]="topCourseId() === c.id">
-                  <p class="text-[12.5px] font-semibold text-plum">{{ levelLabel(c.level) }}</p>
+                  @if (c.level) {
+                    <p class="text-[12.5px] font-semibold text-plum">{{ levelLabel(c.level) }}</p>
+                  }
                   <h3 class="mt-1 mb-2 font-kufi text-[16px] leading-[1.7] font-extrabold md:text-[18px]">{{ c.title }}</h3>
                   <p class="flex flex-wrap gap-x-3.5 text-[13px] text-muted">
                     @if (c.duration) {
@@ -236,7 +238,7 @@
               >
                 <span class="tracking-[2px] text-[#c4780a]" [attr.aria-label]="'تقييم ' + r.rating + ' من 5'">{{ stars(r.rating) }}</span>
                 <p>{{ r.comment }}</p>
-                <p class="mt-2.5 text-[13px] font-bold text-plum-deep">— {{ r.studentName }}، {{ levelLabel(r.level) }}</p>
+                <p class="mt-2.5 text-[13px] font-bold text-plum-deep">— {{ r.studentName }}@if (r.level) {، {{ levelLabel(r.level) }}}</p>
               </li>
             }
           </ul>
