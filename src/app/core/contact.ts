@@ -3,7 +3,7 @@
 export const CONTACT = {
   email: 'MahmoudAmrTahoun2003@gmail.com', // e.g. support@yourdomain.com
   whatsapp: '201094663471', // digits only with country code, e.g. 201012345678
-  facebook: '', // full page address, e.g. https://facebook.com/yourpage
+  facebook: 'https://www.facebook.com/share/19zW4hEVHu/', // full page address, e.g. https://facebook.com/yourpage
   telegram: 'https://t.me/+201094663471', // full address, e.g. https://t.me/yourname
   instagram: '', // full address
 };
