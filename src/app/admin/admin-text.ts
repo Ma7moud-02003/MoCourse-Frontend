@@ -70,6 +70,8 @@ export function actionText(action: string): string {
     'category.delete': 'مسح قسم',
     'review.delete': 'مسح تقييم',
     'assistant.remove': 'شال مساعد',
+    'feedback.reply': 'رد على رسالة مدرّس',
+    'feedback.resolve': 'حلّ رسالة مدرّس',
   };
   return names[action] ?? action;
 }

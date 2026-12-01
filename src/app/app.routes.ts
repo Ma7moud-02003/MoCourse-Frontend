@@ -30,6 +30,19 @@ export const routes: Routes = [
     loadComponent: () => import('./legal/terms').then((m) => m.Terms),
   },
   {
+    // public pages linked from the footer
+    path: 'about',
+    loadComponent: () => import('./public/about').then((m) => m.About),
+  },
+  {
+    path: 'contact',
+    loadComponent: () => import('./public/contact').then((m) => m.Contact),
+  },
+  {
+    path: 'help',
+    loadComponent: () => import('./public/help').then((m) => m.Help),
+  },
+  {
     path: 'data-deletion',
     loadComponent: () => import('./legal/data-deletion').then((m) => m.DataDeletion),
   },
@@ -127,6 +140,12 @@ export const routes: Routes = [
     path: 'teacher/students',
     canActivate: [authGuard],
     loadComponent: () => import('./teacher/all-students/all-students').then((m) => m.AllStudents),
+  },
+  {
+    // complaints and suggestions to the admin
+    path: 'teacher/feedback',
+    canActivate: [authGuard],
+    loadComponent: () => import('./teacher/feedback/feedback').then((m) => m.TeacherFeedback),
   },
   {
     // where students send the money
@@ -270,6 +289,12 @@ export const routes: Routes = [
     path: 'admin/assistants',
     canActivate: [adminGuard],
     loadComponent: () => import('./admin/admin-assistants').then((m) => m.AdminAssistants),
+  },
+  {
+    // admin: complaints and suggestions from teachers
+    path: 'admin/feedback',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-feedback').then((m) => m.AdminFeedbackPage),
   },
   {
     // admin: what the admins did

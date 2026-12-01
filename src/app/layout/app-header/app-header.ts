@@ -3,6 +3,7 @@ import { NgClass } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { AdminService } from '../../core/admin.service';
+import { FeedbackService } from '../../core/feedback.service';
 import { AssistantService } from '../../core/assistant.service';
 import { AuthService } from '../../core/auth.service';
 import { NotificationService } from '../../core/notification.service';
@@ -17,7 +18,7 @@ interface NavItem {
   path: string;
   icon: string; // the "d" of a simple line icon
   exact?: boolean;
-  badge?: boolean; // shows how many requests are waiting
+  badge?: boolean | 'feedback'; // shows how many requests (or new messages) are waiting
 }
 
 const ICONS = {
@@ -56,7 +57,7 @@ const TEACHER_LINKS: NavItem[] = [
     label: 'الإعدادات',
     path: '/profile',
     icon: ICONS.settings,
-    also: ['/profile', '/teacher/payment-info', '/teacher/assistants'],
+    also: ['/profile', '/teacher/payment-info', '/teacher/assistants', '/teacher/feedback'],
   },
 ];
 
@@ -79,6 +80,7 @@ const ADMIN_LINKS: NavItem[] = [
   { label: 'الأقسام', path: '/admin/categories', icon: ICONS.browse },
   { label: 'التقييمات', path: '/admin/reviews', icon: ICONS.certificate },
   { label: 'المساعدين', path: '/admin/assistants', icon: ICONS.assistants },
+  { label: 'الشكاوى', path: '/admin/feedback', icon: ICONS.requests, badge: 'feedback' },
   { label: 'السجل', path: '/admin/logs', icon: ICONS.exams },
 ];
 
@@ -193,8 +195,8 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
             <path [attr.d]="item.icon" />
           </svg>
           {{ item.label }}
-          @if (item.badge && waiting() > 0) {
-            <span class="ms-auto rounded-full bg-coral px-1.5 text-[11px] font-bold leading-[18px] text-white">{{ waiting() }}</span>
+          @if (count(item) > 0) {
+            <span class="ms-auto rounded-full bg-coral px-1.5 text-[11px] font-bold leading-[18px] text-white">{{ count(item) }}</span>
           }
         </a>
       }
@@ -211,8 +213,8 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
           [ngClass]="isOn(item) ? 'text-plum' : ''"
           class="relative flex flex-1 flex-col items-center gap-1 px-1 pb-2 pt-2.5 text-[11px] font-medium text-muted"
         >
-          @if (item.badge && waiting() > 0) {
-            <span class="absolute end-[22%] top-1.5 rounded-full bg-coral px-1 text-[10px] font-bold leading-[16px] text-white">{{ waiting() }}</span>
+          @if (count(item) > 0) {
+            <span class="absolute end-[22%] top-1.5 rounded-full bg-coral px-1 text-[10px] font-bold leading-[16px] text-white">{{ count(item) }}</span>
           }
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path [attr.d]="item.icon" />
@@ -237,12 +239,15 @@ export class AppHeader implements OnInit, OnDestroy {
     .subscribe((e) => this.url.set(e.urlAfterRedirects));
   private assistant = inject(AssistantService);
   private adminApi = inject(AdminService);
+  private feedbackApi = inject(FeedbackService);
 
   me = signal<Profile | null>(null);
   // hides the generated placeholder pictures, shows the name's first letter instead
   readonly realAvatar = realAvatar;
   // how many join requests wait for the teacher (the badge on the menu)
   waiting = signal(0);
+  // how many complaints or suggestions are new (the admin's badge on "الشكاوى")
+  feedbackNew = signal(0);
   // true when this student is also the assistant of a teacher (he stays a student)
   isAssistant = signal(false);
   links = computed(() => {
@@ -265,6 +270,12 @@ export class AppHeader implements OnInit, OnDestroy {
     return role === 'student' ? 'طالب' : role === 'assistant' ? 'مساعد' : 'مدرّس';
   });
 
+  // the number on a menu item's badge (0 hides it)
+  count(item: NavItem): number {
+    if (item.badge === 'feedback') return this.feedbackNew();
+    return item.badge ? this.waiting() : 0;
+  }
+
   // a menu item is lit on its own page, or on every page it covers (an item with "also")
   isOn(item: NavItem): boolean {
     const now = this.url().split('?')[0].split('#')[0];
@@ -280,6 +291,7 @@ export class AppHeader implements OnInit, OnDestroy {
     if (this.auth.role() === 'admin') {
       // the badge on "التحويلات" counts the transfers waiting for a decision, from every teacher
       this.adminApi.stats().subscribe({ next: (s) => this.waiting.set(s.pendingTransfers), error: () => undefined });
+      this.feedbackApi.newCount().subscribe({ next: (r) => this.feedbackNew.set(r.newCount), error: () => undefined });
     } else if (this.auth.role() !== 'student') {
       this.loadWaiting();
     } else {

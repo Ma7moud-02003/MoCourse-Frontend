@@ -34,5 +34,6 @@ export class SettingsTabs {
     { label: 'حسابي', path: '/profile' },
     { label: 'أرقام الدفع', path: '/teacher/payment-info' },
     { label: 'المساعدين', path: '/teacher/assistants' },
+    { label: 'للإدارة', path: '/teacher/feedback' },
   ];
 }

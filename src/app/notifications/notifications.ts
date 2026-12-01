@@ -74,6 +74,9 @@ export class Notifications implements OnInit {
   private target(item: AppNotification): string[] | null {
     if (item.type === 'certificate' && item.resourceId)
       return ['/certificates', String(item.resourceId)];
+    // The admin's answer to a teacher's complaint or suggestion.
+    if (item.type === 'system' && item.resourceId && (this.auth.role() ?? '').toLowerCase() === 'instructor')
+      return ['/teacher/feedback'];
     // A teacher's "someone asked to join" notice is handled on his home page.
     if (item.type === 'purchase' && this.auth.role() !== 'student') return ['/teacher'];
     if (['purchase', 'enrollment', 'course'].includes(item.type) && item.resourceId) {

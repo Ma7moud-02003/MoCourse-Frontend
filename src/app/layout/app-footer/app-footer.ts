@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 // The white band at the bottom of every page: the logo, a few links, a line about the platform
 // and the year.
 @Component({
   selector: 'app-footer',
+  imports: [RouterLink],
   template: `
     <footer class="mt-14 border-t border-line bg-white">
       <div class="mx-auto w-full max-w-[1120px] px-5 py-8">
@@ -13,10 +15,11 @@ import { Component } from '@angular/core';
             <span class="text-[22px] font-bold">MoCourse</span>
           </div>
           <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] font-medium text-ink" aria-label="روابط المنصة">
-            <span>عن المنصة</span>
-            <span>المساعدة</span>
-            <span>تواصل معنا</span>
-            <span>الشروط والخصوصية</span>
+            <a routerLink="/about" class="hover:text-plum">عن المنصة</a>
+            <a routerLink="/help" class="hover:text-plum">المساعدة</a>
+            <a routerLink="/contact" class="hover:text-plum">تواصل معنا</a>
+            <a routerLink="/terms" class="hover:text-plum">الشروط</a>
+            <a routerLink="/privacy" class="hover:text-plum">الخصوصية</a>
           </nav>
         </div>
         <p class="mt-5 text-center text-[13px] font-medium text-mint sm:text-start">
