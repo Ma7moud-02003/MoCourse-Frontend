@@ -5,5 +5,5 @@ export const CONTACT = {
   whatsapp: '201094663471', // digits only with country code, e.g. 201012345678
   facebook: 'https://www.facebook.com/share/19zW4hEVHu/', // full page address, e.g. https://facebook.com/yourpage
   telegram: 'https://t.me/+201094663471', // full address, e.g. https://t.me/yourname
-  instagram: '', // full address
+  instagram: 'https://www.instagram.com/mahmoud2003_amr', // full address
 };
