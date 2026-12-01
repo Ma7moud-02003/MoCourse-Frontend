@@ -57,7 +57,7 @@ const TEACHER_LINKS: NavItem[] = [
     label: 'الإعدادات',
     path: '/profile',
     icon: ICONS.settings,
-    also: ['/profile', '/teacher/payment-info', '/teacher/assistants', '/teacher/feedback'],
+    also: ['/profile', '/teacher/public-page', '/teacher/payment-info', '/teacher/assistants', '/teacher/feedback'],
   },
 ];
 
