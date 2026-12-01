@@ -1,0 +1,9 @@
+// The ways to reach the platform, shown on the "تواصل معنا" page and in the help page.
+// Leave a value empty ('') and its line is simply not shown, so nothing here is ever a broken link.
+export const CONTACT = {
+  email: '', // e.g. support@yourdomain.com
+  whatsapp: '', // digits only with country code, e.g. 201012345678
+  facebook: '', // full page address, e.g. https://facebook.com/yourpage
+  telegram: '', // full address, e.g. https://t.me/yourname
+  instagram: '', // full address
+};
