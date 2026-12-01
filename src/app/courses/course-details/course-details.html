@@ -80,14 +80,28 @@
         <h1 class="relative mt-3 text-[26px] leading-[1.5] font-bold md:text-[32px]">
           {{ c.title }}
         </h1>
-        <p class="relative mt-3 flex items-center gap-2 text-[14px] text-white/90">
-          <span
-            aria-hidden="true"
-            class="grid size-9 place-items-center rounded-full bg-white text-[13px] font-bold text-plum"
-          >
-            {{ c.Instractor?.fullName?.charAt(0) }}
-          </span>
-          مع {{ c.Instractor?.fullName }}
+        <p class="relative mt-3 text-[14px] text-white/90">
+          @if (c.Instractor?.slug; as teacherSlug) {
+            <a [routerLink]="['/t', teacherSlug]" class="flex items-center gap-2 hover:underline">
+              <span
+                aria-hidden="true"
+                class="grid size-9 place-items-center rounded-full bg-white text-[13px] font-bold text-plum"
+              >
+                {{ c.Instractor?.fullName?.charAt(0) }}
+              </span>
+              مع {{ c.Instractor?.fullName }}
+            </a>
+          } @else {
+            <span class="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                class="grid size-9 place-items-center rounded-full bg-white text-[13px] font-bold text-plum"
+              >
+                {{ c.Instractor?.fullName?.charAt(0) }}
+              </span>
+              مع {{ c.Instractor?.fullName }}
+            </span>
+          }
         </p>
       </section>
 
@@ -437,7 +451,20 @@
           <section class="rounded-[22px] border border-line bg-white p-5">
             <h2 class="text-[18px] font-bold">المدرّس</h2>
             <div class="mt-4 flex items-center gap-4">
-              @if (realAvatar(c.Instractor?.avatar); as pic) {
+              @if (c.Instractor?.slug; as teacherSlug) {
+                <a [routerLink]="['/t', teacherSlug]" class="shrink-0">
+                  @if (realAvatar(c.Instractor?.avatar); as pic) {
+                    <img [src]="pic" alt="" class="size-16 rounded-full object-cover" />
+                  } @else {
+                    <span
+                      aria-hidden="true"
+                      class="grid size-16 place-items-center rounded-full bg-art text-[20px] font-bold text-plum"
+                    >
+                      {{ c.Instractor?.fullName?.charAt(0) }}
+                    </span>
+                  }
+                </a>
+              } @else if (realAvatar(c.Instractor?.avatar); as pic) {
                 <img [src]="pic" alt="" class="size-16 rounded-full object-cover" />
               } @else {
                 <span
@@ -448,7 +475,13 @@
                 </span>
               }
               <div>
-                <p class="text-[16px] font-bold">{{ c.Instractor?.fullName }}</p>
+                @if (c.Instractor?.slug; as teacherSlug) {
+                  <a [routerLink]="['/t', teacherSlug]" class="text-[16px] font-bold hover:text-plum hover:underline">{{
+                    c.Instractor?.fullName
+                  }}</a>
+                } @else {
+                  <p class="text-[16px] font-bold">{{ c.Instractor?.fullName }}</p>
+                }
                 <p class="text-[13px] text-muted">مدرّس {{ c.category?.name }}</p>
                 @if (c.Instractor?.slug; as teacherSlug) {
                   <a [routerLink]="['/t', teacherSlug]" class="mt-1 inline-block text-[13px] font-bold text-plum">
