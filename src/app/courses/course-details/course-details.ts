@@ -96,6 +96,8 @@ export class CourseDetailsPage implements OnInit {
     this.curriculum.sections(courseId).subscribe({
       next: (page) => {
         this.sections.set(page.data);
+        this.wholeAccess.set(!!page.wholeCourseAccess);
+        this.sectionsLoaded.set(true);
         // open the first section, so the page does not look empty
         if (page.data.length > 0) this.toggleSection(page.data[0]);
         // the other sections' lessons come quietly, for the lesson count and the free lesson button
@@ -205,10 +207,42 @@ export class CourseDetailsPage implements OnInit {
     document.getElementById('course-exams')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // The join card is only for a student who is not in the course yet.
+  // The sections' answer: does the student own the whole course? (until it arrives, an enrolled student counts as owner)
+  wholeAccess = signal(false);
+  sectionsLoaded = signal(false);
+  // the section he chose to buy alone (its own join card opens in the side column)
+  buying = signal<Section[]>([]);
+
+  wholeOwned(): boolean {
+    const course = this.course();
+    return !!course?.isEnrolled && (!this.sectionsLoaded() || this.wholeAccess());
+  }
+
+  // The whole-course join card: a student who does not own the whole course, when the course is sold whole.
   canJoin(): boolean {
     const course = this.course();
-    return this.auth.role() === 'student' && !!course && !course.isEnrolled && !course.canAccess;
+    return (
+      this.auth.role() === 'student' && !!course && !course.canAccess && !this.wholeOwned() &&
+      course.sellMode !== 'SECTION'
+    );
+  }
+
+  // A section he can buy on its own: the course sells by section, the section has a price, he does not own it yet.
+  canBuySection(section: Section): boolean {
+    const course = this.course();
+    return (
+      this.auth.role() === 'student' && !!course && !course.canAccess && course.sellMode !== 'COURSE' &&
+      !!section.sellable && !section.hasAccess && !this.wholeOwned()
+    );
+  }
+
+  sectionPrice(section: Section): number {
+    return Number(section.discountPrice ?? section.price ?? 0);
+  }
+
+  buySection(section: Section) {
+    this.buying.set([section]);
+    document.getElementById('section-buy')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   lessonsOf(section: Section): Lesson[] {
@@ -216,8 +250,10 @@ export class CourseDetailsPage implements OnInit {
   }
 
   // A lesson the student can watch before joining, or one he can watch because he joined.
-  canPlay(lesson: Lesson): boolean {
+  canPlay(lesson: Lesson, section: Section): boolean {
     const course = this.course();
-    return lesson.isPreview || !!course?.isEnrolled || !!course?.canAccess;
+    if (lesson.isPreview || course?.canAccess) return true;
+    // enrolled: the whole course, or this section he paid for
+    return !!course?.isEnrolled && (!this.sectionsLoaded() ? true : this.wholeAccess() || !!section.hasAccess);
   }
 }
