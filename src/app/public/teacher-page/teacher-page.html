@@ -1,0 +1,261 @@
+<div class="flex min-h-dvh flex-col">
+  <header class="flex h-[60px] items-center justify-between bg-plum-deep px-4 text-white md:px-9">
+    <a routerLink="/" class="flex items-center gap-2.5 text-[19px] font-extrabold">
+      <img src="logo.svg" alt="" width="30" height="30" class="rounded-lg bg-white p-0.5" />
+      MoCourse
+    </a>
+    <nav class="flex items-center gap-5 text-[14px]">
+      @if (auth.isLoggedIn()) {
+        <a [routerLink]="auth.home()" class="rounded-full bg-mint px-4 py-1.5 font-semibold">حسابي</a>
+      } @else {
+        <a routerLink="/login" class="hidden text-white/75 md:inline">تسجيل الدخول</a>
+        <a routerLink="/register" class="rounded-full bg-mint px-4 py-1.5 font-semibold">سجّل الآن</a>
+      }
+    </nav>
+  </header>
+
+  @if (loading()) {
+    <main class="flex-1 py-24 text-center text-muted" aria-live="polite">بنحمّل الصفحة...</main>
+  } @else if (notFound()) {
+    <main class="mx-auto w-full max-w-[560px] flex-1 px-5 py-24 text-center">
+      <h1 class="font-kufi text-[26px] font-black">الصفحة دي مش موجودة</h1>
+      <p class="mt-3 leading-8 text-muted">
+        الرابط غلط، أو المدرّس غيّر اسم الرابط. اطلب منه الرابط الجديد.
+      </p>
+      <a routerLink="/" class="mt-6 inline-block rounded-full bg-plum px-6 py-2.5 font-bold text-white">
+        الصفحة الرئيسية
+      </a>
+    </main>
+  } @else if (failed()) {
+    <main class="mx-auto w-full max-w-[560px] flex-1 px-5 py-24 text-center">
+      <h1 class="font-kufi text-[24px] font-black">مقدرناش نفتح الصفحة</h1>
+      <p class="mt-3 text-muted">جرّب تاني بعد شوية.</p>
+    </main>
+  } @else if (data(); as d) {
+    <!-- ===== Hero ===== -->
+    <section class="relative overflow-hidden bg-plum text-white">
+      <div class="pattern absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="relative mx-auto grid max-w-[1080px] items-end gap-0 px-4 pt-7 md:grid-cols-[300px_1fr] md:gap-11 md:px-8 md:pt-11"
+      >
+        <div class="relative mx-auto w-[230px] max-md:order-2 max-md:mt-1.5 md:w-[300px]">
+          <span
+            class="absolute -start-4 top-6 z-10 -rotate-6 bg-coral px-4 py-2 font-kufi text-[13px] font-extrabold text-white shadow-[0_2px_0_rgba(0,0,0,.15)]"
+          >
+            مدرس على MoCourse
+          </span>
+          <div class="arch relative h-[260px] overflow-hidden bg-sun md:h-[360px]">
+            @if (realAvatar(d.teacher.avatar); as pic) {
+              <img [src]="pic" [alt]="d.teacher.fullName" class="size-full object-cover" />
+            } @else {
+              <span
+                aria-hidden="true"
+                class="grid size-full place-items-center pt-10 font-kufi text-[110px] font-black text-plum-deep"
+              >
+                {{ initial() }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="pb-5 text-center max-md:order-1 md:pb-9 md:text-start">
+          @if (tagline()) {
+            <p class="text-[15px] font-semibold text-sun">{{ tagline() }}</p>
+          }
+          <h1 class="mt-1 mb-2.5 font-kufi text-[36px] leading-[1.3] font-black md:text-[54px]">
+            @if (name().first) {
+              {{ name().first }}
+            }
+            <span class="marker">{{ name().last }}</span>
+          </h1>
+          @if (grades()) {
+            <p class="text-[15px] leading-8 text-[#efe3f6] md:text-[17px]">للصفوف: {{ grades() }}</p>
+          }
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+            @if (mainButtonLink(); as link) {
+              <a
+                [routerLink]="link"
+                class="w-full rounded-2xl bg-sun px-7 py-3.5 text-center font-kufi text-[16px] font-extrabold text-plum-deep shadow-[0_2px_0_#c9a22f] md:w-auto"
+              >
+                اشترك في كورساته
+              </a>
+            } @else {
+              <button
+                type="button"
+                (click)="scrollToCourses()"
+                class="w-full rounded-2xl bg-sun px-7 py-3.5 font-kufi text-[16px] font-extrabold text-plum-deep shadow-[0_2px_0_#c9a22f] md:w-auto"
+              >
+                اشترك في كورساته
+              </button>
+            }
+            <button
+              type="button"
+              (click)="copyLink()"
+              class="rounded-2xl border-[1.5px] border-white/55 px-4 py-3 text-[14px] font-medium"
+            >
+              نسخ الرابط
+            </button>
+            <a
+              [href]="whatsapp()"
+              target="_blank"
+              rel="noopener"
+              class="rounded-2xl border-[1.5px] border-white/55 px-4 py-3 text-[14px] font-medium"
+              >واتساب</a
+            >
+            <a
+              [href]="facebook()"
+              target="_blank"
+              rel="noopener"
+              class="rounded-2xl border-[1.5px] border-white/55 px-4 py-3 text-[14px] font-medium"
+              >فيسبوك</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Numbers ===== -->
+    <section class="border-b-[3px] border-dashed border-line bg-white">
+      <dl class="mx-auto grid max-w-[1080px] grid-cols-2 px-3 md:grid-cols-4 md:px-8">
+        <div class="flex items-baseline justify-center gap-2 py-4 max-md:border-b max-md:border-dashed max-md:border-line">
+          <dd class="order-1 font-kufi text-[24px] font-black text-plum md:text-[30px]">{{ d.stats.students | number }}</dd>
+          <dt class="order-2 text-[13.5px] text-muted">طالب</dt>
+        </div>
+        <div class="flex items-baseline justify-center gap-2 border-s border-dashed border-line py-4 max-md:border-b">
+          <dd class="order-1 font-kufi text-[24px] font-black text-plum md:text-[30px]">{{ d.stats.courses | number }}</dd>
+          <dt class="order-2 text-[13.5px] text-muted">كورسات</dt>
+        </div>
+        <div class="flex items-baseline justify-center gap-2 py-4 md:border-s md:border-dashed md:border-line">
+          <dd class="order-1 font-kufi text-[24px] font-black text-plum md:text-[30px]">{{ d.stats.lessons | number }}</dd>
+          <dt class="order-2 text-[13.5px] text-muted">درس</dt>
+        </div>
+        <div class="flex items-baseline justify-center gap-2 border-s border-dashed border-line py-4">
+          <dd class="order-1 font-kufi text-[24px] font-black text-plum md:text-[30px]">
+            {{ d.stats.rating === null ? '-' : d.stats.rating }}
+          </dd>
+          <dt class="order-2 text-[13.5px] text-muted">تقييم الطلاب</dt>
+        </div>
+      </dl>
+    </section>
+
+    <main class="notebook mx-auto w-full max-w-none flex-1">
+      <div class="mx-auto w-full max-w-[1080px] px-4 md:px-8">
+        <!-- ===== About ===== -->
+        @if (d.teacher.bio) {
+          <section class="mt-10 grid gap-6 md:grid-cols-[1.4fr_1fr]">
+            <p
+              class="rounded-md border-s-[6px] border-mint bg-white px-6 py-5 text-[16px] leading-[2.1] shadow-[0_1px_0_var(--color-line)]"
+            >
+              {{ d.teacher.bio }}
+            </p>
+            <div class="flex flex-col gap-3">
+              @if (grades()) {
+                <div class="flex justify-between gap-3 rounded-xl border-[1.5px] border-ink bg-white px-4 py-3 shadow-[2px_2px_0_var(--color-line)]">
+                  <span>المرحلة</span><b class="font-kufi">{{ grades() }}</b>
+                </div>
+              }
+              @if (d.teacher.subject) {
+                <div class="flex justify-between gap-3 rounded-xl border-[1.5px] border-ink bg-white px-4 py-3 shadow-[2px_2px_0_var(--color-line)]">
+                  <span>المادة</span><b class="font-kufi">{{ d.teacher.subject }}</b>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        <!-- ===== Courses ===== -->
+        <div id="courses" class="mt-11 mb-5 flex scroll-mt-4 items-center gap-3.5">
+          <h2 class="font-kufi text-[21px] font-black md:text-[26px]">الكورسات</h2>
+          <span class="rounded-lg bg-coral px-2.5 py-0.5 font-kufi text-[14px] font-extrabold text-white">{{ d.courses.length }}</span>
+          <span class="flex-1 border-t-2 border-dashed border-line"></span>
+        </div>
+
+        @if (d.courses.length === 0) {
+          <p class="rounded-2xl border border-line bg-white px-5 py-8 text-center text-muted">
+            لسه مفيش كورسات منشورة عند {{ d.teacher.fullName }}.
+          </p>
+        } @else {
+          <ul class="grid gap-5 md:grid-cols-2">
+            @for (c of d.courses; track c.id) {
+              <li
+                class="ticket relative grid grid-cols-[1fr_104px] rounded-2xl border-[1.5px] border-line bg-white shadow-[0_1px_2px_rgba(42,22,54,.06)] md:grid-cols-[1fr_128px]"
+              >
+                @if (topCourseId() === c.id) {
+                  <span class="absolute top-3.5 -start-2 z-10 bg-coral py-0.5 ps-2.5 pe-3 font-kufi text-[11px] font-extrabold text-white">
+                    الأكتر اشتراكًا
+                  </span>
+                }
+                <div class="p-5" [class.pt-8]="topCourseId() === c.id">
+                  <p class="text-[12.5px] font-semibold text-plum">{{ levelLabel(c.level) }}</p>
+                  <h3 class="mt-1 mb-2 font-kufi text-[16px] leading-[1.7] font-extrabold md:text-[18px]">{{ c.title }}</h3>
+                  <p class="flex flex-wrap gap-x-3.5 text-[13px] text-muted">
+                    @if (c.duration) {
+                      <span>{{ c.duration }} ساعة</span>
+                    }
+                    <span>{{ c.lessons }} درس</span>
+                    @if (c.rating !== null) {
+                      <span>★ {{ c.rating }}</span>
+                    }
+                  </p>
+                </div>
+                <div
+                  class="flex flex-col items-center justify-center gap-2 border-s-2 border-dashed border-line p-3"
+                  [class.bg-mint-light]="topCourseId() === c.id"
+                >
+                  <b class="font-kufi text-[22px] font-black text-plum md:text-[26px]">{{ finalPrice(c) | number }} ج</b>
+                  @if (hasDiscount(c)) {
+                    <s class="-mt-2 text-[12px] text-muted">{{ c.price | number }} ج</s>
+                  }
+                  <a
+                    [routerLink]="['/courses', c.id]"
+                    class="rounded-[10px] px-3.5 py-1.5 text-[13px] font-bold text-white"
+                    [class.bg-mint]="topCourseId() === c.id"
+                    [class.bg-plum]="topCourseId() !== c.id"
+                  >
+                    اشترك
+                  </a>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+
+        <!-- ===== Reviews ===== -->
+        @if (d.reviews.length) {
+          <div class="mt-12 mb-6 flex items-center gap-3.5">
+            <h2 class="font-kufi text-[21px] font-black md:text-[26px]">الطلاب بيقولوا إيه</h2>
+            <span class="flex-1 border-t-2 border-dashed border-line"></span>
+          </div>
+          <ul class="grid gap-5 pb-2 md:grid-cols-3">
+            @for (r of d.reviews; track $index) {
+              <li
+                class="px-5 py-5 leading-[1.9] shadow-[0_4px_8px_-6px_rgba(42,22,54,.25)]"
+                [class]="
+                  ($index % 3 === 0 ? 'note-1 bg-[#fff3b8]' : $index % 3 === 1 ? 'note-2 bg-[#d9f4ea]' : 'note-3 bg-[#fbd9dc]')
+                "
+              >
+                <span class="tracking-[2px] text-[#c4780a]" [attr.aria-label]="'تقييم ' + r.rating + ' من 5'">{{ stars(r.rating) }}</span>
+                <p>{{ r.comment }}</p>
+                <p class="mt-2.5 text-[13px] font-bold text-plum-deep">— {{ r.studentName }}، {{ levelLabel(r.level) }}</p>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <!-- ===== Share ===== -->
+      <section class="mt-14 bg-ink px-5 py-9 text-center text-white">
+        <h2 class="font-kufi text-[24px] font-black md:text-[26px]">يلا نذاكر مع {{ d.teacher.fullName }}</h2>
+        <p class="mt-1.5 mb-5 text-[#c8b6d4]">شارك الصفحة مع صحابك وزمايلك</p>
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button type="button" (click)="copyLink()" class="rounded-full border-[1.5px] border-[#6e5a7c] px-5 py-2 text-[14px]">نسخ الرابط</button>
+          <a [href]="whatsapp()" target="_blank" rel="noopener" class="rounded-full border-[1.5px] border-[#6e5a7c] px-5 py-2 text-[14px]">واتساب</a>
+          <a [href]="facebook()" target="_blank" rel="noopener" class="rounded-full border-[1.5px] border-[#6e5a7c] px-5 py-2 text-[14px]">فيسبوك</a>
+        </div>
+        <p dir="ltr" class="mx-auto mt-4 inline-block rounded-lg bg-[#3b2449] px-4 py-2 font-mono text-[13px] text-sun">{{ url() }}</p>
+      </section>
+    </main>
+  }
+
+  <app-footer class="[&>footer]:mt-0" />
+</div>
