@@ -1,0 +1,64 @@
+/* The few things Tailwind classes cannot say simply: the star pattern, the arch, the ticket notches. */
+.notebook {
+  background-image: linear-gradient(#e7dff0 1px, transparent 1px);
+  background-size: 100% 34px;
+}
+
+.pattern {
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-width='1.2'%3E%3Cpath d='M36 4l8 14 16-4-4 16 14 8-14 8 4 16-16-4-8 14-8-14-16 4 4-16-14-8 14-8-4-16 16 4z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* the teacher's photo in an arch, like a mosque window */
+.arch {
+  border-radius: 150px 150px 0 0;
+  border: 6px solid #fff;
+  border-bottom: 0;
+}
+
+.marker {
+  background: linear-gradient(transparent 62%, var(--color-mint) 62% 92%, transparent 92%);
+  padding: 0 4px;
+}
+
+/* a lecture ticket: two round bites where the price stub is torn off */
+.ticket::before,
+.ticket::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-line);
+  inset-inline-end: 117px;
+}
+.ticket::before {
+  top: -12px;
+}
+.ticket::after {
+  bottom: -12px;
+}
+@media (max-width: 799px) {
+  .ticket::before,
+  .ticket::after {
+    inset-inline-end: 93px;
+  }
+}
+
+.note-1 {
+  transform: rotate(1.5deg);
+}
+.note-2 {
+  transform: rotate(-1.2deg);
+}
+.note-3 {
+  transform: rotate(1deg);
+}
+@media (max-width: 799px) {
+  .note-1,
+  .note-2,
+  .note-3 {
+    transform: none;
+  }
+}
