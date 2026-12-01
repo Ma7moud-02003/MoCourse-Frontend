@@ -32,6 +32,7 @@ export class SettingsTabs {
   isTeacher = computed(() => (this.auth.role() ?? '').toLowerCase() === 'instructor');
   readonly tabs = [
     { label: 'حسابي', path: '/profile' },
+    { label: 'صفحتي العامة', path: '/teacher/public-page' },
     { label: 'أرقام الدفع', path: '/teacher/payment-info' },
     { label: 'المساعدين', path: '/teacher/assistants' },
     { label: 'للإدارة', path: '/teacher/feedback' },

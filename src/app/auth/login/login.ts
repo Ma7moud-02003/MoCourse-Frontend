@@ -2,10 +2,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { NgClass } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { errorMessage } from '../../core/error-message';
 import { AuthShell } from '../auth-shell/auth-shell';
+import { safeReturnUrl } from '../../core/return-url';
 
 @Component({
   selector: 'app-login',
@@ -15,6 +16,7 @@ import { AuthShell } from '../auth-shell/auth-shell';
 export class Login {
   private auth = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   // The form: each field has its rules. These rules mirror the backend (password 6+ characters).
   form = inject(FormBuilder).nonNullable.group({
@@ -24,6 +26,11 @@ export class Login {
 
   loading = signal(false); // true while we wait for the server
   serverError = signal(''); // the server's answer when it fails
+
+  // the page he wanted before the login (from a teacher's public page), or his own home
+  private afterLogin() {
+    return safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl'), this.auth.home());
+  }
 
   submit() {
     // Wrong input: show the errors under the fields and stop.
@@ -37,7 +44,7 @@ export class Login {
 
     // Send email + password. On success we go to the courses page.
     this.auth.login(this.form.getRawValue()).subscribe({
-      next: () => this.router.navigateByUrl(this.auth.home()),
+      next: () => this.router.navigateByUrl(this.afterLogin()),
       error: (err: HttpErrorResponse) => {
         // right password but the email was never confirmed: go enter the code
         if (err.status === 403 && err.error?.code === 'EMAIL_NOT_VERIFIED') {

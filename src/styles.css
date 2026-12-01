@@ -1,5 +1,5 @@
 /* Global styles: the fonts + the Tailwind theme that carries the design. */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700;800;900&display=swap');
 @import 'tailwindcss';
 
 /* The design values live here once. Tailwind turns each line into classes:
@@ -17,9 +17,13 @@
   --color-art: #ebe3f2; /* picture side background on desktop */
   --color-alert-bg: #fdecec; /* server error box background */
   --color-alert-ink: #9b1c20; /* server error box text */
+  --color-plum-deep: #4a1a60; /* top bar and hero of the teacher page */
+  --color-sun: #ffd86b; /* yellow accent of the teacher page */
 
   /* The page font, used by the body below */
   --font-sans: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  /* headings of the public teacher page */
+  --font-kufi: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
 
   /* The design moves from one column to two at 800px,
      so "md:" means 800px here (instead of Tailwind's default 768px) */
