@@ -3,9 +3,13 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from './auth.service';
 
 // A guard decides if a page can open. No token: go to the login page.
-export const authGuard: CanActivateFn = () => {
+// The page he wanted is kept in returnUrl, so the login page can take him back to it
+// (a visitor who opens a course from a teacher's public page).
+export const authGuard: CanActivateFn = (_route, state) => {
   const auth = inject(AuthService);
-  return auth.isLoggedIn() ? true : inject(Router).createUrlTree(['/login']);
+  return auth.isLoggedIn()
+    ? true
+    : inject(Router).createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
 };
 
 // The admin pages open for an admin only; anyone else goes to the page of their own role.
