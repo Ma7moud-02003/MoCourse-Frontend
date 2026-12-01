@@ -23,13 +23,15 @@ import { actionText, adminError, dateText } from './admin-text';
           <ul class="mt-4 space-y-2">
             @for (l of items(); track l.id) {
               <li class="rounded-[14px] border border-line bg-white px-4 py-3 text-[13.5px]">
-                <span class="font-semibold">{{ l.adminName || 'أدمن #' + l.adminId }}</span>
-                {{ action(l.action) }}
-                <span class="text-muted">#{{ l.targetId }}</span>
+                <div>
+                  <span class="font-semibold">{{ l.adminName || 'أدمن #' + l.adminId }}</span>
+                  {{ action(l.action) }}
+                  <span class="text-muted">#{{ l.targetId }}</span>
+                </div>
                 @if (l.details) {
-                  <span class="text-muted">— {{ l.details }}</span>
+                  <div dir="auto" class="mt-0.5 text-muted">{{ l.details }}</div>
                 }
-                <span class="ms-2 text-[12px] text-muted">{{ date(l.createdAt) }}</span>
+                <div class="mt-0.5 text-[12px] text-muted">{{ date(l.createdAt) }}</div>
               </li>
             }
           </ul>
