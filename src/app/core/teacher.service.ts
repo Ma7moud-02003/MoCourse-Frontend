@@ -30,6 +30,7 @@ export interface JoinRequest {
   suspiciousReason?: string | null;
   user: { fullName: string; email: string };
   course: { id: number; title: string; price: number; discountPrice: number | null; thumbnail: string | null };
+  section?: { id: number; title: string } | null; // set when the request is for one section only
 }
 
 // One transfer that arrived today, as shown on the "today's transfers" page.
@@ -47,6 +48,7 @@ export interface TodayTransfer {
   submittedAt: string;
   student: { name: string; email: string };
   course: { id: number; title: string };
+  section?: { id: number; title: string } | null;
 }
 
 export interface TodayTransfers {
