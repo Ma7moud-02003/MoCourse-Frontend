@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Category, COURSE_LEVELS, CourseLevel, CourseService } from '../../core/course.service';
+import { Category, COURSE_LEVELS, CourseLevel, CourseService, SellMode } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
 import { ToastService } from '../../core/toast.service';
 import { UploadService } from '../../core/upload.service';
@@ -39,6 +39,7 @@ export class CourseForm implements OnInit {
   price = signal('');
   discountPrice = signal('');
   duration = signal('');
+  sellMode = signal<SellMode>('COURSE');
   level = signal<CourseLevel | null>(null);
   categoryId = signal<number | null>(null);
   // the two lists: one text box per point, he can add and remove boxes
@@ -108,6 +109,7 @@ export class CourseForm implements OnInit {
         this.describtion.set(course.describtion);
         this.price.set(String(course.price));
         this.discountPrice.set(course.discountPrice ? String(course.discountPrice) : '');
+        this.sellMode.set(course.sellMode ?? 'COURSE');
         this.duration.set(String(course.duration));
         this.level.set(course.level);
         if (course.category?.id) this.categoryId.set(course.category.id);
@@ -185,6 +187,7 @@ export class CourseForm implements OnInit {
       title: this.title().trim(),
       describtion: this.describtion().trim(),
       price: Number(this.price()),
+      sellMode: this.sellMode(),
       discountPrice: discount > 0 ? discount : null,
       duration: Number(this.duration()),
       level: this.level() as CourseLevel,
@@ -218,7 +221,7 @@ export class CourseForm implements OnInit {
 
   private submit(
     fields: {
-      title: string; describtion: string; price: number; discountPrice: number | null;
+      title: string; describtion: string; price: number; sellMode: SellMode; discountPrice: number | null;
       duration: number; level: CourseLevel; categoryId: number; covers: string[]; requirements: string[];
     },
     visible: boolean,

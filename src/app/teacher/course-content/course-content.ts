@@ -68,6 +68,37 @@ export class CourseContent implements OnInit {
   sectionNote = signal('');
   showSectionForm = signal(false);
 
+  // the price of one section alone
+  pricingId = signal<number | null>(null);
+  priceText = signal('');
+  startPrice(section: Section) {
+    this.pricingId.set(section.id);
+    this.priceText.set(section.price ? String(section.price) : '');
+    this.sectionNote.set('');
+  }
+  savePrice(section: Section) {
+    const raw = this.priceText().trim();
+    const price = raw ? Number(raw) : null;
+    if (price !== null && (!Number.isFinite(price) || price < 10 || price > 10000)) {
+      this.sectionNote.set('سعر القسم لازم يكون بين 10 و10000 جنيه، أو سيبه فاضي لو مش للبيع لوحده.');
+      return;
+    }
+    this.sectionBusy.set(true);
+    this.curriculum.setSectionPrice(section.id, price, null).subscribe({
+      next: () => {
+        this.sections.update((list) =>
+          list.map((s) => (s.id === section.id ? { ...s, price, discountPrice: null } : s)),
+        );
+        this.sectionBusy.set(false);
+        this.pricingId.set(null);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.sectionBusy.set(false);
+        this.sectionNote.set(this.saveError(err));
+      },
+    });
+  }
+
   startRename(section: Section) {
     this.renamingId.set(section.id);
     this.renameText.set(section.title);

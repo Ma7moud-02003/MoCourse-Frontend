@@ -56,6 +56,7 @@ export interface CourseDetails extends CourseCard {
   requirements: string[];
   isPublished: boolean;
   quizzes: { id: number; title: string; isPublished: boolean }[];
+  sellMode?: SellMode; // how the course is sold; old answers may not have it
   isEnrolled: boolean; // a student who already joined the course
   canAccess: boolean; // the teacher who owns it (or an admin)
 }
@@ -73,7 +74,11 @@ export interface CourseFilters {
 
 // What a teacher fills in to open a new course. The thumbnail travels as a file,
 // so it is kept apart from these fields.
+// How the teacher sells a course: the whole course, section by section, or both.
+export type SellMode = 'COURSE' | 'SECTION' | 'BOTH';
+
 export interface NewCourse {
+  sellMode?: SellMode;
   title: string;
   describtion: string;
   price: number;
@@ -126,6 +131,7 @@ export class CourseService {
     form.append('title', course.title);
     form.append('describtion', course.describtion);
     form.append('price', String(course.price));
+    if (course.sellMode) form.append('sellMode', course.sellMode);
     form.append('duration', String(course.duration));
     form.append('level', course.level);
     form.append('categoryId', String(course.categoryId));
@@ -150,6 +156,7 @@ export class CourseService {
     form.append('title', course.title);
     form.append('describtion', course.describtion);
     form.append('price', String(course.price));
+    if (course.sellMode) form.append('sellMode', course.sellMode);
     form.append('duration', String(course.duration));
     form.append('level', course.level);
     form.append('categoryId', String(course.categoryId));

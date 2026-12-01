@@ -50,6 +50,9 @@
 
                 <p class="mt-2 text-[13px]">
                   الكورس: <span class="font-semibold">{{ item.course.title }}</span>
+                  @if (item.section) {
+                    <span class="text-muted"> — قسم: </span><span class="font-semibold">{{ item.section.title }}</span>
+                  }
                 </p>
                 <p class="mt-1 text-[12.5px] text-muted">
                   {{ methodText(item.paymentMethod) }}

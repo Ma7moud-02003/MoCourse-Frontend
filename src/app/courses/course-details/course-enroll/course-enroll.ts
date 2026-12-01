@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { priceText } from '../../../core/course-display';
 import { errorMessage } from '../../../core/error-message';
 import { isWaitingForTeacher, PaymentInfo, PaymentMethod, PurchaseService } from '../../../core/purchase.service';
@@ -20,12 +20,19 @@ export class CourseEnroll implements OnInit {
 
   courseId = input.required<number>();
   price = input.required<number>();
+  // set when this card buys one section only; the label names it
+  sectionId = input<number | null>(null);
+  label = input('الكورس');
+  // what the backend says he owes (a whole course after paid sections costs less than its price)
+  amountDue = signal<number | null>(null);
+  due = computed(() => this.amountDue() ?? this.price());
 
   ngOnInit() {
     // Ask where his request stands, so a refresh does not lose his place:
     // waiting to pay, waiting for the teacher, or rejected and free to try again.
-    this.purchases.status(this.courseId()).subscribe({
+    this.purchases.status(this.courseId(), this.sectionId()).subscribe({
       next: (answer) => {
+        if (answer.amount) this.amountDue.set(Number(answer.amount));
         if (answer.status === 'PENDING') {
           this.step.set('pay');
           this.loadPaymentInfo();
@@ -74,8 +81,9 @@ export class CourseEnroll implements OnInit {
     this.joining.set(true);
     this.note.set('');
 
-    this.purchases.join(this.courseId()).subscribe({
+    this.purchases.join(this.courseId(), this.sectionId()).subscribe({
       next: (answer) => {
+        if (answer.amount) this.amountDue.set(Number(answer.amount));
         this.joining.set(false);
         // He already sent the proof before: the request is with the teacher.
         if (isWaitingForTeacher(answer.message)) {
@@ -96,6 +104,8 @@ export class CourseEnroll implements OnInit {
   private joinError(err: HttpErrorResponse): string {
     const body = err.error as { message?: string } | null;
     if (body?.message === 'You alrealdy own this course') return 'إنت مشترك في الكورس ده بالفعل.';
+    if (body?.message === 'You alrealdy own this section') return 'إنت مشترك في القسم ده بالفعل.';
+    if (typeof body?.message === 'string' && /[\u0600-\u06FF]/.test(body.message)) return body.message;
     if (err.status === 403) return 'الاشتراك متاح لحساب طالب بس.';
     return errorMessage(err);
   }
@@ -162,7 +172,7 @@ export class CourseEnroll implements OnInit {
     this.uploads.signAndUpload('proof', screenshot).subscribe({
       next: (r) => {
         if (!r.done) return;
-        this.purchases.sendProof(this.courseId(), this.method(), this.transactionId().trim(), r.publicId).subscribe({
+        this.purchases.sendProof(this.courseId(), this.method(), this.transactionId().trim(), r.publicId, this.sectionId()).subscribe({
           next: () => {
             this.sending.set(false);
             this.step.set('review');

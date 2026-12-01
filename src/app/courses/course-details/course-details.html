@@ -197,6 +197,16 @@
           @if (canJoin()) {
             <app-course-enroll [courseId]="c.id" [price]="finalPrice(c)" />
           }
+          <div id="section-buy">
+            @for (picked of buying(); track picked.id) {
+              <app-course-enroll
+                [courseId]="c.id"
+                [sectionId]="picked.id"
+                [price]="sectionPrice(picked)"
+                [label]="'قسم ' + picked.title"
+              />
+            }
+          </div>
         </aside>
 
         <div class="min-w-0 space-y-5 md:order-1">
@@ -262,6 +272,11 @@
                         {{ section.order }}
                       </span>
                       <span class="flex-1 text-[15px] font-bold">{{ section.title }}</span>
+                      @if (section.hasAccess && c.isEnrolled && !wholeAccess()) {
+                        <span class="rounded-full bg-mint-light px-2 py-0.5 text-[11px] font-bold text-mint">مشترك</span>
+                      } @else if (section.sellable && c.sellMode !== 'COURSE') {
+                        <span class="text-[12.5px] font-semibold text-plum">{{ sectionPrice(section) }} ج.م</span>
+                      }
                       <svg
                         aria-hidden="true"
                         width="16"
@@ -280,6 +295,15 @@
 
                     @if (openSection() === section.id) {
                       <div class="px-4 py-3">
+                        @if (canBuySection(section)) {
+                          <button
+                            type="button"
+                            (click)="buySection(section)"
+                            class="mb-2 cursor-pointer rounded-full border border-plum px-4 py-2 text-[13px] font-semibold text-plum transition-colors hover:bg-art"
+                          >
+                            اشترك في القسم ده بـ {{ sectionPrice(section) }} ج.م
+                          </button>
+                        }
                         @if (lessonsLoading() === section.id) {
                           <p class="py-2 text-[14px] text-muted">بنجيب الدروس...</p>
                         } @else if (lessonsOf(section).length === 0) {
@@ -292,10 +316,10 @@
                                  the rest stay plain rows with a lock -->
                                 <a
                                   class="flex flex-1 items-center gap-3 rounded-lg transition-colors"
-                                  [class.cursor-pointer]="canPlay(lesson)"
-                                  [class.hover:bg-bg]="canPlay(lesson)"
+                                  [class.cursor-pointer]="canPlay(lesson, section)"
+                                  [class.hover:bg-bg]="canPlay(lesson, section)"
                                   [routerLink]="
-                                    canPlay(lesson)
+                                    canPlay(lesson, section)
                                       ? ['/courses', course()?.id, 'lessons', lesson.id]
                                       : null
                                   "
@@ -304,12 +328,12 @@
                                   <span
                                     aria-hidden="true"
                                     class="grid h-7 w-7 shrink-0 place-items-center rounded-full"
-                                    [class.bg-mint-light]="canPlay(lesson)"
-                                    [class.text-mint]="canPlay(lesson)"
-                                    [class.bg-bg]="!canPlay(lesson)"
-                                    [class.text-muted]="!canPlay(lesson)"
+                                    [class.bg-mint-light]="canPlay(lesson, section)"
+                                    [class.text-mint]="canPlay(lesson, section)"
+                                    [class.bg-bg]="!canPlay(lesson, section)"
+                                    [class.text-muted]="!canPlay(lesson, section)"
                                   >
-                                    @if (canPlay(lesson)) {
+                                    @if (canPlay(lesson, section)) {
                                       <svg
                                         width="12"
                                         height="12"
