@@ -7,6 +7,10 @@ export interface Section {
   id: number;
   title: string;
   order: number;
+  price?: number | null; // price of this section alone; empty = not sold on its own
+  discountPrice?: number | null;
+  hasAccess?: boolean; // the student owns this section (or the whole course)
+  sellable?: boolean; // it has its own price
 }
 
 // One lesson. A student who is not enrolled yet gets only these few fields
@@ -42,6 +46,7 @@ export interface SectionPage {
   sectionsPerPage: number;
   isEnrolled: boolean;
   canAccess: boolean;
+  wholeCourseAccess?: boolean;
 }
 
 // The content of a course: its sections and the lessons inside each section.
@@ -61,8 +66,8 @@ export class CurriculumService {
   }
 
   // POST /api/section — the teacher opens a new section in his course
-  addSection(courseId: number, title: string, order: number) {
-    return this.http.post<Section>(`${API_URL}/section`, { courseId, title, order });
+  addSection(courseId: number, title: string, order: number, price?: number | null) {
+    return this.http.post<Section>(`${API_URL}/section`, { courseId, title, order, ...(price ? { price } : {}) });
   }
 
   // POST /api/lesson — creates the lesson itself (the video or PDF file is sent after, see uploadFile)
@@ -99,6 +104,11 @@ export class CurriculumService {
   // PATCH /api/section/update/:id — renames a section
   renameSection(sectionId: number, title: string) {
     return this.http.patch<Section>(`${API_URL}/section/update/${sectionId}`, { title });
+  }
+
+  // PATCH /api/section/update/:id — the price of the section alone (0 or empty = not sold on its own)
+  setSectionPrice(sectionId: number, price: number | null, discountPrice: number | null) {
+    return this.http.patch(`${API_URL}/section/update/${sectionId}`, { price: price ?? 0, discountPrice: discountPrice ?? 0 });
   }
 
   // DELETE /api/section/delete/:id — removes the section with all its lessons
