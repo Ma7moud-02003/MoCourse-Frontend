@@ -125,6 +125,12 @@ export class CourseEnroll implements OnInit {
     this.screenshot.set(null);
     if (!file) return;
 
+    // iPhone photos (HEIC) are not accepted by the server, so say it clearly before uploading
+    if (/\.(heic|heif)$/i.test(file.name) || /^image\/hei[cf]/i.test(file.type)) {
+      input.value = '';
+      this.formError.set('صور الآيفون بصيغة HEIC مش مدعومة. خد سكرين شوت للتحويل، أو غيّر الصورة لـ JPG أو PNG وارفعها تاني.');
+      return;
+    }
     if (!file.type.startsWith('image/')) {
       input.value = '';
       this.formError.set('الملف لازم يكون صورة، زي صورة من الشاشة أو من الموبايل.');
@@ -178,10 +184,27 @@ export class CourseEnroll implements OnInit {
 
   private proofFailed(err: HttpErrorResponse) {
     this.sending.set(false);
-    this.formError.set(
-      err.status === 500
-        ? 'الصورة مش راضية تترفع دلوقتي. جرّب تاني بعد شوية، ولو المشكلة كملت كلّم المدرّس.'
-        : errorMessage(err),
-    );
+    // the backend sends its reason as text (or a list); Cloudinary sends it under error.message
+    const raw = err.error?.message ?? err.error?.error?.message;
+    const msg = Array.isArray(raw) ? raw.join(' ') : String(raw ?? '');
+    let text: string;
+    if (err.status === 500) {
+      text = 'الصورة مش راضية تترفع دلوقتي. جرّب تاني بعد شوية، ولو المشكلة كملت كلّم المدرّس.';
+    } else if (err.status === 413 || /too large/i.test(msg)) {
+      text = 'الصورة كبيرة أوي، أكبر حجم 10 ميجا.';
+    } else if (err.status === 400 && /png, jpg, gif or webp|must be an image|invalid image|unsupported/i.test(msg)) {
+      text = 'نوع الصورة مش مدعوم. ارفع صورة PNG أو JPG (صور الآيفون HEIC مش مدعومة، خد سكرين شوت بدلها).';
+    } else if (err.status === 400 && /رقم العملية/.test(msg)) {
+      text = 'رقم العملية ده متسجل قبل كده في طلب اشتراك تاني. راجع الرقم واكتب رقم التحويل بتاعك.';
+    } else if (err.status === 400 && /صورة الإيصال/.test(msg)) {
+      text = 'صورة الإيصال دي اتقدمت قبل كده في طلب تاني. ارفع صورة التحويل الصحيحة بتاعتك.';
+    } else if (err.status === 400 && /some require value is missed|transactionId/i.test(msg)) {
+      text = 'اكتب رقم العملية اللي ظهر لك بعد ما حوّلت.';
+    } else if (err.status === 400 && /stale request|signature/i.test(msg)) {
+      text = 'الجلسة انتهت قبل ما الصورة تترفع. اضغط إرسال تاني.';
+    } else {
+      text = errorMessage(err);
+    }
+    this.formError.set(text);
   }
 }
