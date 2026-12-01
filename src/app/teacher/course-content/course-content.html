@@ -131,6 +131,28 @@
                       }}
                     </span>
                   </button>
+                  @if (pricingId() === section.id) {
+                    <input
+                      type="number"
+                      min="10"
+                      max="10000"
+                      placeholder="سعر القسم"
+                      aria-label="سعر القسم"
+                      [value]="priceText()"
+                      (input)="priceText.set($any($event.target).value)"
+                      class="w-24 rounded-xl border-[1.5px] border-line bg-white px-2 py-1.5 text-[13px] outline-none focus:border-plum"
+                    />
+                    <button type="button" (click)="savePrice(section)" [disabled]="sectionBusy()" class="cursor-pointer text-[12.5px] font-semibold text-plum">احفظ</button>
+                    <button type="button" (click)="pricingId.set(null)" class="cursor-pointer text-[12.5px] text-muted">إلغاء</button>
+                  } @else {
+                    <button
+                      type="button"
+                      (click)="startPrice(section)"
+                      class="cursor-pointer text-[12.5px] font-medium text-muted hover:text-plum"
+                    >
+                      {{ section.price ? section.price + ' ج.م' : 'السعر' }}
+                    </button>
+                  }
                   <button
                     type="button"
                     (click)="startRename(section)"
