@@ -30,6 +30,19 @@ export const routes: Routes = [
     loadComponent: () => import('./legal/terms').then((m) => m.Terms),
   },
   {
+    // a teacher's public page: no login needed, so the link can be shared anywhere
+    path: 't/:slug',
+    loadComponent: () =>
+      import('./public/teacher-page/teacher-page').then((m) => m.TeacherProfilePage),
+  },
+  {
+    // the teacher edits what that page shows
+    path: 'teacher/public-page',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./teacher/public-page/public-page').then((m) => m.PublicPageSettings),
+  },
+  {
     // public pages linked from the footer
     path: 'about',
     loadComponent: () => import('./public/about').then((m) => m.About),
