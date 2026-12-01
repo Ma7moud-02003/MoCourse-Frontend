@@ -24,13 +24,16 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
           كل تحويلات المدرّسين. تقدر تقبل أو ترفض بدلهم، والقرار بيتسجّل باسمك.
         </p>
 
-        <form class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5" (submit)="$event.preventDefault(); search()">
+        <form
+          class="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white p-3"
+          (submit)="$event.preventDefault(); search()"
+        >
           <input
             type="search"
             [value]="q()"
             (input)="q.set($any($event.target).value)"
             placeholder="اسم، إيميل، رقم العملية أو كورس"
-            class="rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum lg:col-span-2"
+            class="min-w-[220px] flex-1 rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
           />
           <select
             [value]="status()"
@@ -57,14 +60,11 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
             aria-label="لحد تاريخ"
             class="rounded-xl border-[1.5px] border-line bg-white px-3 py-2.5 text-[14px] outline-none focus:border-plum"
           />
-          <label class="flex items-center gap-2 text-[13.5px] sm:col-span-2">
+          <label class="flex items-center gap-2 whitespace-nowrap px-1 text-[13.5px]">
             <input type="checkbox" [checked]="suspicious()" (change)="suspicious.set($any($event.target).checked); search()" />
             المشبوهة بس
           </label>
-          <button
-            type="submit"
-            class="cursor-pointer rounded-xl bg-plum px-5 py-2.5 text-[14px] font-semibold text-white sm:col-span-2 lg:col-span-1"
-          >
+          <button type="submit" class="cursor-pointer rounded-xl bg-plum px-5 py-2.5 text-[14px] font-semibold text-white">
             بحث
           </button>
         </form>
@@ -256,3 +256,4 @@ export class AdminTransfers implements OnInit {
     });
   }
 }
+
