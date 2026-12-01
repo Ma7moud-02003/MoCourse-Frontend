@@ -33,7 +33,7 @@ export interface CourseCard {
   thumbnail: string;
   createdAt: string;
   category: { id?: number; name: string } | null;
-  Instractor: { id: number; fullName: string; avatar: string | null } | null;
+  Instractor: { id: number; fullName: string; avatar: string | null; slug?: string | null } | null;
 }
 
 // Every list in the backend answers with this same shape
