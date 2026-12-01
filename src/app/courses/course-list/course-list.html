@@ -271,16 +271,30 @@
                       </h2>
 
                       <div class="mt-auto flex items-end justify-between gap-3 pt-1">
-                        <p class="flex min-w-0 items-center gap-2">
+                        <p
+                          class="flex min-w-0 items-center gap-2"
+                          [class.cursor-pointer]="course.Instractor?.slug"
+                          [attr.role]="course.Instractor?.slug ? 'link' : null"
+                          [attr.tabindex]="course.Instractor?.slug ? 0 : null"
+                          (click)="course.Instractor?.slug && openTeacher($event, course.Instractor!.slug!)"
+                          (keydown.enter)="course.Instractor?.slug && openTeacher($event, course.Instractor!.slug!)"
+                        >
+                          @if (realAvatar(course.Instractor?.avatar); as pic) {
+                            <img [src]="pic" alt="" class="size-7 shrink-0 rounded-full object-cover" />
+                          } @else {
+                            <span
+                              aria-hidden="true"
+                              class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint-light text-[12px] font-bold text-mint"
+                            >
+                              {{ course.Instractor?.fullName?.charAt(0) }}
+                            </span>
+                          }
                           <span
-                            aria-hidden="true"
-                            class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint-light text-[12px] font-bold text-mint"
+                            class="truncate text-[13px] text-muted"
+                            [class.hover:text-plum]="course.Instractor?.slug"
+                            [class.hover:underline]="course.Instractor?.slug"
+                            >{{ course.Instractor?.fullName }}</span
                           >
-                            {{ course.Instractor?.fullName?.charAt(0) }}
-                          </span>
-                          <span class="truncate text-[13px] text-muted">{{
-                            course.Instractor?.fullName
-                          }}</span>
                         </p>
 
                         <div class="flex shrink-0 flex-col items-start">
