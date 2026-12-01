@@ -1,8 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, debounceTime } from 'rxjs';
+import { realAvatar } from '../../core/avatar';
 import { Category, COURSE_LEVELS, CourseCard, CourseLevel, CourseService } from '../../core/course.service';
 import {
   coursesCountText,
@@ -36,6 +37,8 @@ export const PRICE_TOP = 1000;
 export class CourseList implements OnInit {
   private courseService = inject(CourseService);
   private auth = inject(AuthService);
+  private router = inject(Router);
+  readonly realAvatar = realAvatar;
 
   readonly levels = LEVELS;
   readonly priceText = priceText;
@@ -144,6 +147,13 @@ export class CourseList implements OnInit {
           this.loading.set(false);
         },
       });
+  }
+
+  // The whole card is already a link, so the teacher name is a click handler (a link inside a link is not valid HTML).
+  openTeacher(event: Event, slug: string) {
+    event.preventDefault();
+    event.stopPropagation();
+    this.router.navigate(['/t', slug]);
   }
 
   onSearch(value: string) {
