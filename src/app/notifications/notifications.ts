@@ -77,6 +77,9 @@ export class Notifications implements OnInit {
     // The admin's answer to a teacher's complaint or suggestion.
     if (item.type === 'system' && item.resourceId && (this.auth.role() ?? '').toLowerCase() === 'instructor')
       return ['/teacher/feedback'];
+    // A teacher's new complaint or suggestion, for the admin.
+    if (item.type === 'system' && item.resourceId && (this.auth.role() ?? '').toLowerCase() === 'admin')
+      return ['/admin/feedback'];
     // A teacher's "someone asked to join" notice is handled on his home page.
     if (item.type === 'purchase' && this.auth.role() !== 'student') return ['/teacher'];
     if (['purchase', 'enrollment', 'course'].includes(item.type) && item.resourceId) {
