@@ -1,3 +1,4 @@
+import { map } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { API_URL } from './config';
@@ -36,7 +37,9 @@ export class ProgressService {
 
   // GET /api/progress/course_progress/:id
   course(courseId: number) {
-    return this.http.get<CourseProgress>(`${API_URL}/progress/course_progress/${courseId}`);
+    return this.http
+      .get<CourseProgress>(`${API_URL}/progress/course_progress/${courseId}`)
+      .pipe(map((p) => ({ ...p, persentage: Math.round(p.persentage) }))); // whole numbers only
   }
 
   // GET /api/progress/resume/:courseId (null when the course has no lessons)
