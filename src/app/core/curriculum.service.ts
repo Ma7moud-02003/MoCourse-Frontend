@@ -108,7 +108,7 @@ export class CurriculumService {
 
   // PATCH /api/section/update/:id — the price of the section alone (0 or empty = not sold on its own)
   setSectionPrice(sectionId: number, price: number | null, discountPrice: number | null) {
-    return this.http.patch(`${API_URL}/section/update/${sectionId}`, { price: price ?? 0, discountPrice: discountPrice ?? 0 });
+    return this.http.patch(`${API_URL}/section/update/${sectionId}`, { price: price ?? null, discountPrice: discountPrice ?? null });
   }
 
   // DELETE /api/section/delete/:id — removes the section with all its lessons
