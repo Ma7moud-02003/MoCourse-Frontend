@@ -19,6 +19,7 @@ import { AppHeader } from '../layout/app-header/app-header';
   selector: 'app-teacher-home',
   imports: [RouterLink, AppHeader, AppFooter, DecimalPipe],
   templateUrl: './teacher-home.html',
+  styleUrl: './teacher-home.css',
 })
 export class TeacherHome implements OnInit {
   private teacher = inject(TeacherService);
