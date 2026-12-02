@@ -2,6 +2,7 @@ import { map } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { API_URL } from './config';
+import { safeNumber, safePercent } from './progress.service';
 
 // What the student sees on his dashboard.
 export interface StudentDashboard {
@@ -59,7 +60,10 @@ export class DashboardService {
     return this.http.get<StudentDashboard>(`${API_URL}/dashboared/student/info`).pipe(
       map((d) => ({
         ...d,
-        coursesNumDetails: { ...d.coursesNumDetails, persentage: Math.round(d.coursesNumDetails.persentage) },
+        coursesNumDetails: { ...d.coursesNumDetails, total: safeNumber(d.coursesNumDetails?.total),
+          completed: safeNumber(d.coursesNumDetails?.completed),
+          inProgress: safeNumber(d.coursesNumDetails?.inProgress),
+          persentage: safePercent(d.coursesNumDetails?.persentage) },
       })),
     );
   }
