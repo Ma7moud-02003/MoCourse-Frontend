@@ -3,21 +3,17 @@
 
   <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
     <p class="mt-6 text-[12px] text-muted">الرئيسية ‹ الإشعارات</p>
-    <div class="mt-2 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 class="text-[26px] font-bold leading-10">الإشعارات</h1>
-        <p class="text-[14px] text-muted">كل جديد في كورساتك ودفعك.</p>
-      </div>
+    <app-page-hero eyebrow="كل جديد" title="الإشعارات" sub="كل جديد في كورساتك ودفعك." art="bell">
       @if (unread() > 0) {
         <button
           type="button"
           (click)="readAll()"
-          class="cursor-pointer rounded-full border border-line bg-white px-4 py-2 text-[13px] font-medium text-ink hover:border-plum/40"
+          class="cursor-pointer rounded-xl border-[1.5px] border-white/55 px-4 py-1.5 text-[13px] font-medium text-white"
         >
           علّم الكل كمقروء
         </button>
       }
-    </div>
+    </app-page-hero>
 
     <div role="tablist" class="mt-5 inline-flex rounded-full border border-line bg-white p-1">
       <button
