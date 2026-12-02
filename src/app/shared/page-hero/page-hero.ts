@@ -1,0 +1,79 @@
+import { Component, input } from '@angular/core';
+
+/**
+ * The hero band at the top of a page, in the style of the teacher public page:
+ * plum background, faint star pattern, kufi heading and one small drawing.
+ * The drawings are inline SVG, so there is nothing extra to download.
+ * Whatever is placed inside the tag shows under the text (buttons, links).
+ */
+@Component({
+  selector: 'app-page-hero',
+  styleUrl: './page-hero.css',
+  template: `
+    <section class="relative mt-4 overflow-hidden rounded-[22px] bg-plum text-white">
+      <div class="pattern absolute inset-0" aria-hidden="true"></div>
+      <div class="relative flex items-center justify-between gap-4 px-5 py-5 md:px-8 md:py-6">
+        <div class="min-w-0">
+          @if (eyebrow()) {
+            <p class="text-[13px] font-semibold text-sun">{{ eyebrow() }}</p>
+          }
+          <h1 class="mt-0.5 font-kufi text-[24px] leading-[1.4] font-black md:text-[30px]">
+            {{ title() }}
+          </h1>
+          @if (sub()) {
+            <p class="mt-1 text-[14px] leading-7 text-[#efe3f6]">{{ sub() }}</p>
+          }
+          <div class="mt-3 empty:hidden"><ng-content /></div>
+        </div>
+        <svg
+          viewBox="0 0 96 96"
+          class="size-[76px] shrink-0 md:size-[104px]"
+          aria-hidden="true"
+          focusable="false"
+        >
+          @switch (art()) {
+            @case ('books') {
+              <rect x="14" y="58" width="68" height="16" rx="3" fill="#ffd86b" />
+              <rect x="20" y="40" width="58" height="16" rx="3" fill="#2fb58c" />
+              <rect x="12" y="22" width="62" height="16" rx="3" fill="#ffffff" />
+              <rect x="18" y="27" width="22" height="3" rx="1.5" fill="#6b2d86" />
+              <rect x="26" y="45" width="22" height="3" rx="1.5" fill="#ffffff" />
+              <rect x="22" y="63" width="22" height="3" rx="1.5" fill="#4a1a60" />
+            }
+            @case ('cert') {
+              <rect x="10" y="16" width="76" height="52" rx="6" fill="#ffffff" />
+              <rect x="18" y="26" width="38" height="4" rx="2" fill="#6b2d86" />
+              <rect x="18" y="36" width="28" height="3" rx="1.5" fill="#cdbbd8" />
+              <rect x="18" y="44" width="32" height="3" rx="1.5" fill="#cdbbd8" />
+              <path d="M62 62l-5 24 12-7 12 7-5-24z" fill="#e5484d" />
+              <circle cx="69" cy="54" r="13" fill="#ffd86b" />
+              <path d="M63 54l4 4 8-9" stroke="#4a1a60" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            }
+            @case ('star') {
+              <path d="M48 10l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#ffd86b" />
+              <circle cx="20" cy="80" r="5" fill="#2fb58c" />
+              <circle cx="80" cy="14" r="4" fill="#ffffff" />
+            }
+            @case ('bell') {
+              <path d="M48 12c-14 0-24 10-24 24v16l-8 12h64l-8-12V36c0-14-10-24-24-24z" fill="#ffd86b" />
+              <circle cx="48" cy="78" r="8" fill="#2fb58c" />
+              <circle cx="72" cy="22" r="8" fill="#e5484d" />
+            }
+            @default {
+              <circle cx="42" cy="42" r="24" fill="#ffffff" />
+              <circle cx="42" cy="42" r="15" fill="#6b2d86" opacity="0.15" />
+              <rect x="58" y="62" width="10" height="28" rx="5" transform="rotate(-45 58 62)" fill="#ffd86b" />
+              <path d="M30 42h24M42 30v24" stroke="#2fb58c" stroke-width="5" stroke-linecap="round" />
+            }
+          }
+        </svg>
+      </div>
+    </section>
+  `,
+})
+export class PageHero {
+  readonly eyebrow = input('');
+  readonly title = input.required<string>();
+  readonly sub = input('');
+  readonly art = input<'books' | 'cert' | 'star' | 'bell' | 'search'>('search');
+}

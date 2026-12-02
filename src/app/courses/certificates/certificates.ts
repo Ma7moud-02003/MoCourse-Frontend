@@ -7,6 +7,7 @@ import {
   CertificateSummary,
 } from '../../core/certificate.service';
 import { errorMessage } from '../../core/error-message';
+import { PageHero } from '../../shared/page-hero/page-hero';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 
@@ -14,7 +15,7 @@ import { AppHeader } from '../../layout/app-header/app-header';
 // and a box to check any certificate number.
 @Component({
   selector: 'app-certificates',
-  imports: [AppHeader, AppFooter, RouterLink],
+  imports: [PageHero, AppHeader, AppFooter, RouterLink],
   templateUrl: './certificates.html',
 })
 export class Certificates implements OnInit {

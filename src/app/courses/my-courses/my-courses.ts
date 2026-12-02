@@ -4,13 +4,14 @@ import { CertificateService, CertificateSummary } from '../../core/certificate.s
 import { EnrollmentService, MyCourse } from '../../core/enrollment.service';
 import { errorMessage } from '../../core/error-message';
 import { CourseProgress, ProgressService } from '../../core/progress.service';
+import { PageHero } from '../../shared/page-hero/page-hero';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 
 // "كورساتي": the courses the student joined, how far he got in each, and a button to continue.
 @Component({
   selector: 'app-my-courses',
-  imports: [AppHeader, AppFooter, RouterLink],
+  imports: [PageHero, AppHeader, AppFooter, RouterLink],
   templateUrl: './my-courses.html',
 })
 export class MyCourses implements OnInit {

@@ -3,11 +3,9 @@
 
   <main class="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-16">
     <p class="mt-6 text-[12px] text-muted">الرئيسية ‹ كورساتي</p>
-    <h1 class="mt-2 text-[26px] font-bold leading-10">كورساتي</h1>
-    <p class="text-[14px] text-muted">
-      كل كورساتك وتقدّمك في مكان واحد.
-      <a routerLink="/my-reviews" class="font-semibold text-plum">تقييماتي ‹</a>
-    </p>
+    <app-page-hero eyebrow="رحلتك في التعلّم" title="كورساتي" sub="كل كورساتك وتقدّمك في مكان واحد." art="books">
+      <a routerLink="/my-reviews" class="font-kufi text-[13px] font-extrabold text-sun">تقييماتي ‹</a>
+    </app-page-hero>
 
     @if (loading()) {
       <p

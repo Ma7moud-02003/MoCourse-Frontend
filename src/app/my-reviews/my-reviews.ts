@@ -6,6 +6,7 @@ import { catchError } from 'rxjs/operators';
 import { EnrollmentService } from '../core/enrollment.service';
 import { errorMessage } from '../core/error-message';
 import { ReviewService } from '../core/review.service';
+import { PageHero } from '../shared/page-hero/page-hero';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
 
@@ -31,7 +32,7 @@ interface JoinedCourse {
 // "تقييماتي": the reviews the student wrote, with edit and delete, and a form for a new one.
 @Component({
   selector: 'app-my-reviews',
-  imports: [AppHeader, AppFooter, RouterLink],
+  imports: [PageHero, AppHeader, AppFooter, RouterLink],
   templateUrl: './my-reviews.html',
 })
 export class MyReviews implements OnInit {
