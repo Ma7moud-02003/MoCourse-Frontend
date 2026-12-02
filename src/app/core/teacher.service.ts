@@ -113,6 +113,7 @@ export interface CourseStudent {
   id: number;
   enrolledAt: string;
   status: string; // in_progress or completed
+  suspendedAt?: string | null; // set when the teacher stopped this student from opening the course
   user: { id: number; fullName: string; avatar: string | null };
 }
 
@@ -160,6 +161,15 @@ export class TeacherService {
     return this.http
       .get<CourseStudent[] | { messsage: string }>(`${API_URL}/enrollment/students/${courseId}`)
       .pipe(map((answer) => (Array.isArray(answer) ? answer : [])));
+  }
+
+  // PATCH /api/enrollment/suspend/:courseId/:studentId (or unsuspend): stop or allow one student in one course
+  setSuspended(courseId: number, studentId: number, suspended: boolean) {
+    const action = suspended ? 'suspend' : 'unsuspend';
+    return this.http.patch<{ suspended: boolean; suspendedAt: string | null }>(
+      `${API_URL}/enrollment/${action}/${courseId}/${studentId}`,
+      {},
+    );
   }
 
   // GET /api/progress/instractor/course_progress/:courseId/:studentId — how far one student got in the course

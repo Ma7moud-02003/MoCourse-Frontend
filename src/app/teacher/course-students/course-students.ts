@@ -18,13 +18,17 @@ export class CourseStudents implements OnInit {
   private teacher = inject(TeacherService);
   private courses = inject(CourseService);
 
+  private courseId = 0;
   courseTitle = signal('');
+  busy = signal<number | null>(null);
+  problem = signal('');
   students = signal<CourseStudent[]>([]);
   loading = signal(true);
   failed = signal(false);
 
   ngOnInit() {
     const courseId = Number(this.route.snapshot.paramMap.get('id'));
+    this.courseId = courseId;
     this.courses.details(courseId).subscribe({
       next: (course) => this.courseTitle.set(course.title),
       error: () => this.courseTitle.set(''),
@@ -38,6 +42,26 @@ export class CourseStudents implements OnInit {
       error: () => {
         this.loading.set(false);
         this.failed.set(true);
+      },
+    });
+  }
+
+  // Stop (or allow again) one student, for example after his video was shared. Asks first when stopping.
+  toggleSuspend(student: CourseStudent) {
+    const stop = !student.suspendedAt;
+    if (stop && !confirm(`توقّف ${student.user.fullName} من الكورس؟ مش هيقدر يفتح الدروس لحد ما ترجّعه.`)) return;
+    this.busy.set(student.user.id);
+    this.problem.set('');
+    this.teacher.setSuspended(this.courseId, student.user.id, stop).subscribe({
+      next: (answer) => {
+        this.students.update((list) =>
+          list.map((s) => (s.id === student.id ? { ...s, suspendedAt: answer.suspendedAt } : s)),
+        );
+        this.busy.set(null);
+      },
+      error: () => {
+        this.busy.set(null);
+        this.problem.set('معرفناش ننفّذ الطلب. جرّب تاني.');
       },
     });
   }
