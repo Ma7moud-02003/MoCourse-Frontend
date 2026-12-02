@@ -28,6 +28,7 @@ export class LessonRow {
   editing = signal(false);
   confirmingDelete = signal(false);
   busy = signal(false);
+  videoFailed = signal(false); // the preview could not play: a new Bunny video may still be processing
   note = signal('');
 
   // what he types while editing

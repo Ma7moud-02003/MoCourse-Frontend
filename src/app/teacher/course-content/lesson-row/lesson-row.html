@@ -116,13 +116,30 @@
           @if (needsFile()) {
             <p class="mt-1.5 text-[13px] text-muted">لسه مفيش ملف مرفوع للدرس ده.</p>
           } @else if (lesson().type === 'video') {
-            <video
-              class="mt-1.5 w-full max-w-md rounded-xl bg-[#2a1636]"
-              controls
-              playsinline
-              preload="metadata"
-              [appHlsSrc]="lesson().videoUrl"
-            ></video>
+            @if (videoFailed()) {
+              <div class="mt-1.5 flex max-w-md items-center gap-3 rounded-xl bg-bg px-4 py-3">
+                <div class="h-5 w-5 shrink-0 animate-spin rounded-full border-[3px] border-line border-t-plum"></div>
+                <p class="flex-1 text-[13px] text-muted">
+                  الفيديو لسه بيتجهز (بعد الرفع بيحتاج شوية وقت). جرّب تاني بعد دقايق.
+                </p>
+                <button
+                  type="button"
+                  (click)="videoFailed.set(false)"
+                  class="rounded-full bg-plum px-3.5 py-1.5 text-[12px] font-semibold text-white"
+                >
+                  حاول تاني
+                </button>
+              </div>
+            } @else {
+              <video
+                class="mt-1.5 w-full max-w-md rounded-xl bg-[#2a1636]"
+                controls
+                playsinline
+                preload="metadata"
+                [appHlsSrc]="lesson().videoUrl"
+                (playbackFailed)="videoFailed.set(true)"
+              ></video>
+            }
           } @else {
             <a
               [href]="lesson().pdfUrl"
