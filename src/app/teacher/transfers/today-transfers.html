@@ -25,9 +25,10 @@
 
       <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
         @if (day.items.length === 0) {
-          <p class="rounded-xl bg-bg px-4 py-3 text-[13.5px] leading-7 text-muted">
-            مفيش تحويلات وصلت النهارده لسه.
-          </p>
+          <div class="py-4 text-center">
+            <app-mini-art kind="wallet" />
+            <p class="mt-2 text-[13.5px] leading-7 text-muted">مفيش تحويلات وصلت النهارده لسه.</p>
+          </div>
         } @else {
           <ul class="space-y-3">
             @for (item of day.items; track item.purchaseId) {
