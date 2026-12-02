@@ -5,6 +5,7 @@ import { errorMessage } from '../../core/error-message';
 import { ExamService, TeacherExam } from '../../core/exam.service';
 import { TeacherCourse, TeacherService } from '../../core/teacher.service';
 import { PageHero } from '../../shared/page-hero/page-hero';
+import { MiniArt } from '../../shared/mini-art/mini-art';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { examLimitText } from '../../core/exam-display';
@@ -19,7 +20,7 @@ interface Group {
 // All the exams of all his courses in one place, grouped by course.
 @Component({
   selector: 'app-exams-list',
-  imports: [PageHero, RouterLink, AppHeader, AppFooter],
+  imports: [MiniArt, PageHero, RouterLink, AppHeader, AppFooter],
   templateUrl: './exams-list.html',
 })
 export class ExamsList implements OnInit {
