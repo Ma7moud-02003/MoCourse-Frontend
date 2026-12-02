@@ -1,3 +1,4 @@
+import { map } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { API_URL } from './config';
@@ -32,7 +33,9 @@ export class EnrollmentService {
 
   // GET /api/enrollment/my_enrollments
   mine() {
-    return this.http.get<MyCourse[]>(`${API_URL}/enrollment/my_enrollments`);
+    return this.http
+      .get<MyCourse[]>(`${API_URL}/enrollment/my_enrollments`)
+      .pipe(map((list) => list.map((c) => ({ ...c, progressPercent: Math.round(c.progressPercent) })))); // whole numbers only
   }
 
   // GET /api/enrollment/suggestedCourses (courses he has not joined yet)
