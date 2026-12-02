@@ -77,17 +77,31 @@
             <!-- ===== Video lesson ===== -->
             @if (item.type === 'video') {
               @if (item.videoUrl) {
-                <video
-                  class="mt-5 w-full rounded-[18px] bg-[#2a1636]"
-                  controls
-                  playsinline
-                  preload="metadata"
-                  [src]="item.videoUrl"
-                  (loadedmetadata)="onVideoReady(video)"
-                  (timeupdate)="saveVideo(video, false)"
-                  (pause)="saveVideo(video, true)"
-                  #video
-                ></video>
+                <div class="relative mt-5 overflow-hidden rounded-[18px] bg-[#2a1636]">
+                  <video
+                    class="w-full"
+                    controls
+                    controlsList="nodownload"
+                    disablePictureInPicture
+                    playsinline
+                    preload="metadata"
+                    [appHlsSrc]="item.videoUrl"
+                    (loadedmetadata)="onVideoReady(video)"
+                    (timeupdate)="saveVideo(video, false)"
+                    (pause)="saveVideo(video, true)"
+                    #video
+                  ></video>
+                  @if (watermark(); as mark) {
+                    <!-- the student's name and email drift over the video, so a shared screen recording points back to him -->
+                    <div
+                      class="mc-watermark pointer-events-none absolute start-[8%] top-[10%] select-none text-[13px] font-semibold text-white/35"
+                      dir="ltr"
+                      aria-hidden="true"
+                    >
+                      {{ mark }}
+                    </div>
+                  }
+                </div>
               } @else {
                 <p class="mt-5 rounded-xl bg-bg px-4 py-3 text-[14px] text-muted">
                   المدرّس لسه مارفعش فيديو للدرس ده.

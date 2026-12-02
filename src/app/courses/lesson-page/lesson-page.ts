@@ -2,6 +2,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, ParamMap, RouterLink } from '@angular/router';
 import { CurriculumService, Lesson, Section } from '../../core/curriculum.service';
+import { HlsVideo } from '../../core/hls-video';
+import { UserService } from '../../core/user.service';
 import { lessonTime } from '../../core/course-display';
 import { errorMessage } from '../../core/error-message';
 import { LessonDetails, LessonService } from '../../core/lesson.service';
@@ -19,7 +21,7 @@ interface OutlineGroup {
 // One lesson, opened from the course page: the video, the file, or the written text.
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [RouterLink, AppHeader, AppFooter, HlsVideo],
   templateUrl: './lesson-page.html',
 })
 export class LessonPage implements OnInit {
@@ -28,6 +30,10 @@ export class LessonPage implements OnInit {
   private curriculum = inject(CurriculumService);
   private progress = inject(ProgressService);
   private quizService = inject(QuizService);
+  private users = inject(UserService);
+
+  // Text drifting over the video: his name and email. Empty until the account is read.
+  watermark = signal('');
 
   lesson = signal<LessonDetails | null>(null);
   loading = signal(true);
@@ -61,6 +67,10 @@ export class LessonPage implements OnInit {
   // The page stays alive when only the lesson number in the address changes
   // (next / previous), so we listen to the address instead of reading it once.
   ngOnInit() {
+    this.users.me().subscribe({
+      next: (r) => this.watermark.set([r.personalInfo.fullName, r.personalInfo.email].filter(Boolean).join(' · ')),
+      error: () => undefined,
+    });
     this.route.paramMap.subscribe((params) => this.open(params));
   }
 
