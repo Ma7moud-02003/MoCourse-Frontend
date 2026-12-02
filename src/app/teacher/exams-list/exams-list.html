@@ -65,11 +65,12 @@
     } @else if (failed()) {
       <p class="mt-6 text-[14px] text-muted">مقدرناش نحمّل الامتحانات. جرّب تاني.</p>
     } @else if (list().length === 0) {
-      <p
-        class="mt-6 rounded-[22px] border border-line bg-white p-6 text-[14px] leading-7 text-muted"
-      >
-        لسه معملتش أي امتحان. اضغط "امتحان جديد" واختار الكورس.
-      </p>
+      <div class="mt-6 rounded-[22px] border border-line bg-white p-6 text-center">
+        <app-mini-art kind="exam" />
+        <p class="mt-2 text-[14px] leading-7 text-muted">
+          لسه معملتش أي امتحان. اضغط "امتحان جديد" واختار الكورس.
+        </p>
+      </div>
     }
 
     @for (group of groups(); track group.courseId) {
