@@ -9,6 +9,10 @@ export interface MyCourse {
   status: 'in_progress' | 'completed';
   completedAt: string | null;
   progressPercent: number; // 0 to 100
+  wholeCourseAccess?: boolean; // false = the student bought only some sections
+  ownedSections?: number;
+  totalSections?: number;
+  suspendedAt?: string | null; // the teacher stopped this student from opening the course
   course: {
     id: number;
     title: string;
