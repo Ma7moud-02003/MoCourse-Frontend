@@ -139,6 +139,24 @@
         </div>
       </div>
 
+      <!-- A short message from the platform, like a chat bubble -->
+      <div class="mt-4 flex items-end gap-2.5">
+        <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-plum">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#ffd86b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6l-5 6 5 6M16 6l5 6-5 6" />
+          </svg>
+        </span>
+        <p class="rounded-[18px] rounded-br-[6px] bg-[#e8f7f1] px-4 py-2.5 text-[13.5px] leading-7 text-[#1d6e57]">
+          @if (d.coursesNumDetails.inProgress > 0) {
+            عندك {{ d.coursesNumDetails.inProgress }} كورس شغّال. درس كل يوم كفاية.
+          } @else if (d.coursesNumDetails.total > 0) {
+            خلّصت كل كورساتك. شوف كورس جديد تبدأه.
+          } @else {
+            أول كورس بيبدأ بخطوة. اختار اللي يعجبك.
+          }
+        </p>
+      </div>
+
       <!-- ===== The newest courses ===== -->
       @if (d.lastCourses.length > 0) {
         <section class="mt-8">
