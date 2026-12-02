@@ -1,3 +1,4 @@
+import { map } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { API_URL } from './config';
@@ -55,7 +56,12 @@ export class DashboardService {
 
   // GET /api/dashboared/student/info (the backend spells it "dashboared")
   student() {
-    return this.http.get<StudentDashboard>(`${API_URL}/dashboared/student/info`);
+    return this.http.get<StudentDashboard>(`${API_URL}/dashboared/student/info`).pipe(
+      map((d) => ({
+        ...d,
+        coursesNumDetails: { ...d.coursesNumDetails, persentage: Math.round(d.coursesNumDetails.persentage) },
+      })),
+    );
   }
 
   // GET /api/dashboared/instractor/numbers
