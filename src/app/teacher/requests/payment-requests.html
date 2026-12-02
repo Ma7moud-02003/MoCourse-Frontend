@@ -26,9 +26,10 @@
       @if (loading()) {
         <p class="text-[14px] text-muted">بنجيب الطلبات...</p>
       } @else if (requests().length === 0 && !note()) {
-        <p class="rounded-xl bg-bg px-4 py-3 text-[13.5px] leading-7 text-muted">
-          مفيش طلبات هنا دلوقتي.
-        </p>
+        <div class="py-4 text-center">
+          <app-mini-art kind="wallet" />
+          <p class="mt-2 text-[13.5px] leading-7 text-muted">مفيش طلبات هنا دلوقتي.</p>
+        </div>
       } @else {
         <ul class="space-y-3">
           @for (request of requests(); track request.id) {
