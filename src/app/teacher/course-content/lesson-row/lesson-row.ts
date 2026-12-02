@@ -4,13 +4,14 @@ import { RouterLink } from '@angular/router';
 import { CurriculumService, Lesson } from '../../../core/curriculum.service';
 import { errorMessage } from '../../../core/error-message';
 import { ToastService } from '../../../core/toast.service';
+import { HlsVideo } from '../../../core/hls-video';
 import { UploadService } from '../../../core/upload.service';
 
 // One lesson in the teacher's content list: its icon, name and badges,
 // with two buttons: edit (opens a small form right here) and delete (asks once more).
 @Component({
   selector: 'app-lesson-row',
-  imports: [RouterLink],
+  imports: [RouterLink, HlsVideo],
   templateUrl: './lesson-row.html',
 })
 export class LessonRow {
@@ -27,6 +28,7 @@ export class LessonRow {
   editing = signal(false);
   confirmingDelete = signal(false);
   busy = signal(false);
+  videoFailed = signal(false); // the preview could not play: a new Bunny video may still be processing
   note = signal('');
 
   // what he types while editing

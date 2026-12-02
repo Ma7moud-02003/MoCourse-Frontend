@@ -85,3 +85,16 @@ body.has-shell {
   border: 2px solid var(--color-plum);
   cursor: pointer;
 }
+
+/* Student name over lesson videos: slowly moves around so it cannot be cropped out */
+@keyframes mc-watermark-drift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(35vw, 18%); }
+  50% { transform: translate(8vw, 55%); }
+  75% { transform: translate(30vw, 35%); }
+  100% { transform: translate(0, 0); }
+}
+.mc-watermark {
+  animation: mc-watermark-drift 40s ease-in-out infinite;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}

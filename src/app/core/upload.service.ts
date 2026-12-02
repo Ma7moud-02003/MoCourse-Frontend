@@ -1,6 +1,7 @@
 import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map, filter, switchMap } from 'rxjs';
+import { Upload } from 'tus-js-client';
 import { API_URL } from './config';
 
 export type UploadKind = 'video' | 'pdf' | 'cover' | 'proof';
@@ -22,6 +23,24 @@ export interface UploadSignature {
   maxBytes: number;
 }
 
+// Videos go to Bunny Stream: the backend made an empty video and signed a resumable (TUS) upload for it.
+export interface BunnyUploadSignature {
+  provider: 'bunny';
+  videoId: string;
+  libraryId: string;
+  expire: number;
+  signature: string;
+  tusUrl: string;
+  kind: UploadKind;
+  maxBytes: number;
+}
+
+export type AnyUploadSignature = UploadSignature | BunnyUploadSignature;
+
+export function isBunny(sig: AnyUploadSignature): sig is BunnyUploadSignature {
+  return (sig as BunnyUploadSignature).provider === 'bunny';
+}
+
 export interface DirectUploadResult {
   publicId: string;
   progress: number; // 100 when done
@@ -38,11 +57,11 @@ export class UploadService {
   private http = inject(HttpClient);
 
   sign(kind: UploadKind) {
-    return this.http.post<UploadSignature>(`${API_URL}/upload/sign`, { kind });
+    return this.http.post<AnyUploadSignature>(`${API_URL}/upload/sign`, { kind });
   }
 
   /** True when the file fits the cap for this kind. Checked before signing, so nothing is wasted. */
-  fits(sig: UploadSignature, file: File) {
+  fits(sig: AnyUploadSignature, file: File) {
     return file.size > 0 && file.size <= sig.maxBytes;
   }
 
@@ -50,7 +69,8 @@ export class UploadService {
    * POST the file to Cloudinary. Emits progress updates ({progress, done:false}) and finally
    * one {done:true} with the publicId the backend expects.
    */
-  upload(sig: UploadSignature, file: File): Observable<DirectUploadResult> {
+  upload(sig: AnyUploadSignature, file: File): Observable<DirectUploadResult> {
+    if (isBunny(sig)) return this.uploadToBunny(sig, file);
     const form = new FormData();
     form.append('file', file);
     form.append('api_key', sig.apiKey);
@@ -74,6 +94,32 @@ export class UploadService {
         }),
         filter((r): r is DirectUploadResult => r !== null),
       );
+  }
+
+  // Resumable upload to Bunny (retries on a bad connection), with progress.
+  private uploadToBunny(sig: BunnyUploadSignature, file: File): Observable<DirectUploadResult> {
+    return new Observable<DirectUploadResult>((subscriber) => {
+      const upload = new Upload(file, {
+        endpoint: sig.tusUrl,
+        retryDelays: [0, 3000, 5000, 10000, 20000],
+        headers: {
+          AuthorizationSignature: sig.signature,
+          AuthorizationExpire: String(sig.expire),
+          VideoId: sig.videoId,
+          LibraryId: sig.libraryId,
+        },
+        metadata: { filetype: file.type, title: file.name },
+        onProgress: (sent, total) =>
+          subscriber.next({ publicId: '', progress: Math.round((100 * sent) / total), done: false }),
+        onError: (err) => subscriber.error(err),
+        onSuccess: () => {
+          subscriber.next({ publicId: sig.videoId, progress: 100, done: true });
+          subscriber.complete();
+        },
+      });
+      upload.start();
+      return () => upload.abort();
+    });
   }
 
   /** Sign + upload in one call. Throws Error('too-big') when the file is over the cap. */
