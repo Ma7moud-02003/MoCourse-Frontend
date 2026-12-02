@@ -12,6 +12,7 @@ import {
 import { UserService } from '../core/user.service';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
+import { TEACH_IMG } from './teacher-home-images';
 
 // Where a teacher lands after login: his courses, the students asking to join them,
 // and the payment numbers his students need.
@@ -22,6 +23,7 @@ import { AppHeader } from '../layout/app-header/app-header';
   styleUrl: './teacher-home.css',
 })
 export class TeacherHome implements OnInit {
+  protected readonly img = TEACH_IMG;
   private teacher = inject(TeacherService);
   private dashboard = inject(DashboardService);
   private user = inject(UserService);
