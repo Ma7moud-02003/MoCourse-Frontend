@@ -59,6 +59,28 @@ import { Component, input } from '@angular/core';
               <circle cx="48" cy="78" r="8" fill="#2fb58c" />
               <circle cx="72" cy="22" r="8" fill="#e5484d" />
             }
+            @case ('people') {
+              <circle cx="34" cy="30" r="13" fill="#ffd86b" />
+              <path d="M10 78c0-16 10-26 24-26s24 10 24 26z" fill="#ffd86b" />
+              <circle cx="66" cy="38" r="11" fill="#ffffff" />
+              <path d="M46 82c0-14 8-22 20-22s20 8 20 22z" fill="#ffffff" />
+              <circle cx="76" cy="16" r="5" fill="#2fb58c" />
+            }
+            @case ('wallet') {
+              <rect x="10" y="26" width="72" height="52" rx="9" fill="#ffffff" />
+              <rect x="10" y="26" width="72" height="14" rx="7" fill="#2fb58c" />
+              <rect x="56" y="48" width="30" height="18" rx="9" fill="#ffd86b" />
+              <circle cx="67" cy="57" r="4" fill="#4a1a60" />
+              <circle cx="22" cy="14" r="5" fill="#ffd86b" />
+            }
+            @case ('exam') {
+              <rect x="20" y="10" width="54" height="72" rx="7" fill="#ffffff" />
+              <rect x="30" y="24" width="30" height="4" rx="2" fill="#6b2d86" />
+              <rect x="30" y="36" width="34" height="3" rx="1.5" fill="#cdbbd8" />
+              <rect x="30" y="46" width="26" height="3" rx="1.5" fill="#cdbbd8" />
+              <circle cx="68" cy="68" r="15" fill="#2fb58c" />
+              <path d="M61 68l5 5 9-10" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            }
             @default {
               <circle cx="42" cy="42" r="24" fill="#ffffff" />
               <circle cx="42" cy="42" r="15" fill="#6b2d86" opacity="0.15" />
@@ -75,5 +97,5 @@ export class PageHero {
   readonly eyebrow = input('');
   readonly title = input.required<string>();
   readonly sub = input('');
-  readonly art = input<'books' | 'cert' | 'star' | 'bell' | 'search'>('search');
+  readonly art = input<'books' | 'cert' | 'star' | 'bell' | 'search' | 'people' | 'wallet' | 'exam'>('search');
 }
