@@ -1,10 +1,12 @@
-import { Directive, ElementRef, OnChanges, OnDestroy, inject, input } from '@angular/core';
+import { Directive, ElementRef, OnChanges, OnDestroy, inject, input, output } from '@angular/core';
 
 // Plays a lesson video. A Bunny Stream link (.m3u8) plays through hls.js (or natively on Safari);
 // any other link (older Cloudinary videos) is set as a plain src, so both kinds work on one page.
 @Directive({ selector: 'video[appHlsSrc]' })
 export class HlsVideo implements OnChanges, OnDestroy {
   appHlsSrc = input<string | null | undefined>(null);
+  // Fires when the video cannot be played. For a fresh Bunny upload that is usually "still processing".
+  playbackFailed = output<void>();
   private el = inject<ElementRef<HTMLVideoElement>>(ElementRef);
   private hls: { destroy(): void } | null = null;
   private run = 0;
@@ -18,6 +20,7 @@ export class HlsVideo implements OnChanges, OnDestroy {
       video.removeAttribute('src');
       return;
     }
+    video.onerror = () => this.playbackFailed.emit();
     if (!url.includes('.m3u8') || video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = url;
       return;
@@ -29,6 +32,9 @@ export class HlsVideo implements OnChanges, OnDestroy {
         return;
       }
       const hls = new Hls();
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (data.fatal) this.playbackFailed.emit();
+      });
       hls.loadSource(url);
       hls.attachMedia(video);
       this.hls = hls;
