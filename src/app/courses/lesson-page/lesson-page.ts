@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, ParamMap, RouterLink } from '@angular/router';
 import { CurriculumService, Lesson, Section } from '../../core/curriculum.service';
-import { HlsVideo } from '../../core/hls-video';
+import { VideoPlayer } from '../../shared/video-player/video-player';
 import { UserService } from '../../core/user.service';
 import { lessonTime } from '../../core/course-display';
 import { errorMessage } from '../../core/error-message';
@@ -21,7 +21,7 @@ interface OutlineGroup {
 // One lesson, opened from the course page: the video, the file, or the written text.
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, AppHeader, AppFooter, HlsVideo],
+  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer],
   templateUrl: './lesson-page.html',
 })
 export class LessonPage implements OnInit {
