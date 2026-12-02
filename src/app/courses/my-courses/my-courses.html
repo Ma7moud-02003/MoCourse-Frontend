@@ -79,12 +79,22 @@
                 <div class="min-w-0 flex-1 p-4">
                   <div class="flex items-start justify-between gap-3">
                     <h3 class="text-[16px] font-bold leading-7">{{ item.course.title }}</h3>
-                    @if (item.status === 'completed') {
-                      <span
-                        class="shrink-0 rounded-full bg-mint-light px-3 py-1 text-[12px] font-semibold text-mint"
-                        >خلّصته</span
-                      >
-                    }
+                    <div class="flex shrink-0 flex-col items-end gap-1.5">
+                      @if (item.status === 'completed') {
+                        <span class="rounded-full bg-mint-light px-3 py-1 text-[12px] font-semibold text-mint"
+                          >خلّصته</span
+                        >
+                      }
+                      @if (item.suspendedAt) {
+                        <span class="rounded-full bg-[#fdebe4] px-3 py-1 text-[12px] font-semibold text-[#a3402a]"
+                          >موقوف من المدرّس</span
+                        >
+                      } @else if (item.wholeCourseAccess === false) {
+                        <span class="rounded-full bg-art px-3 py-1 text-[12px] font-semibold text-plum"
+                          >أقسام فقط: {{ item.ownedSections ?? 0 }} من {{ item.totalSections ?? 0 }}</span
+                        >
+                      }
+                    </div>
                   </div>
                   <div
                     class="mt-3 h-2 overflow-hidden rounded-full bg-art"
