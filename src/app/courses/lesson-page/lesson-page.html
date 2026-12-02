@@ -93,31 +93,25 @@
                     </button>
                   </div>
                 } @else {
-                  <div class="relative mt-5 overflow-hidden rounded-[18px] bg-[#2a1636]">
-                    <video
-                      class="w-full"
-                      controls
-                      controlsList="nodownload"
-                      disablePictureInPicture
-                      playsinline
-                      preload="metadata"
-                      [appHlsSrc]="item.videoUrl"
-                      (playbackFailed)="videoFailed.set(true)"
-                      (loadedmetadata)="onVideoReady(video)"
-                      (timeupdate)="saveVideo(video, false)"
-                      (pause)="saveVideo(video, true)"
-                      #video
-                    ></video>
-                    @if (watermark(); as mark) {
-                      <!-- the student's name and email drift over the video, so a shared screen recording points back to him -->
-                      <div
-                        class="mc-watermark pointer-events-none absolute start-[8%] top-[10%] select-none text-[13px] font-semibold text-white/35"
-                        dir="ltr"
-                        aria-hidden="true"
-                      >
-                        {{ mark }}
-                      </div>
-                    }
+                  <div class="mt-5">
+                    <app-video-player
+                      [src]="item.videoUrl"
+                      (failed)="videoFailed.set(true)"
+                      (ready)="onVideoReady($event)"
+                      (tick)="saveVideo($event, false)"
+                      (paused)="saveVideo($event, true)"
+                    >
+                      @if (watermark(); as mark) {
+                        <!-- the student's name and email drift over the video, so a shared screen recording points back to him -->
+                        <div
+                          class="mc-watermark pointer-events-none absolute start-[8%] top-[10%] select-none text-[13px] font-semibold text-white/35"
+                          dir="ltr"
+                          aria-hidden="true"
+                        >
+                          {{ mark }}
+                        </div>
+                      }
+                    </app-video-player>
                   </div>
                 }
               } @else {

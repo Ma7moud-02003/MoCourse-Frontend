@@ -1,0 +1,151 @@
+<div
+  #box
+  dir="ltr"
+  tabindex="0"
+  (keydown)="onKey($event)"
+  (mousemove)="showBar()"
+  (touchstart)="showBar()"
+  class="group relative overflow-hidden bg-[#2a1636] outline-none"
+  [class.rounded-[18px]]="!fullscreen()"
+  [class.flex]="fullscreen()"
+  [class.h-full]="fullscreen()"
+  [class.items-center]="fullscreen()"
+>
+  <video
+    #video
+    class="block w-full"
+    [class.max-h-full]="fullscreen()"
+    controlsList="nodownload"
+    disablePictureInPicture
+    disableRemotePlayback
+    playsinline
+    preload="metadata"
+    [appHlsSrc]="src()"
+    (playbackFailed)="failed.emit()"
+    (loadedmetadata)="onMetadata()"
+    (timeupdate)="onTime()"
+    (play)="onPlay()"
+    (pause)="onPause()"
+    (click)="toggle()"
+  ></video>
+
+  <!-- the student's name and email (projected from the lesson page) -->
+  <ng-content />
+
+  <!-- big play button while paused -->
+  @if (!playing()) {
+    <button
+      type="button"
+      (click)="toggle()"
+      aria-label="تشغيل"
+      class="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-sun text-plum-deep shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-transform hover:scale-105"
+    >
+      <svg viewBox="0 0 24 24" class="ms-1 size-7" fill="currentColor" aria-hidden="true">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+    </button>
+  }
+
+  <!-- control bar -->
+  <div
+    class="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#1d0c28]/90 via-[#1d0c28]/60 to-transparent px-3 pt-8 pb-2 text-white transition-opacity duration-200"
+    [class.opacity-0]="!barVisible()"
+    [class.pointer-events-none]="!barVisible()"
+  >
+    <!-- seek bar with buffered part -->
+    <div class="relative">
+      <div class="absolute inset-x-0 top-1/2 h-[5px] -translate-y-1/2 overflow-hidden rounded-full bg-white/25">
+        <div class="absolute inset-y-0 left-0 bg-white/30" [style.width.%]="bufferedPct()"></div>
+        <div class="absolute inset-y-0 left-0 bg-sun" [style.width.%]="progress()"></div>
+      </div>
+      <input
+        type="range"
+        class="seek"
+        min="0"
+        max="1000"
+        step="1"
+        aria-label="مكان التشغيل"
+        [value]="progress() * 10"
+        (input)="seek($any($event.target).value)"
+      />
+    </div>
+
+    <div class="mt-0.5 flex items-center gap-1 text-[13px]">
+      <button type="button" (click)="toggle()" [attr.aria-label]="playing() ? 'إيقاف' : 'تشغيل'" class="ctl">
+        @if (playing()) {
+          <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
+            <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        }
+      </button>
+      <button type="button" (click)="skip(-10)" aria-label="ارجع 10 ثواني" class="ctl skip font-kufi text-[12px] font-extrabold">
+        ‹ 10
+      </button>
+      <button type="button" (click)="skip(10)" aria-label="قدّم 10 ثواني" class="ctl skip font-kufi text-[12px] font-extrabold">
+        10 ›
+      </button>
+      <button type="button" (click)="toggleMute()" [attr.aria-label]="muted() ? 'تشغيل الصوت' : 'كتم الصوت'" class="ctl skip">
+        <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
+          @if (muted()) {
+            <path d="M3 9v6h4l5 5V4L7 9zm13.6 3l2.4-2.4-1.4-1.4-2.4 2.4-2.4-2.4-1.4 1.4 2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4z" />
+          } @else {
+            <path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
+          }
+        </svg>
+      </button>
+      <span class="mx-1 whitespace-nowrap tabular-nums text-white/90">{{ time(current()) }} / {{ time(duration()) }}</span>
+
+      <span class="flex-1"></span>
+
+      <!-- speed -->
+      <div class="relative">
+        <button type="button" (click)="openMenu('speed')" aria-label="السرعة" class="ctl font-kufi text-[12px] font-extrabold">
+          {{ speed() }}x
+        </button>
+        @if (menu() === 'speed') {
+          <div class="menu">
+            @for (r of speeds; track r) {
+              <button type="button" (click)="setSpeed(r)" class="item" [class.on]="r === speed()">{{ r }}x</button>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- quality: only when Bunny made more than one size -->
+      @if (levels().length > 1) {
+        <div class="relative">
+          <button type="button" (click)="openMenu('quality')" aria-label="الجودة" class="ctl font-kufi text-[12px] font-extrabold">
+            <span class="max-sm:hidden">{{ qualityLabel() }}</span>
+            <span class="sm:hidden">{{ qualityShort() }}</span>
+          </button>
+          @if (menu() === 'quality') {
+            <div class="menu">
+              <button type="button" (click)="setQuality(-1)" class="item" [class.on]="qualityLabel().startsWith('تلقائي')">
+                تلقائي
+              </button>
+              @for (l of levels(); track l.index) {
+                <button type="button" (click)="setQuality(l.index)" class="item" [class.on]="qualityLabel() === l.height + 'p'">
+                  {{ l.height }}p
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <button type="button" (click)="toggleFullscreen()" aria-label="ملء الشاشة" class="ctl">
+        <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
+          @if (fullscreen()) {
+            <path d="M5 16h3v3h2v-5H5zm3-8H5v2h5V5H8zm6 11h2v-3h3v-2h-5zm2-11V5h-2v5h5V8z" />
+          } @else {
+            <path d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z" />
+          }
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
