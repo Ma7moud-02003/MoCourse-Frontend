@@ -10,6 +10,7 @@ import { UploadService } from '../../../core/upload.service';
 // The money moves outside the site, so the steps are: ask to join, pay the teacher,
 // send a screenshot of the transfer, then wait for the teacher to approve.
 @Component({
+  styleUrl: './course-enroll.css',
   selector: 'app-course-enroll',
   templateUrl: './course-enroll.html',
 })
