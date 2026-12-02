@@ -34,6 +34,8 @@ export class LessonPage implements OnInit {
 
   // Text drifting over the video: his name and email. Empty until the account is read.
   watermark = signal('');
+  // The video could not be played (a Bunny video that is still processing, most often).
+  videoFailed = signal(false);
 
   lesson = signal<LessonDetails | null>(null);
   loading = signal(true);
@@ -79,6 +81,7 @@ export class LessonPage implements OnInit {
     const id = Number(params.get('lessonId'));
     this.lessonId = id;
     this.lesson.set(null);
+    this.videoFailed.set(false);
     this.errorText.set('');
     this.loading.set(true);
     this.done.set(false);
