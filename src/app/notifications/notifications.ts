@@ -3,13 +3,14 @@ import { Router } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { errorMessage } from '../core/error-message';
 import { AppNotification, NotificationService } from '../core/notification.service';
+import { PageHero } from '../shared/page-hero/page-hero';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
 
 // "الإشعارات": what happened to the user's courses, requests and certificates.
 @Component({
   selector: 'app-notifications',
-  imports: [AppHeader, AppFooter],
+  imports: [PageHero, AppHeader, AppFooter],
   templateUrl: './notifications.html',
 })
 export class Notifications implements OnInit {
