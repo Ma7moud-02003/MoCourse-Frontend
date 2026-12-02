@@ -32,6 +32,7 @@ export const PRICE_TOP = 1000;
 @Component({
   selector: 'app-course-list',
   imports: [AppHeader, AppFooter, RouterLink],
+  styleUrl: './course-list.css',
   templateUrl: './course-list.html',
 })
 export class CourseList implements OnInit {
