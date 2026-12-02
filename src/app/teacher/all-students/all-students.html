@@ -58,9 +58,12 @@
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنحمّل الطلاب...</p>
         } @else if (shown().length === 0) {
-          <p class="mt-4 text-[14px] text-muted">
-            {{ search() ? 'مفيش طالب بالاسم ده.' : 'لسه محدش اشترك في الكورس ده.' }}
-          </p>
+          <div class="mt-4 py-4 text-center">
+            <app-mini-art kind="people" />
+            <p class="mt-2 text-[14px] text-muted">
+              {{ search() ? 'مفيش طالب بالاسم ده.' : 'لسه محدش اشترك في الكورس ده.' }}
+            </p>
+          </div>
         } @else {
           <ul class="mt-3 divide-y divide-line">
             @for (student of shown(); track student.id) {
