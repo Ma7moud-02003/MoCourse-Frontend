@@ -2,6 +2,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { errorMessage } from '../../core/error-message';
 import { JoinRequest, PurchaseStatus, TeacherService } from '../../core/teacher.service';
+import { PageHero } from '../../shared/page-hero/page-hero';
+import { MiniArt } from '../../shared/mini-art/mini-art';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 
@@ -15,7 +17,7 @@ interface Tab {
 // Only the "waiting" tab has buttons, because that is the only status he can still change.
 @Component({
   selector: 'app-payment-requests',
-  imports: [AppHeader, AppFooter],
+  imports: [MiniArt, PageHero, AppHeader, AppFooter],
   templateUrl: './payment-requests.html',
 })
 export class PaymentRequests implements OnInit {

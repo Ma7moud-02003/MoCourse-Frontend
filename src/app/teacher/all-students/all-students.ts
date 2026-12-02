@@ -1,13 +1,15 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CourseStudent, TeacherCourse, TeacherService } from '../../core/teacher.service';
+import { PageHero } from '../../shared/page-hero/page-hero';
+import { MiniArt } from '../../shared/mini-art/mini-art';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 
 // The teacher picks one of his courses and sees its students with how far each one got.
 @Component({
   selector: 'app-all-students',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [MiniArt, PageHero, RouterLink, AppHeader, AppFooter],
   templateUrl: './all-students.html',
 })
 export class AllStudents implements OnInit {

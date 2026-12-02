@@ -23,17 +23,18 @@
     @if (data(); as d) {
       <!-- ===== Hero: continue where he stopped ===== -->
       <section
-        class="mt-3 grid overflow-hidden rounded-[26px] border border-line bg-white md:grid-cols-[1fr_1.1fr]"
+        class="relative mt-3 grid overflow-hidden rounded-[22px] bg-plum text-white md:grid-cols-[1fr_1fr]"
       >
-        <div class="p-6 md:p-8">
-          <p class="text-[13px] text-muted">أهلًا يا {{ firstName() || 'صديقي' }}</p>
+        <div class="pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="relative p-6 md:p-8">
+          <p class="text-[13px] font-semibold text-sun">أهلًا يا {{ firstName() || 'صديقي' }}</p>
           @if (d.coursesNumDetails.total > 0 && d.lastCourses.length > 0) {
-            <h1 class="mt-1 text-[24px] font-bold leading-10 text-plum md:text-[28px]">
+            <h1 class="mt-1 font-kufi text-[24px] leading-10 font-black md:text-[28px]">
               كمّل من آخر مكان وقفت فيه
             </h1>
-            <p class="mt-1 text-[13px] text-muted">درس واحد النهارده بيفرق. افتح درسك وكمّل.</p>
+            <p class="mt-1 text-[13px] text-[#efe3f6]">درس واحد النهارده بيفرق. افتح درسك وكمّل.</p>
 
-            <div class="mt-5 rounded-[18px] border border-line p-4">
+            <div class="mt-5 rounded-[18px] bg-white p-4 text-ink">
               <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p class="truncate text-[15px] font-bold">{{ d.lastCourses[0].course.title }}</p>
@@ -66,20 +67,20 @@
             <button
               type="button"
               (click)="continueLearning(d.lastCourses[0].course.id)"
-              class="mt-5 rounded-full bg-plum px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark"
+              class="mt-5 cursor-pointer rounded-xl bg-sun px-6 py-2.5 font-kufi text-[14px] font-extrabold text-plum-deep shadow-[0_2px_0_#c9a22f]"
             >
               كمّل الدرس
             </button>
           } @else {
-            <h1 class="mt-1 text-[24px] font-bold leading-10 text-plum md:text-[28px]">
+            <h1 class="mt-1 font-kufi text-[24px] leading-10 font-black md:text-[28px]">
               يلا نبدأ أول كورس
             </h1>
-            <p class="mt-2 text-[14px] leading-7 text-muted">
+            <p class="mt-2 text-[14px] leading-7 text-[#efe3f6]">
               لسه مااشتركتش في أي كورس. شوف الكورسات واختار اللي يناسبك.
             </p>
             <a
               routerLink="/courses"
-              class="mt-5 inline-block rounded-full bg-plum px-6 py-3 text-[14px] font-semibold text-white hover:bg-plum-dark"
+              class="mt-5 inline-block rounded-xl bg-sun px-6 py-2.5 font-kufi text-[14px] font-extrabold text-plum-deep shadow-[0_2px_0_#c9a22f]"
             >
               تصفّح الكورسات
             </a>
@@ -87,7 +88,7 @@
         </div>
 
         <!-- The picture side -->
-        <div aria-hidden="true" class="hidden bg-art p-3 md:block">
+        <div aria-hidden="true" class="relative m-3 hidden rounded-2xl bg-art p-3 md:block">
           <app-laptop-art class="h-full min-h-[200px]" />
         </div>
       </section>
@@ -136,6 +137,24 @@
             >
           </div>
         </div>
+      </div>
+
+      <!-- A short message from the platform, like a chat bubble -->
+      <div class="mt-4 flex items-end gap-2.5">
+        <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-plum">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#ffd86b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6l-5 6 5 6M16 6l5 6-5 6" />
+          </svg>
+        </span>
+        <p class="rounded-[18px] rounded-br-[6px] bg-[#e8f7f1] px-4 py-2.5 text-[13.5px] leading-7 text-[#1d6e57]">
+          @if (d.coursesNumDetails.inProgress > 0) {
+            عندك {{ d.coursesNumDetails.inProgress }} كورس شغّال. درس كل يوم كفاية.
+          } @else if (d.coursesNumDetails.total > 0) {
+            خلّصت كل كورساتك. شوف كورس جديد تبدأه.
+          } @else {
+            أول كورس بيبدأ بخطوة. اختار اللي يعجبك.
+          }
+        </p>
       </div>
 
       <!-- ===== The newest courses ===== -->

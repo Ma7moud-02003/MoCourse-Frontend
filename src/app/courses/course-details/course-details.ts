@@ -20,6 +20,7 @@ import { examLimitText } from '../../core/exam-display';
 @Component({
   selector: 'app-course-details',
   imports: [RouterLink, AppHeader, AppFooter, CourseEnroll, CourseReviews],
+  styleUrl: './course-details.css',
   templateUrl: './course-details.html',
 })
 export class CourseDetailsPage implements OnInit {

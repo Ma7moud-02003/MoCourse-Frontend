@@ -3,6 +3,17 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { API_URL } from './config';
 
+// A number that is never NaN: anything invalid becomes 0.
+export function safeNumber(v: unknown): number {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+
+// A whole percentage from 0 to 100: anything invalid becomes 0.
+export function safePercent(v: unknown): number {
+  return Math.min(100, Math.max(0, Math.round(safeNumber(v))));
+}
+
 // How far a student got in one lesson.
 export interface LessonProgress {
   lastPosition: number; // the second he stopped at
@@ -39,7 +50,14 @@ export class ProgressService {
   course(courseId: number) {
     return this.http
       .get<CourseProgress>(`${API_URL}/progress/course_progress/${courseId}`)
-      .pipe(map((p) => ({ ...p, persentage: Math.round(p.persentage) }))); // whole numbers only
+      .pipe(
+        map((p) => ({
+          ...p,
+          totalLesoons: safeNumber(p?.totalLesoons),
+          completedLessons: safeNumber(p?.completedLessons),
+          persentage: safePercent(p?.persentage), // whole numbers, 0 to 100
+        })),
+      );
   }
 
   // GET /api/progress/resume/:courseId (null when the course has no lessons)

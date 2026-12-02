@@ -2,8 +2,7 @@
   <app-header />
 
   <main class="mx-auto w-full max-w-[1000px] flex-1 px-5 pb-16">
-    <h1 class="mt-6 text-[26px] font-bold leading-10">طلابي</h1>
-    <p class="mt-1 text-[13.5px] text-muted">اختار الكورس وشوف كل طالب وصل لفين.</p>
+    <app-page-hero eyebrow="طلابك" title="طلابي" sub="اختار الكورس وشوف كل طالب وصل لفين." art="people" />
 
     <!-- One chip per course -->
     <div class="mt-4 flex gap-2 overflow-x-auto">
@@ -59,9 +58,12 @@
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنحمّل الطلاب...</p>
         } @else if (shown().length === 0) {
-          <p class="mt-4 text-[14px] text-muted">
-            {{ search() ? 'مفيش طالب بالاسم ده.' : 'لسه محدش اشترك في الكورس ده.' }}
-          </p>
+          <div class="mt-4 py-4 text-center">
+            <app-mini-art kind="people" />
+            <p class="mt-2 text-[14px] text-muted">
+              {{ search() ? 'مفيش طالب بالاسم ده.' : 'لسه محدش اشترك في الكورس ده.' }}
+            </p>
+          </div>
         } @else {
           <ul class="mt-3 divide-y divide-line">
             @for (student of shown(); track student.id) {

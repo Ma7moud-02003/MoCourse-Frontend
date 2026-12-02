@@ -2,6 +2,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { errorMessage } from '../../core/error-message';
 import { TeacherService, TodayTransfers } from '../../core/teacher.service';
+import { PageHero } from '../../shared/page-hero/page-hero';
+import { MiniArt } from '../../shared/mini-art/mini-art';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 
@@ -11,7 +13,7 @@ import { AppHeader } from '../../layout/app-header/app-header';
 // suspicious (like a price that changed after the request) gets a warning badge.
 @Component({
   selector: 'app-today-transfers',
-  imports: [AppHeader, AppFooter],
+  imports: [MiniArt, PageHero, AppHeader, AppFooter],
   templateUrl: './today-transfers.html',
 })
 export class TodayTransfersPage implements OnInit {

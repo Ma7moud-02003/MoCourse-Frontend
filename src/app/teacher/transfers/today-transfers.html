@@ -2,10 +2,7 @@
   <app-header />
 
   <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
-    <h1 class="mt-6 text-[24px] font-bold">تحويلات النهارده</h1>
-    <p class="mt-1 text-[14px] text-muted">
-      كل إيصال اتبعتلك النهارده. طابِق الأرقام دي مع كشف حسابك أو رسايل المحفظة.
-    </p>
+    <app-page-hero eyebrow="النهارده" title="تحويلات النهارده" sub="كل إيصال اتبعتلك النهارده. طابِق الأرقام دي مع كشف حسابك أو رسايل المحفظة." art="wallet" />
 
     @if (loading()) {
       <p class="mt-4 text-[14px] text-muted">بنجيب التحويلات...</p>
@@ -28,9 +25,10 @@
 
       <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
         @if (day.items.length === 0) {
-          <p class="rounded-xl bg-bg px-4 py-3 text-[13.5px] leading-7 text-muted">
-            مفيش تحويلات وصلت النهارده لسه.
-          </p>
+          <div class="py-4 text-center">
+            <app-mini-art kind="wallet" />
+            <p class="mt-2 text-[13.5px] leading-7 text-muted">مفيش تحويلات وصلت النهارده لسه.</p>
+          </div>
         } @else {
           <ul class="space-y-3">
             @for (item of day.items; track item.purchaseId) {

@@ -28,6 +28,7 @@ function profileError(err: HttpErrorResponse): string {
 // "حسابي": the photo, the name, the password, and deleting the account.
 @Component({
   selector: 'app-profile',
+  styleUrl: './profile.css',
   imports: [AppHeader, AppFooter, RouterLink, SettingsTabs, GoogleConfirm],
   templateUrl: './profile.html',
 })

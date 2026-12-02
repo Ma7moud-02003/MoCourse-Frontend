@@ -6,6 +6,7 @@ import { CurriculumService, Lesson, Section } from '../../core/curriculum.servic
 import { UploadService } from '../../core/upload.service';
 import { errorMessage } from '../../core/error-message';
 import { ToastService } from '../../core/toast.service';
+import { PageHero } from '../../shared/page-hero/page-hero';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { LessonRow } from './lesson-row/lesson-row';
@@ -15,7 +16,7 @@ type LessonKind = 'video' | 'pdf' | 'text';
 // The teacher builds his course here: he adds sections, and lessons inside each section.
 @Component({
   selector: 'app-course-content',
-  imports: [RouterLink, AppHeader, AppFooter, LessonRow],
+  imports: [PageHero, RouterLink, AppHeader, AppFooter, LessonRow],
   templateUrl: './course-content.html',
 })
 export class CourseContent implements OnInit {

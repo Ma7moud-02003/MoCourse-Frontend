@@ -13,6 +13,7 @@ import { AppHeader } from '../../layout/app-header/app-header';
 @Component({
   selector: 'app-student-dashboard',
   imports: [AppHeader, AppFooter, RouterLink, LaptopArt],
+  styleUrl: './student-dashboard.css',
   templateUrl: './student-dashboard.html',
 })
 export class StudentDashboard implements OnInit {

@@ -25,7 +25,8 @@
 
     @if (!loading() && !error() && items().length === 0) {
       <section class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center">
-        <p class="text-[15px] leading-8 text-ink">لسه مااشتركتش في أي كورس.</p>
+        <app-mini-art kind="books" />
+        <p class="mt-2 text-[15px] leading-8 text-ink">لسه مااشتركتش في أي كورس.</p>
         <a
           routerLink="/courses"
           class="mt-5 inline-block rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white"
@@ -65,11 +66,12 @@
             }}
           </h2>
           @if (shown().length === 0) {
-            <p
-              class="mt-3 rounded-[18px] border border-line bg-white px-5 py-8 text-center text-[14px] text-muted"
-            >
-              {{ tab() === 'done' ? 'لسه ماخلّصتش أي كورس.' : 'مفيش كورسات هنا.' }}
-            </p>
+            <div class="mt-3 rounded-[18px] border border-line bg-white px-5 py-6 text-center">
+              <app-mini-art kind="books" [small]="true" />
+              <p class="mt-2 text-[14px] text-muted">
+                {{ tab() === 'done' ? 'لسه ماخلّصتش أي كورس.' : 'مفيش كورسات هنا.' }}
+              </p>
+            </div>
           }
           <ul class="mt-3 space-y-3">
             @for (item of shown(); track item.id) {
