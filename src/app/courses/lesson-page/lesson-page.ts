@@ -165,7 +165,7 @@ export class LessonPage implements OnInit {
     if (!now && Date.now() - this.lastSaved < 15000) return;
     if (video.currentTime < 1) return;
     this.lastSaved = Date.now();
-    this.progress.save(this.lessonId, video.currentTime).subscribe({
+    this.progress.save(this.lessonId, video.currentTime, false, video.duration).subscribe({
       next: (p) => this.markDone(p.completed),
       error: () => undefined,
     });

@@ -68,11 +68,15 @@ export class ProgressService {
   // PATCH /api/progress/update_lesson
   // A video sends the second it reached, and the backend marks it done at 90%.
   // A PDF or a written lesson sends completed: true when the student says he finished it.
-  save(lessonId: number, lastPosition: number, completed?: boolean) {
+  // duration is the video's real length. The backend needs it when the lesson row has no stored
+  // length (a video on Bunny only reports its length after processing), otherwise it cannot tell
+  // whether the student watched 90%.
+  save(lessonId: number, lastPosition: number, completed?: boolean, duration?: number) {
     return this.http.patch<LessonProgress>(`${API_URL}/progress/update_lesson`, {
       lessonId,
       lastPosition: Math.floor(lastPosition),
       ...(completed ? { completed: true } : {}),
+      ...(duration && duration > 0 ? { duration: Math.round(duration) } : {}),
     });
   }
 }
