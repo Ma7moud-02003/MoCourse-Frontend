@@ -40,7 +40,13 @@ export class CourseEnroll implements OnInit {
         } else if (answer.status === 'WAITING_APPROVAL') {
           this.step.set('review');
         } else if (answer.status === 'FAILED') {
-          this.note.set('المدرّس رفض الطلب ده. راجِع بيانات الدفع وقدّم طلب جديد.');
+          // the teacher's own reason when he wrote one, so the student knows what to fix
+          const reason = answer.rejectionReason?.trim();
+          this.note.set(
+            reason
+              ? `المدرّس رفض الطلب: ${reason}`
+              : 'المدرّس رفض الطلب ده. راجِع بيانات الدفع وقدّم طلب جديد.',
+          );
         }
       },
       error: () => undefined, // no status: he just sees the subscribe button

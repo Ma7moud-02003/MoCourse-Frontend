@@ -140,8 +140,11 @@ export class TeacherService {
 
   // PATCH /api/buy/update/:id — the teacher accepts (PAID) or refuses (FAILED) one request.
   // Accepting is what enrolls the student, so this is the step that opens the course for him.
-  decide(requestId: number, status: 'PAID' | 'FAILED') {
-    return this.http.patch(`${API_URL}/buy/update/${requestId}`, { status });
+  // reason: why the proof was rejected, so the student reads it on the course page
+  decide(requestId: number, status: 'PAID' | 'FAILED', reason?: string) {
+    const body: { status: 'PAID' | 'FAILED'; reason?: string } = { status };
+    if (status === 'FAILED' && reason?.trim()) body.reason = reason.trim();
+    return this.http.patch(`${API_URL}/buy/update/${requestId}`, body);
   }
 
   // GET /api/paymentinfo/my — 404 until he saves his numbers for the first time

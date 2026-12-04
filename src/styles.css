@@ -55,6 +55,12 @@ body.has-shell {
     inset-inline-start: 110px;
     width: calc(100% - 220px);
   }
+  /* the menu folded to icons (76px): the page takes the rest */
+  body.has-shell.shell-narrow main,
+  body.has-shell.shell-narrow app-footer footer > div {
+    inset-inline-start: 38px;
+    width: calc(100% - 76px);
+  }
 }
 
 /* The two price sliders sit on top of each other: only the round handles take clicks. */

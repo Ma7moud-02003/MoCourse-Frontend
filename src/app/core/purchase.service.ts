@@ -30,6 +30,8 @@ export interface PurchaseStatusAnswer {
   amount?: number;
   status: PurchaseStatus;
   canRetry?: boolean;
+  // the teacher's words when he rejected the proof (shown to the student)
+  rejectionReason?: string | null;
 }
 
 // Joining a course. The money moves outside the site (InstaPay, Vodafone Cash, ...),

@@ -1,5 +1,5 @@
-<section class="rounded-[22px] border border-line bg-white p-5">
-  <h2 class="font-kufi text-[18px] font-black">الاشتراك في {{ label() }}</h2>
+<section class="rounded-[24px] border border-line bg-white p-5 md:p-6">
+  <h2 class="font-kufi text-[19px] font-black">الاشتراك في {{ label() }}</h2>
 
   <!-- ===== Before he asks to join ===== -->
   @if (step() === 'idle') {
@@ -72,23 +72,24 @@
       }
     </div>
 
-    <!-- the proof form -->
+    <!-- the proof form: only once there is a number to send the money to -->
+    @if (paymentInfo()) {
     <div class="mt-4 border-t border-line pt-4">
       <p class="text-[13.5px] font-semibold">بعد ما تحوّل، ابعتلنا إثبات الدفع:</p>
 
-      <label for="enroll-method" class="mt-3 block text-[13px] font-medium">طريقة الدفع</label>
+      <label for="enroll-method" class="mt-4 block text-[13px] font-medium">طريقة الدفع</label>
       <select
         id="enroll-method"
         [value]="method()"
         (change)="method.set($any($event.target).value)"
-        class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] text-ink outline-none focus:border-plum"
+        class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-3 text-[14px] text-ink outline-none focus:border-plum"
       >
         @for (m of methods; track m.value) {
           <option [value]="m.value">{{ m.label }}</option>
         }
       </select>
 
-      <label for="enroll-transaction" class="mt-3 block text-[13px] font-medium"
+      <label for="enroll-transaction" class="mt-4 block text-[13px] font-medium"
         >رقم العملية أو آخر 4 أرقام من التحويل</label
       >
       <input
@@ -97,10 +98,10 @@
         [value]="transactionId()"
         (input)="transactionId.set($any($event.target).value)"
         placeholder="مثال: 123456789"
-        class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] text-ink outline-none placeholder:text-muted/70 focus:border-plum"
+        class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-3 text-[14px] text-ink outline-none placeholder:text-muted/70 focus:border-plum"
       />
 
-      <label for="enroll-proof" class="mt-3 block text-[13px] font-medium">صورة إثبات التحويل</label>
+      <label for="enroll-proof" class="mt-4 block text-[13px] font-medium">صورة إثبات التحويل</label>
       <input
         id="enroll-proof"
         type="file"
@@ -132,6 +133,11 @@
         {{ sending() ? 'بنرفع الصورة...' : 'ابعت إثبات الدفع' }}
       </button>
     </div>
+    } @else {
+      <p class="mt-4 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">
+        مش هينفع تبعت إثبات تحويل قبل ما المدرّس يضيف بيانات الدفع. كلّمه وهو هيضيفها، وبعدها ارفع صورة التحويل هنا.
+      </p>
+    }
   }
 
   <!-- ===== The proof is with the teacher ===== -->

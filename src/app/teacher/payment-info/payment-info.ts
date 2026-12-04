@@ -60,8 +60,11 @@ export class PaymentInfo implements OnInit {
 
   savePaymentInfo() {
     const info = this.form();
-    if (!info.ownerName.trim()) {
-      this.paymentNote.set('اكتب اسم صاحب الحساب اللي الطالب هيحوّل عليه.');
+    // One number is enough (the student only needs somewhere to send the money), but all empty
+    // means there is nothing to save.
+    const numbers = [info.instapay, info.vodafoneCash, info.orangeCash, info.bankAccount];
+    if (!numbers.some((n) => (n ?? '').trim())) {
+      this.paymentNote.set('ضيف رقم واحد على الأقل، عشان الطالب يعرف يحوّل فين.');
       return;
     }
 

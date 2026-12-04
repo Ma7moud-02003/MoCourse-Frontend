@@ -92,13 +92,47 @@
                   </button>
                   <button
                     type="button"
-                    (click)="decide(request, 'FAILED')"
+                    (click)="startReject(request)"
                     [disabled]="deciding() === request.id"
                     class="cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-coral/50 hover:text-coral disabled:opacity-60"
                   >
                     ارفض
                   </button>
                 </div>
+
+                @if (reasonFor() === request.id) {
+                  <div class="mt-3 rounded-xl border border-line bg-bg p-3">
+                    <label [attr.for]="'reject-reason-' + request.id" class="block text-[12.5px] font-medium">
+                      اكتب للطالب سبب الرفض (هيظهر له في صفحة الكورس)
+                    </label>
+                    <textarea
+                      [id]="'reject-reason-' + request.id"
+                      [value]="reason()"
+                      (input)="reason.set($any($event.target).value)"
+                      rows="2"
+                      maxlength="500"
+                      placeholder="مثال: صورة التحويل مش واضحة، أو المبلغ ناقص."
+                      class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3 py-2 text-[13px] text-ink outline-none focus:border-plum"
+                    ></textarea>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        (click)="decide(request, 'FAILED')"
+                        [disabled]="deciding() === request.id"
+                        class="cursor-pointer rounded-full bg-coral px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-coral/90 disabled:opacity-60"
+                      >
+                        {{ deciding() === request.id ? 'بنحفظ...' : 'تأكيد الرفض' }}
+                      </button>
+                      <button
+                        type="button"
+                        (click)="cancelReject()"
+                        class="cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink"
+                      >
+                        إلغاء
+                      </button>
+                    </div>
+                  </div>
+                }
               }
             </li>
           }

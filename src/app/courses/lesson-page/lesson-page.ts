@@ -247,8 +247,8 @@ export class LessonPage implements OnInit {
       .filter((part) => part.length > 0);
   }
 
-  // The outline is folded away on a phone, where it would otherwise push the lesson far down.
-  outlineOpen = signal(false);
+  // The course outline can be folded away on every screen: folded, the video gets the full width.
+  outlineOpen = signal(true);
 
   // The small line above the lesson title: the section of the course and what kind of lesson it is.
   heroEyebrow(item: LessonDetails): string {

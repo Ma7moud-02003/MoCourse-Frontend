@@ -72,12 +72,29 @@ export class PaymentRequests implements OnInit {
   }
 
   // Accepting enrolls the student. Either answer takes the request out of this tab.
+  // The rejection box: which request he is rejecting and what he wants to tell the student.
+  reasonFor = signal<number | null>(null);
+  reason = signal('');
+
+  startReject(request: JoinRequest) {
+    this.reasonFor.set(request.id);
+    this.reason.set('');
+  }
+
+  cancelReject() {
+    this.reasonFor.set(null);
+    this.reason.set('');
+  }
+
   decide(request: JoinRequest, status: 'PAID' | 'FAILED') {
     this.deciding.set(request.id);
     this.note.set('');
-    this.teacher.decide(request.id, status).subscribe({
+    const reason = status === 'FAILED' ? this.reason() : undefined;
+    this.teacher.decide(request.id, status, reason).subscribe({
       next: () => {
         this.deciding.set(null);
+        this.reasonFor.set(null);
+        this.reason.set('');
         this.requests.update((list) => list.filter((item) => item.id !== request.id));
       },
       error: (err: HttpErrorResponse) => {

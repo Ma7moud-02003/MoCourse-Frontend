@@ -116,12 +116,9 @@
 
     <!-- ===== Numbers ===== -->
     <section class="border-b-[3px] border-dashed border-line bg-white">
-      <dl class="mx-auto grid max-w-[1080px] grid-cols-2 px-3 md:grid-cols-4 md:px-8">
+      <!-- No student count here: this page is public, and how many students he has is his business. -->
+      <dl class="mx-auto grid max-w-[1080px] grid-cols-3 px-3 md:px-8">
         <div class="flex items-baseline justify-center gap-2 py-4 max-md:border-b max-md:border-dashed max-md:border-line">
-          <dd class="order-1 font-kufi text-[24px] font-black text-plum md:text-[30px]">{{ d.stats.students | number }}</dd>
-          <dt class="order-2 text-[13.5px] text-muted">طالب</dt>
-        </div>
-        <div class="flex items-baseline justify-center gap-2 border-s border-dashed border-line py-4 max-md:border-b">
           <dd class="order-1 font-kufi text-[24px] font-black text-plum md:text-[30px]">{{ d.stats.courses | number }}</dd>
           <dt class="order-2 text-[13.5px] text-muted">كورسات</dt>
         </div>

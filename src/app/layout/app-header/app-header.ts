@@ -182,20 +182,41 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
 
     <!-- Side menu: desktop only, fixed on the right -->
     <nav
-      class="fixed bottom-0 right-0 top-16 z-20 hidden w-[220px] border-s border-line bg-white p-3 lg:block"
+      class="fixed bottom-0 right-0 top-16 z-20 hidden border-s border-line bg-white p-2 lg:block"
+      [ngClass]="collapsed() ? 'w-[76px]' : 'w-[220px]'"
       aria-label="التنقل الرئيسي"
     >
+      <!-- fold the menu to icons, so the page gets the width back -->
+      <button
+        type="button"
+        (click)="toggleCollapsed()"
+        [attr.title]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
+        [attr.aria-label]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
+        class="mb-1 flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-medium text-muted transition-colors hover:bg-art hover:text-plum"
+        [ngClass]="collapsed() ? 'justify-center px-2' : ''"
+      >
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+          <path d="M4 6h16M4 12h10M4 18h16" />
+        </svg>
+        @if (!collapsed()) {
+          <span>صغّر القائمة</span>
+        }
+      </button>
+
       @for (item of links(); track item.path) {
         <a
           [routerLink]="item.path"
-          [ngClass]="isOn(item) ? 'bg-[#efe6f5] text-plum font-semibold' : ''"
+          [ngClass]="[isOn(item) ? 'bg-[#efe6f5] text-plum font-semibold' : '', collapsed() ? 'justify-center px-2' : '']"
+          [attr.title]="collapsed() ? item.label : null"
           class="mb-1 flex items-center gap-3 rounded-xl px-3.5 py-3 text-[14px] font-medium text-muted transition-colors hover:text-plum"
         >
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path [attr.d]="item.icon" />
           </svg>
-          {{ item.label }}
-          @if (count(item) > 0) {
+          @if (!collapsed()) {
+            <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+          }
+          @if (count(item) > 0 && !collapsed()) {
             <span class="ms-auto rounded-full bg-coral px-1.5 text-[11px] font-bold leading-[18px] text-white">{{ count(item) }}</span>
           }
         </a>
@@ -277,6 +298,15 @@ export class AppHeader implements OnInit, OnDestroy {
   }
 
   // a menu item is lit on its own page, or on every page it covers (an item with "also")
+  // The side menu folds to icons (kept between pages, so it stays the way he left it).
+  collapsed = signal(false);
+
+  toggleCollapsed() {
+    this.collapsed.update((open) => !open);
+    localStorage.setItem('shell-narrow', this.collapsed() ? '1' : '0');
+    document.body.classList.toggle('shell-narrow', this.collapsed());
+  }
+
   isOn(item: NavItem): boolean {
     const now = this.url().split('?')[0].split('#')[0];
     if (item.exact) return now === item.path;
@@ -286,6 +316,8 @@ export class AppHeader implements OnInit, OnDestroy {
   ngOnInit() {
     // styles.css uses this class to make room for the side menu and the bottom tabs
     document.body.classList.add('has-shell');
+    this.collapsed.set(localStorage.getItem('shell-narrow') === '1');
+    document.body.classList.toggle('shell-narrow', this.collapsed());
     // Ask once how many notifications are unread each time a page with this header opens.
     this.notifications.refreshUnread();
     if (this.auth.role() === 'admin') {
@@ -316,6 +348,6 @@ export class AppHeader implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.watchUrl.unsubscribe();
-    document.body.classList.remove('has-shell');
+    document.body.classList.remove('has-shell', 'shell-narrow');
   }
 }
