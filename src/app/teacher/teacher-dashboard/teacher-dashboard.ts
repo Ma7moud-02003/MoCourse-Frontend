@@ -9,11 +9,12 @@ import {
 import { errorMessage } from '../../core/error-message';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PageHero } from '../../shared/page-hero/page-hero';
 
 // The teacher's dashboard: his numbers, plus what happened lately.
 @Component({
   selector: 'app-teacher-dashboard',
-  imports: [AppHeader, AppFooter, RouterLink, DecimalPipe],
+  imports: [AppHeader, AppFooter, RouterLink, DecimalPipe, PageHero],
   templateUrl: './teacher-dashboard.html',
 })
 export class TeacherDashboard implements OnInit {
