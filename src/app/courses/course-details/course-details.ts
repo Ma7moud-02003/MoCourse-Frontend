@@ -7,6 +7,7 @@ import { CurriculumService, Lesson, Section } from '../../core/curriculum.servic
 import { finalPrice, hasDiscount, lessonTime, priceText } from '../../core/course-display';
 import { errorMessage } from '../../core/error-message';
 import { CourseProgress, ProgressService } from '../../core/progress.service';
+import { CertificateService } from '../../core/certificate.service';
 import { Quiz, QuizService } from '../../core/quiz.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
@@ -32,6 +33,7 @@ export class CourseDetailsPage implements OnInit {
   private quizService = inject(QuizService);
   private auth = inject(AuthService);
   private progress = inject(ProgressService);
+  private certificates = inject(CertificateService);
   private router = inject(Router);
 
   // helpers the template uses to show a price and a lesson length
@@ -45,17 +47,27 @@ export class CourseDetailsPage implements OnInit {
 
   // How far this student got in the course (only asked when he is enrolled).
   myProgress = signal<CourseProgress | null>(null);
+  // He already holds a certificate for this course (a completion from before the change).
+  hasCertificate = signal(false);
   // He finished every lesson, but the teacher has not ended the course: the certificate waits for him.
   waitingForTeacher = computed(() => {
     const course = this.course();
     const progress = this.myProgress();
-    return !!course?.isEnrolled && !course.isFinished && !!progress && progress.persentage >= 90;
+    return (
+      !!course?.isEnrolled &&
+      !this.hasCertificate() &&
+      !course.isFinished &&
+      !!progress &&
+      progress.persentage >= 90
+    );
   });
   // The teacher ended the course and this student finished it, so the certificate is issued.
   certificateReady = computed(() => {
     const course = this.course();
+    if (!course?.isEnrolled) return false;
+    if (this.hasCertificate()) return true;
     const progress = this.myProgress();
-    return !!course?.isEnrolled && !!course.isFinished && !!progress && progress.persentage >= 90;
+    return !!course.isFinished && !!progress && progress.persentage >= 90;
   });
 
   loading = signal(true);
@@ -97,6 +109,10 @@ export class CourseDetailsPage implements OnInit {
         if (course.isEnrolled) {
           this.progress.course(id).subscribe({
             next: (p) => this.myProgress.set(p),
+            error: () => {},
+          });
+          this.certificates.mine().subscribe({
+            next: (list) => this.hasCertificate.set(list.some((c) => c.courseTitle === course.title)),
             error: () => {},
           });
         }
