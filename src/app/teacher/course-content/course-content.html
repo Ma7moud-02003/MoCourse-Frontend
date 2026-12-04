@@ -62,6 +62,128 @@
       }
     </section>
 
+    <!-- ===== Ending the course: that is the moment the certificates go out ===== -->
+    <section
+      class="mt-4 rounded-[22px] border p-4 md:p-5"
+      [class]="courseFinished() ? 'border-mint bg-mint-light' : 'border-line bg-white'"
+    >
+      <div class="flex items-start gap-3">
+        <span
+          aria-hidden="true"
+          class="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl"
+          [class]="courseFinished() ? 'bg-white' : 'bg-art'"
+        >
+          @if (courseFinished()) {
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#2fb58c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="9" r="5.5" />
+              <path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" />
+            </svg>
+          } @else {
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#6b2d86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16v10H4z" />
+              <path d="M9 20h6" />
+              <path d="M12 16v4" />
+            </svg>
+          }
+        </span>
+        <div class="min-w-0 flex-1">
+          <p class="font-kufi text-[15px] font-extrabold">
+            {{ courseFinished() ? 'الكورس مقفول' : 'الكورس لسه مفتوح' }}
+          </p>
+          <p class="mt-1 text-[12.5px] leading-6" [class]="courseFinished() ? 'text-mint' : 'text-muted'">
+            @if (courseFinished()) {
+              الشهادات اتصدرت للطلبة اللي خلّصوا كل الدروس. لو عايز تضيف دروس جديدة، افتح الكورس تاني.
+            } @else {
+              الطلبة اللي خلّصوا كل الدروس مستنيينك. لما تقفل الكورس، شهادة كل واحد فيهم بتتصدر في نفس اللحظة.
+            }
+          </p>
+        </div>
+      </div>
+
+      @if (!courseFinished()) {
+        @if (!confirmFinish()) {
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              (click)="confirmFinish.set(true)"
+              [disabled]="summary().lessons === 0"
+              class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-50"
+            >
+              إنهاء الكورس
+            </button>
+            @if (summary().lessons === 0) {
+              <span class="text-[12.5px] text-muted">ضيف درس واحد على الأقل الأول.</span>
+            }
+          </div>
+        } @else {
+          <div class="mt-3 rounded-2xl bg-art p-3.5">
+            <p class="text-[13px] font-semibold leading-7 text-plum">
+              متأكد؟ كل طالب خلّص الدروس هيتعمله شهادة على طول، وهتظهر في صفحة شهاداتي عنده.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                (click)="closeCourse()"
+                [disabled]="finishBusy()"
+                class="cursor-pointer rounded-full bg-mint px-5 py-2.5 text-[13px] font-semibold text-white disabled:opacity-60"
+              >
+                {{ finishBusy() ? 'بنقفل...' : 'أيوه، اقفل الكورس' }}
+              </button>
+              <button
+                type="button"
+                (click)="confirmFinish.set(false)"
+                [disabled]="finishBusy()"
+                class="cursor-pointer rounded-full border border-line bg-white px-5 py-2.5 text-[13px] font-semibold text-plum disabled:opacity-60"
+              >
+                رجوع
+              </button>
+            </div>
+          </div>
+        }
+      } @else {
+        @if (!confirmReopen()) {
+          <div class="mt-3">
+            <button
+              type="button"
+              (click)="confirmReopen.set(true)"
+              class="cursor-pointer rounded-full border border-mint bg-white px-5 py-2.5 text-[13.5px] font-semibold text-mint"
+            >
+              فتح الكورس تاني
+            </button>
+          </div>
+        } @else {
+          <div class="mt-3 rounded-2xl bg-white p-3.5">
+            <p class="text-[13px] font-semibold leading-7 text-plum">
+              فتح الكورس تاني بيشيل الشهادات اللي اتصدرت، والطلبة اللي خلّصوا بيرجعوا يتعلّموا. شهادتهم تتنزّل
+              تاني لما يخلّصوا الدروس الجديدة وتقفل الكورس.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                (click)="openCourseAgain()"
+                [disabled]="finishBusy()"
+                class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[13px] font-semibold text-white disabled:opacity-60"
+              >
+                {{ finishBusy() ? 'بنفتح...' : 'أيوه، افتحه تاني' }}
+              </button>
+              <button
+                type="button"
+                (click)="confirmReopen.set(false)"
+                [disabled]="finishBusy()"
+                class="cursor-pointer rounded-full border border-line bg-white px-5 py-2.5 text-[13px] font-semibold text-plum disabled:opacity-60"
+              >
+                رجوع
+              </button>
+            </div>
+          </div>
+        }
+      }
+
+      @if (finishNote()) {
+        <p class="mt-2 text-[13px] text-red-700" role="alert">{{ finishNote() }}</p>
+      }
+    </section>
+
     <!-- ===== sections and their lessons ===== -->
     @if (loading()) {
       <p class="mt-6 text-center text-[14px] text-muted">بنحمّل المحتوى...</p>
