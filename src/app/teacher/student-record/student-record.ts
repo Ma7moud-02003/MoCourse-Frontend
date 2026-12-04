@@ -9,6 +9,7 @@ import {
 } from '../../core/teacher.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PageHero } from '../../shared/page-hero/page-hero';
 
 // One section of the lessons list.
 interface SectionGroup {
@@ -27,7 +28,7 @@ interface ExamRow {
 // The record of one student in one course: his percent, his lessons and his exams.
 @Component({
   selector: 'app-student-record',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero],
   templateUrl: './student-record.html',
 })
 export class StudentRecord implements OnInit {

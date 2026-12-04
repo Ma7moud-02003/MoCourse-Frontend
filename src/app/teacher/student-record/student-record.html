@@ -2,10 +2,18 @@
   <app-header />
 
   <main class="mx-auto w-full max-w-[1000px] flex-1 px-5 pb-16">
-    <p class="mt-5 text-[12.5px] text-muted">
-      <a routerLink="/teacher/students" class="hover:text-plum">طلابي</a> ‹
-      {{ student()?.user?.fullName }}
+    <p class="mt-6 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
+      <a routerLink="/teacher/students" class="transition-colors hover:text-plum">طلابي</a>
+      <span aria-hidden="true">‹</span>
+      <span>{{ student()?.user?.fullName }}</span>
     </p>
+
+    <app-page-hero
+      eyebrow="سجل الطالب"
+      [title]="student()?.user?.fullName || 'سجل الطالب'"
+      sub="تقدّمه في كورساتك، وحضوره، وامتحاناته."
+      art="chart"
+    />
 
     @if (failed()) {
       <p class="mt-6 text-[14px] text-muted">
