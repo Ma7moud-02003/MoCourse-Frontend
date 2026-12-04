@@ -81,6 +81,20 @@ import { Component, input } from '@angular/core';
               <circle cx="68" cy="68" r="15" fill="#2fb58c" />
               <path d="M61 68l5 5 9-10" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
             }
+            @case ('play') {
+              <rect x="8" y="20" width="80" height="56" rx="10" fill="#ffffff" />
+              <rect x="8" y="20" width="80" height="12" rx="6" fill="#2fb58c" />
+              <circle cx="48" cy="53" r="15" fill="#6b2d86" />
+              <path d="M44 46l12 7-12 7z" fill="#ffffff" />
+              <circle cx="76" cy="15" r="6" fill="#ffd86b" />
+            }
+            @case ('chart') {
+              <rect x="12" y="58" width="14" height="24" rx="4" fill="#ffffff" />
+              <rect x="33" y="44" width="14" height="38" rx="4" fill="#ffd86b" />
+              <rect x="54" y="30" width="14" height="52" rx="4" fill="#2fb58c" />
+              <rect x="75" y="48" width="14" height="34" rx="4" fill="#ffffff" opacity="0.7" />
+              <circle cx="19" cy="20" r="6" fill="#e5484d" />
+            }
             @default {
               <circle cx="42" cy="42" r="24" fill="#ffffff" />
               <circle cx="42" cy="42" r="15" fill="#6b2d86" opacity="0.15" />
@@ -97,5 +111,16 @@ export class PageHero {
   readonly eyebrow = input('');
   readonly title = input.required<string>();
   readonly sub = input('');
-  readonly art = input<'books' | 'cert' | 'star' | 'bell' | 'search' | 'people' | 'wallet' | 'exam'>('search');
+  readonly art = input<
+    | 'books'
+    | 'cert'
+    | 'star'
+    | 'bell'
+    | 'search'
+    | 'people'
+    | 'wallet'
+    | 'exam'
+    | 'play'
+    | 'chart'
+  >('search');
 }
