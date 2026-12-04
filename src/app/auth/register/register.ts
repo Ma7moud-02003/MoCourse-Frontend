@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { NgClass } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService, RegisterBody } from '../../core/auth.service';
 import { errorMessage } from '../../core/error-message';
 import { AuthShell } from '../auth-shell/auth-shell';
@@ -16,6 +16,7 @@ import { SocialButtons } from '../social-buttons/social-buttons';
 export class Register {
   private auth = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   // The two choices at the top of the page (value = what the backend expects)
   roles: { value: RegisterBody['role']; label: string; hint: string }[] = [
@@ -32,6 +33,17 @@ export class Register {
 
   loading = signal(false);
   serverError = signal('');
+
+  // Coming from Google on the login page: no account exists for that address yet, so we start
+  // the form with the email already in place.
+  fromGoogle = signal(false);
+
+  constructor() {
+    const email = this.route.snapshot.queryParamMap.get('email');
+    const google = this.route.snapshot.queryParamMap.get('google') === '1';
+    if (email) this.form.controls.email.setValue(email);
+    this.fromGoogle.set(google);
+  }
 
   // Clicking a role card sets the role field in the form
   chooseRole(role: RegisterBody['role']) {
