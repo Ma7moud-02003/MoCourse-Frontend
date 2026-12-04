@@ -59,6 +59,10 @@ export interface CourseDetails extends CourseCard {
   sellMode?: SellMode; // how the course is sold; old answers may not have it
   isEnrolled: boolean; // a student who already joined the course
   canAccess: boolean; // the teacher who owns it (or an admin)
+  // The teacher closed the course: only then are certificates given to the students who
+  // finished every lesson. While it is false a finished student just waits for him.
+  isFinished?: boolean;
+  finishedAt?: string | null;
 }
 
 // What the page can filter by. Everything is optional: what we do not send, the backend ignores.
@@ -168,6 +172,24 @@ export class CourseService {
     if (isPublished !== undefined) form.append('isPublished', String(isPublished));
 
     return this.http.patch<CourseDetails>(`${API_URL}/course/update/${id}`, form);
+  }
+
+  // PATCH /api/course/finish/:id — the teacher ends the course: every student who finished
+  // every lesson becomes completed and gets his certificate in the same moment.
+  finish(id: number) {
+    return this.http.patch<{ message: string; completedStudents: number }>(
+      `${API_URL}/course/finish/${id}`,
+      {},
+    );
+  }
+
+  // PATCH /api/course/reopen/:id — the teacher opens it again to add lessons. The certificates
+  // already given are taken back, and the finished students go back to learning.
+  reopen(id: number) {
+    return this.http.patch<{ message: string; revokedCertificates: number }>(
+      `${API_URL}/course/reopen/${id}`,
+      {},
+    );
   }
 
   // GET /api/course/details/:id — everything one course page needs in one answer.
