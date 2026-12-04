@@ -209,6 +209,42 @@
         </aside>
 
         <div class="order-1 min-w-0 space-y-5">
+          <!-- ===== He finished every lesson: the certificate comes when the teacher ends the course ===== -->
+          @if (waitingForTeacher()) {
+            <section class="flex items-start gap-3 rounded-[22px] border border-line bg-white p-4">
+              <span aria-hidden="true" class="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-art">
+                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#6b2d86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 7.5V12l3 2" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="font-kufi text-[14px] font-extrabold text-plum">خلّصت كل دروس الكورس</p>
+                <p class="mt-1 text-[12.5px] leading-6 text-muted">
+                  شهادتك بتتصدر لما المدرّس يقفل الكورس. مفيش عليك حاجة تانية، استنى بس.
+                </p>
+              </div>
+            </section>
+          } @else if (certificateReady()) {
+            <section class="flex items-start gap-3 rounded-[22px] border border-mint bg-mint-light p-4">
+              <span aria-hidden="true" class="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-white">
+                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#2fb58c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="9" r="5.5" />
+                  <path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="font-kufi text-[14px] font-extrabold text-mint">شهادتك جاهزة</p>
+                <p class="mt-1 text-[12.5px] leading-6 text-ink">
+                  المدرّس قفل الكورس وخلّصت كل دروسه، فشهادتك اتصدرت.
+                </p>
+                <a routerLink="/certificates" class="mt-2 inline-block text-[12.5px] font-semibold text-plum"
+                  >شهاداتي ‹</a
+                >
+              </div>
+            </section>
+          }
+
           <!-- ===== The content first: sections, and the lessons inside each one ===== -->
           <section class="rounded-[22px] border border-line bg-white p-5">
             <h2 class="text-[18px] font-bold">محتوى الكورس</h2>

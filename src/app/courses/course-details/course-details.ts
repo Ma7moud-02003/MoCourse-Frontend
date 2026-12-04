@@ -1,12 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { CourseDetails, CourseService, levelLabel } from '../../core/course.service';
 import { CurriculumService, Lesson, Section } from '../../core/curriculum.service';
 import { finalPrice, hasDiscount, lessonTime, priceText } from '../../core/course-display';
 import { errorMessage } from '../../core/error-message';
-import { ProgressService } from '../../core/progress.service';
+import { CourseProgress, ProgressService } from '../../core/progress.service';
 import { Quiz, QuizService } from '../../core/quiz.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
@@ -42,6 +42,21 @@ export class CourseDetailsPage implements OnInit {
 
   course = signal<CourseDetails | null>(null);
   sections = signal<Section[]>([]);
+
+  // How far this student got in the course (only asked when he is enrolled).
+  myProgress = signal<CourseProgress | null>(null);
+  // He finished every lesson, but the teacher has not ended the course: the certificate waits for him.
+  waitingForTeacher = computed(() => {
+    const course = this.course();
+    const progress = this.myProgress();
+    return !!course?.isEnrolled && !course.isFinished && !!progress && progress.persentage >= 90;
+  });
+  // The teacher ended the course and this student finished it, so the certificate is issued.
+  certificateReady = computed(() => {
+    const course = this.course();
+    const progress = this.myProgress();
+    return !!course?.isEnrolled && !!course.isFinished && !!progress && progress.persentage >= 90;
+  });
 
   loading = signal(true);
   error = signal('');
@@ -79,6 +94,12 @@ export class CourseDetailsPage implements OnInit {
         this.loading.set(false);
         this.loadSections(id);
         this.loadQuizzes(id);
+        if (course.isEnrolled) {
+          this.progress.course(id).subscribe({
+            next: (p) => this.myProgress.set(p),
+            error: () => {},
+          });
+        }
       },
       error: (err: HttpErrorResponse) => {
         this.loading.set(false);
