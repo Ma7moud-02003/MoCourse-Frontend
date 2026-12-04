@@ -18,6 +18,8 @@ export interface MyCourse {
     id: number;
     title: string;
     thumbnail: string | null;
+    // the teacher closed the course (that is when certificates are given out)
+    isFinished?: boolean;
   };
 }
 
