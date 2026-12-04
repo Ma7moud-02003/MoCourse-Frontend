@@ -252,7 +252,7 @@
                 type="button"
                 (click)="outlineOpen.set(!outlineOpen())"
                 [attr.aria-expanded]="outlineOpen()"
-                class="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-start lg:cursor-default"
+                class="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-start"
               >
                 <span class="min-w-0 flex-1">
                   <span class="block font-kufi text-[14px] font-extrabold text-plum">
@@ -273,7 +273,7 @@
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="size-4 shrink-0 text-muted transition-transform lg:hidden"
+                  class="size-4 shrink-0 text-muted transition-transform"
                   [class.rotate-180]="outlineOpen()"
                   aria-hidden="true"
                 >
@@ -281,7 +281,7 @@
                 </svg>
               </button>
 
-              <div [class.hidden]="!outlineOpen()" class="lg:block">
+              <div [class.hidden]="!outlineOpen()">
                 @if (courseProgress(); as cp) {
                   <div class="px-4 pb-1">
                     <div
