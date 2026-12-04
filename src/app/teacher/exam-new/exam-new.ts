@@ -7,12 +7,13 @@ import { examSaveError } from '../../core/exam-display';
 import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PageHero } from '../../shared/page-hero/page-hero';
 
 // The page for making a new exam. When it is saved the teacher lands on the exam's
 // own page, where he adds the questions.
 @Component({
   selector: 'app-exam-new',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero],
   templateUrl: './exam-new.html',
 })
 export class ExamNew implements OnInit {
