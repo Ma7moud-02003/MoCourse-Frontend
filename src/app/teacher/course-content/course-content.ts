@@ -30,6 +30,13 @@ export class CourseContent implements OnInit {
   courseTitle = signal('');
   courseThumbnail = signal('');
   coursePublished = signal(true);
+  // The teacher ended the course: the students who finished every lesson got their certificates.
+  courseFinished = signal(false);
+  finishBusy = signal(false);
+  // the two buttons ask once before they act, because both of them touch the students' certificates
+  confirmFinish = signal(false);
+  confirmReopen = signal(false);
+  finishNote = signal('');
   sections = signal<Section[]>([]);
   // the lessons of each section, by section id
   lessons = signal<Record<number, Lesson[]>>({});
@@ -177,6 +184,7 @@ export class CourseContent implements OnInit {
         this.courseTitle.set(course.title);
         this.courseThumbnail.set(course.thumbnail);
         this.coursePublished.set(course.isPublished);
+        this.courseFinished.set(!!course.isFinished);
       },
       error: () => this.courseTitle.set(''),
     });
@@ -362,6 +370,53 @@ export class CourseContent implements OnInit {
       return this.lessonKind() === 'video' ? 'اختار فيديو للدرس.' : 'اختار ملف PDF للدرس.';
     }
     return '';
+  }
+
+  // ----- ending the course and opening it again -----
+
+  // Ending the course gives a certificate to every student who finished every lesson.
+  closeCourse() {
+    this.finishBusy.set(true);
+    this.finishNote.set('');
+    this.courses.finish(this.courseId).subscribe({
+      next: (r) => {
+        this.finishBusy.set(false);
+        this.confirmFinish.set(false);
+        this.courseFinished.set(true);
+        this.toasts.success(
+          r.completedStudents > 0
+            ? `تم إنهاء الكورس، و${r.completedStudents} طالب أخدوا شهاداتهم.`
+            : 'تم إنهاء الكورس. مفيش طالب خلّص كل الدروس لحد دلوقتي.',
+        );
+      },
+      error: (err: HttpErrorResponse) => {
+        this.finishBusy.set(false);
+        this.finishNote.set(this.saveError(err));
+      },
+    });
+  }
+
+  // Opening it again takes the certificates back, until the students finish the new lessons
+  // and he ends the course once more.
+  openCourseAgain() {
+    this.finishBusy.set(true);
+    this.finishNote.set('');
+    this.courses.reopen(this.courseId).subscribe({
+      next: (r) => {
+        this.finishBusy.set(false);
+        this.confirmReopen.set(false);
+        this.courseFinished.set(false);
+        this.toasts.success(
+          r.revokedCertificates > 0
+            ? `الكورس اتفتح تاني، و${r.revokedCertificates} شهادة اتشالت لحد ما الطلبة يخلّصوا الدروس الجديدة.`
+            : 'الكورس اتفتح تاني. تقدر تضيف دروس جديدة.',
+        );
+      },
+      error: (err: HttpErrorResponse) => {
+        this.finishBusy.set(false);
+        this.finishNote.set(this.saveError(err));
+      },
+    });
   }
 
   private saveError(err: HttpErrorResponse): string {
