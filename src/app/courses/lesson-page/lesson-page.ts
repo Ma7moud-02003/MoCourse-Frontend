@@ -11,6 +11,8 @@ import { Quiz, QuizService } from '../../core/quiz.service';
 import { CourseProgress, ProgressService } from '../../core/progress.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { MiniArt } from '../../shared/mini-art/mini-art';
+import { PageHero } from '../../shared/page-hero/page-hero';
 
 // One section of the course with the lessons inside it, for the outline beside the lesson.
 interface OutlineGroup {
@@ -21,7 +23,7 @@ interface OutlineGroup {
 // One lesson, opened from the course page: the video, the file, or the written text.
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer],
+  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer, PageHero, MiniArt],
   templateUrl: './lesson-page.html',
 })
 export class LessonPage implements OnInit {
@@ -243,6 +245,23 @@ export class LessonPage implements OnInit {
       .split(/\n{2,}/)
       .map((part) => part.trim())
       .filter((part) => part.length > 0);
+  }
+
+  // The outline is folded away on a phone, where it would otherwise push the lesson far down.
+  outlineOpen = signal(false);
+
+  // The small line above the lesson title: the section of the course and what kind of lesson it is.
+  heroEyebrow(item: LessonDetails): string {
+    const section = this.outline().find((group) =>
+      group.lessons.some((lesson) => lesson.id === this.lessonId),
+    );
+    return [section?.section.title, this.typeLabel(item.type)].filter(Boolean).join(' · ');
+  }
+
+  // The description as one short line for the hero; the whole text stays out of the way.
+  shortDescription(text: string | null): string {
+    const line = (text ?? '').trim().replace(/\s+/g, ' ');
+    return line.length > 120 ? line.slice(0, 118).trimEnd() + '…' : line;
   }
 
   // A short label above the title, so the student knows what he is about to see.
