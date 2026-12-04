@@ -6,12 +6,13 @@ import { examSaveError } from '../../core/exam-display';
 import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PageHero } from '../../shared/page-hero/page-hero';
 
 // One page for one question: a new question, or the edit of an existing one
 // (the address says which). When it is saved he goes back to the exam page.
 @Component({
   selector: 'app-question-form',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero],
   templateUrl: './question-form.html',
 })
 export class QuestionForm implements OnInit {

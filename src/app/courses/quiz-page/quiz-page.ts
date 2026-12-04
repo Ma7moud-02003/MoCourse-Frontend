@@ -13,6 +13,7 @@ import { ExamArt } from '../../shared/art/student-art';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { examLimitText } from '../../core/exam-display';
+import { safePercent } from '../../core/progress.service';
 
 // Taking one exam: one question at a time, an answer saved as soon as it is picked,
 // then the score at the end.
@@ -251,10 +252,21 @@ export class QuizPage implements OnInit, OnDestroy {
     });
   }
 
+  // The percentage as a whole number, never NaN, for the ring and the big number.
+  percent(result: QuizResult): number {
+    return safePercent(result.percentage);
+  }
+
+  // The colored part of the ring: that share of the circle's length (2 × π × 52).
+  ringDash(result: QuizResult): string {
+    const circle = 326.7;
+    return `${(circle * this.percent(result)) / 100} ${circle}`;
+  }
+
   // A friendly line for the score card: "نجحت" or "لسه محتاج درجة أعلى".
   passedText(result: QuizResult): string {
     return result.passed
-      ? 'مبروك، نجحت في الامتحان.'
-      : 'لسه محتاج درجة أعلى، جرّب تراجع الدرس وتاني مرة.';
+      ? 'عدّيت درجة النجاح. شوف الدرس اللي بعده وكمّل في الكورس.'
+      : 'راجع الدرس ده تاني، وكلّم المدرّس لو محتاج توضيح في حاجة.';
   }
 }

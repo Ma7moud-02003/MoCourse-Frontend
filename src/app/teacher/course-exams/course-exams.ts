@@ -5,12 +5,13 @@ import { ExamService, TeacherExam } from '../../core/exam.service';
 import { examLimitText } from '../../core/exam-display';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PageHero } from '../../shared/page-hero/page-hero';
 
 // The exams of one course, as a plain list. Each exam opens its own page
 // (settings, questions, publishing); a new exam has its own page too.
 @Component({
   selector: 'app-course-exams',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero],
   templateUrl: './course-exams.html',
 })
 export class CourseExams implements OnInit {

@@ -2,8 +2,13 @@
   <app-header />
 
   <main class="mx-auto w-full max-w-[1000px] flex-1 px-5 pb-16">
+    <p class="mt-6 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
+      <a routerLink="/" class="transition-colors hover:text-plum">الرئيسية</a>
+      <span aria-hidden="true">‹</span>
+      <span>حسابي</span>
+    </p>
+
     <app-settings-tabs />
-    <p class="mt-6 text-[12px] text-muted">الرئيسية ‹ حسابي</p>
 
     @if (loading()) {
       <p
@@ -81,7 +86,7 @@
             class="rounded-[22px] border border-line bg-white p-5"
             (submit)="$event.preventDefault(); saveName()"
           >
-            <h2 class="text-[16px] font-bold">بياناتي</h2>
+            <h2 class="font-kufi text-[15px] font-extrabold text-plum">بياناتي</h2>
             <p class="text-[12px] text-muted">الاسم ده اللي بيظهر في شهاداتك.</p>
             <div class="mt-4 flex items-baseline justify-between">
               <label for="name" class="text-[13px] font-bold">الاسم الكامل</label>
@@ -130,7 +135,7 @@
             class="rounded-[22px] border border-line bg-white p-5"
             (submit)="$event.preventDefault(); savePassword()"
           >
-            <h2 class="text-[16px] font-bold">الباسورد</h2>
+            <h2 class="font-kufi text-[15px] font-extrabold text-plum">الباسورد</h2>
             <p class="text-[12px] text-muted">
               اكتب الباسورد الحالي والجديد. الجديد بيحلّ محل القديم.
             </p>
@@ -190,7 +195,7 @@
         <!-- ===== Left column: quick links and delete ===== -->
         <div class="flex flex-col gap-4">
           <section class="rounded-[22px] border border-line bg-white p-5">
-            <h2 class="text-[16px] font-bold">روابط سريعة</h2>
+            <h2 class="font-kufi text-[15px] font-extrabold text-plum">روابط سريعة</h2>
             <ul class="mt-2 divide-y divide-line">
               @if (isStudent) {
                 <li>
@@ -232,7 +237,7 @@
 
           <!-- Delete the account: two steps so it cannot happen by accident -->
           <section class="rounded-[22px] border border-coral/40 bg-white p-5">
-            <h2 class="text-[16px] font-bold text-coral">مسح الحساب</h2>
+            <h2 class="font-kufi text-[15px] font-extrabold text-coral">مسح الحساب</h2>
             <p class="mt-1 text-[13px] leading-6 text-muted">
               المسح نهائي ومفيش رجوع فيه. هتخسر كورساتك وتقدمك وشهاداتك.
             </p>

@@ -3,18 +3,21 @@
 
   <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
     <app-settings-tabs />
-    <a
-      routerLink="/teacher"
-      class="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum"
+
+    <app-page-hero
+      eyebrow="حسابي"
+      title="بيانات الدفع"
+      sub="الأرقام دي بتظهر للطالب في صفحة الكورس عشان يحوّل عليها."
+      art="wallet"
     >
-      رجوع للرئيسية
-    </a>
+      <a routerLink="/teacher" class="font-kufi text-[13px] font-extrabold text-sun"
+        >رجوع للرئيسية ‹</a
+      >
+    </app-page-hero>
 
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
-      <h2 class="text-[17px] font-bold">بيانات الدفع</h2>
-      <p class="mt-1 text-[13.5px] leading-7 text-muted">
-        الأرقام دي بتظهر للطالب في صفحة الكورس عشان يحوّل عليها. اكتب اللي بتستخدمه بس، وسيب الباقي
-        فاضي.
+      <p class="text-[13px] leading-7 text-muted">
+        اكتب اللي بتستخدمه بس، وسيب الباقي فاضي. اللي تكتبه هو اللي هيظهر للطالب.
       </p>
 
       <div class="mt-4 grid gap-3 md:grid-cols-2">

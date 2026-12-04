@@ -4,12 +4,14 @@ import { CourseService } from '../../core/course.service';
 import { CourseStudent, TeacherService } from '../../core/teacher.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { MiniArt } from '../../shared/mini-art/mini-art';
+import { PageHero } from '../../shared/page-hero/page-hero';
 import { realAvatar } from '../../core/avatar';
 
 // The students who joined one course of the teacher.
 @Component({
   selector: 'app-course-students',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero, MiniArt],
   templateUrl: './course-students.html',
 })
 export class CourseStudents implements OnInit {

@@ -7,13 +7,14 @@ import { ToastService } from '../../core/toast.service';
 import { UploadService } from '../../core/upload.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PageHero } from '../../shared/page-hero/page-hero';
 
 // A teacher opening a new course, or changing one he already has (the address has an id).
 // Six small steps on one page, with a live preview of the course card and a progress checklist.
 // The details, the picture, the price, what the student will learn, what he needs, and publish or draft.
 @Component({
   selector: 'app-course-form',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero],
   templateUrl: './course-form.html',
 })
 export class CourseForm implements OnInit {

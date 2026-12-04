@@ -6,12 +6,13 @@ import { MyPaymentInfo, PaymentInfoBody, TeacherService } from '../../core/teach
 import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PageHero } from '../../shared/page-hero/page-hero';
 import { SettingsTabs } from '../settings-tabs/settings-tabs';
 
 // The numbers his students send the money to (InstaPay, Vodafone Cash ...).
 @Component({
   selector: 'app-payment-info',
-  imports: [RouterLink, AppHeader, AppFooter, SettingsTabs],
+  imports: [RouterLink, AppHeader, AppFooter, SettingsTabs, PageHero],
   templateUrl: './payment-info.html',
 })
 export class PaymentInfo implements OnInit {

@@ -3,19 +3,31 @@
 
   <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
     @if (selected(); as review) {
-      <button
-        type="button"
-        (click)="back()"
-        class="mt-6 cursor-pointer text-[13px] font-medium text-plum underline"
+      <app-page-hero
+        eyebrow="حساب طالب"
+        [title]="review.student.fullName"
+        [sub]="review.student.email"
+        art="people"
       >
-        رجوع للطلاب
-      </button>
-      <h1 class="mt-2 text-[24px] font-bold">{{ review.student.fullName }}</h1>
-      <p class="mt-1 text-[13px] text-muted" dir="ltr">{{ review.student.email }}</p>
-      <p class="mt-1 text-[12.5px] text-muted">
-        سجّل من {{ dateText(review.student.joinedAt) }} —
-        {{ review.student.emailVerified ? 'الإيميل مأكّد' : 'الإيميل مش مأكّد' }}
-      </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium">
+            سجّل من {{ dateText(review.student.joinedAt) }}
+          </span>
+          <span
+            class="rounded-full px-3 py-1 text-[12px] font-bold"
+            [class]="review.student.emailVerified ? 'bg-mint text-white' : 'bg-sun text-plum-deep'"
+          >
+            {{ review.student.emailVerified ? 'الإيميل مأكّد' : 'الإيميل مش مأكّد' }}
+          </span>
+          <button
+            type="button"
+            (click)="back()"
+            class="cursor-pointer font-kufi text-[12.5px] font-extrabold text-sun"
+          >
+            رجوع للطلاب ‹
+          </button>
+        </div>
+      </app-page-hero>
 
       <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
         <h2 class="text-[16px] font-bold">الكورسات</h2>
@@ -76,8 +88,12 @@
         }
       </section>
     } @else {
-      <h1 class="mt-6 text-[24px] font-bold">الطلاب</h1>
-      <p class="mt-1 text-[14px] text-muted">اختار طالب وراجع حسابه وتحويلاته.</p>
+      <app-page-hero
+        eyebrow="مساعد"
+        title="الطلاب"
+        sub="اختار طالب وراجع حسابه وتحويلاته."
+        art="people"
+      />
 
       <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
         <input

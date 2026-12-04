@@ -2,29 +2,28 @@
   <app-header />
 
   <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
-    <a
-      routerLink="/teacher"
-      class="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum"
+    <p class="mt-6 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
+      <a routerLink="/teacher" class="transition-colors hover:text-plum">لوحة المدرّس</a>
+      <span aria-hidden="true">‹</span>
+      <span>امتحانات الكورس</span>
+    </p>
+
+    <app-page-hero
+      eyebrow="كورس"
+      title="امتحانات الكورس"
+      [sub]="courseTitle()"
+      art="exam"
     >
-      رجوع للوحة المدرّس
-    </a>
+      <a
+        [routerLink]="['/teacher/courses', courseId, 'exams', 'new']"
+        class="inline-flex items-center gap-1.5 rounded-full bg-sun px-4 py-2 text-[13px] font-bold text-plum-deep"
+      >
+        + امتحان جديد
+      </a>
+    </app-page-hero>
 
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 class="text-[21px] font-bold leading-9">امتحانات الكورس</h1>
-          @if (courseTitle()) {
-            <p class="mt-1 text-[14px] font-medium text-plum">{{ courseTitle() }}</p>
-          }
-        </div>
-        <a
-          [routerLink]="['/teacher/courses', courseId, 'exams', 'new']"
-          class="rounded-full bg-plum px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark"
-        >
-          + امتحان جديد
-        </a>
-      </div>
-      <p class="mt-2 text-[13.5px] leading-7 text-muted">
+      <p class="text-[13px] leading-7 text-muted">
         الامتحان بيتفتح ويتقفل في الوقت اللي تحدده، وللطالب محاولة واحدة. اعمل الامتحان، ضيف أسئلته،
         وبعدين انشره.
       </p>
@@ -34,17 +33,31 @@
       } @else if (loadFailed()) {
         <p class="mt-4 text-[14px] text-muted">مقدرناش نحمّل الامتحانات، جرّب تاني.</p>
       } @else if (list().length === 0) {
-        <p class="mt-4 text-[14px] text-muted">لسه مفيش امتحانات في الكورس ده.</p>
+        <p
+          class="mt-4 rounded-[14px] border border-dashed border-line bg-bg px-4 py-5 text-center text-[13.5px] text-muted"
+        >
+          لسه مفيش امتحانات في الكورس ده.
+        </p>
       } @else {
-        <ul class="mt-4 divide-y divide-line">
+        <ul class="mt-2 divide-y divide-line">
           @for (exam of list(); track exam.id) {
-            <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+            <li class="flex flex-wrap items-center justify-between gap-3 py-3.5">
               <div class="min-w-0">
-                <p class="truncate text-[14px] font-semibold">{{ exam.title }}</p>
-                <p class="mt-0.5 text-[12.5px] text-muted">
-                  {{ exam.isPublished ? 'منشور' : 'مسودة' }} · من {{ when(exam.opensAt) }} لحد
-                  {{ when(exam.closesAt) }} · {{ exam.totalMarks }} درجة ·
-                  {{ limitText(exam.timeLimit) }}
+                <p class="flex flex-wrap items-center gap-2">
+                  <span class="truncate text-[14px] font-bold">{{ exam.title }}</span>
+                  <span
+                    class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                    [class]="exam.isPublished ? 'bg-mint-light text-mint' : 'bg-art text-plum'"
+                  >
+                    {{ exam.isPublished ? 'منشور' : 'مسودة' }}
+                  </span>
+                </p>
+                <p class="mt-1 text-[12px] text-muted">
+                  من {{ when(exam.opensAt) }} لحد {{ when(exam.closesAt) }}
+                </p>
+                <p class="mt-1.5 flex flex-wrap gap-1.5 text-[11.5px] text-muted">
+                  <span class="rounded-full bg-bg px-2.5 py-0.5">{{ exam.totalMarks }} درجة</span>
+                  <span class="rounded-full bg-bg px-2.5 py-0.5">{{ limitText(exam.timeLimit) }}</span>
                 </p>
               </div>
               <a
