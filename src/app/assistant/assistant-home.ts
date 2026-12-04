@@ -5,12 +5,13 @@ import { errorMessage } from '../core/error-message';
 import { JoinRequest, TeacherService } from '../core/teacher.service';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
+import { PageHero } from '../shared/page-hero/page-hero';
 
 // Where an assistant lands after login: the transfers of his teacher that wait for an answer.
 // He can accept or refuse them, like the teacher. He sees no money totals.
 @Component({
   selector: 'app-assistant-home',
-  imports: [AppHeader, AppFooter],
+  imports: [AppHeader, AppFooter, PageHero],
   templateUrl: './assistant-home.html',
 })
 export class AssistantHome implements OnInit {

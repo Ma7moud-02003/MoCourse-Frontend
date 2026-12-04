@@ -2,13 +2,12 @@
   <app-header />
 
   <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
-    <h1 class="mt-6 text-[24px] font-bold">التحويلات اللي مستنية</h1>
-    <p class="mt-1 text-[14px] leading-7 text-muted">
-      @if (teacherName()) {
-        إنت مساعد {{ teacherName() }}.
-      }
-      راجع صورة التحويل ورقم العملية، وبعدين اقبل أو ارفض.
-    </p>
+    <app-page-hero
+      [eyebrow]="teacherName() ? 'مساعد ' + teacherName() : 'مساعد'"
+      title="التحويلات اللي مستنية"
+      sub="راجع صورة التحويل ورقم العملية، وبعدين اقبل أو ارفض."
+      art="wallet"
+    />
 
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
       @if (loading()) {

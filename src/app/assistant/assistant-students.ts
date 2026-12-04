@@ -4,12 +4,13 @@ import { AssistantService, AssistantStudent, StudentReview } from '../core/assis
 import { errorMessage } from '../core/error-message';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
+import { PageHero } from '../shared/page-hero/page-hero';
 
 // The students of the teacher. Pick one to review his account: the courses he joined
 // and the transfers he sent.
 @Component({
   selector: 'app-assistant-students',
-  imports: [AppHeader, AppFooter],
+  imports: [AppHeader, AppFooter, PageHero],
   templateUrl: './assistant-students.html',
 })
 export class AssistantStudents implements OnInit {
