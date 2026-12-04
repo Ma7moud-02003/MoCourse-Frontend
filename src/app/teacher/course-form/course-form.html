@@ -2,16 +2,18 @@
   <app-header />
 
   <main class="mx-auto w-full max-w-[1000px] flex-1 px-5 pb-16">
-    <p class="mt-5 text-[12.5px] text-muted">
-      <a routerLink="/teacher" class="hover:text-plum">الرئيسية</a> ‹
-      {{ courseId === null ? 'كورس جديد' : 'تعديل الكورس' }}
+    <p class="mt-6 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
+      <a routerLink="/teacher" class="transition-colors hover:text-plum">لوحة المدرّس</a>
+      <span aria-hidden="true">‹</span>
+      <span>{{ courseId === null ? 'كورس جديد' : 'تعديل الكورس' }}</span>
     </p>
-    <h1 class="mt-2 text-[26px] font-bold leading-10">
-      {{ courseId === null ? 'كورس جديد' : 'تعديل الكورس' }}
-    </h1>
-    <p class="mt-1 text-[13.5px] leading-7 text-muted">
-      ابدأ بالأساسيات، وبعدين هتضيف الدروس. اتأكد من كل خطوة وبعدين احفظ.
-    </p>
+
+    <app-page-hero
+      eyebrow="كورساتي"
+      [title]="courseId === null ? 'كورس جديد' : 'تعديل الكورس'"
+      sub="ابدأ بالأساسيات، وبعدين هتضيف الدروس. اتأكد من كل خطوة وبعدين احفظ."
+      art="books"
+    />
 
     <div class="mt-5 grid gap-5 lg:grid-cols-[1fr_290px] lg:items-start">
       <!-- The six steps -->
