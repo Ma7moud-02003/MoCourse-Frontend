@@ -31,6 +31,9 @@ export class SocialButtons implements AfterViewInit {
 
   // On the register page: the role the person picked (used only if the Google account is new).
   role = input<RegisterBody['role']>();
+  // On the login page: only sign in. If there is no account, we send him to sign-up instead of
+  // quietly creating one behind his back.
+  signInOnly = input(false);
 
   googleEnabled = GOOGLE_CLIENT_ID !== '';
   error = signal('');
@@ -79,9 +82,19 @@ export class SocialButtons implements AfterViewInit {
 
   private onGoogle(credential: string) {
     this.error.set('');
-    this.auth.googleLogin(credential, this.role()).subscribe({
+    this.auth.googleLogin(credential, this.role(), this.signInOnly()).subscribe({
       next: () => this.router.navigateByUrl(this.auth.home()),
-      error: (err: HttpErrorResponse) => this.error.set(errorMessage(err)),
+      error: (err: HttpErrorResponse) => {
+        // The login page: this Google address has no account yet, so take him to sign-up with
+        // the email already filled in (he picks طالب or مدرّس there).
+        if (this.signInOnly() && err.status === 404 && err.error?.code === 'GOOGLE_NO_ACCOUNT') {
+          this.router.navigate(['/register'], {
+            queryParams: { email: err.error?.email ?? '', google: '1' },
+          });
+          return;
+        }
+        this.error.set(errorMessage(err));
+      },
     });
   }
 }
