@@ -64,14 +64,14 @@
         @if (cp.persentage >= 90) {
           <section
             class="mt-4 flex items-start gap-3 rounded-[22px] border p-4"
-            [class]="courseFinished() ? 'border-mint bg-mint-light' : 'border-line bg-white'"
+            [class]="courseFinished() || hasCertificate() ? 'border-mint bg-mint-light' : 'border-line bg-white'"
           >
             <span
               aria-hidden="true"
               class="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl"
-              [class]="courseFinished() ? 'bg-white' : 'bg-art'"
+              [class]="courseFinished() || hasCertificate() ? 'bg-white' : 'bg-art'"
             >
-              @if (courseFinished()) {
+              @if (courseFinished() || hasCertificate()) {
                 <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#2fb58c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="9" r="5.5" />
                   <path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" />
@@ -84,7 +84,7 @@
               }
             </span>
             <div class="min-w-0">
-              @if (courseFinished()) {
+              @if (courseFinished() || hasCertificate()) {
                 <p class="font-kufi text-[14px] font-extrabold text-mint">شهادتك جاهزة</p>
                 <p class="mt-1 text-[12.5px] leading-6 text-ink">
                   المدرّس قفل الكورس وخلّصت كل دروسه، فشهادتك اتصدرت. تقدر تشوفها وتنزّلها PDF.

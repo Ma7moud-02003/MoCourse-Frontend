@@ -10,6 +10,7 @@ import { LessonDetails, LessonService } from '../../core/lesson.service';
 import { Quiz, QuizService } from '../../core/quiz.service';
 import { CourseProgress, ProgressService } from '../../core/progress.service';
 import { CourseService } from '../../core/course.service';
+import { CertificateService } from '../../core/certificate.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { MiniArt } from '../../shared/mini-art/mini-art';
@@ -35,6 +36,7 @@ export class LessonPage implements OnInit {
   private quizService = inject(QuizService);
   private users = inject(UserService);
   private courses = inject(CourseService);
+  private certificates = inject(CertificateService);
 
   // Text drifting over the video: his name and email. Empty until the account is read.
   watermark = signal('');
@@ -66,6 +68,9 @@ export class LessonPage implements OnInit {
   // The teacher ended the course. Until he does, a student who finished every lesson only waits:
   // the certificate is issued at that moment, not when the last lesson is watched.
   courseFinished = signal(false);
+  // A student who was already completed under the old rule keeps his certificate, so he is never
+  // told that he is waiting for the teacher.
+  hasCertificate = signal(false);
   savingDone = signal(false);
   private startAt = 0; // the second to open the video at
   private lastSaved = 0; // when we last sent the video position (ms)
@@ -106,7 +111,10 @@ export class LessonPage implements OnInit {
 
     if (this.courseId) {
       this.courses.details(this.courseId).subscribe({
-        next: (course) => this.courseFinished.set(!!course.isFinished),
+        next: (course) => {
+          this.courseFinished.set(!!course.isFinished);
+          if (!course.isFinished) this.loadCertificateState(course.title);
+        },
         error: () => undefined,
       });
     }
@@ -132,6 +140,14 @@ export class LessonPage implements OnInit {
           this.errorText.set(errorMessage(err));
         }
       },
+    });
+  }
+
+  // Does he already hold a certificate for this course? (a completion from before the change)
+  private loadCertificateState(courseTitle: string) {
+    this.certificates.mine().subscribe({
+      next: (list) => this.hasCertificate.set(list.some((c) => c.courseTitle === courseTitle)),
+      error: () => undefined,
     });
   }
 
