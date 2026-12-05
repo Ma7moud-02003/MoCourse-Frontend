@@ -56,6 +56,11 @@
           <p class="mt-3 text-[13px] text-red-700" role="alert">{{ questionError() }}</p>
         }
 
+        <!-- the AI writer: it hands him questions to review, and they save through the same flow -->
+        @if (!current.isPublished) {
+          <app-exam-ai-panel [examId]="current.id" (saved)="loadQuestions()" />
+        }
+
         <ol class="mt-3 flex flex-col gap-3">
           @for (question of questions(); track question.id) {
             <li class="rounded-2xl bg-art/50 p-4">
