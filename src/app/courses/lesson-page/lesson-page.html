@@ -288,42 +288,103 @@
 
         <!-- ===== The outline of the whole course (open on wide screens, a tap on phones) ===== -->
         @if (outline().length > 0) {
-          <aside class="lg:w-[300px] lg:shrink-0">
+          <!-- Wide screens: a folded strip keeps the panel one tap away while the player takes the width -->
+          @if (!panelOpen()) {
+            <button
+              type="button"
+              (click)="panelOpen.set(true)"
+              [attr.aria-expanded]="panelOpen()"
+              class="hidden w-[64px] shrink-0 cursor-pointer flex-col items-center gap-2.5 rounded-[22px] border border-line bg-white px-2 py-4 text-muted transition-colors hover:border-plum hover:text-plum lg:sticky lg:top-20 lg:flex"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4 shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+              <span class="text-center font-kufi text-[11.5px] font-extrabold leading-5 text-plum">
+                محتوى<br />الكورس
+              </span>
+              @if (courseProgress(); as cp) {
+                <span class="rounded-full bg-art px-1.5 py-0.5 text-[10.5px] font-bold text-plum">
+                  {{ cp.persentage }}%
+                </span>
+              }
+            </button>
+          }
+
+          <aside
+            [class]="panelOpen()
+              ? 'w-full transition-all duration-300 lg:shrink-0 lg:overflow-hidden lg:w-[300px] lg:opacity-100'
+              : 'w-full transition-all duration-300 lg:shrink-0 lg:overflow-hidden lg:w-0 lg:opacity-0'"
+          >
             <div
               class="overflow-hidden rounded-[22px] border border-line bg-white lg:sticky lg:top-20"
             >
-              <button
-                type="button"
-                (click)="outlineOpen.set(!outlineOpen())"
-                [attr.aria-expanded]="outlineOpen()"
-                class="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-start"
-              >
-                <span class="min-w-0 flex-1">
-                  <span class="block font-kufi text-[14px] font-extrabold text-plum">
-                    محتوى الكورس
-                  </span>
-                  @if (courseProgress(); as cp) {
-                    <span class="mt-0.5 block text-[11px] text-muted">
-                      {{ cp.completedLessons }} من {{ cp.totalLesoons }} درس · {{ cp.persentage }}%
-                    </span>
-                  }
-                </span>
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="size-4 shrink-0 text-muted transition-transform"
-                  [class.rotate-180]="outlineOpen()"
-                  aria-hidden="true"
+              <div class="flex w-full items-center gap-2 px-4 py-3.5">
+                <button
+                  type="button"
+                  (click)="outlineOpen.set(!outlineOpen())"
+                  [attr.aria-expanded]="outlineOpen()"
+                  class="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-start lg:pointer-events-none"
                 >
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
-              </button>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-kufi text-[14px] font-extrabold text-plum">
+                      محتوى الكورس
+                    </span>
+                    @if (courseProgress(); as cp) {
+                      <span class="mt-0.5 block text-[11px] text-muted">
+                        {{ cp.completedLessons }} من {{ cp.totalLesoons }} درس · {{ cp.persentage }}%
+                      </span>
+                    }
+                  </span>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-4 shrink-0 text-muted transition-transform lg:hidden"
+                    [class.rotate-180]="outlineOpen()"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  (click)="panelOpen.set(false)"
+                  [attr.aria-expanded]="panelOpen()"
+                  class="hidden size-8 shrink-0 cursor-pointer place-items-center rounded-full border border-line text-muted transition-colors hover:border-plum hover:text-plum lg:grid"
+                >
+                  <span class="sr-only">اقفل محتوى الكورس</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 6l-6 6 6 6" />
+                  </svg>
+                </button>
+              </div>
 
               <div [class.hidden]="!outlineOpen()">
                 @if (courseProgress(); as cp) {

@@ -278,6 +278,8 @@ export class LessonPage implements OnInit {
 
   // The course outline can be folded away on every screen: folded, the video gets the full width.
   outlineOpen = signal(true);
+  // Wide screens: the course-content panel folds to the side so the player can grow
+  panelOpen = signal(true);
 
   // The small line above the lesson title: the section of the course and what kind of lesson it is.
   heroEyebrow(item: LessonDetails): string {
