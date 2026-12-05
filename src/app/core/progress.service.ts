@@ -1,6 +1,7 @@
 import { map } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { AuthService } from './auth.service';
 import { API_URL } from './config';
 
 // A number that is never NaN: anything invalid becomes 0.
@@ -40,6 +41,7 @@ export interface ResumePoint {
 @Injectable({ providedIn: 'root' })
 export class ProgressService {
   private http = inject(HttpClient);
+  private auth = inject(AuthService);
 
   // GET /api/progress/lessson_progress/:id (three s in "lessson" is the backend's spelling)
   lesson(lessonId: number) {
@@ -78,5 +80,26 @@ export class ProgressService {
       ...(completed ? { completed: true } : {}),
       ...(duration && duration > 0 ? { duration: Math.round(duration) } : {}),
     });
+  }
+
+  // The same position, sent as the tab closes or he switches away. The app's own request
+  // would be cut off mid-flight there, so this one is a fetch that keeps going (keepalive)
+  // after the page is gone. It sends nothing back: the page is already leaving.
+  saveOnExit(lessonId: number, lastPosition: number, duration?: number) {
+    const token = this.auth.token();
+    const body = JSON.stringify({
+      lessonId,
+      lastPosition: Math.floor(lastPosition),
+      ...(duration && duration > 0 ? { duration: Math.round(duration) } : {}),
+    });
+    void fetch(`${API_URL}/progress/update_lesson`, {
+      method: 'PATCH',
+      keepalive: true,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body,
+    }).catch(() => undefined);
   }
 }
