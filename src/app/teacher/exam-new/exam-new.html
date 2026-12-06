@@ -1,7 +1,7 @@
 <div class="flex min-h-dvh flex-col">
   <app-header />
 
-  <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
+  <main class="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-16">
     <p class="mt-6 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
       <a [routerLink]="['/teacher/courses', courseId, 'exams']" class="transition-colors hover:text-plum">امتحانات الكورس</a>
       <span aria-hidden="true">‹</span>
@@ -15,9 +15,9 @@
       art="exam"
     />
 
-    <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+    <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-8">
 
-      <div class="mt-5 grid gap-4 md:grid-cols-2">
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
         <label class="block md:col-span-2">
           <span class="text-[13px] font-medium">اسم الامتحان</span>
           <input
@@ -25,7 +25,7 @@
             [value]="title()"
             (input)="title.set($any($event.target).value)"
             placeholder="مثال: امتحان الوحدة الأولى"
-            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-[15px] outline-none placeholder:text-muted/70 focus:border-plum"
           />
         </label>
 
@@ -35,7 +35,7 @@
             rows="2"
             [value]="description()"
             (input)="description.set($any($event.target).value)"
-            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] leading-7 outline-none focus:border-plum"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-[15px] leading-7 outline-none focus:border-plum"
           ></textarea>
         </label>
 
@@ -45,7 +45,7 @@
             type="datetime-local"
             [value]="opensAt()"
             (input)="opensAt.set($any($event.target).value)"
-            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-[15px] outline-none focus:border-plum"
           />
         </label>
 
@@ -55,7 +55,7 @@
             type="datetime-local"
             [value]="closesAt()"
             (input)="closesAt.set($any($event.target).value)"
-            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-[15px] outline-none focus:border-plum"
           />
         </label>
 
@@ -67,7 +67,7 @@
             max="100"
             [value]="passMark()"
             (input)="passMark.set($any($event.target).value)"
-            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-[15px] outline-none focus:border-plum"
           />
         </label>
 
@@ -79,7 +79,7 @@
             [value]="timeLimit()"
             (input)="timeLimit.set($any($event.target).value)"
             placeholder="مثال: 30"
-            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-[15px] outline-none placeholder:text-muted/70 focus:border-plum"
           />
         </label>
       </div>
