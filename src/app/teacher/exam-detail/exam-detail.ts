@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ExamQuestion, ExamService, TeacherExam } from '../../core/exam.service';
+import { ExamQuestion, ExamService, examStatus, TeacherExam } from '../../core/exam.service';
 import { examLimitText, examSaveError } from '../../core/exam-display';
 import { errorMessage } from '../../core/error-message';
 import { ToastService } from '../../core/toast.service';
@@ -19,6 +19,7 @@ import { ExamAiPanel } from '../exam-ai-panel/exam-ai-panel';
 })
 export class ExamDetail implements OnInit {
   readonly limitText = examLimitText;
+  readonly status = examStatus;
   private route = inject(ActivatedRoute);
   private exams = inject(ExamService);
   private toast = inject(ToastService);

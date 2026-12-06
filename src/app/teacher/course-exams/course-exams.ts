@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CourseService } from '../../core/course.service';
-import { ExamService, TeacherExam } from '../../core/exam.service';
+import { ExamService, examStatus, TeacherExam } from '../../core/exam.service';
 import { examLimitText } from '../../core/exam-display';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
@@ -16,6 +16,7 @@ import { PageHero } from '../../shared/page-hero/page-hero';
 })
 export class CourseExams implements OnInit {
   readonly limitText = examLimitText;
+  readonly status = examStatus;
   private route = inject(ActivatedRoute);
   private exams = inject(ExamService);
   private courses = inject(CourseService);

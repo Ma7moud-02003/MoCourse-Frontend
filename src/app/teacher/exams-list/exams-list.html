@@ -88,9 +88,9 @@
                   <h3 class="text-[15px] font-bold leading-7">{{ exam.title }}</h3>
                   <span
                     class="shrink-0 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold"
-                    [class]="exam.isPublished ? 'bg-mint-light text-mint' : 'bg-art text-plum'"
+                    [class]="status(exam).kind === 'published' ? 'bg-mint-light text-mint' : status(exam).kind === 'ended' ? 'bg-bg text-muted' : 'bg-art text-plum'"
                   >
-                    {{ exam.isPublished ? 'منشور' : 'مسودة' }}
+                    {{ status(exam).label }}
                   </span>
                 </div>
                 <p class="mt-1 text-[12.5px] text-muted">

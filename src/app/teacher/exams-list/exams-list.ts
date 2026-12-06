@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { errorMessage } from '../../core/error-message';
-import { ExamService, TeacherExam } from '../../core/exam.service';
+import { ExamService, examStatus, TeacherExam } from '../../core/exam.service';
 import { TeacherCourse, TeacherService } from '../../core/teacher.service';
 import { PageHero } from '../../shared/page-hero/page-hero';
 import { MiniArt } from '../../shared/mini-art/mini-art';
@@ -25,6 +25,7 @@ interface Group {
 })
 export class ExamsList implements OnInit {
   readonly limitText = examLimitText;
+  readonly status = examStatus;
   private exams = inject(ExamService);
   private teacher = inject(TeacherService);
   private router = inject(Router);

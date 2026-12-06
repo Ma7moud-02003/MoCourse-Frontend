@@ -31,9 +31,9 @@
           </span>
           <span
             class="rounded-full px-3 py-1 text-[12px] font-bold"
-            [class]="current.isPublished ? 'bg-mint text-white' : 'bg-sun text-plum-deep'"
+            [class]="status(current).kind === 'published' ? 'bg-mint text-white' : status(current).kind === 'ended' ? 'bg-white/25 text-white' : 'bg-sun text-plum-deep'"
           >
-            {{ current.isPublished ? 'منشور' : 'مسودة' }}
+            {{ status(current).label }}
           </span>
         </div>
       </app-page-hero>
@@ -112,7 +112,7 @@
 
         @if (current.isPublished) {
           <p class="mt-4 text-[13.5px] text-muted">
-            الامتحان منشور، والأسئلة مبقتش تتضاف. لو طالب بدأ الامتحان مفيش تعديل.
+            {{ status(current).kind === 'ended' ? 'الامتحان انتهى' : 'الامتحان منشور' }}، والأسئلة مبقتش تتضاف. لو طالب بدأ الامتحان مفيش تعديل.
           </p>
         } @else {
           @if (publishError()) {

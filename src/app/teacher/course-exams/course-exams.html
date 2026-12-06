@@ -47,9 +47,9 @@
                   <span class="truncate text-[14px] font-bold">{{ exam.title }}</span>
                   <span
                     class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold"
-                    [class]="exam.isPublished ? 'bg-mint-light text-mint' : 'bg-art text-plum'"
+                    [class]="status(exam).kind === 'published' ? 'bg-mint-light text-mint' : status(exam).kind === 'ended' ? 'bg-bg text-muted' : 'bg-art text-plum'"
                   >
-                    {{ exam.isPublished ? 'منشور' : 'مسودة' }}
+                    {{ status(exam).label }}
                   </span>
                 </p>
                 <p class="mt-1 text-[12px] text-muted">

@@ -17,6 +17,19 @@ export interface TeacherExam {
   course: { id: number; title: string };
 }
 
+// What the badge on an exam says. A published exam whose window has closed is over: it must say so,
+// not keep saying it is published. A draft stays a draft whatever the date is.
+export type ExamStatusKind = 'draft' | 'published' | 'ended';
+export function examStatus(exam: { isPublished: boolean; closesAt: string }): {
+  kind: ExamStatusKind;
+  label: string;
+} {
+  if (!exam.isPublished) return { kind: 'draft', label: 'مسودة' };
+  const closes = new Date(exam.closesAt).getTime();
+  if (Number.isFinite(closes) && closes < Date.now()) return { kind: 'ended', label: 'انتهى' };
+  return { kind: 'published', label: 'منشور' };
+}
+
 export interface NewExam {
   title: string;
   description: string;
