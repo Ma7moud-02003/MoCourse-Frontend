@@ -123,7 +123,27 @@ export class ExamAiPanel {
     return this.pages() === (from === to ? String(from) : `${from}-${to}`);
   }
 
-  clearFile() {
+  sizeText(bytes: number): string {
+    return bytes >= 1024 * 1024
+      ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+      : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  }
+
+  // "2,3,4,5,6,7" shown as "2-7", "1,3,4" as "1, 3-4".
+  pagesLabel(): string {
+    const nums = this.pagesUsed().split(',').map(Number).filter((n) => n > 0);
+    const parts: string[] = [];
+    for (let i = 0; i < nums.length; i++) {
+      let j = i;
+      while (nums[j + 1] === nums[j] + 1) j++;
+      parts.push(j > i ? `${nums[i]}-${nums[j]}` : `${nums[i]}`);
+      i = j;
+    }
+    return parts.join(', ');
+  }
+
+  clearFile(input?: HTMLInputElement) {
+    if (input) input.value = '';
     this.file.set(null);
     this.outline.set(null);
     this.pages.set('');

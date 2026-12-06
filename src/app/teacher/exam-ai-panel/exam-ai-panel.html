@@ -20,27 +20,43 @@
   @if (open()) {
     <form class="mt-4 grid gap-4" (submit)="$event.preventDefault(); generate()">
       <div class="grid gap-3">
-        <label class="block">
-          <span class="text-[13px] font-medium">ملف الدرس (PDF)</span>
-          <input
-            type="file"
-            accept="application/pdf"
-            (change)="onFile($event)"
-            class="mt-1.5 block w-full text-[13px]"
-          />
-        </label>
+        <input
+          #fileInput
+          id="exam-ai-file"
+          type="file"
+          accept="application/pdf"
+          (change)="onFile($event)"
+          class="sr-only"
+        />
+        <span class="text-[13px] font-medium">ملف الدرس (PDF)</span>
 
         @if (file(); as picked) {
-          <div class="flex flex-wrap items-center gap-2 text-[13px]">
-            <span class="rounded-full bg-art px-3 py-1">{{ picked.name }}</span>
+          <div class="flex flex-wrap items-center gap-3 rounded-2xl border-[1.5px] border-mint bg-mint-light/40 p-3.5">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[11px] font-bold text-plum">PDF</span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-[14px] font-semibold">{{ picked.name }}</p>
+              <p class="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-muted">
+                <span class="font-bold text-mint" aria-hidden="true">✓</span>
+                <span>اتحمّل · <span dir="ltr">{{ sizeText(picked.size) }}</span></span>
+              </p>
+            </div>
+            <label for="exam-ai-file" class="cursor-pointer rounded-full border border-line bg-white px-3.5 py-1.5 text-[12.5px] font-medium hover:border-plum">غيّر الملف</label>
             <button
               type="button"
-              (click)="clearFile()"
-              class="cursor-pointer text-[12.5px] font-medium text-muted hover:text-coral"
+              (click)="clearFile(fileInput)"
+              class="cursor-pointer rounded-full px-3 py-1.5 text-[12.5px] font-medium text-muted hover:text-coral"
             >
               شيل الملف
             </button>
           </div>
+        } @else {
+          <label
+            for="exam-ai-file"
+            class="grid cursor-pointer place-items-center gap-1 rounded-2xl border-[1.5px] border-dashed border-line bg-bg px-4 py-6 text-center transition-colors hover:border-plum hover:bg-art/40"
+          >
+            <span class="text-[14px] font-semibold text-plum">دوس هنا واختار ملف الدرس (PDF)</span>
+            <span class="text-[12.5px] text-muted">لحد ١٠ ميجا</span>
+          </label>
         }
 
         @if (file()) {
@@ -60,7 +76,7 @@
                       (click)="pickSection(s.from, s.to)"
                       [class]="isPicked(s.from, s.to) ? 'cursor-pointer rounded-full border border-plum bg-plum px-3 py-1 text-[12.5px] font-semibold text-white' : 'cursor-pointer rounded-full border border-line px-3 py-1 text-[12.5px] hover:border-plum'"
                     >
-                      {{ s.title || 'الملف كله' }} (ص {{ s.from }}{{ s.to > s.from ? '-' + s.to : '' }})
+                      {{ s.title || 'الملف كله' }} (ص <span dir="ltr">{{ s.from }}{{ s.to > s.from ? '-' + s.to : '' }}</span>)
                     </button>
                   }
                 </div>
@@ -188,13 +204,30 @@
         <p class="text-[13px] text-red-700" role="alert">{{ error() }}</p>
       }
 
+      @if (generating()) {
+        <div class="flex items-center gap-4 rounded-2xl border border-plum/30 bg-art/50 p-4" role="status" aria-live="polite">
+          <span class="h-9 w-9 shrink-0 animate-spin rounded-full border-4 border-plum/20 border-t-plum" aria-hidden="true"></span>
+          <div>
+            <p class="text-[14px] font-bold text-plum">بنكتب الأسئلة من الدرس...</p>
+            <p class="mt-0.5 text-[12.5px] text-muted">ده بياخد من ١٥ لـ ٤٠ ثانية. سيب الصفحة مفتوحة، والأسئلة هتظهر هنا أول ما تخلص.</p>
+          </div>
+        </div>
+      }
+
       <div class="flex flex-wrap items-center gap-3">
         <button
           type="submit"
           [disabled]="generating()"
           class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white disabled:opacity-60"
         >
-          {{ generating() ? 'بنكتب الأسئلة...' : 'ولّد الأسئلة' }}
+          @if (generating()) {
+            <span class="inline-flex items-center gap-2">
+              <span class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span>
+              بنكتب الأسئلة...
+            </span>
+          } @else {
+            ولّد الأسئلة
+          }
         </button>
         @if (remaining(); as left) {
           <span class="text-[12.5px] text-muted">
@@ -212,7 +245,7 @@
   }
   @if (pagesUsed() && draft().length) {
     <p class="mt-4 rounded-xl bg-art/60 px-3.5 py-2 text-[13px] text-muted" role="status">
-      الأسئلة دي اتولّدت من الصفحات: {{ pagesUsed() }}.
+      الأسئلة دي اتولّدت من الصفحات: <span dir="ltr">{{ pagesLabel() }}</span>
     </p>
   }
 
