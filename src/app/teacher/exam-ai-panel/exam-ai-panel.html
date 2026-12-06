@@ -43,6 +43,43 @@
           </div>
         }
 
+        @if (file()) {
+          @if (outlining()) {
+            <p class="text-[12.5px] text-muted">بقرا الملف وأدوّر على الدروس اللي فيه...</p>
+          }
+          @if (outline(); as o) {
+            <div class="grid gap-2 rounded-xl border border-line p-3">
+              <p class="text-[13px] font-medium">
+                الملف فيه {{ o.pages }} صفحة. اختار الدرس اللي عايز الأسئلة منه، أو سيبه فاضي وهتتولّد من الملف كله.
+              </p>
+              @if (o.sections.length > 1) {
+                <div class="flex flex-wrap gap-2">
+                  @for (s of o.sections; track s.from) {
+                    <button
+                      type="button"
+                      (click)="pickSection(s.from, s.to)"
+                      [class]="isPicked(s.from, s.to) ? 'cursor-pointer rounded-full border border-plum bg-plum px-3 py-1 text-[12.5px] font-semibold text-white' : 'cursor-pointer rounded-full border border-line px-3 py-1 text-[12.5px] hover:border-plum'"
+                    >
+                      {{ s.title || 'الملف كله' }} (ص {{ s.from }}{{ s.to > s.from ? '-' + s.to : '' }})
+                    </button>
+                  }
+                </div>
+              }
+              <label class="flex flex-wrap items-center gap-2 text-[13px]">
+                <span>أو اكتب الصفحات بنفسك:</span>
+                <input
+                  type="text"
+                  maxlength="60"
+                  [value]="pages()"
+                  (input)="pages.set($any($event.target).value)"
+                  placeholder="مثال: 2-7 أو 1,3-5"
+                  class="w-40 rounded-xl border-[1.5px] border-line bg-white px-3 py-1.5 text-[13.5px] outline-none focus:border-plum"
+                />
+              </label>
+            </div>
+          }
+        }
+
         <label class="block">
           <span class="text-[13px] font-medium">
             {{ file() ? 'أو الصق نص الدرس (لو حابب تعدل عليه قبل التوليد)' : 'أو الصق نص الدرس' }}
@@ -170,8 +207,12 @@
 
   @if (truncated()) {
     <p class="mt-4 rounded-xl bg-art/60 px-3.5 py-2 text-[13px] text-muted" role="status">
-      الدرس كان طويل أكتر من اللي ينفع يتبعت للذكاء الاصطناعي مرة واحدة، فاتولّدت الأسئلة من أول جزء منه.
-      لو عايز أسئلة من باقي الدرس، ولّد تاني بعد ما تقص النص.
+      الملف طويل جدًا، فالأسئلة اتولّدت من أجزاء متفرقة منه مش من كله. لو عايز أسئلة من درس معين، اختاره من القائمة وولّد تاني.
+    </p>
+  }
+  @if (pagesUsed() && draft().length) {
+    <p class="mt-4 rounded-xl bg-art/60 px-3.5 py-2 text-[13px] text-muted" role="status">
+      الأسئلة دي اتولّدت من الصفحات: {{ pagesUsed() }}.
     </p>
   }
 

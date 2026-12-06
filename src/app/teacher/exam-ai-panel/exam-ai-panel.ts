@@ -7,6 +7,7 @@ import {
   ExamAiService,
   ExamDifficulty,
   ExamQuestionType,
+  PdfOutline,
 } from '../../core/exam-ai.service';
 import { ExamService, NewQuestion } from '../../core/exam.service';
 import { errorMessage } from '../../core/error-message';
@@ -44,6 +45,11 @@ export class ExamAiPanel {
   generating = signal(false);
   error = signal('');
   truncated = signal(false);
+  // The lessons inside the PDF and the pages he picked (empty = the whole file).
+  outline = signal<PdfOutline | null>(null);
+  outlining = signal(false);
+  pages = signal('');
+  pagesUsed = signal('');
   remaining = signal<{ leftToday: number; leftForEveryoneToday: number } | null>(null);
 
   draft = signal<DraftQuestion[]>([]);
@@ -93,10 +99,34 @@ export class ExamAiPanel {
     }
     this.error.set('');
     this.file.set(picked);
+    this.pages.set('');
+    this.outline.set(null);
+    // Find the lessons inside, so he can pick one instead of guessing page numbers. If this
+    // fails the file still works: the whole thing is used.
+    this.outlining.set(true);
+    this.ai.outline(picked).subscribe({
+      next: (res) => {
+        this.outlining.set(false);
+        if (this.file() === picked) this.outline.set(res);
+      },
+      error: () => this.outlining.set(false),
+    });
+  }
+
+  // One lesson from the list: its pages, or the whole file when it is already the one picked.
+  pickSection(from: number, to: number) {
+    const range = from === to ? String(from) : `${from}-${to}`;
+    this.pages.set(this.pages() === range ? '' : range);
+  }
+
+  isPicked(from: number, to: number) {
+    return this.pages() === (from === to ? String(from) : `${from}-${to}`);
   }
 
   clearFile() {
     this.file.set(null);
+    this.outline.set(null);
+    this.pages.set('');
   }
 
   private blankQuestion(kind: DraftQuestionKind): DraftQuestion {
@@ -143,6 +173,7 @@ export class ExamAiPanel {
         sourceText: file ? undefined : sourceText,
         topic: file || sourceText ? undefined : topic,
         grade: this.grade(),
+        pages: file ? this.pages() : undefined,
         note: this.note(),
         count,
         type: this.type(),
@@ -153,6 +184,7 @@ export class ExamAiPanel {
           this.generating.set(false);
           this.remaining.set(res.remaining ?? null);
           this.truncated.set(!!res.truncated);
+          this.pagesUsed.set(res.pagesUsed ?? '');
           // A copy he can edit: the server's questions are only a starting point.
           this.draft.set(
             (res.questions ?? []).map((q) => ({
