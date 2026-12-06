@@ -131,6 +131,7 @@
                   <div class="bg-[#2a1636] p-2 md:p-3">
                     <app-video-player
                       [src]="item.videoUrl"
+                      [knownSeconds]="item.duration || 0"
                       (failed)="videoFailed.set(true)"
                       (ready)="onVideoReady($event)"
                       (tick)="saveVideo($event, false)"

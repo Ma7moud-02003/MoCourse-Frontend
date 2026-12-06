@@ -15,6 +15,9 @@ import { HlsVideo } from '../../core/hls-video';
 })
 export class VideoPlayer {
   src = input.required<string>();
+  /** The lesson length from the API. Shown until the video reports its own duration,
+   *  so the control bar never reads 0:00 while the stream is still loading. */
+  knownSeconds = input<number>(0);
   failed = output<void>();
   ready = output<HTMLVideoElement>();
   tick = output<HTMLVideoElement>();
@@ -47,8 +50,10 @@ export class VideoPlayer {
     return `${h.levels().find((l) => l.index === h.chosen())?.height ?? ''}p`;
   });
   qualityShort = computed(() => (this.hls().chosen() === -1 ? 'تلقائي' : this.qualityLabel()));
-  progress = computed(() => (this.duration() ? (this.current() / this.duration()) * 100 : 0));
-  bufferedPct = computed(() => (this.duration() ? (this.buffered() / this.duration()) * 100 : 0));
+  /** What the bar measures against: the video's own duration once it is known, else the lesson length from the API. */
+  total = computed(() => this.duration() || this.knownSeconds() || 0);
+  progress = computed(() => (this.total() ? (this.current() / this.total()) * 100 : 0));
+  bufferedPct = computed(() => (this.total() ? (this.buffered() / this.total()) * 100 : 0));
 
   private get video() {
     return this.videoRef().nativeElement;
@@ -67,7 +72,7 @@ export class VideoPlayer {
   }
 
   seek(value: string) {
-    this.video.currentTime = (Number(value) / 1000) * (this.duration() || 0);
+    this.video.currentTime = (Number(value) / 1000) * this.total();
   }
 
   toggleMute() {
