@@ -30,7 +30,7 @@ import { adminError } from './admin-text';
           (submit)="$event.preventDefault(); load()"
         >
           <label class="flex flex-col gap-1 text-[12.5px] text-muted">
-            الشهر
+            الشهر (سيبه فاضي لكل الشهور)
             <input
               type="month"
               [value]="period()"
