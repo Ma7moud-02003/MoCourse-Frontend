@@ -1,4 +1,13 @@
-import { Component, input, output, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import {
@@ -52,9 +61,34 @@ export class ExamAiPanel {
   pagesUsed = signal('');
   remaining = signal<{ leftToday: number; leftForEveryoneToday: number } | null>(null);
 
+  // The review block below the form. It only exists once there are questions, so the first
+  // success asks the effect to scroll to it as soon as it is on the page.
+  private reviewBlock = viewChild<ElementRef<HTMLElement>>('review');
+  private pendingScroll = false;
+
   draft = signal<DraftQuestion[]>([]);
   saving = signal(false);
   saveError = signal('');
+
+  constructor() {
+    effect(() => {
+      const block = this.reviewBlock();
+      if (!block || !this.pendingScroll) return;
+      this.pendingScroll = false;
+      block.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // Bring the review block into view: the questions are written below the button, and a teacher
+  // who does not scroll sees an unchanged page and thinks nothing came back.
+  private revealReview() {
+    const block = this.reviewBlock();
+    if (block) {
+      block.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    this.pendingScroll = true;
+  }
 
   readonly levels: { key: ExamDifficulty; label: string }[] = [
     { key: 'easy', label: 'سهل' },
@@ -215,6 +249,7 @@ export class ExamAiPanel {
             })),
           );
           this.saveError.set('');
+          if (this.draft().length) this.revealReview();
         },
         error: (err: unknown) => {
           this.generating.set(false);
