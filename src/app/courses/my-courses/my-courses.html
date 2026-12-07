@@ -38,7 +38,7 @@
 
     @if (!loading() && !error() && items().length > 0) {
       <!-- Tabs -->
-      <div role="tablist" class="mt-5 inline-flex rounded-full border border-line bg-white p-1">
+      <div role="tablist" class="mt-5 inline-flex max-w-full overflow-x-auto rounded-full border border-line bg-white p-1">
         @for (t of tabs; track t.id) {
           <button
             type="button"
@@ -53,7 +53,7 @@
         }
       </div>
 
-      <div class="mt-5 grid items-start gap-5 md:grid-cols-[1fr_300px]">
+      <div class="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-5 md:grid-cols-[1fr_300px]">
         <!-- The courses -->
         <div class="min-w-0">
           <h2 class="text-[18px] font-bold">
