@@ -232,7 +232,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
         <a
           [routerLink]="item.path"
           [ngClass]="isOn(item) ? 'text-plum' : ''"
-          class="relative flex flex-1 flex-col items-center gap-1 px-1 pb-2 pt-2.5 text-[11px] font-medium text-muted"
+          class="relative flex min-w-0 flex-1 flex-col items-center gap-1 px-1 pb-2 pt-2.5 text-[11px] font-medium text-muted"
         >
           @if (count(item) > 0) {
             <span class="absolute end-[22%] top-1.5 rounded-full bg-coral px-1 text-[10px] font-bold leading-[16px] text-white">{{ count(item) }}</span>
@@ -240,7 +240,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path [attr.d]="item.icon" />
           </svg>
-          {{ item.label.replace('تصفّح ', '') }}
+          <span class="max-w-full truncate">{{ item.label.replace('تصفّح ', '') }}</span>
         </a>
       }
     </nav>

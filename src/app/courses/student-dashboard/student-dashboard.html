@@ -23,10 +23,10 @@
     @if (data(); as d) {
       <!-- ===== Hero: continue where he stopped ===== -->
       <section
-        class="relative mt-3 grid overflow-hidden rounded-[22px] bg-plum text-white md:grid-cols-[1fr_1fr]"
+        class="relative mt-3 grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[22px] bg-plum text-white md:grid-cols-[1fr_1fr]"
       >
         <div class="pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
-        <div class="relative p-6 md:p-8">
+        <div class="relative min-w-0 p-6 md:p-8">
           <p class="text-[13px] font-semibold text-sun">أهلًا يا {{ firstName() || 'صديقي' }}</p>
           @if (d.coursesNumDetails.total > 0 && d.lastCourses.length > 0) {
             <h1 class="mt-1 font-kufi text-[24px] leading-10 font-black md:text-[28px]">
@@ -164,12 +164,12 @@
             <h2 class="text-[20px] font-bold">آخر كورساتك</h2>
             <a routerLink="/my-courses" class="text-[13px] font-medium text-plum">كل كورساتي ‹</a>
           </div>
-          <ul class="mt-3 grid gap-3 md:grid-cols-2">
+          <ul class="mt-3 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
             @for (item of d.lastCourses; track item.id) {
-              <li>
+              <li class="min-w-0">
                 <a
                   [routerLink]="['/courses', item.course.id]"
-                  class="flex overflow-hidden rounded-[18px] border border-line bg-white transition-colors hover:border-plum/40"
+                  class="flex min-w-0 overflow-hidden rounded-[18px] border border-line bg-white transition-colors hover:border-plum/40"
                 >
                   <img
                     [src]="item.course.thumbnail"
