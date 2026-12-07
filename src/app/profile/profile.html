@@ -34,22 +34,22 @@
           <div class="absolute -bottom-6 end-10 size-14 rounded-full bg-sun"></div>
           <div class="absolute top-5 end-28 size-5 rounded-full bg-mint"></div>
         </div>
-        <div class="relative flex flex-wrap items-end gap-4 px-5 pb-5">
+        <div class="relative flex flex-col items-center gap-3 px-5 pb-5 text-center sm:flex-row sm:flex-wrap sm:items-end sm:gap-4 sm:text-start">
           @if (realAvatar(p.avatar); as pic) {
             <img
               [src]="pic"
               alt=""
-              class="-mt-10 size-20 shrink-0 rounded-full border-4 border-white bg-bg object-cover shadow sm:size-24"
+              class="-mt-12 size-24 shrink-0 rounded-full border-4 border-white bg-bg object-cover shadow sm:-mt-10 sm:size-24"
             />
           } @else {
             <span
               aria-hidden="true"
-              class="-mt-10 grid size-20 shrink-0 place-items-center rounded-full border-4 border-white bg-plum text-[26px] font-bold text-white shadow sm:size-24"
+              class="-mt-12 grid size-24 shrink-0 place-items-center rounded-full border-4 border-white bg-plum text-[30px] font-bold text-white shadow sm:-mt-10 sm:size-24 sm:text-[26px]"
             >
               {{ (p.fullName || '؟').charAt(0) }}
             </span>
           }
-          <div class="min-w-0 pt-3">
+          <div class="min-w-0 sm:pt-3">
             <p class="truncate font-kufi text-[22px] font-black">{{ p.fullName }}</p>
             <span
               class="mt-1 inline-block rounded-full bg-art px-3 py-0.5 text-[12px] font-semibold text-plum"
@@ -57,14 +57,14 @@
               {{ roleText(p.role) }}
             </span>
           </div>
-          <div class="ms-auto">
+          <div class="sm:ms-auto">
             <label
               class="inline-block cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink hover:border-plum/40"
             >
               {{ busy() === 'photo' ? 'بنرفع الصورة...' : 'غيّر الصورة' }}
               <input type="file" accept="image/*" class="sr-only" (change)="changePhoto($event)" />
             </label>
-            <p class="mt-1 text-end text-[11px] text-muted">صورة لحد 2 ميجا</p>
+            <p class="mt-1 text-center text-[11px] text-muted sm:text-end">صورة لحد 2 ميجا</p>
           </div>
         </div>
         @if (photoNote(); as note) {
