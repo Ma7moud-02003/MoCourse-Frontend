@@ -5,7 +5,14 @@ import { API_URL } from './config';
 
 // What a notification is about. The page uses it to decide where the notification leads.
 export type NotificationType =
-  'purchase' | 'enrollment' | 'course' | 'certificate' | 'quiz' | 'system';
+  | 'purchase'
+  | 'enrollment'
+  | 'course'
+  | 'certificate'
+  | 'quiz'
+  | 'system'
+  | 'message'
+  | 'announcement';
 
 export interface AppNotification {
   id: number;

@@ -40,6 +40,8 @@ export class Notifications implements OnInit {
       certificate: { sign: '★', style: 'bg-[#fdebe4] text-[#a3402a]' },
       course: { sign: '◎', style: 'bg-art text-plum' },
       quiz: { sign: '✎', style: 'bg-[#fdebe4] text-[#a3402a]' },
+      message: { sign: '✉', style: 'bg-mint-light text-mint' },
+      announcement: { sign: '📣', style: 'bg-art text-plum' },
     };
     return kinds[type] ?? { sign: '!', style: 'bg-art text-plum' };
   }
@@ -78,6 +80,11 @@ export class Notifications implements OnInit {
     // The admin's answer to a teacher's complaint or suggestion.
     if (item.type === 'system' && item.resourceId && (this.auth.role() ?? '').toLowerCase() === 'instructor')
       return ['/teacher/feedback'];
+    // A new message from a teacher or a student: it opens that conversation.
+    if (item.type === 'message' && item.resourceId) return ['/messages', String(item.resourceId)];
+    // The admin's answer to a student's complaint or suggestion.
+    if (item.type === 'system' && item.resourceId && (this.auth.role() ?? '').toLowerCase() === 'student')
+      return ['/feedback'];
     // A teacher's new complaint or suggestion, for the admin.
     if (item.type === 'system' && item.resourceId && (this.auth.role() ?? '').toLowerCase() === 'admin')
       return ['/admin/feedback'];

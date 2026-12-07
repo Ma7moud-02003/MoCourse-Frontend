@@ -7,7 +7,7 @@ import { AdminPager } from './admin-pager';
 import { AdminTabs } from './admin-tabs';
 import { adminError, dateText } from './admin-text';
 
-// The admin's inbox: complaints and suggestions from teachers. New ones come first.
+// The admin's inbox: complaints and suggestions from teachers and students. New ones come first.
 // The admin can answer and mark a message resolved, but never delete it.
 @Component({
   selector: 'app-admin-feedback',
@@ -18,7 +18,7 @@ import { adminError, dateText } from './admin-text';
       <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
         <app-admin-tabs />
         <h1 class="mt-6 text-[24px] font-bold">الشكاوى والاقتراحات</h1>
-        <p class="mt-1 text-[14px] text-muted">رسايل المدرّسين. ردّك بيوصلهم في إشعار.</p>
+        <p class="mt-1 text-[14px] text-muted">رسايل المدرّسين والطلاب. ردّك بيوصلهم في إشعار.</p>
 
         <form
           class="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white p-3"
@@ -28,7 +28,7 @@ import { adminError, dateText } from './admin-text';
             type="search"
             [value]="q()"
             (input)="q.set($any($event.target).value)"
-            placeholder="عنوان، نص، اسم أو إيميل المدرّس"
+            placeholder="عنوان، نص، اسم أو إيميل المرسل"
             class="min-w-[220px] flex-1 rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
           />
           <select
@@ -39,6 +39,15 @@ import { adminError, dateText } from './admin-text';
             <option value="">شكاوى واقتراحات</option>
             <option value="complaint">شكاوى</option>
             <option value="suggestion">اقتراحات</option>
+          </select>
+          <select
+            [value]="role()"
+            (change)="role.set($any($event.target).value); search()"
+            class="rounded-xl border-[1.5px] border-line bg-white px-3 py-2.5 text-[14px] outline-none focus:border-plum"
+          >
+            <option value="">مدرّسين وطلاب</option>
+            <option value="teacher">مدرّسين</option>
+            <option value="student">طلاب</option>
           </select>
           <select
             [value]="status()"
@@ -65,8 +74,18 @@ import { adminError, dateText } from './admin-text';
               <li class="rounded-[18px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p class="text-[14.5px] font-semibold">{{ m.teacherName || 'مدرّس محذوف' }}</p>
-                    <p class="mt-0.5 text-[12.5px] text-muted" dir="ltr">{{ m.teacherEmail }}</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <p class="text-[14.5px] font-semibold">{{ m.senderName || 'حساب محذوف' }}</p>
+                      <span
+                        [class]="
+                          'rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ' +
+                          (m.senderRole === 'student' ? 'bg-mint-light text-mint' : 'bg-[#efe6f5] text-plum')
+                        "
+                      >
+                        {{ m.senderRole === 'student' ? 'طالب' : 'مدرّس' }}
+                      </span>
+                    </div>
+                    <p class="mt-0.5 text-[12.5px] text-muted" dir="ltr">{{ m.senderEmail }}</p>
                   </div>
                   <div class="flex items-center gap-2">
                     <span class="text-[12.5px] text-muted">{{ date(m.createdAt) }}</span>
@@ -168,6 +187,7 @@ export class AdminFeedbackPage implements OnInit {
   q = signal('');
   type = signal('');
   status = signal('');
+  role = signal('');
   items = signal<AdminFeedback[]>([]);
   page = signal(1);
   pages = signal(1);
@@ -202,7 +222,7 @@ export class AdminFeedbackPage implements OnInit {
   load() {
     this.loading.set(true);
     this.note.set('');
-    this.service.adminList({ page: this.page(), status: this.status(), type: this.type(), search: this.q().trim() }).subscribe({
+    this.service.adminList({ page: this.page(), status: this.status(), type: this.type(), role: this.role(), search: this.q().trim() }).subscribe({
       next: (res) => {
         this.items.set(res.items);
         this.pages.set(res.totalPages);
@@ -224,7 +244,7 @@ export class AdminFeedbackPage implements OnInit {
       next: () => {
         this.busyId.set(null);
         this.setDraft(m.id, '');
-        this.toast.success('اتبعت الرد للمدرّس');
+        this.toast.success('اتبعت الرد');
         this.load();
       },
       error: (err) => {

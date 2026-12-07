@@ -1,19 +1,19 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { errorMessage } from '../../core/error-message';
+import { errorMessage } from '../core/error-message';
 import {
   FeedbackService,
   FeedbackType,
   MyFeedback,
   feedbackStatusText,
   feedbackTypeText,
-} from '../../core/feedback.service';
-import { ToastService } from '../../core/toast.service';
-import { AppFooter } from '../../layout/app-footer/app-footer';
-import { AppHeader } from '../../layout/app-header/app-header';
-import { SettingsTabs } from '../settings-tabs/settings-tabs';
+} from '../core/feedback.service';
+import { ToastService } from '../core/toast.service';
+import { AppFooter } from '../layout/app-footer/app-footer';
+import { AppHeader } from '../layout/app-header/app-header';
+import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
 
-// "للإدارة": a teacher sends a complaint or a suggestion to the admin and sees the answers.
+// "للإدارة": a teacher or a student sends a complaint or a suggestion to the admin and sees the answers.
 @Component({
   selector: 'app-teacher-feedback',
   imports: [AppHeader, AppFooter, SettingsTabs],
@@ -129,7 +129,7 @@ import { SettingsTabs } from '../settings-tabs/settings-tabs';
     </div>
   `,
 })
-export class TeacherFeedback implements OnInit {
+export class FeedbackPage implements OnInit {
   private service = inject(FeedbackService);
   private toast = inject(ToastService);
 
@@ -206,7 +206,7 @@ export class TeacherFeedback implements OnInit {
   }
 
   private message(err: HttpErrorResponse): string {
-    if (err.status === 403) return 'الصفحة دي للمدرّسين بس.';
+    if (err.status === 403) return 'الصفحة دي للمدرّسين والطلاب بس.';
     if (err.status === 429) return 'بعتّ رسايل كتير في ساعة، استنى شوية وجرب تاني.';
     return errorMessage(err);
   }
