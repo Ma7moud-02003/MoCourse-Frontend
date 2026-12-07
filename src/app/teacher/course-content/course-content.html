@@ -26,7 +26,7 @@
             >
               {{ coursePublished() ? 'منشور' : 'مسودة' }}
             </span>
-            {{ summary().sections }} وحدات · {{ summary().lessons }} دروس
+            {{ unitsCountText(summary().sections) }} · {{ lessonsCountText(summary().lessons) }}
           </p>
         </div>
         <button
@@ -244,9 +244,7 @@
                     <span class="block truncate text-[16px] font-bold">{{ section.title }}</span>
                     <span class="block text-[12px] text-muted">
                       {{
-                        lessonsOf(section).length > 0
-                          ? lessonsOf(section).length + ' دروس'
-                          : 'لسه مفيش دروس'
+                        lessonsCountText(lessonsOf(section).length)
                       }}
                     </span>
                   </button>

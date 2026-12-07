@@ -249,7 +249,7 @@
           <section class="rounded-[22px] border border-line bg-white p-5">
             <h2 class="text-[18px] font-bold">محتوى الكورس</h2>
             <p class="mt-1 text-[13px] text-muted">
-              {{ sections().length }} وحدات — افتح أي وحدة تشوف دروسها.
+              {{ unitsCountText(sections().length) }} — افتح أي وحدة تشوف دروسها.
             </p>
 
             @if (sections().length === 0) {

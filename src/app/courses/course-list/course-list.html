@@ -341,9 +341,9 @@
     <!-- ===== Teachers ===== -->
     @if (teachers().length) {
       <section class="mt-12">
-        <div class="flex flex-wrap items-end justify-between gap-2">
+        <div class="text-start">
           <h2 class="font-kufi text-[20px] font-black text-ink">المدرسون</h2>
-          <p class="text-[12.5px] text-muted">اضغط على أي مدرس تشوف كورساته</p>
+          <p class="mt-1 text-[12.5px] text-muted">اضغط على أي مدرس تشوف كورساته</p>
         </div>
         <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           @for (t of teachers(); track t.slug) {

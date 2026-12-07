@@ -10,6 +10,7 @@ import { PageHero } from '../../shared/page-hero/page-hero';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { LessonRow } from './lesson-row/lesson-row';
+import { lessonsCountText, unitsCountText } from '../../core/course-display';
 
 type LessonKind = 'video' | 'pdf' | 'text';
 
@@ -171,6 +172,8 @@ export class CourseContent implements OnInit {
   lessonError = signal('');
   addingLesson = signal(false);
 
+  readonly unitsCountText = unitsCountText;
+  readonly lessonsCountText = lessonsCountText;
   readonly kinds: { value: LessonKind; label: string }[] = [
     { value: 'video', label: 'فيديو' },
     { value: 'pdf', label: 'ملف PDF' },

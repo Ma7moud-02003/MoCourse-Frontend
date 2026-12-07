@@ -4,7 +4,14 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { CourseDetails, CourseService, levelLabel } from '../../core/course.service';
 import { CurriculumService, Lesson, Section } from '../../core/curriculum.service';
-import { finalPrice, hasDiscount, lessonTime, priceText } from '../../core/course-display';
+import {
+  finalPrice,
+  hasDiscount,
+  lessonTime,
+  lessonsCountText,
+  priceText,
+  unitsCountText,
+} from '../../core/course-display';
 import { errorMessage } from '../../core/error-message';
 import { CourseProgress, ProgressService } from '../../core/progress.service';
 import { CertificateService } from '../../core/certificate.service';
@@ -41,6 +48,8 @@ export class CourseDetailsPage implements OnInit {
   readonly finalPrice = finalPrice;
   readonly hasDiscount = hasDiscount;
   readonly lessonTime = lessonTime;
+  readonly unitsCountText = unitsCountText;
+  readonly lessonsCountText = lessonsCountText;
 
   course = signal<CourseDetails | null>(null);
   sections = signal<Section[]>([]);

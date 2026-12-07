@@ -33,6 +33,24 @@ export function coursesCountText(total: number): string {
   return `${total} كورس`;
 }
 
+// Arabic counts for units: 1 وحدة واحدة, 2 وحدتان, 3-10 N وحدات, 11+ N وحدة.
+export function unitsCountText(total: number): string {
+  if (total <= 0) return 'مفيش وحدات';
+  if (total === 1) return 'وحدة واحدة';
+  if (total === 2) return 'وحدتان';
+  if (total <= 10) return `${total} وحدات`;
+  return `${total} وحدة`;
+}
+
+// The same rule for lessons: 1 درس واحد, 2 درسان, 3-10 N دروس, 11+ N درس.
+export function lessonsCountText(total: number): string {
+  if (total <= 0) return 'مفيش دروس';
+  if (total === 1) return 'درس واحد';
+  if (total === 2) return 'درسان';
+  if (total <= 10) return `${total} دروس`;
+  return `${total} درس`;
+}
+
 // A lesson length in seconds -> "12:30". Nothing is shown when the teacher did not set one.
 export function lessonTime(seconds: number | null): string {
   if (!seconds || seconds <= 0) return '';
