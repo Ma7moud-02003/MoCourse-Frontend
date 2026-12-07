@@ -16,7 +16,7 @@ import { adminError } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">الأقسام</h1>
+        <h1 class="mt-6 text-[24px] font-bold">التصنيفات</h1>
 
         <form class="mt-4 flex gap-2" (submit)="$event.preventDefault(); add()">
           <input
@@ -24,7 +24,7 @@ import { adminError } from './admin-text';
             [value]="name()"
             (input)="name.set($any($event.target).value)"
             maxlength="100"
-            placeholder="اسم قسم جديد"
+            placeholder="اسم تصنيف جديد"
             class="w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
           />
           <button
@@ -37,7 +37,7 @@ import { adminError } from './admin-text';
         </form>
 
         @if (loading()) {
-          <p class="mt-4 text-[14px] text-muted">بنجيب الأقسام...</p>
+          <p class="mt-4 text-[14px] text-muted">بنجيب التصنيفات...</p>
         } @else {
           <ul class="mt-4 space-y-3">
             @for (c of items(); track c.id) {
@@ -69,7 +69,7 @@ import { adminError } from './admin-text';
                         تعديل الاسم
                       </button>
                       @if (c.courses === 0) {
-                        <app-admin-confirm label="مسح" question="تمسح القسم؟" [danger]="true" [busy]="busy()" (confirmed)="remove(c)" />
+                        <app-admin-confirm label="مسح" question="تمسح التصنيف؟" [danger]="true" [busy]="busy()" (confirmed)="remove(c)" />
                       }
                     </span>
                   </div>
@@ -78,7 +78,7 @@ import { adminError } from './admin-text';
             }
           </ul>
           @if (items().length === 0) {
-            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">مفيش أقسام لسه.</p>
+            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">مفيش تصنيفات لسه.</p>
           }
         }
 
@@ -135,7 +135,7 @@ export class AdminCategories implements OnInit {
     this.admin.addCategory(this.name().trim()).subscribe({
       next: () => {
         this.name.set('');
-        this.done('اتضاف القسم');
+        this.done('اتضاف التصنيف');
       },
       error: (err) => this.failed(err),
     });
@@ -155,7 +155,7 @@ export class AdminCategories implements OnInit {
   remove(c: AdminCategory) {
     this.busy.set(true);
     this.admin.deleteCategory(c.id).subscribe({
-      next: () => this.done('اتمسح القسم'),
+      next: () => this.done('اتمسح التصنيف'),
       error: (err) => this.failed(err),
     });
   }

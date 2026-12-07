@@ -31,7 +31,7 @@ export class AdminTabs {
     { label: 'المستخدمين', path: '/admin/users' },
     { label: 'المدرّسين', path: '/admin/teachers' },
     { label: 'الكورسات', path: '/admin/courses' },
-    { label: 'الأقسام', path: '/admin/categories' },
+    { label: 'التصنيفات', path: '/admin/categories' },
     { label: 'التقييمات', path: '/admin/reviews' },
     { label: 'المساعدين', path: '/admin/assistants' },
     { label: 'الشكاوى', path: '/admin/feedback' },

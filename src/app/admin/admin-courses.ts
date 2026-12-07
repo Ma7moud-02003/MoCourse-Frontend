@@ -72,7 +72,7 @@ import { adminError, levelText } from './admin-text';
                     }
                   </div>
                   <p class="mt-1 text-[12.5px] text-muted">
-                    {{ c.teacherName }} — {{ c.categoryName || 'بدون قسم' }} — {{ level(c.level) }}
+                    {{ c.teacherName }} — {{ c.categoryName || 'بدون تصنيف' }} — {{ level(c.level) }}
                   </p>
                   <p class="mt-1 text-[12.5px] text-muted">
                     {{ c.discountPrice ?? c.price }} ج.م — {{ c.students }} طالب

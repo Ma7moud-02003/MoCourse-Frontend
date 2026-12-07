@@ -77,7 +77,7 @@ const ADMIN_LINKS: NavItem[] = [
   { label: 'المستخدمين', path: '/admin/users', icon: ICONS.students },
   { label: 'المدرّسين', path: '/admin/teachers', icon: ICONS.wallet },
   { label: 'الكورسات', path: '/admin/courses', icon: ICONS.courses },
-  { label: 'الأقسام', path: '/admin/categories', icon: ICONS.browse },
+  { label: 'التصنيفات', path: '/admin/categories', icon: ICONS.browse },
   { label: 'التقييمات', path: '/admin/reviews', icon: ICONS.certificate },
   { label: 'المساعدين', path: '/admin/assistants', icon: ICONS.assistants },
   { label: 'الشكاوى', path: '/admin/feedback', icon: ICONS.requests, badge: 'feedback' },

@@ -20,7 +20,7 @@
         عايز تتعلّم إيه النهارده؟
       </h1>
       <p class="relative mt-1 text-[14px] text-white/80">
-        دوّر بالاسم، أو اختار التخصّص اللي يناسبك.
+        دوّر باسم الكورس أو المدرس، أو اختار التخصّص اللي يناسبك.
       </p>
     </section>
     <form
@@ -28,13 +28,13 @@
       class="relative mx-3 -mt-8 flex gap-2 rounded-[20px] bg-white p-3 shadow-[0_18px_40px_-24px_rgba(107,45,134,0.5)] md:mx-8"
     >
       <label class="min-w-0 flex-1">
-        <span class="sr-only">ابحث عن كورس</span>
+        <span class="sr-only">ابحث عن كورس أو مدرس</span>
         <input
           #box
           type="search"
           [value]="search()"
           (input)="onSearch(box.value)"
-          placeholder="ابحثي عن كورس..."
+          placeholder="ابحث عن كورس أو مدرس..."
           class="w-full rounded-xl border border-line bg-white px-4 py-3 text-[14px] text-ink placeholder:text-muted focus:border-plum focus:outline-none"
         />
       </label>
@@ -338,6 +338,42 @@
         }
       </div>
     </div>
+    <!-- ===== Teachers ===== -->
+    @if (teachers().length) {
+      <section class="mt-12">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <h2 class="font-kufi text-[20px] font-black text-ink">المدرسون</h2>
+          <p class="text-[12.5px] text-muted">اضغط على أي مدرس تشوف كورساته</p>
+        </div>
+        <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          @for (t of teachers(); track t.slug) {
+            <li>
+              <a
+                [routerLink]="['/t', t.slug]"
+                class="flex h-full items-center gap-3 rounded-[18px] border border-line bg-white p-3 transition-colors hover:border-plum/40"
+              >
+                @if (realAvatar(t.avatar); as pic) {
+                  <img [src]="pic" alt="" class="size-11 shrink-0 rounded-full object-cover" />
+                } @else {
+                  <span
+                    aria-hidden="true"
+                    class="grid size-11 shrink-0 place-items-center rounded-full bg-mint-light text-[15px] font-bold text-mint"
+                  >
+                    {{ t.fullName.charAt(0) }}
+                  </span>
+                }
+                <span class="min-w-0">
+                  <span class="block truncate text-[14px] font-semibold text-ink">{{ t.fullName }}</span>
+                  @if (t.subject) {
+                    <span class="block truncate text-[12px] text-muted">{{ t.subject }}</span>
+                  }
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
   </main>
 
   <app-footer />

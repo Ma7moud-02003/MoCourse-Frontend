@@ -5,7 +5,7 @@
     <p class="mt-5 text-[12.5px] text-muted">
       <a routerLink="/teacher" class="hover:text-plum">الرئيسية</a> ‹ {{ courseTitle() }} ‹ المحتوى
     </p>
-    <app-page-hero eyebrow="كورسك" title="محتوى الكورس" sub="رتّب الأقسام والدروس. كل درس له نوع: فيديو أو PDF أو نص." art="books" />
+    <app-page-hero eyebrow="كورسك" title="محتوى الكورس" sub="رتّب الوحدات والدروس. كل درس له نوع: فيديو أو PDF أو نص." art="books" />
 
     <!-- The course and the add-section button -->
     <section class="mt-5 rounded-[22px] border border-line bg-white p-4 md:p-5">
@@ -26,7 +26,7 @@
             >
               {{ coursePublished() ? 'منشور' : 'مسودة' }}
             </span>
-            {{ summary().sections }} أقسام · {{ summary().lessons }} دروس
+            {{ summary().sections }} وحدات · {{ summary().lessons }} دروس
           </p>
         </div>
         <button
@@ -34,7 +34,7 @@
           (click)="showSectionForm.set(!showSectionForm())"
           class="cursor-pointer rounded-full bg-mint px-5 py-2.5 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-90"
         >
-          + إضافة قسم
+          + إضافة وحدة
         </button>
       </div>
 
@@ -44,7 +44,7 @@
             type="text"
             [value]="sectionTitle()"
             (input)="sectionTitle.set($any($event.target).value)"
-            placeholder="اسم القسم الجديد، مثال: المقدمة"
+            placeholder="اسم الوحدة الجديدة، مثال: المقدمة"
             class="w-full flex-1 rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
           />
           <button
@@ -53,7 +53,7 @@
             [disabled]="addingSection()"
             class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
           >
-            {{ addingSection() ? 'بنضيف...' : 'ضيف القسم' }}
+            {{ addingSection() ? 'بنضيف...' : 'ضيف الوحدة' }}
           </button>
         </div>
       }
@@ -192,7 +192,7 @@
         مقدرناش نحمّل المحتوى. تأكد إن الكورس بتاعك وجرّب تاني.
       </p>
     } @else if (sections().length === 0) {
-      <p class="mt-6 text-center text-[14px] text-muted">لسه مفيش أقسام. ضيف أول قسم من فوق.</p>
+      <p class="mt-6 text-center text-[14px] text-muted">لسه مفيش وحدات. ضيف أول وحدة من فوق.</p>
     } @else {
       <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_270px] lg:items-start">
         <div class="flex min-w-0 flex-col gap-4">
@@ -256,8 +256,8 @@
                         type="number"
                         min="10"
                         max="10000"
-                        placeholder="سعر القسم"
-                        aria-label="سعر القسم"
+                        placeholder="سعر الوحدة"
+                        aria-label="سعر الوحدة"
                         [value]="priceText()"
                         (input)="priceText.set($any($event.target).value)"
                         class="min-w-0 flex-1 rounded-xl sm:w-24 sm:flex-none border-[1.5px] border-line bg-white px-2 py-1.5 text-[13px] outline-none focus:border-plum"
@@ -292,7 +292,7 @@
                     <button
                       type="button"
                       (click)="toggleFold(section.id)"
-                      [attr.aria-label]="folded().has(section.id) ? 'افتح القسم' : 'اقفل القسم'"
+                      [attr.aria-label]="folded().has(section.id) ? 'افتح الوحدة' : 'اقفل الوحدة'"
                       class="ms-auto cursor-pointer px-2 py-1.5 text-[12px] text-muted sm:ms-0 sm:p-0"
                     >
                       {{ folded().has(section.id) ? '▾' : '▴' }}
@@ -305,7 +305,7 @@
                 <div
                   class="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[13px] text-alert-ink"
                 >
-                  <span class="flex-1">تحذف القسم وكل دروسه؟ مينفعش ترجعهم.</span>
+                  <span class="flex-1">تحذف الوحدة وكل دروسها؟ مينفعش ترجعهم.</span>
                   <button
                     type="button"
                     (click)="removeSection(section)"
@@ -336,7 +336,7 @@
                     </li>
                   } @empty {
                     <li class="py-2.5 text-[13.5px] text-muted">
-                      {{ lessons()[section.id] ? 'القسم ده لسه فاضي.' : 'بنحمّل الدروس...' }}
+                      {{ lessons()[section.id] ? 'الوحدة دي لسه فاضية.' : 'بنحمّل الدروس...' }}
                     </li>
                   }
                 </ul>
@@ -467,7 +467,7 @@
           <h2 class="text-[16px] font-bold">ملخص المحتوى</h2>
           <dl class="mt-3 divide-y divide-line text-[13.5px]">
             <div class="flex justify-between py-2">
-              <dt>الأقسام</dt>
+              <dt>الوحدات</dt>
               <dd class="font-bold">{{ summary().sections }}</dd>
             </div>
             <div class="flex justify-between py-2">

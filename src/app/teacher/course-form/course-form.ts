@@ -284,7 +284,7 @@ export class CourseForm implements OnInit {
     const duration = Number(this.duration());
     if (!duration || duration < 5 || duration > 1000) return 'مدة الكورس لازم تكون بين 5 و1000.';
 
-    if (this.categoryId() === null) return 'اختار القسم اللي الكورس بيتبعه.';
+    if (this.categoryId() === null) return 'اختار التصنيف اللي الكورس بيتبعه.';
     if (this.lines(this.covers()).length === 0) return 'اكتب نقطة واحدة على الأقل في "هتتعلم إيه".';
     if (this.lines(this.requirements()).length === 0)
       return 'اكتب نقطة واحدة على الأقل في "محتاج تعرف قبل ما تبدأ".';

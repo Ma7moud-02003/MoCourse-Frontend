@@ -88,7 +88,7 @@ export class CourseContent implements OnInit {
     const raw = this.priceText().trim();
     const price = raw ? Number(raw) : null;
     if (price !== null && (!Number.isFinite(price) || price < 10 || price > 10000)) {
-      this.sectionNote.set('سعر القسم لازم يكون بين 10 و10000 جنيه، أو سيبه فاضي لو مش للبيع لوحده.');
+      this.sectionNote.set('سعر الوحدة لازم يكون بين 10 و10000 جنيه، أو سيبه فاضي لو مش للبيع لوحده.');
       return;
     }
     this.sectionBusy.set(true);
@@ -116,7 +116,7 @@ export class CourseContent implements OnInit {
   saveRename(section: Section) {
     const title = this.renameText().trim();
     if (title.length < 5 || title.length > 150) {
-      this.sectionNote.set('اسم القسم لازم يكون بين 5 و150 حرف.');
+      this.sectionNote.set('اسم الوحدة لازم يكون بين 5 و150 حرف.');
       return;
     }
     this.sectionBusy.set(true);
@@ -220,7 +220,7 @@ export class CourseContent implements OnInit {
   addSection() {
     const title = this.sectionTitle().trim();
     if (title.length < 5 || title.length > 150) {
-      this.sectionError.set('اسم القسم لازم يكون بين 5 و150 حرف.');
+      this.sectionError.set('اسم الوحدة لازم يكون بين 5 و150 حرف.');
       return;
     }
     this.sectionError.set('');

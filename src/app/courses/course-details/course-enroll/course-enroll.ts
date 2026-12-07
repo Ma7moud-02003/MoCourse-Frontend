@@ -111,7 +111,7 @@ export class CourseEnroll implements OnInit {
   private joinError(err: HttpErrorResponse): string {
     const body = err.error as { message?: string } | null;
     if (body?.message === 'You alrealdy own this course') return 'إنت مشترك في الكورس ده بالفعل.';
-    if (body?.message === 'You alrealdy own this section') return 'إنت مشترك في القسم ده بالفعل.';
+    if (body?.message === 'You alrealdy own this section') return 'إنت مشترك في الوحدة دي بالفعل.';
     if (typeof body?.message === 'string' && /[\u0600-\u06FF]/.test(body.message)) return body.message;
     if (err.status === 403) return 'الاشتراك متاح لحساب طالب بس.';
     return errorMessage(err);

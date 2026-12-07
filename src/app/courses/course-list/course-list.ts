@@ -4,7 +4,14 @@ import { Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, debounceTime } from 'rxjs';
 import { realAvatar } from '../../core/avatar';
-import { Category, COURSE_LEVELS, CourseCard, CourseLevel, CourseService } from '../../core/course.service';
+import {
+  Category,
+  COURSE_LEVELS,
+  CourseCard,
+  CourseLevel,
+  CourseService,
+  TeacherCard,
+} from '../../core/course.service';
 import {
   coursesCountText,
   finalPrice,
@@ -58,6 +65,8 @@ export class CourseList implements OnInit {
 
   // the category chips and the phone's filter panel
   categories = signal<Category[]>([]);
+  // the teachers row under the courses: a bonus, the page works without it
+  teachers = signal<TeacherCard[]>([]);
   filtersOpen = signal(false);
 
   // What came back from the server
@@ -107,6 +116,10 @@ export class CourseList implements OnInit {
     // The chips are a bonus: without them the list still works.
     this.courseService.categories().subscribe({
       next: (list) => this.categories.set(list),
+      error: () => {},
+    });
+    this.courseService.teachers().subscribe({
+      next: (list) => this.teachers.set(list),
       error: () => {},
     });
     this.load();

@@ -170,7 +170,7 @@
 
             <dl class="mt-4 divide-y divide-line text-[13px]">
               <div class="flex justify-between py-2">
-                <dt class="text-muted">الأقسام</dt>
+                <dt class="text-muted">الوحدات</dt>
                 <dd class="font-semibold">{{ sections().length }}</dd>
               </div>
               <div class="flex justify-between py-2">
@@ -202,7 +202,7 @@
                 [courseId]="c.id"
                 [sectionId]="picked.id"
                 [price]="sectionPrice(picked)"
-                [label]="'قسم ' + picked.title"
+                [label]="'وحدة ' + picked.title"
               />
             }
           </div>
@@ -249,12 +249,12 @@
           <section class="rounded-[22px] border border-line bg-white p-5">
             <h2 class="text-[18px] font-bold">محتوى الكورس</h2>
             <p class="mt-1 text-[13px] text-muted">
-              {{ sections().length }} أقسام — افتح أي قسم تشوف دروسه.
+              {{ sections().length }} وحدات — افتح أي وحدة تشوف دروسها.
             </p>
 
             @if (sections().length === 0) {
               <p class="mt-4 rounded-xl bg-bg px-4 py-3 text-[14px] text-muted">
-                المدرّس لسه مضافش أقسام في الكورس ده.
+                المدرّس لسه مضافش وحدات في الكورس ده.
               </p>
             } @else {
               <ul class="mt-4 space-y-2.5">
@@ -302,13 +302,13 @@
                             (click)="buySection(section)"
                             class="mb-2 cursor-pointer rounded-full border border-plum px-4 py-2 text-[13px] font-semibold text-plum transition-colors hover:bg-art"
                           >
-                            اشترك في القسم ده بـ {{ sectionPrice(section) }} ج.م
+                            اشترك في الوحدة دي بـ {{ sectionPrice(section) }} ج.م
                           </button>
                         }
                         @if (lessonsLoading() === section.id) {
                           <p class="py-2 text-[14px] text-muted">بنجيب الدروس...</p>
                         } @else if (lessonsOf(section).length === 0) {
-                          <p class="py-2 text-[14px] text-muted">مفيش دروس في القسم ده لسه.</p>
+                          <p class="py-2 text-[14px] text-muted">مفيش دروس في الوحدة دي لسه.</p>
                         } @else {
                           <ul class="divide-y divide-line">
                             @for (lesson of lessonsOf(section); track lesson.id) {

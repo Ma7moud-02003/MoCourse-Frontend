@@ -25,6 +25,14 @@ export function levelLabel(level: string | null | undefined): string {
 // One course as GET /api/course/all sends it.
 // Note the name "Instractor" with that spelling: the backend sends it like this,
 // so we keep the same spelling here or the data will not arrive.
+// One teacher as GET /api/teacher-page sends it (public data only).
+export interface TeacherCard {
+  fullName: string;
+  avatar: string | null;
+  slug: string;
+  subject: string;
+}
+
 export interface CourseCard {
   id: number;
   title: string;
@@ -126,6 +134,11 @@ export class CourseService {
   // GET /api/category/all — the list a teacher picks from when he opens a course
   categories() {
     return this.http.get<Category[]>(`${API_URL}/category/all`);
+  }
+
+  // GET /api/teacher-page — the teachers shown on the home page
+  teachers() {
+    return this.http.get<TeacherCard[]>(`${API_URL}/teacher-page`);
   }
 
   // POST /api/course — a new course. The picture was already uploaded straight to Cloudinary
