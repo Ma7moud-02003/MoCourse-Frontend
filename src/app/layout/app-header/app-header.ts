@@ -8,6 +8,7 @@ import { AssistantService } from '../../core/assistant.service';
 import { AuthService } from '../../core/auth.service';
 import { NotificationService } from '../../core/notification.service';
 import { TeacherService } from '../../core/teacher.service';
+import { CommissionService } from '../../core/commission.service';
 import { Profile, UserService } from '../../core/user.service';
 import { realAvatar } from '../../core/avatar';
 
@@ -52,6 +53,8 @@ const TEACHER_LINKS: NavItem[] = [
   { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer },
   { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
+  // shown only while the server has the platform commission switched on
+  { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
   // account, payment numbers and assistants live together in the settings section
   {
     label: 'الإعدادات',
@@ -81,6 +84,8 @@ const ADMIN_LINKS: NavItem[] = [
   { label: 'التقييمات', path: '/admin/reviews', icon: ICONS.certificate },
   { label: 'المساعدين', path: '/admin/assistants', icon: ICONS.assistants },
   { label: 'الشكاوى', path: '/admin/feedback', icon: ICONS.requests, badge: 'feedback' },
+  // shown only while the server has the platform commission switched on
+  { label: 'المستحقات', path: '/admin/commission', icon: ICONS.wallet },
   { label: 'السجل', path: '/admin/logs', icon: ICONS.exams },
 ];
 
@@ -261,6 +266,7 @@ export class AppHeader implements OnInit, OnDestroy {
   private assistant = inject(AssistantService);
   private adminApi = inject(AdminService);
   private feedbackApi = inject(FeedbackService);
+  private commissionApi = inject(CommissionService);
 
   me = signal<Profile | null>(null);
   // hides the generated placeholder pictures, shows the name's first letter instead
@@ -271,18 +277,24 @@ export class AppHeader implements OnInit, OnDestroy {
   feedbackNew = signal(0);
   // true when this student is also the assistant of a teacher (he stays a student)
   isAssistant = signal(false);
+  // the platform commission item is in the menu only while the server has the feature on
+  commissionOn = signal(false);
+  private withCommission(list: NavItem[]): NavItem[] {
+    if (this.commissionOn()) return list;
+    return list.filter((item) => item.path !== '/teacher/commission' && item.path !== '/admin/commission');
+  }
   links = computed(() => {
     const role = this.auth.role();
-    if (role === 'admin') return ADMIN_LINKS;
+    if (role === 'admin') return this.withCommission(ADMIN_LINKS);
     if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_LINKS, ASSISTANT_EXTRA);
-    return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : TEACHER_LINKS;
+    return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : this.withCommission(TEACHER_LINKS);
   });
   tabs = computed(() => {
     const role = this.auth.role();
-    if (role === 'admin') return ADMIN_TABS;
+    if (role === 'admin') return this.withCommission(ADMIN_TABS);
     // on a phone only the transfers tab is added; the students list stays in the desktop menu
     if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_LINKS, ASSISTANT_EXTRA.slice(0, 1));
-    return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : TEACHER_TABS;
+    return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : this.withCommission(TEACHER_TABS);
   });
   roleLabel = computed(() => {
     const role = this.auth.role();
@@ -320,6 +332,13 @@ export class AppHeader implements OnInit, OnDestroy {
     document.body.classList.toggle('shell-narrow', this.collapsed());
     // Ask once how many notifications are unread each time a page with this header opens.
     this.notifications.refreshUnread();
+    if (this.auth.role() !== 'student') {
+      // one cheap question: is the platform commission switched on? it decides whether the item shows
+      this.commissionApi.status().subscribe({
+        next: (r) => this.commissionOn.set(r.enabled),
+        error: () => undefined,
+      });
+    }
     if (this.auth.role() === 'admin') {
       // the badge on "التحويلات" counts the transfers waiting for a decision, from every teacher
       this.adminApi.stats().subscribe({ next: (s) => this.waiting.set(s.pendingTransfers), error: () => undefined });

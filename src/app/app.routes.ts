@@ -142,6 +142,12 @@ export const routes: Routes = [
       import('./teacher/transfers/today-transfers').then((m) => m.TodayTransfersPage),
   },
   {
+    // the platform's cut from his monthly earnings
+    path: 'teacher/commission',
+    canActivate: [authGuard],
+    loadComponent: () => import('./teacher/commission/commission').then((m) => m.TeacherCommissionPage),
+  },
+  {
     // the record of one student in one course
     path: 'teacher/students/:courseId/:studentId',
     canActivate: [authGuard],
@@ -266,6 +272,12 @@ export const routes: Routes = [
     path: 'admin/transfers',
     canActivate: [adminGuard],
     loadComponent: () => import('./admin/admin-transfers').then((m) => m.AdminTransfers),
+  },
+  {
+    // admin: the platform's commission from every teacher, month by month
+    path: 'admin/commission',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin/admin-commission').then((m) => m.AdminCommissionPage),
   },
   {
     // admin: all accounts
