@@ -175,6 +175,16 @@ export class TeacherService {
     );
   }
 
+  // PATCH /api/enrollment/cancel/:courseId/:studentId — the teacher takes back a subscription he had
+  // accepted (the money never arrived, a copied receipt, a refund). The access goes and the student is
+  // out of the course; the reason is required because he reads it on his request.
+  cancelSubscription(courseId: number, studentId: number, reason: string) {
+    return this.http.patch<{ message: string; cancelled: number; enrollmentRemoved: boolean }>(
+      `${API_URL}/enrollment/cancel/${courseId}/${studentId}`,
+      { reason: reason.trim() },
+    );
+  }
+
   // GET /api/progress/instractor/course_progress/:courseId/:studentId — how far one student got in the course
   studentProgress(courseId: number, studentId: number) {
     return this.http.get<{ totalLesoons: number; completedLessons: number; persentage: number }>(

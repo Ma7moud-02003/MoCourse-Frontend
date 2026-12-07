@@ -11,7 +11,7 @@
     <app-page-hero
       eyebrow="كورس"
       [title]="courseTitle() || 'طلاب الكورس'"
-      sub="كل الطلاب اللي اشتركوا في الكورس ده، وتقدر توقّف أي حد منهم."
+      sub="كل الطلاب اللي اشتركوا في الكورس ده، وتقدر توقّف أي حد منهم أو تلغي اشتراكه."
       art="people"
     >
       @if (students().length > 0) {
@@ -39,45 +39,100 @@
             {{ problem() }}
           </p>
         }
+        @if (note()) {
+          <p class="mb-3 rounded-[12px] bg-bg px-3.5 py-2.5 text-[13px] text-ink">{{ note() }}</p>
+        }
         <ul class="divide-y divide-line">
           @for (student of students(); track student.id) {
-            <li class="flex items-center gap-3 py-3">
-              @if (realAvatar(student.user.avatar); as pic) {
-                <img
-                  [src]="pic"
-                  [alt]="student.user.fullName"
-                  class="h-10 w-10 shrink-0 rounded-full bg-art object-cover"
-                />
-              } @else {
-                <span
-                  aria-hidden="true"
-                  class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-art text-[14px] font-bold text-plum"
+            <li class="py-3">
+              <div class="flex items-center gap-3">
+                @if (realAvatar(student.user.avatar); as pic) {
+                  <img
+                    [src]="pic"
+                    [alt]="student.user.fullName"
+                    class="h-10 w-10 shrink-0 rounded-full bg-art object-cover"
+                  />
+                } @else {
+                  <span
+                    aria-hidden="true"
+                    class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-art text-[14px] font-bold text-plum"
+                  >
+                    {{ student.user.fullName.charAt(0) }}
+                  </span>
+                }
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[14px] font-semibold">{{ student.user.fullName }}</p>
+                  <p class="text-[12.5px] text-muted">اشترك في {{ joined(student.enrolledAt) }}</p>
+                </div>
+                @if (student.suspendedAt) {
+                  <span class="shrink-0 rounded-full bg-[#fdebe4] px-3 py-1 text-[12px] font-semibold text-[#a3402a]">
+                    موقوف
+                  </span>
+                } @else {
+                  <span class="shrink-0 rounded-full bg-art px-3 py-1 text-[12px] font-medium text-plum">
+                    {{ student.status === 'completed' ? 'خلّص الكورس' : 'بيتعلم' }}
+                  </span>
+                }
+                <button
+                  type="button"
+                  (click)="toggleSuspend(student)"
+                  [disabled]="busy() === student.user.id"
+                  class="shrink-0 cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-semibold hover:border-plum/40 disabled:opacity-60"
+                  [class]="student.suspendedAt ? 'text-plum' : 'text-[#a3402a]'"
                 >
-                  {{ student.user.fullName.charAt(0) }}
-                </span>
-              }
-              <div class="min-w-0 flex-1">
-                <p class="truncate text-[14px] font-semibold">{{ student.user.fullName }}</p>
-                <p class="text-[12.5px] text-muted">اشترك في {{ joined(student.enrolledAt) }}</p>
+                  {{ student.suspendedAt ? 'رجّعه' : 'وقّفه' }}
+                </button>
+                <button
+                  type="button"
+                  (click)="startCancel(student)"
+                  [disabled]="busy() === student.user.id"
+                  class="shrink-0 cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-semibold text-[#a3402a] hover:border-coral/50 hover:text-coral disabled:opacity-60"
+                >
+                  إلغاء الاشتراك
+                </button>
               </div>
-              @if (student.suspendedAt) {
-                <span class="shrink-0 rounded-full bg-[#fdebe4] px-3 py-1 text-[12px] font-semibold text-[#a3402a]">
-                  موقوف
-                </span>
-              } @else {
-                <span class="shrink-0 rounded-full bg-art px-3 py-1 text-[12px] font-medium text-plum">
-                  {{ student.status === 'completed' ? 'خلّص الكورس' : 'بيتعلم' }}
-                </span>
+
+              @if (cancelFor() === student.user.id) {
+                <div class="mt-3 rounded-xl border border-line bg-bg p-3">
+                  <label
+                    [attr.for]="'cancel-reason-' + student.id"
+                    class="block text-[12.5px] font-medium"
+                  >
+                    سبب إلغاء الاشتراك (الطالب هيشوفه، ويقدر يطلب يشترك تاني)
+                  </label>
+                  <textarea
+                    [id]="'cancel-reason-' + student.id"
+                    [value]="cancelReason()"
+                    (input)="cancelReason.set($any($event.target).value)"
+                    rows="2"
+                    maxlength="500"
+                    placeholder="مثال: التحويل مارجعش، أو الإيصال طلع مش صح."
+                    class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3 py-2 text-[13px] text-ink outline-none focus:border-plum"
+                  ></textarea>
+                  <p class="mt-1.5 text-[12px] leading-6 text-muted">
+                    الإلغاء بيشيل الطالب من الكورس خالص: الدروس بتقفل، والشهادة اللي خدها للكورس ده بتتشال،
+                    وتقدمه في الدروس بيفضل محفوظ لو رجع اشترك تاني. لو عايز تقفل الدروس بس من غير ما تشيله،
+                    استخدم "وقّفه".
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      (click)="cancelSubscription(student)"
+                      [disabled]="busy() === student.user.id"
+                      class="cursor-pointer rounded-full bg-coral px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-coral/90 disabled:opacity-60"
+                    >
+                      {{ busy() === student.user.id ? 'بنحفظ...' : 'تأكيد إلغاء الاشتراك' }}
+                    </button>
+                    <button
+                      type="button"
+                      (click)="cancelCancel()"
+                      class="cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink"
+                    >
+                      إلغاء
+                    </button>
+                  </div>
+                </div>
               }
-              <button
-                type="button"
-                (click)="toggleSuspend(student)"
-                [disabled]="busy() === student.user.id"
-                class="shrink-0 cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-semibold hover:border-plum/40 disabled:opacity-60"
-                [class]="student.suspendedAt ? 'text-plum' : 'text-[#a3402a]'"
-              >
-                {{ student.suspendedAt ? 'رجّعه' : 'وقّفه' }}
-              </button>
             </li>
           }
         </ul>

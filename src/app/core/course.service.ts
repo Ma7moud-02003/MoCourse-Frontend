@@ -205,6 +205,15 @@ export class CourseService {
     );
   }
 
+  // DELETE /api/course/delete/:id — the teacher removes a course.
+  // A course with students or requests on it is hidden instead of deleted, and the answer says so:
+  // his students keep their access, and nobody new sees it.
+  remove(id: number) {
+    return this.http.delete<{ deleted: boolean; hidden: boolean; message: string }>(
+      `${API_URL}/course/delete/${id}`,
+    );
+  }
+
   // GET /api/course/details/:id — everything one course page needs in one answer.
   // A draft course answers 404 unless we own it or already joined it.
   details(id: number) {

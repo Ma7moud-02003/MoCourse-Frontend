@@ -1,6 +1,8 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CourseService } from '../../core/course.service';
+import { errorMessage } from '../../core/error-message';
 import { CourseStudent, TeacherService } from '../../core/teacher.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
@@ -70,5 +72,47 @@ export class CourseStudents implements OnInit {
 
   joined(iso: string): string {
     return new Date(iso).toLocaleDateString('ar-EG', { dateStyle: 'medium' });
+  }
+
+  // Cancelling a subscription he had accepted: which student, and why. The reason is required
+  // because the student reads it, and he can ask to join again afterwards.
+  cancelFor = signal<number | null>(null);
+  cancelReason = signal('');
+  note = signal('');
+
+  startCancel(student: CourseStudent) {
+    this.cancelFor.set(student.user.id);
+    this.cancelReason.set('');
+    this.problem.set('');
+  }
+
+  cancelCancel() {
+    this.cancelFor.set(null);
+    this.cancelReason.set('');
+  }
+
+  cancelSubscription(student: CourseStudent) {
+    const reason = this.cancelReason().trim();
+    if (!reason) {
+      this.problem.set('اكتب سبب إلغاء الاشتراك، الطالب هيشوفه.');
+      return;
+    }
+    this.busy.set(student.user.id);
+    this.problem.set('');
+    this.note.set('');
+    this.teacher.cancelSubscription(this.courseId, student.user.id, reason).subscribe({
+      next: () => {
+        this.busy.set(null);
+        this.cancelFor.set(null);
+        this.cancelReason.set('');
+        // he is out of the course, so he leaves this list
+        this.students.update((list) => list.filter((s) => s.id !== student.id));
+        this.note.set(`اشتراك ${student.user.fullName} اتلغى، وخرج من الكورس.`);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.busy.set(null);
+        this.problem.set(errorMessage(err));
+      },
+    });
   }
 }

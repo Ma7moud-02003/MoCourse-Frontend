@@ -14,7 +14,8 @@ interface Tab {
 }
 
 // All the join requests on his courses, one tab per status.
-// Only the "waiting" tab has buttons, because that is the only status he can still change.
+// The waiting tab holds the two decisions (accept, refuse). The accepted tab holds one more: a request
+// he already accepted can be taken back, which closes the student's access and says why.
 @Component({
   selector: 'app-payment-requests',
   imports: [MiniArt, PageHero, AppHeader, AppFooter],
@@ -71,26 +72,44 @@ export class PaymentRequests implements OnInit {
     });
   }
 
-  // Accepting enrolls the student. Either answer takes the request out of this tab.
-  // The rejection box: which request he is rejecting and what he wants to tell the student.
+  // The reason box: which request it is open for and what he wants to tell the student.
+  // On a waiting request it is why he refuses; on an accepted one it is why he cancels.
   reasonFor = signal<number | null>(null);
   reason = signal('');
 
-  startReject(request: JoinRequest) {
+  startReason(request: JoinRequest) {
     this.reasonFor.set(request.id);
     this.reason.set('');
   }
 
-  cancelReject() {
+  cancelReason() {
     this.reasonFor.set(null);
     this.reason.set('');
   }
 
+  // The label and the example above the box, in the words of the tab he is on.
+  reasonHeading(): string {
+    return this.current() === 'PAID'
+      ? 'اكتب للطالب سبب إلغاء الاشتراك (هيظهر له، ويقدر يطلب يشترك تاني)'
+      : 'اكتب للطالب سبب الرفض (هيظهر له في صفحة الكورس)';
+  }
+
+  reasonPlaceholder(): string {
+    return this.current() === 'PAID'
+      ? 'مثال: التحويل مارجعش، أو الإيصال طلع مش صح.'
+      : 'مثال: صورة التحويل مش واضحة، أو المبلغ ناقص.';
+  }
+
   decide(request: JoinRequest, status: 'PAID' | 'FAILED') {
+    const reason = this.reason().trim();
+    // a refusal can go without a word, but taking an accepted subscription back must say why
+    if (status === 'FAILED' && this.current() === 'PAID' && !reason) {
+      this.note.set('اكتب سبب إلغاء الاشتراك الأول، الطالب هيشوفه.');
+      return;
+    }
     this.deciding.set(request.id);
     this.note.set('');
-    const reason = status === 'FAILED' ? this.reason() : undefined;
-    this.teacher.decide(request.id, status, reason).subscribe({
+    this.teacher.decide(request.id, status, status === 'FAILED' ? reason : undefined).subscribe({
       next: () => {
         this.deciding.set(null);
         this.reasonFor.set(null);

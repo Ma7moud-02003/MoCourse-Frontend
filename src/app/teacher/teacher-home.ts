@@ -3,6 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DashboardService, TeacherLastInfo, TeacherNumbers } from '../core/dashboard.service';
+import { CourseService } from '../core/course.service';
 import { errorMessage } from '../core/error-message';
 import {
   JoinRequest,
@@ -25,6 +26,7 @@ export class TeacherHome implements OnInit {
   private teacher = inject(TeacherService);
   private dashboard = inject(DashboardService);
   private user = inject(UserService);
+  private courseApi = inject(CourseService);
 
   // the greeting, the numbers and the two small boxes
   name = signal('');
@@ -36,6 +38,9 @@ export class TeacherHome implements OnInit {
 
   courses = signal<TeacherCourse[]>([]);
   coursesLoading = signal(true);
+  // which course is being removed right now, and what the backend answered
+  deleting = signal<number | null>(null);
+  courseNote = signal('');
 
   requests = signal<JoinRequest[]>([]);
   requestsLoading = signal(true);
@@ -108,6 +113,38 @@ export class TeacherHome implements OnInit {
       error: (err: HttpErrorResponse) => {
         this.deciding.set(null);
         this.decideNote.set(errorMessage(err));
+      },
+    });
+  }
+
+  // Removing a course. The backend deletes it when nothing hangs on it, and hides it when students
+  // or requests do: they keep their access, nobody new finds it. Both answers are shown as they are.
+  removeCourse(course: TeacherCourse) {
+    const sure = confirm(
+      `تحذف «${course.title}»؟\n\nلو عليه طلاب أو طلبات مش هيتحذف — هيتخبّى: طلابك بيفضلوا فاتحينه، ومش هيظهر لحد جديد.`,
+    );
+    if (!sure) return;
+    this.deleting.set(course.id);
+    this.courseNote.set('');
+    this.courseApi.remove(course.id).subscribe({
+      next: (answer) => {
+        this.deleting.set(null);
+        if (answer.deleted) {
+          this.courses.update((list) => list.filter((c) => c.id !== course.id));
+          this.courseNote.set(`«${course.title}» اتحذف خالص.`);
+        } else {
+          // hidden, not deleted: it stays on his list as a draft and his students keep it
+          this.courses.update((list) =>
+            list.map((c) => (c.id === course.id ? { ...c, isPublished: false } : c)),
+          );
+          this.courseNote.set(
+            `«${course.title}» عليه طلاب أو طلبات، فاتخبّى مش اتحذف. طلابك بيفضلوا فاتحينه، ومش هيظهر لحد جديد. تقدر تنشره تاني من صفحة التعديل.`,
+          );
+        }
+      },
+      error: (err: HttpErrorResponse) => {
+        this.deleting.set(null);
+        this.courseNote.set(errorMessage(err));
       },
     });
   }
