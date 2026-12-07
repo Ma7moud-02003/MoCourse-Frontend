@@ -59,7 +59,25 @@
               <p class="text-[12px] text-muted">محاولة واحدة</p>
             </div>
           </div>
-          @if (notOpenYet(q)) {
+          @if (mine()?.finished) {
+            <!-- He already handed this exam in: say so, and take him to the score he has. -->
+            <div class="mt-5 rounded-[14px] bg-art px-5 py-4">
+              <p class="text-[14.5px] font-bold text-plum">إنت سلّمت الامتحان ده خلاص.</p>
+              @if (mine()?.result; as done) {
+                <p class="mt-1 text-[13px] leading-7 text-muted">
+                  درجتك {{ done.score }} من {{ done.totalMarks }} ({{ percent(done) }}%) —
+                  {{ done.passed ? 'ناجح' : 'محتاج درجة أعلى' }}.
+                </p>
+              }
+              <button
+                type="button"
+                (click)="showResult()"
+                class="mt-3 cursor-pointer rounded-[14px] bg-plum px-6 py-2.5 text-[14px] font-bold text-white transition-colors hover:bg-plum-dark"
+              >
+                شوف نتيجتك
+              </button>
+            </div>
+          } @else if (notOpenYet(q)) {
             <p class="mt-5 rounded-[14px] bg-art px-5 py-3 text-[14px] font-semibold text-plum">
               الامتحان لسه مبدأش. بيبدأ {{ whenText(q.opensAt!) }}.
             </p>
@@ -250,6 +268,44 @@
             >
               كورساتي
             </a>
+          </div>
+
+          <!-- The answers review. It opens only after the exam window closes: while other
+               students may still be sitting the same exam, the answer key stays on the server. -->
+          <div class="mt-5 rounded-[16px] bg-white/10 px-4 py-4">
+            @if (review(); as rv) {
+              <p class="text-[14px] font-bold text-sun">مراجعة إجاباتك</p>
+              <div class="mt-3 space-y-2.5">
+                @for (question of rv.questions; track question.id; let n = $index) {
+                  <div class="rounded-[12px] bg-white/10 px-3 py-3">
+                    <p class="text-[13.5px] leading-7 font-semibold">
+                      {{ n + 1 }}. {{ question.question }}
+                    </p>
+                    <p class="mt-1 text-[12.5px] leading-6 text-white/85">
+                      إجابتك: {{ pickedText(question.choices, question.chosenChoiceId) }}
+                      @if (question.isCorrect) {
+                        <span class="font-bold text-[#6ee7b7]">✓ صح</span>
+                      } @else {
+                        <span class="font-bold text-[#ffb4a8]">✗ غلط</span>
+                      }
+                    </p>
+                    @if (!question.isCorrect) {
+                      <p class="mt-1 text-[12.5px] leading-6 text-white/85">
+                        الإجابة الصح: <span class="font-semibold">{{ correctText(question.choices) }}</span>
+                      </p>
+                    }
+                    <p class="mt-1 text-[11.5px] text-white/60">{{ question.earnedMark }} من {{ question.mark }} درجة</p>
+                  </div>
+                }
+              </div>
+            } @else if (r.reviewAvailable) {
+              <p class="text-[12.5px] text-white/70">بنجهّز مراجعة إجاباتك…</p>
+            } @else {
+              <p class="text-[13px] leading-7 text-white/85">
+                مراجعة الإجابات بتفتح بعد ما الامتحان يقفل{{ r.reviewOpensAt ? ' — ' + whenText(r.reviewOpensAt) : '' }}،
+                عشان محدش يشوف الإجابات الصح وإحنا لسه بنمتحن.
+              </p>
+            }
           </div>
         </div>
       </section>

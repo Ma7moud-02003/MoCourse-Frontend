@@ -61,6 +61,46 @@ export interface QuizResult {
   passMark: number;
   passed: boolean;
   submittedAt: string;
+  // the answers review opens only when the exam window closes: another student may still
+  // be sitting the same exam, so the answer key cannot be out before that
+  reviewOpensAt: string | null;
+  reviewAvailable: boolean;
+}
+
+// The student's own attempt on one exam, so the first screen can say he already finished it.
+export interface MyAttempt {
+  attemptId: number;
+  quizId: number;
+  submitted: boolean;
+  finished: boolean;
+  expiresAt: string;
+  result: QuizResult | null;
+}
+
+export interface ReviewChoice {
+  id: number;
+  text: string;
+  isCorrect: boolean;
+}
+
+export interface ReviewQuestion {
+  id: number;
+  question: string;
+  type: string;
+  mark: number;
+  choices: ReviewChoice[];
+  chosenChoiceId: number | null;
+  isCorrect: boolean;
+  earnedMark: number;
+}
+
+// The answers review after the exam closes: what he picked, what was right.
+export interface AttemptReview {
+  attemptId: number;
+  quizId: number;
+  result: QuizResult;
+  reviewOpensAt: string | null;
+  questions: ReviewQuestion[];
 }
 
 // Everything about exams: the list, and one student's attempt.
@@ -96,5 +136,15 @@ export class QuizService {
   // GET /api/quiz-attempt/:attemptId/result
   result(attemptId: number) {
     return this.http.get<QuizResult>(`${API_URL}/quiz-attempt/${attemptId}/result`);
+  }
+
+  // GET /api/quiz-attempt/quiz/:quizId/mine — the student's own attempt, if he has one
+  mine(quizId: number) {
+    return this.http.get<{ attempt: MyAttempt | null }>(`${API_URL}/quiz-attempt/quiz/${quizId}/mine`);
+  }
+
+  // GET /api/quiz-attempt/:attemptId/review — the answers review, open only after the exam closes
+  review(attemptId: number) {
+    return this.http.get<AttemptReview>(`${API_URL}/quiz-attempt/${attemptId}/review`);
   }
 }

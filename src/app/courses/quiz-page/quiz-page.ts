@@ -3,7 +3,9 @@ import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { errorMessage } from '../../core/error-message';
 import {
+  AttemptReview,
   isFinishedResult,
+  MyAttempt,
   Quiz,
   QuizQuestion,
   QuizResult,
@@ -47,6 +49,11 @@ export class QuizPage implements OnInit, OnDestroy {
   saving = signal(false);
   submitting = signal(false);
   result = signal<QuizResult | null>(null);
+  // His own attempt on this exam, if he has one: the first screen says "you finished this"
+  // instead of letting him press start and collect a 409.
+  mine = signal<MyAttempt | null>(null);
+  // The answers review, which the server only releases after the exam window closes.
+  review = signal<AttemptReview | null>(null);
 
   // The countdown. The deadline comes from the server, and we compare it with the
   // server's own clock, so a wrong clock on the student's phone changes nothing.
@@ -71,6 +78,7 @@ export class QuizPage implements OnInit, OnDestroy {
         this.quiz.set(list.find((item) => item.id === quizId) ?? null);
         this.loading.set(false);
         if (!this.quiz()) this.errorText.set('الامتحان مش موجود أو مش متاح لك.');
+        else this.loadMine(quizId);
       },
       error: (err: HttpErrorResponse) => this.showStartError(err),
     });
@@ -79,6 +87,53 @@ export class QuizPage implements OnInit, OnDestroy {
   // The exam has an opening time that has not come yet.
   notOpenYet(quiz: Quiz): boolean {
     return !!quiz.opensAt && new Date(quiz.opensAt).getTime() > Date.now();
+  }
+
+  // Does he already have a finished attempt on this exam? Read on load, so the first
+  // screen can show his score and a "see your result" button.
+  private loadMine(quizId: number) {
+    this.quizzes.mine(quizId).subscribe({
+      next: (answer) => this.mine.set(answer.attempt),
+      error: () => undefined,
+    });
+  }
+
+  // "شوف نتيجتك": show the result he already has, without opening a new attempt.
+  showResult() {
+    const mine = this.mine();
+    if (!mine?.result) {
+      this.begin();
+      return;
+    }
+    this.intro.set(false);
+    this.loading.set(false);
+    this.setResult(mine.result);
+  }
+
+  // Every place a result arrives goes through here, so the review is loaded the same way.
+  private setResult(result: QuizResult) {
+    this.result.set(result);
+    this.loadReview(result.attemptId);
+  }
+
+  // The answers review. The server refuses it until the exam window closes, so a 403 here
+  // is expected while the exam is still open: the page shows when the review opens instead.
+  private loadReview(attemptId: number) {
+    if (!this.result()?.reviewAvailable || this.review()) return;
+    this.quizzes.review(attemptId).subscribe({
+      next: (review) => this.review.set(review),
+      error: () => undefined,
+    });
+  }
+
+  // The choice he picked for a review question, as text (or a dash when he skipped it).
+  pickedText(choices: { id: number; text: string }[], chosenChoiceId: number | null): string {
+    return choices.find((choice) => choice.id === chosenChoiceId)?.text ?? 'ماجاوبتش';
+  }
+
+  // The right answer for a review question.
+  correctText(choices: { id: number; text: string; isCorrect: boolean }[]): string {
+    return choices.find((choice) => choice.isCorrect)?.text ?? '';
   }
 
   // An exam time in Arabic, in the user's local time.
@@ -96,7 +151,7 @@ export class QuizPage implements OnInit, OnDestroy {
       next: (answer) => {
         // He already finished this exam: the backend sends the score itself.
         if (isFinishedResult(answer)) {
-          this.result.set(answer);
+          this.setResult(answer);
           this.loading.set(false);
           return;
         }
@@ -171,7 +226,7 @@ export class QuizPage implements OnInit, OnDestroy {
     // An exam he already finished answers 409, but the answer still carries the score.
     const body = err.error as { result?: QuizResult } | null;
     if (err.status === 409 && body?.result) {
-      this.result.set(body.result);
+      this.setResult(body.result);
       return;
     }
 
@@ -203,7 +258,7 @@ export class QuizPage implements OnInit, OnDestroy {
         // and grades what he saved, so we show that score instead of losing it.
         const body = err.error as { result?: QuizResult } | null;
         if (err.status === 409 && body?.result) {
-          this.result.set(body.result);
+          this.setResult(body.result);
           return;
         }
         this.errorText.set(errorMessage(err));
@@ -236,7 +291,7 @@ export class QuizPage implements OnInit, OnDestroy {
     this.submitting.set(true);
     this.quizzes.submit(attemptId).subscribe({
       next: (result) => {
-        this.result.set(result);
+        this.setResult(result);
         this.submitting.set(false);
       },
       error: (err: HttpErrorResponse) => {
@@ -244,7 +299,7 @@ export class QuizPage implements OnInit, OnDestroy {
         // already graded (for example the time ended first): show that score
         const body = err.error as { result?: QuizResult } | null;
         if (err.status === 409 && body?.result) {
-          this.result.set(body.result);
+          this.setResult(body.result);
           return;
         }
         this.errorText.set(errorMessage(err));
