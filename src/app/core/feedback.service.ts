@@ -12,6 +12,8 @@ export interface MyFeedback {
   subject: string;
   body: string;
   status: FeedbackStatus;
+  // 'teacher' or 'student': who wrote it
+  senderRole: 'teacher' | 'student';
   adminReply: string | null;
   repliedAt: string | null;
   createdAt: string;
@@ -19,9 +21,9 @@ export interface MyFeedback {
 
 // What the admin sees: the same message plus who sent it.
 export interface AdminFeedback extends MyFeedback {
-  teacherId: number;
-  teacherName: string | null;
-  teacherEmail: string | null;
+  senderId: number;
+  senderName: string | null;
+  senderEmail: string | null;
 }
 
 export interface FeedbackPage<T> {
@@ -32,7 +34,7 @@ export interface FeedbackPage<T> {
   totalPages: number;
 }
 
-// Complaints and suggestions: teachers write to the admin, the admin answers.
+// Complaints and suggestions: teachers and students write to the admin, the admin answers.
 @Injectable({ providedIn: 'root' })
 export class FeedbackService {
   private http = inject(HttpClient);
@@ -46,10 +48,11 @@ export class FeedbackService {
   }
 
   // ---- admin
-  adminList(q: { page: number; status: string; type: string; search: string }) {
+  adminList(q: { page: number; status: string; type: string; role: string; search: string }) {
     let params = new HttpParams().set('page', q.page);
     if (q.status) params = params.set('status', q.status);
     if (q.type) params = params.set('type', q.type);
+    if (q.role) params = params.set('role', q.role);
     if (q.search) params = params.set('search', q.search);
     return this.http.get<FeedbackPage<AdminFeedback>>(`${API_URL}/admin/feedback`, { params });
   }

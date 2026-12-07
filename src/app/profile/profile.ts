@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { AuthService } from '../core/auth.service';
 import { errorMessage } from '../core/error-message';
 import { Profile, UserService } from '../core/user.service';
@@ -68,7 +68,8 @@ export class ProfilePage implements OnInit {
     });
   }
 
-  isStudent = this.auth.role() === 'student';
+  // students get the "write to the admin" card at the bottom of the page
+  isStudent = computed(() => (this.auth.role() ?? '').toLowerCase() === 'student');
 
   // The password boxes can show the letters (the "إظهار" button in the design).
   showPassword = signal(false);

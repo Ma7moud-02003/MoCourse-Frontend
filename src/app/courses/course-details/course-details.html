@@ -565,6 +565,21 @@
                 }
               </div>
             </div>
+            @if (c.isEnrolled && c.Instractor?.id) {
+              <div class="mt-4">
+                <button
+                  type="button"
+                  [disabled]="messaging()"
+                  (click)="messageTeacher()"
+                  class="w-full cursor-pointer rounded-xl border border-plum px-5 py-2.5 text-[13.5px] font-semibold text-plum transition-colors hover:bg-plum hover:text-white disabled:opacity-50 sm:w-auto"
+                >
+                  {{ messaging() ? '...' : 'راسل المدرّس' }}
+                </button>
+                @if (messageNote()) {
+                  <p class="mt-2 text-[12.5px] leading-6 text-coral">{{ messageNote() }}</p>
+                }
+              </div>
+            }
           </section>
 
           <!-- ===== What students said about the course ===== -->
