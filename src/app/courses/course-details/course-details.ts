@@ -283,6 +283,17 @@ export class CourseDetailsPage implements OnInit {
     return !!quiz.opensAt && new Date(quiz.opensAt).getTime() > Date.now();
   }
 
+  // The exam window has passed: the exam can no longer be started, so the page says so
+  // instead of offering a button that only fails.
+  closed(quiz: Quiz): boolean {
+    return !!quiz.closesAt && new Date(quiz.closesAt).getTime() <= Date.now();
+  }
+
+  // The teacher never set a window, so nobody can start this exam.
+  noWindow(quiz: Quiz): boolean {
+    return !quiz.opensAt || !quiz.closesAt;
+  }
+
   // The exam window is open right now, so it can be started. An exam with no window
   // (both times empty) cannot be started at all, so it never counts.
   openNow(quiz: Quiz): boolean {
