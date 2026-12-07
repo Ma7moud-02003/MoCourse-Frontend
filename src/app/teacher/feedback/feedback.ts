@@ -64,7 +64,7 @@ import { SettingsTabs } from '../settings-tabs/settings-tabs';
             class="mt-2 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] leading-7 outline-none focus:border-plum"
           ></textarea>
           <div class="mt-2 flex items-center justify-between gap-3">
-            <span class="text-[12px] text-muted">{{ body().length }} / 2000</span>
+            <span dir="ltr" class="text-[12px] text-muted">{{ body().length }} / 2000</span>
             <button
               type="submit"
               [disabled]="!canSend()"

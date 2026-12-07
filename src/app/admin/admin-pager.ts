@@ -14,7 +14,7 @@ import { Component, input, output } from '@angular/core';
         >
           السابق
         </button>
-        <span class="text-muted">{{ page() }} / {{ pages() }}</span>
+        <span dir="ltr" class="text-muted">{{ page() }} / {{ pages() }}</span>
         <button
           type="button"
           [disabled]="page() >= pages()"

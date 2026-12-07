@@ -141,7 +141,8 @@
                       <p class="truncate text-[14px] font-semibold">{{ row.exam.title }}</p>
                       <p class="text-[12px] text-muted">النجاح {{ row.exam.passMark }}%</p>
                     </div>
-                    <span class="text-[13.5px] font-bold">
+                    <!-- dir="ltr": in the RTL page the browser would show "15 / 14" for a score of 14 out of 15 -->
+                    <span dir="ltr" class="text-[13.5px] font-bold">
                       {{ row.score === null ? '—' : row.score + ' / ' + row.exam.totalMarks }}
                     </span>
                     <span

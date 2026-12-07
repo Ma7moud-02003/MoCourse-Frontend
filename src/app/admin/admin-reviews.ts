@@ -49,7 +49,7 @@ import { adminError, dateText } from './admin-text';
               <li class="rounded-[18px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <p class="text-[14px] font-semibold">{{ r.studentName || 'طالب محذوف' }}</p>
-                  <span class="text-[13px] font-semibold text-plum">{{ r.rating }} / 5 ★</span>
+                  <span dir="ltr" class="text-[13px] font-semibold text-plum">{{ r.rating }} / 5 ★</span>
                 </div>
                 <p class="mt-1 text-[12.5px] text-muted">{{ r.courseTitle || 'كورس محذوف' }} — {{ date(r.createdAt) }}</p>
                 <p class="mt-2 text-[14px] leading-7">{{ r.comment }}</p>
