@@ -94,6 +94,17 @@ export class CourseDetailsPage implements OnInit {
   quizzesLoading = signal(true);
   quizzesNote = signal(''); // one clear line when the list cannot be shown
 
+  // How many exams a student can sit right now: the window is open and he has not finished them.
+  // The list alone cannot say that, so for each open exam we ask the server for his own attempt.
+  availableExams = signal(0);
+  availableText = computed(() => {
+    const n = this.availableExams();
+    if (n === 1) return 'امتحان متاح دلوقتي';
+    if (n === 2) return 'امتحانين متاحين دلوقتي';
+    if (n <= 10) return `${n} امتحانات متاحة دلوقتي`;
+    return `${n} امتحان متاح دلوقتي`;
+  });
+
   ngOnInit() {
     this.load();
   }
@@ -227,6 +238,7 @@ export class CourseDetailsPage implements OnInit {
       next: (list) => {
         this.quizzes.set(list);
         this.quizzesLoading.set(false);
+        this.markAvailable(list);
       },
       error: (err: HttpErrorResponse) => {
         this.quizzesLoading.set(false);
@@ -242,6 +254,40 @@ export class CourseDetailsPage implements OnInit {
   // The exam has an opening time that has not come yet.
   notOpenYet(quiz: Quiz): boolean {
     return !!quiz.opensAt && new Date(quiz.opensAt).getTime() > Date.now();
+  }
+
+  // The exam window is open right now, so it can be started. An exam with no window
+  // (both times empty) cannot be started at all, so it never counts.
+  openNow(quiz: Quiz): boolean {
+    if (!quiz.opensAt || !quiz.closesAt) return false;
+    const now = Date.now();
+    return new Date(quiz.opensAt).getTime() <= now && now < new Date(quiz.closesAt).getTime();
+  }
+
+  // For each exam whose window is open, ask whether this student already finished it.
+  // A finished attempt does not count as waiting; an attempt still open does (he can carry on).
+  private markAvailable(list: Quiz[]) {
+    const open = list.filter((quiz) => this.openNow(quiz));
+    if (open.length === 0) {
+      this.availableExams.set(0);
+      return;
+    }
+    let waiting = open.length;
+    const available: number[] = [];
+    const done = () => {
+      waiting--;
+      if (waiting === 0) this.availableExams.set(available.length);
+    };
+    for (const quiz of open) {
+      this.quizService.mine(quiz.id).subscribe({
+        next: (answer) => {
+          if (!answer.attempt || !answer.attempt.finished) available.push(quiz.id);
+          done();
+        },
+        // when we cannot tell, we do not claim an exam is waiting
+        error: () => done(),
+      });
+    }
   }
 
   // An exam time in Arabic, in the user's local time.

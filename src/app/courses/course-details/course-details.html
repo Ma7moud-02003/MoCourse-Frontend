@@ -158,6 +158,12 @@
                   <path d="M8 12l2 2 4-4M8 17h8" />
                 </svg>
                 الامتحانات
+                @if (availableExams() > 0) {
+                  <span
+                    class="grid size-5 place-items-center rounded-full bg-mint text-[11px] font-bold text-white"
+                    >{{ availableExams() }}</span
+                  >
+                }
               </button>
             } @else if (previewLesson(); as free) {
               <a
@@ -453,7 +459,14 @@
             id="course-exams"
             class="scroll-mt-20 rounded-[22px] border border-line bg-white p-5"
           >
-            <h2 class="text-[18px] font-bold">امتحانات الكورس</h2>
+            <h2 class="flex flex-wrap items-center gap-2 text-[18px] font-bold">
+              امتحانات الكورس
+              @if (availableExams() > 0) {
+                <span class="rounded-full bg-mint-light px-2.5 py-1 text-[12px] font-bold text-mint">
+                  {{ availableText() }}
+                </span>
+              }
+            </h2>
 
             @if (quizzesLoading()) {
               <p class="mt-3 text-[14px] text-muted">بنجيب الامتحانات...</p>
