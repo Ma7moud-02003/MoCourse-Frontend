@@ -223,9 +223,9 @@
             }
           </div>
         } @else {
-          <ul class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <ul class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2 xl:grid-cols-3">
             @for (course of items(); track course.id) {
-              <li>
+              <li class="min-w-0">
                 <!-- the whole card is a link to that course's page -->
                 <a
                   [routerLink]="['/courses', course.id]"
@@ -260,12 +260,12 @@
                       }
                     </div>
 
-                    <div class="flex flex-1 flex-col gap-3 p-4">
+                    <div class="flex min-w-0 flex-1 flex-col gap-3 p-4">
                       <h2 class="line-clamp-2 text-[17px] leading-[1.6] font-bold">
                         {{ course.title }}
                       </h2>
 
-                      <div class="mt-auto flex items-end justify-between gap-3 pt-1">
+                      <div class="mt-auto flex min-w-0 items-end justify-between gap-3 pt-1">
                         <p
                           class="flex min-w-0 items-center gap-2"
                           [class.cursor-pointer]="course.Instractor?.slug"
