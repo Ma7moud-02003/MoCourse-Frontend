@@ -118,9 +118,9 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
     <!-- Top bar -->
     <header class="fixed inset-x-0 top-0 z-30 h-16 border-b border-line bg-white/90 backdrop-blur">
       <div class="mx-auto flex h-full w-full items-center gap-2.5 px-4 sm:px-6">
-        <a routerLink="/" class="flex items-center gap-2 text-[19px] font-bold">
-          <img src="logo.svg" alt="" width="34" height="34" />
-          <strong>MoCourse</strong>
+        <a routerLink="/" class="flex min-w-0 items-center gap-2 text-[19px] font-bold">
+          <img src="logo.svg" alt="" width="34" height="34" class="shrink-0" />
+          <strong class="truncate">MoCourse</strong>
         </a>
 
         <!-- The bell: a number shows how many notifications are unread -->
