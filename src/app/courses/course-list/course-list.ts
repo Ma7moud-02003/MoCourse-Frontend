@@ -13,7 +13,6 @@ import {
   TeacherCard,
 } from '../../core/course.service';
 import {
-  coursesCountText,
   finalPrice,
   hasDiscount,
   isNew,
@@ -65,9 +64,10 @@ export class CourseList implements OnInit {
 
   // the category chips and the phone's filter panel
   categories = signal<Category[]>([]);
-  // the teachers row under the courses: a bonus, the page works without it
+  // the teachers row above the courses: a bonus, the page works without it
   teachers = signal<TeacherCard[]>([]);
-  filtersOpen = signal(false);
+  // the price slider stays folded behind its chip, so the filters keep one short line
+  priceOpen = signal(false);
 
   // What came back from the server
   items = signal<CourseCard[]>([]);
@@ -78,10 +78,18 @@ export class CourseList implements OnInit {
   loading = signal(true);
   error = signal('');
 
-  // A short line above the grid: "12 كورس" or "بنجهّز الكورسات..."
-  resultsText = computed(() =>
-    this.loading() ? 'بنجهّز الكورسات...' : coursesCountText(this.total()),
-  );
+  // The teachers row follows the search box: typing a teacher's name (or his subject)
+  // keeps only the teachers that match, so the same box finds a course or a teacher.
+  shownTeachers = computed(() => {
+    const text = this.search().trim().toLowerCase();
+    const list = this.teachers();
+    if (!text) return list;
+    return list.filter(
+      (t) =>
+        t.fullName.toLowerCase().includes(text) ||
+        (t.subject ?? '').toLowerCase().includes(text),
+    );
+  });
 
   // Any filter is on? Used to show the "امسح الفلاتر" button in the empty state.
   priceIsSet = computed(() => this.minPrice() > 0 || this.maxPrice() < PRICE_TOP);
@@ -161,6 +169,14 @@ export class CourseList implements OnInit {
           this.loading.set(false);
         },
       });
+  }
+
+  // The letter in the circle when the teacher has no photo: the first letter of the name,
+  // not of a title like "أ." (the same rule as the teacher's public page).
+  initial(name: string): string {
+    const words = (name ?? '').trim().split(/\s+/);
+    const word = words.find((w) => !/^[أدمإا]\.$/.test(w)) ?? words[0] ?? '';
+    return word.charAt(0);
   }
 
   // The whole card is already a link, so the teacher name is a click handler (a link inside a link is not valid HTML).

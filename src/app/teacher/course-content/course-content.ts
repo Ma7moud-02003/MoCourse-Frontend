@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CourseService } from '../../core/course.service';
-import { CurriculumService, Lesson, Section } from '../../core/curriculum.service';
+import { CurriculumService, DeletedSection, Lesson, Section } from '../../core/curriculum.service';
 import { UploadService } from '../../core/upload.service';
 import { errorMessage } from '../../core/error-message';
 import { ToastService } from '../../core/toast.service';
@@ -57,6 +57,66 @@ export class CourseContent implements OnInit {
       needFile,
     };
   });
+
+  // A lesson with something to open. The publish button stays off until there is one, because the
+  // backend refuses to publish a course with no real content.
+  readonly readyLessons = computed(
+    () =>
+      Object.values(this.lessons())
+        .flat()
+        .filter(
+          (l) =>
+            (l.type === 'video' && !!l.videoUrl) ||
+            (l.type === 'pdf' && !!l.pdfUrl) ||
+            (l.type === 'text' && !!(l.content ?? '').trim()),
+        ).length,
+  );
+
+  // publishing from here: the course is a draft until it has a lesson with content
+  publishBusy = signal(false);
+  publishNote = signal('');
+  publish() {
+    this.publishBusy.set(true);
+    this.publishNote.set('');
+    this.courses.setPublished(this.courseId, true).subscribe({
+      next: () => {
+        this.coursePublished.set(true);
+        this.publishBusy.set(false);
+        this.toasts.success('الكورس اتنشر. الطلاب هيشوفوه ويقدروا يشتروه');
+      },
+      error: (err: HttpErrorResponse) => {
+        this.publishBusy.set(false);
+        this.publishNote.set(errorMessage(err));
+      },
+    });
+  }
+
+  // The units he deleted. Nothing was removed: the unit and its lessons are here until he restores it.
+  deleted = signal<DeletedSection[]>([]);
+  restoringId = signal<number | null>(null);
+  deletedNote = signal('');
+  loadDeleted() {
+    this.curriculum.deletedSections(this.courseId).subscribe({
+      next: (list) => this.deleted.set(list),
+      error: () => this.deleted.set([]),
+    });
+  }
+  restore(section: DeletedSection) {
+    this.restoringId.set(section.id);
+    this.deletedNote.set('');
+    this.curriculum.restoreSection(section.id).subscribe({
+      next: () => {
+        this.deleted.update((list) => list.filter((s) => s.id !== section.id));
+        this.restoringId.set(null);
+        this.loadSections();
+        this.toasts.success('رجّعنا الوحدة ودروسها');
+      },
+      error: (err: HttpErrorResponse) => {
+        this.restoringId.set(null);
+        this.deletedNote.set(this.saveError(err));
+      },
+    });
+  }
 
   // the sections he folded, so only their title shows
   folded = signal<Set<number>>(new Set());
@@ -136,7 +196,7 @@ export class CourseContent implements OnInit {
     });
   }
 
-  // The backend refuses when a student already took an exam inside the section.
+  // The unit is hidden, not removed: its lessons stay and he can restore it from the deleted list.
   removeSection(section: Section) {
     this.sectionBusy.set(true);
     this.sectionNote.set('');
@@ -145,6 +205,7 @@ export class CourseContent implements OnInit {
         this.sections.update((list) => list.filter((s) => s.id !== section.id));
         this.sectionBusy.set(false);
         this.deletingId.set(null);
+        this.loadDeleted();
       },
       error: (err: HttpErrorResponse) => {
         this.sectionBusy.set(false);
@@ -192,6 +253,7 @@ export class CourseContent implements OnInit {
       error: () => this.courseTitle.set(''),
     });
     this.loadSections();
+    this.loadDeleted();
   }
 
   private loadSections() {

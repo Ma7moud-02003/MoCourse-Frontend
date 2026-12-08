@@ -6,6 +6,7 @@ import { AdminService } from '../../core/admin.service';
 import { FeedbackService } from '../../core/feedback.service';
 import { AssistantService } from '../../core/assistant.service';
 import { AuthService } from '../../core/auth.service';
+import { MessageService } from '../../core/message.service';
 import { NotificationService } from '../../core/notification.service';
 import { TeacherService } from '../../core/teacher.service';
 import { CommissionService } from '../../core/commission.service';
@@ -19,7 +20,7 @@ interface NavItem {
   path: string;
   icon: string; // the "d" of a simple line icon
   exact?: boolean;
-  badge?: boolean | 'feedback'; // shows how many requests (or new messages) are waiting
+  badge?: boolean | 'feedback' | 'messages'; // shows how many requests (or new messages) are waiting
 }
 
 const ICONS = {
@@ -36,6 +37,8 @@ const ICONS = {
   assistants: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
   settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6',
+  chat: 'M4 5h16v11H9l-5 4z',
+  announce: 'M4 10v4l12 5V5L4 10zM18 9a3 3 0 0 1 0 6',
 };
 
 const STUDENT_LINKS: NavItem[] = [
@@ -43,6 +46,7 @@ const STUDENT_LINKS: NavItem[] = [
   { label: 'تصفّح الكورسات', path: '/courses', icon: ICONS.browse },
   { label: 'كورساتي', path: '/my-courses', icon: ICONS.courses },
   { label: 'شهاداتي', path: '/certificates', icon: ICONS.certificate },
+  { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
 ];
 
@@ -52,6 +56,7 @@ const TEACHER_LINKS: NavItem[] = [
   { label: 'الطلبات', path: '/teacher/requests', icon: ICONS.requests, badge: true },
   { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer },
   { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
+  { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
   // shown only while the server has the platform commission switched on
   { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
@@ -84,6 +89,7 @@ const ADMIN_LINKS: NavItem[] = [
   { label: 'التقييمات', path: '/admin/reviews', icon: ICONS.certificate },
   { label: 'المساعدين', path: '/admin/assistants', icon: ICONS.assistants },
   { label: 'الشكاوى', path: '/admin/feedback', icon: ICONS.requests, badge: 'feedback' },
+  { label: 'الإعلانات', path: '/admin/announcements', icon: ICONS.announce },
   // shown only while the server has the platform commission switched on
   { label: 'المستحقات', path: '/admin/commission', icon: ICONS.wallet },
   { label: 'السجل', path: '/admin/logs', icon: ICONS.exams },
@@ -254,6 +260,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
 export class AppHeader implements OnInit, OnDestroy {
   auth = inject(AuthService);
   notifications = inject(NotificationService);
+  messages = inject(MessageService);
   private user = inject(UserService);
   private teacher = inject(TeacherService);
   private router = inject(Router);
@@ -306,6 +313,7 @@ export class AppHeader implements OnInit, OnDestroy {
   // the number on a menu item's badge (0 hides it)
   count(item: NavItem): number {
     if (item.badge === 'feedback') return this.feedbackNew();
+    if (item.badge === 'messages') return this.messages.unread();
     return item.badge ? this.waiting() : 0;
   }
 
@@ -332,6 +340,8 @@ export class AppHeader implements OnInit, OnDestroy {
     document.body.classList.toggle('shell-narrow', this.collapsed());
     // Ask once how many notifications are unread each time a page with this header opens.
     this.notifications.refreshUnread();
+    // the number beside "الرسائل" (students and teachers)
+    if (this.auth.role() !== 'admin') this.messages.refreshUnread();
     if (this.auth.role() !== 'student') {
       // one cheap question: is the platform commission switched on? it decides whether the item shows
       this.commissionApi.status().subscribe({

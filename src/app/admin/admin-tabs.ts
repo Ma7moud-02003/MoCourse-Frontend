@@ -35,6 +35,7 @@ export class AdminTabs {
     { label: 'التقييمات', path: '/admin/reviews' },
     { label: 'المساعدين', path: '/admin/assistants' },
     { label: 'الشكاوى', path: '/admin/feedback' },
+    { label: 'الإعلانات', path: '/admin/announcements' },
     { label: 'المستحقات', path: '/admin/commission' },
     { label: 'السجل', path: '/admin/logs' },
   ];

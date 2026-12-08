@@ -21,6 +21,16 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/register/register').then((m) => m.Register),
   },
   {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./auth/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./auth/reset-password/reset-password').then((m) => m.ResetPassword),
+  },
+  {
     // public pages Meta asks for when the Facebook app goes live
     path: 'privacy',
     loadComponent: () => import('./legal/privacy').then((m) => m.Privacy),
@@ -109,6 +119,24 @@ export const routes: Routes = [
     loadComponent: () => import('./my-reviews/my-reviews').then((m) => m.MyReviews),
   },
   {
+    // a student writes to the admin: the same page the teacher's "للإدارة" opens
+    path: 'feedback',
+    canActivate: [authGuard],
+    loadComponent: () => import('./feedback/feedback').then((m) => m.FeedbackPage),
+  },
+  {
+    // messages between a student and his teacher (both sides use the same page)
+    path: 'messages',
+    canActivate: [authGuard],
+    loadComponent: () => import('./messages/messages-page').then((m) => m.MessagesPage),
+  },
+  {
+    // one conversation open, so a notification can lead straight to it
+    path: 'messages/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./messages/messages-page').then((m) => m.MessagesPage),
+  },
+  {
     // the user's notifications (students and teachers)
     path: 'notifications',
     canActivate: [authGuard],
@@ -161,10 +189,10 @@ export const routes: Routes = [
     loadComponent: () => import('./teacher/all-students/all-students').then((m) => m.AllStudents),
   },
   {
-    // complaints and suggestions to the admin
+    // complaints and suggestions to the admin (teachers and students)
     path: 'teacher/feedback',
     canActivate: [authGuard],
-    loadComponent: () => import('./teacher/feedback/feedback').then((m) => m.TeacherFeedback),
+    loadComponent: () => import('./feedback/feedback').then((m) => m.FeedbackPage),
   },
   {
     // where students send the money
@@ -320,6 +348,13 @@ export const routes: Routes = [
     path: 'admin/feedback',
     canActivate: [adminGuard],
     loadComponent: () => import('./admin/admin-feedback').then((m) => m.AdminFeedbackPage),
+  },
+  {
+    // admin: a message to one teacher or to all of them
+    path: 'admin/announcements',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./admin/admin-announcements').then((m) => m.AdminAnnouncementsPage),
   },
   {
     // admin: what the admins did

@@ -171,7 +171,8 @@ export class CourseForm implements OnInit {
     return points.map((point) => point.trim()).filter((point) => point.length > 0);
   }
 
-  // "publish" shows the course to students; "draft" keeps it hidden until he is ready.
+  // A new course is saved as a draft; publishing happens from the content page once it has a lesson.
+  // On an existing course the switch can publish it, and the backend answers if it is still empty.
   save(kind: 'publish' | 'draft') {
     const problem = this.firstProblem();
     if (problem) {
@@ -196,8 +197,9 @@ export class CourseForm implements OnInit {
       covers: this.lines(this.covers()),
       requirements: this.lines(this.requirements()),
     };
-    // a new course follows the button he pressed; an old one follows the switch
-    const visible = this.courseId === null ? kind === 'publish' : this.published();
+    // a new course is always a draft (it has no lessons yet); an old one follows the switch,
+    // and the backend refuses to publish a course with no lesson that has real content
+    const visible = this.courseId === null ? false : this.published();
 
     // the picture goes straight to Cloudinary first; only its public_id is sent with the form
     const picture = this.thumbnail();
@@ -238,21 +240,14 @@ export class CourseForm implements OnInit {
     }
 
     this.courses.create(fields, thumbnailPublicId as string).subscribe({
-      next: (course) => {
-        // the backend always creates a published course, so a draft is hidden right after
-        if (visible) return this.finish(course.id);
-        this.courses.update(course.id, fields, null, false).subscribe({
-          next: () => this.finish(course.id),
-          error: (err: HttpErrorResponse) => this.fail(err),
-        });
-      },
+      next: (course) => this.finish(course.id),
       error: (err: HttpErrorResponse) => this.fail(err),
     });
   }
 
   // Saved: go to the course content, where he adds the sections and lessons.
   private finish(id: number) {
-    this.toasts.success(this.courseId === null ? 'تم إنشاء الكورس' : 'تم حفظ تعديلات الكورس');
+    this.toasts.success(this.courseId === null ? 'تم إنشاء الكورس كمسودة. ضيف دروسه وبعدين انشره' : 'تم حفظ تعديلات الكورس');
     this.saving.set(false);
     this.router.navigate(['/teacher/courses', id, 'content']);
   }

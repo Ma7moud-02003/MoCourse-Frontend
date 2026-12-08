@@ -13,6 +13,7 @@ import {
   unitsCountText,
 } from '../../core/course-display';
 import { errorMessage } from '../../core/error-message';
+import { MessageService } from '../../core/message.service';
 import { CourseProgress, ProgressService } from '../../core/progress.service';
 import { CertificateService } from '../../core/certificate.service';
 import { Quiz, QuizService } from '../../core/quiz.service';
@@ -42,6 +43,11 @@ export class CourseDetailsPage implements OnInit {
   private progress = inject(ProgressService);
   private certificates = inject(CertificateService);
   private router = inject(Router);
+  private messages = inject(MessageService);
+
+  // "راسل المدرّس": opens the conversation with this course's teacher (students who joined only)
+  messaging = signal(false);
+  messageNote = signal('');
 
   // helpers the template uses to show a price and a lesson length
   readonly priceText = priceText;
@@ -104,6 +110,27 @@ export class CourseDetailsPage implements OnInit {
     if (n <= 10) return `${n} امتحانات متاحة دلوقتي`;
     return `${n} امتحان متاح دلوقتي`;
   });
+  // opens (or finds) the conversation with this course's teacher and goes to it
+  messageTeacher() {
+    const teacherId = this.course()?.Instractor?.id;
+    if (!teacherId || this.messaging()) return;
+    this.messaging.set(true);
+    this.messageNote.set('');
+    this.messages.start(teacherId).subscribe({
+      next: (conversation) => {
+        this.messaging.set(false);
+        this.router.navigate(['/messages', conversation.id]);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.messaging.set(false);
+        this.messageNote.set(
+          err.status === 403
+            ? 'تقدر تراسل المدرّس بعد ما اشتراكك يتأكد.'
+            : errorMessage(err),
+        );
+      },
+    });
+  }
 
   ngOnInit() {
     this.load();
@@ -254,6 +281,17 @@ export class CourseDetailsPage implements OnInit {
   // The exam has an opening time that has not come yet.
   notOpenYet(quiz: Quiz): boolean {
     return !!quiz.opensAt && new Date(quiz.opensAt).getTime() > Date.now();
+  }
+
+  // The exam window has passed: the exam can no longer be started, so the page says so
+  // instead of offering a button that only fails.
+  closed(quiz: Quiz): boolean {
+    return !!quiz.closesAt && new Date(quiz.closesAt).getTime() <= Date.now();
+  }
+
+  // The teacher never set a window, so nobody can start this exam.
+  noWindow(quiz: Quiz): boolean {
+    return !quiz.opensAt || !quiz.closesAt;
   }
 
   // The exam window is open right now, so it can be started. An exam with no window
