@@ -2,7 +2,7 @@
 <div class="flex min-h-dvh flex-col">
   <app-header />
 
-  <main class="mx-auto w-full max-w-[1120px] flex-1 px-4 pb-14">
+  <main class="mx-auto w-full max-w-[940px] flex-1 px-4 pb-14">
     <p class="mt-5 text-[11.5px] text-muted">الرئيسية ‹ تصفّح الكورسات</p>
 
     <!-- ===== Hero banner with the search card sitting on its edge ===== -->
@@ -176,22 +176,23 @@
 
     <!-- ===== The teachers: photos in a row, no cards, above the courses ===== -->
     @if (shownTeachers().length) {
-      <section class="mt-6">
-        <div class="flex items-center gap-2.5">
-          <h2 class="font-kufi text-[17px] font-black text-ink">المدرسون</h2>
+      <section class="mt-4">
+        <!-- A tight group at the start of the grid: no frame and no rule, so a short row of
+             two teachers does not sit in an empty box. -->
+        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <h2 class="font-kufi text-[16px] font-black text-ink">المدرسون</h2>
           <span
             class="rounded-md bg-coral px-2 py-0.5 font-kufi text-[11px] font-extrabold text-white"
             >{{ shownTeachers().length }}</span
           >
-          <span class="flex-1 border-t-2 border-dashed border-line"></span>
           <span class="hidden text-[11px] text-muted sm:block">اضغط على المدرس تشوف كورساته</span>
         </div>
-        <ul class="mt-3 flex gap-2.5 overflow-x-auto pb-1">
+        <ul class="mt-2.5 flex gap-3 overflow-x-auto pb-1">
           @for (t of shownTeachers(); track t.slug) {
             <li class="shrink-0">
               <a
                 [routerLink]="['/t', t.slug]"
-                class="group flex w-[80px] flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
+                class="group flex w-[92px] flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum sm:w-[96px]"
               >
                 <span class="arch block h-[68px] w-[62px] overflow-hidden bg-sun">
                   @if (realAvatar(t.avatar); as pic) {
@@ -212,7 +213,7 @@
                     </span>
                   }
                 </span>
-                <span class="mt-1.5 line-clamp-1 w-full text-[10px] text-muted">{{
+                <span class="mt-1.5 line-clamp-2 min-h-[27px] w-full text-[10px] leading-[1.35] text-muted">{{
                   t.subject || 'مدرس'
                 }}</span>
                 <span
