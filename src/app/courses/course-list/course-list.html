@@ -176,10 +176,10 @@
 
     <!-- ===== The teachers: photos in a row, no cards, above the courses ===== -->
     @if (shownTeachers().length) {
-      <section class="mt-4">
-        <!-- A tight group at the start of the grid: no frame and no rule, so a short row of
-             two teachers does not sit in an empty box. -->
-        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+      <section class="mt-3">
+        <!-- The teachers sit in the middle of the page, with no frame and no rule: a short
+             row of two teachers then looks deliberate instead of lost in an empty band. -->
+        <div class="flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
           <h2 class="font-kufi text-[16px] font-black text-ink">المدرسون</h2>
           <span
             class="rounded-md bg-coral px-2 py-0.5 font-kufi text-[11px] font-extrabold text-white"
@@ -187,7 +187,9 @@
           >
           <span class="hidden text-[11px] text-muted sm:block">اضغط على المدرس تشوف كورساته</span>
         </div>
-        <ul class="mt-2.5 flex gap-3 overflow-x-auto pb-1">
+        <!-- mx-auto on a max-content list: centred while it fits, still scrolls when it does not -->
+        <div class="mt-2 overflow-x-auto pb-0.5">
+        <ul class="mx-auto flex w-max gap-3">
           @for (t of shownTeachers(); track t.slug) {
             <li class="shrink-0">
               <a
@@ -224,11 +226,12 @@
             </li>
           }
         </ul>
+        </div>
       </section>
     }
 
     <!-- ===== The courses ===== -->
-    <section class="mt-7">
+    <section class="mt-3">
       <div class="flex items-center gap-2.5">
         <h2 class="font-kufi text-[17px] font-black text-ink">الكورسات</h2>
         <span
@@ -242,7 +245,7 @@
 
       <!-- ===== The list: error, or loading, or empty, or the cards ===== -->
       @if (error()) {
-        <div role="alert" class="mt-4 rounded-2xl border border-line bg-white px-6 py-8 text-center">
+        <div role="alert" class="mt-3 rounded-2xl border border-line bg-white px-6 py-8 text-center">
           <p class="text-[14px] font-medium text-alert-ink">{{ error() }}</p>
           <button
             type="button"
@@ -254,7 +257,7 @@
         </div>
       } @else if (loading()) {
         <!-- Grey placeholder cards so the page does not jump when the data arrives -->
-        <ul class="mt-4 course-grid gap-4">
+        <ul class="mt-2 course-grid gap-4">
           @for (item of skeletons; track item) {
             <li class="overflow-hidden rounded-[16px] border border-line bg-white">
               <div class="aspect-[16/9] animate-pulse bg-art"></div>
@@ -266,7 +269,7 @@
           }
         </ul>
       } @else if (items().length === 0) {
-        <div class="mt-4 rounded-[20px] border border-line bg-white px-6 py-12 text-center">
+        <div class="mt-3 rounded-[20px] border border-line bg-white px-6 py-12 text-center">
           <span
             class="mx-auto mb-3 grid size-14 place-items-center rounded-2xl bg-mint-light text-mint"
           >
@@ -304,7 +307,7 @@
           }
         </div>
       } @else {
-        <ul class="mt-4 course-grid gap-4">
+        <ul class="mt-2 course-grid gap-4">
           @for (course of items(); track course.id) {
             <li class="min-w-0">
               <!-- the whole card is a link to that course's page -->
