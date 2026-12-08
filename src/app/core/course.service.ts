@@ -152,9 +152,8 @@ export class CourseService {
     form.append('duration', String(course.duration));
     form.append('level', course.level);
     form.append('categoryId', String(course.categoryId));
-    // the backend only ever publishes here: it reads "false" as true, so a draft
-    // cannot be created from the site yet (that needs a backend fix)
-    form.append('isPublished', 'true');
+    // a new course has no lessons, so it always starts as a draft: the backend refuses to publish an
+    // empty course. He publishes it from the content page once it has a lesson with real content.
     if (course.discountPrice) form.append('discountPrice', String(course.discountPrice));
     // these two are lists on the backend, so each line is sent as its own field.
     // The name ends with [] so that a list with ONE line is still read as a list.
@@ -184,6 +183,14 @@ export class CourseService {
     // the update (unlike the create) understands "false", so this is how a course becomes a draft
     if (isPublished !== undefined) form.append('isPublished', String(isPublished));
 
+    return this.http.patch<CourseDetails>(`${API_URL}/course/update/${id}`, form);
+  }
+
+  // PATCH /api/course/update/:id with only isPublished — the publish button on the content page.
+  // The backend refuses (400) when the course has no lesson with real content yet.
+  setPublished(id: number, isPublished: boolean) {
+    const form = new FormData();
+    form.append('isPublished', String(isPublished));
     return this.http.patch<CourseDetails>(`${API_URL}/course/update/${id}`, form);
   }
 

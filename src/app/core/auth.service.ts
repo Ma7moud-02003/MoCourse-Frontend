@@ -99,6 +99,16 @@ export class AuthService {
     return this.http.post<{ message: string }>(`${API_URL}/user/auth/resend-code`, { email });
   }
 
+  // Forgot password: the backend always answers the same, whether or not the email has an account.
+  forgotPassword(email: string) {
+    return this.http.post<{ message: string }>(`${API_URL}/user/auth/forgot-password`, { email });
+  }
+
+  // The token comes from the link in the email. It works once and for one hour.
+  resetPassword(token: string, password: string) {
+    return this.http.post<{ message: string }>(`${API_URL}/user/auth/reset-password`, { token, password });
+  }
+
   logout() {
     localStorage.removeItem(TOKEN_KEY);
     this.tokenSignal.set(null);

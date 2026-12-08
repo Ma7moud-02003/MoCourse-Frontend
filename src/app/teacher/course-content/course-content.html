@@ -62,6 +62,40 @@
       }
     </section>
 
+    <!-- ===== Publishing: only when there is a lesson with real content ===== -->
+    @if (!coursePublished()) {
+      <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="min-w-0 flex-1">
+            <h2 class="text-[16px] font-bold">انشر الكورس</h2>
+            @if (readyLessons() > 0) {
+              <p class="mt-1 text-[13px] leading-6 text-muted">
+                فيه {{ readyLessons() }} درس جاهز. لما تنشر، الطلاب هيشوفوا الكورس ويقدروا يشتروه.
+              </p>
+            } @else {
+              <p class="mt-1 text-[13px] leading-6 text-muted">
+                مينفعش تنشر كورس فاضي. ضيف وحدة وفيها درس واحد على الأقل بمحتوى (فيديو مرفوع، ملف
+                PDF، أو نص مكتوب) وبعدها انشره.
+              </p>
+            }
+          </div>
+          <button
+            type="button"
+            (click)="publish()"
+            [disabled]="publishBusy() || readyLessons() === 0"
+            class="cursor-pointer rounded-full bg-mint px-5 py-2.5 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {{ publishBusy() ? 'بننشر...' : 'انشر الكورس' }}
+          </button>
+        </div>
+        @if (publishNote()) {
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink" role="alert">
+            {{ publishNote() }}
+          </p>
+        }
+      </section>
+    }
+
     <!-- ===== Ending the course: that is the moment the certificates go out ===== -->
     <section
       class="mt-4 rounded-[22px] border p-4 md:p-5"
@@ -303,7 +337,9 @@
                 <div
                   class="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[13px] text-alert-ink"
                 >
-                  <span class="flex-1">تحذف الوحدة وكل دروسها؟ مينفعش ترجعهم.</span>
+                      <span class="flex-1">
+                    الوحدة هتختفي من الكورس، لكن دروسها بتتحفظ وتقدر ترجّعها من "الوحدات المحذوفة" تحت.
+                  </span>
                   <button
                     type="button"
                     (click)="removeSection(section)"
@@ -491,6 +527,48 @@
         </aside>
       </div>
     }
+    <!-- ===== Deleted units: nothing was removed, he can restore them ===== -->
+    @if (deleted().length > 0) {
+      <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+        <h2 class="text-[16px] font-bold">الوحدات المحذوفة</h2>
+        <p class="mt-1 text-[13px] leading-6 text-muted">
+          الوحدات دي مختفية من الكورس، لكن دروسها كلها محفوظة. ارجّع اللي تحبه بضغطة.
+        </p>
+        @if (deletedNote()) {
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink" role="alert">
+            {{ deletedNote() }}
+          </p>
+        }
+        <ul class="mt-3 divide-y divide-line">
+          @for (section of deleted(); track section.id) {
+            <li class="flex flex-wrap items-center gap-3 py-3">
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-[14px] font-semibold">{{ section.title }}</p>
+                <p class="mt-0.5 text-[12.5px] text-muted">
+                  {{ section.lessons.length }} درس محفوظ
+                </p>
+                @if (section.lessons.length > 0) {
+                  <ul class="mt-1.5 space-y-0.5">
+                    @for (lesson of section.lessons; track lesson.id) {
+                      <li class="truncate text-[12.5px] text-muted">• {{ lesson.title }}</li>
+                    }
+                  </ul>
+                }
+              </div>
+              <button
+                type="button"
+                (click)="restore(section)"
+                [disabled]="restoringId() === section.id"
+                class="cursor-pointer rounded-full border-[1.5px] border-plum px-4 py-2 text-[12.5px] font-semibold text-plum transition-colors hover:bg-art disabled:opacity-60"
+              >
+                {{ restoringId() === section.id ? 'بنرجّع...' : 'رجّع الوحدة' }}
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
   </main>
 
   <app-footer />

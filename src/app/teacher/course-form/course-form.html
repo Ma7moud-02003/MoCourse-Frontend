@@ -279,7 +279,9 @@
               >6</span
             >
           </div>
-          <p class="mt-1 text-[13px] text-muted">تقدر تحفظه مسودة وتكمله بعدين.</p>
+          <p class="mt-1 text-[13px] text-muted">
+            الكورس بيتنشر لما يكون فيه وحدة وفيها درس واحد على الأقل بمحتوى (فيديو مرفوع أو ملف أو نص).
+          </p>
           @if (courseId !== null) {
             <label
               class="mt-4 flex cursor-pointer items-center justify-between gap-3 rounded-xl bg-bg px-4 py-3.5"
@@ -298,7 +300,7 @@
             </label>
           } @else {
             <p class="mt-4 rounded-xl bg-bg px-4 py-3.5 text-[13px] leading-7 text-muted">
-              اختار تحت: "إنشاء ونشر" يظهر للطلاب فورًا، و"حفظ كمسودة" يفضل مخفي لحد ما تنشره.
+              الكورس هيتحفظ مسودة. بعد ما تضيف الدروس بتنشره من صفحة المحتوى بضغطة واحدة.
             </p>
           }
         </section>
@@ -313,19 +315,11 @@
           @if (courseId === null) {
             <button
               type="button"
-              (click)="save('publish')"
-              [disabled]="saving()"
-              class="flex-1 cursor-pointer rounded-full bg-mint px-6 py-3 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-            >
-              {{ saveKind() === 'publish' ? 'بنحفظ...' : 'إنشاء ونشر الكورس' }}
-            </button>
-            <button
-              type="button"
               (click)="save('draft')"
               [disabled]="saving()"
               class="flex-1 cursor-pointer rounded-full border-[1.5px] border-plum bg-white px-6 py-3 text-[14px] font-semibold text-plum transition-colors hover:bg-art disabled:opacity-60"
             >
-              {{ saveKind() === 'draft' ? 'بنحفظ...' : 'حفظ كمسودة' }}
+              {{ saveKind() === 'draft' ? 'بنحفظ...' : 'إنشاء الكورس' }}
             </button>
           } @else {
             <button
