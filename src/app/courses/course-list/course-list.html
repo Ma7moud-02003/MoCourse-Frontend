@@ -2,30 +2,35 @@
 <div class="flex min-h-dvh flex-col">
   <app-header />
 
-  <main class="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-16">
-    <p class="mt-6 text-[12px] text-muted">الرئيسية ‹ تصفّح الكورسات</p>
+  <main class="mx-auto w-full max-w-[1120px] flex-1 px-4 pb-14">
+    <p class="mt-5 text-[11.5px] text-muted">الرئيسية ‹ تصفّح الكورسات</p>
 
     <!-- ===== Hero banner with the search card sitting on its edge ===== -->
     <section
-      class="relative mt-3 overflow-hidden rounded-[26px] bg-plum px-6 pt-8 pb-14 text-white md:px-10 md:pt-10"
+      class="relative mt-2.5 overflow-hidden rounded-[22px] bg-plum px-5 pt-6 pb-10 text-white md:px-8 md:pt-7"
     >
       <div class="pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
-      <svg viewBox="0 0 96 96" class="pointer-events-none absolute end-5 top-5 size-[84px] md:size-[110px]" aria-hidden="true" focusable="false">
+      <svg
+        viewBox="0 0 96 96"
+        class="pointer-events-none absolute end-4 top-3 size-[64px] md:size-[84px]"
+        aria-hidden="true"
+        focusable="false"
+      >
         <circle cx="42" cy="42" r="24" fill="#ffffff" />
         <circle cx="42" cy="42" r="15" fill="#6b2d86" opacity="0.15" />
         <rect x="58" y="62" width="10" height="28" rx="5" transform="rotate(-45 58 62)" fill="#ffd86b" />
         <path d="M30 42h24M42 30v24" stroke="#2fb58c" stroke-width="5" stroke-linecap="round" />
       </svg>
-      <h1 class="relative font-kufi text-[26px] leading-[1.5] font-black md:text-[32px]">
+      <h1 class="relative font-kufi text-[22px] leading-[1.5] font-black md:text-[27px]">
         عايز تتعلّم إيه النهارده؟
       </h1>
-      <p class="relative mt-1 text-[14px] text-white/80">
+      <p class="relative mt-0.5 text-[12.5px] text-white/80">
         دوّر باسم الكورس أو المدرس، أو اختار التخصّص اللي يناسبك.
       </p>
     </section>
     <form
       (submit)="$event.preventDefault(); searchNow(box.value)"
-      class="relative mx-3 -mt-8 flex gap-2 rounded-[20px] bg-white p-3 shadow-[0_18px_40px_-24px_rgba(107,45,134,0.5)] md:mx-8"
+      class="relative mx-3 -mt-6 flex gap-2 rounded-[16px] bg-white p-2 shadow-[0_14px_30px_-22px_rgba(107,45,134,0.55)] md:mx-7"
     >
       <label class="min-w-0 flex-1">
         <span class="sr-only">ابحث عن كورس أو مدرس</span>
@@ -35,346 +40,381 @@
           [value]="search()"
           (input)="onSearch(box.value)"
           placeholder="ابحث عن كورس أو مدرس..."
-          class="w-full rounded-xl border border-line bg-white px-4 py-3 text-[14px] text-ink placeholder:text-muted focus:border-plum focus:outline-none"
+          class="w-full rounded-lg border border-line bg-white px-3 py-2 text-[13px] text-ink placeholder:text-muted focus:border-plum focus:outline-none"
         />
       </label>
       <button
         type="submit"
-        class="shrink-0 cursor-pointer rounded-xl bg-mint px-6 text-[14px] font-bold text-white"
+        class="shrink-0 cursor-pointer rounded-lg bg-mint px-4 text-[13px] font-bold text-white"
       >
         بحث
       </button>
     </form>
 
-    <!-- ===== Category chips ===== -->
-    <div class="mt-6 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="التخصّص">
-      <button
-        type="button"
-        (click)="setCategory(null)"
-        class="shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium"
-        [class]="
-          categoryId() === null ? 'border-plum bg-plum text-white' : 'border-line bg-white text-ink'
-        "
-      >
-        الكل
-      </button>
-      @for (c of categories(); track c.id) {
+    <!-- ===== The filters, in one short bar at the top: the school grade and the category ===== -->
+    <div class="mt-4 rounded-[16px] border border-line bg-white px-3 py-2">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-bold text-muted">الصف</span>
+        <div
+          role="group"
+          aria-label="فلترة بالصف الدراسي"
+          class="flex flex-1 gap-1.5 overflow-x-auto pb-0.5"
+        >
+          @for (item of levels; track item.value) {
+            <button
+              type="button"
+              (click)="setLevel(item.value)"
+              [attr.aria-pressed]="level() === item.value"
+              class="shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-medium"
+              [class]="
+                level() === item.value
+                  ? 'border-plum bg-plum text-white'
+                  : 'border-line bg-white text-ink'
+              "
+            >
+              {{ item.label }}
+            </button>
+          }
+        </div>
+        <!-- The price hides behind this chip so it does not take a column of its own -->
         <button
           type="button"
-          (click)="setCategory(c.id)"
-          class="shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium"
-          [class]="
-            categoryId() === c.id
-              ? 'border-plum bg-plum text-white'
-              : 'border-line bg-white text-ink'
-          "
+          (click)="priceOpen.set(!priceOpen())"
+          [attr.aria-expanded]="priceOpen()"
+          class="shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-medium"
+          [class]="priceIsSet() ? 'border-plum bg-art text-plum' : 'border-line bg-white text-ink'"
         >
-          {{ c.name }}
+          {{ priceIsSet() ? priceText(minPrice()) + ' – ' + priceText(maxPrice()) : 'السعر' }}
+        </button>
+      </div>
+
+      @if (categories().length) {
+        <div class="mt-2 flex items-center gap-2 border-t border-line/70 pt-2">
+          <span class="shrink-0 text-[11px] font-bold text-muted">التصنيف</span>
+          <div role="group" aria-label="التخصّص" class="flex flex-1 gap-1.5 overflow-x-auto pb-0.5">
+            <button
+              type="button"
+              (click)="setCategory(null)"
+              class="shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-medium"
+              [class]="
+                categoryId() === null
+                  ? 'border-plum bg-plum text-white'
+                  : 'border-line bg-white text-ink'
+              "
+            >
+              الكل
+            </button>
+            @for (c of categories(); track c.id) {
+              <button
+                type="button"
+                (click)="setCategory(c.id)"
+                class="shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-medium"
+                [class]="
+                  categoryId() === c.id
+                    ? 'border-plum bg-plum text-white'
+                    : 'border-line bg-white text-ink'
+                "
+              >
+                {{ c.name }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      @if (priceOpen()) {
+        <div class="mt-2 border-t border-line/70 pt-2">
+          <div class="flex items-center gap-3">
+            <!-- two sliders on top of each other: the lower and the upper price -->
+            <div class="relative h-5 flex-1" dir="ltr">
+              <div class="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-art"></div>
+              <div
+                class="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-plum"
+                [style.left.%]="(minPrice() / priceTop) * 100"
+                [style.right.%]="100 - (maxPrice() / priceTop) * 100"
+              ></div>
+              <input
+                type="range"
+                min="0"
+                [max]="priceTop"
+                step="50"
+                aria-label="أقل سعر"
+                [value]="minPrice()"
+                (input)="setMin(+$any($event.target).value)"
+                (change)="applyPrice()"
+                class="price-range"
+              />
+              <input
+                type="range"
+                min="0"
+                [max]="priceTop"
+                step="50"
+                aria-label="أعلى سعر"
+                [value]="maxPrice()"
+                (input)="setMax(+$any($event.target).value)"
+                (change)="applyPrice()"
+                class="price-range"
+              />
+            </div>
+            <span class="shrink-0 text-[11px] text-muted" dir="ltr">
+              {{ minPrice() }} – {{ maxPrice() < priceTop ? maxPrice() : 'بدون حد' }}
+            </span>
+          </div>
+        </div>
+      }
+
+      @if (hasFilters()) {
+        <button
+          type="button"
+          (click)="clearFilters()"
+          class="mt-2 cursor-pointer text-[11.5px] font-semibold text-plum"
+        >
+          مسح الفلاتر
         </button>
       }
     </div>
 
-    <div class="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[240px_1fr]">
-      <!-- ===== Filters: level and price ===== -->
-      <aside class="rounded-[20px] border border-line bg-white p-5">
-        <button
-          type="button"
-          (click)="filtersOpen.set(!filtersOpen())"
-          class="flex w-full cursor-pointer items-center justify-between text-[14px] font-bold lg:hidden"
-        >
-          <span>فلتر</span>
-          <span class="text-[12px] text-muted">{{ filtersOpen() ? 'إخفاء' : 'إظهار' }}</span>
-        </button>
-        <div [class]="filtersOpen() ? 'mt-4 block' : 'hidden lg:block'">
-          <p class="text-[14px] font-bold">الصف الدراسي</p>
-          <div role="group" aria-label="فلترة بالصف الدراسي" class="mt-3 flex flex-wrap gap-2">
-            @for (item of levels; track item.value) {
-              <button
-                type="button"
-                (click)="setLevel(item.value)"
-                [attr.aria-pressed]="level() === item.value"
-                class="cursor-pointer rounded-lg border px-3 py-1.5 text-[12px] font-medium"
-                [class]="
-                  level() === item.value
-                    ? 'border-plum bg-art text-plum'
-                    : 'border-line bg-white text-ink'
-                "
-              >
-                {{ item.label }}
-              </button>
-            }
-          </div>
-
-          <p class="mt-6 text-[14px] font-bold">السعر</p>
-          <!-- two sliders on top of each other: the lower and the upper price -->
-          <div class="relative mt-4 h-6" dir="ltr">
-            <div class="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-art"></div>
-            <div
-              class="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-plum"
-              [style.left.%]="(minPrice() / priceTop) * 100"
-              [style.right.%]="100 - (maxPrice() / priceTop) * 100"
-            ></div>
-            <input
-              type="range"
-              min="0"
-              [max]="priceTop"
-              step="50"
-              aria-label="أقل سعر"
-              [value]="minPrice()"
-              (input)="setMin(+$any($event.target).value)"
-              (change)="applyPrice()"
-              class="price-range"
-            />
-            <input
-              type="range"
-              min="0"
-              [max]="priceTop"
-              step="50"
-              aria-label="أعلى سعر"
-              [value]="maxPrice()"
-              (input)="setMax(+$any($event.target).value)"
-              (change)="applyPrice()"
-              class="price-range"
-            />
-          </div>
-          <div class="mt-1 flex justify-between text-[12px] text-muted" dir="ltr">
-            <span>{{ minPrice() }} ج.م</span>
-            <span>{{ maxPrice() < priceTop ? maxPrice() + ' ج.م' : 'بدون حد' }}</span>
-          </div>
-
-          @if (hasFilters()) {
-            <button
-              type="button"
-              (click)="clearFilters()"
-              class="mt-5 cursor-pointer text-[13px] font-semibold text-plum"
-            >
-              مسح الفلاتر
-            </button>
-          }
-        </div>
-      </aside>
-
-      <div>
-        <p class="mb-3 text-[13px] text-muted" aria-live="polite">{{ resultsText() }}</p>
-        <!-- ===== The list: error, or loading, or empty, or the cards ===== -->
-        @if (error()) {
-          <div
-            role="alert"
-            class="mt-8 rounded-2xl border border-line bg-white px-6 py-10 text-center"
+    <!-- ===== The teachers: photos in a row, no cards, above the courses ===== -->
+    @if (shownTeachers().length) {
+      <section class="mt-6">
+        <div class="flex items-center gap-2.5">
+          <h2 class="font-kufi text-[17px] font-black text-ink">المدرسون</h2>
+          <span
+            class="rounded-md bg-coral px-2 py-0.5 font-kufi text-[11px] font-extrabold text-white"
+            >{{ shownTeachers().length }}</span
           >
-            <p class="text-[15px] font-medium text-alert-ink">{{ error() }}</p>
-            <button
-              type="button"
-              (click)="load()"
-              class="mt-4 cursor-pointer rounded-xl bg-plum px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-plum-dark"
-            >
-              جرّب تاني
-            </button>
-          </div>
-        } @else if (loading()) {
-          <!-- Grey placeholder cards so the page does not jump when the data arrives -->
-          <ul class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            @for (item of skeletons; track item) {
-              <li class="overflow-hidden rounded-[22px] border border-line bg-white">
-                <div class="aspect-video animate-pulse bg-art"></div>
-                <div class="space-y-3 p-4">
-                  <div class="h-4 w-3/4 animate-pulse rounded bg-art"></div>
-                  <div class="h-4 w-1/2 animate-pulse rounded bg-art"></div>
-                </div>
-              </li>
-            }
-          </ul>
-        } @else if (items().length === 0) {
-          <div class="mt-8 rounded-[26px] border border-line bg-white px-6 py-14 text-center">
-            <span
-              class="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-mint-light text-mint"
-            >
-              <svg
-                aria-hidden="true"
-                width="30"
-                height="30"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
-                <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5" />
-              </svg>
-            </span>
-            <h2 class="text-[19px] font-bold">مفيش كورسات هنا لسه</h2>
-            <p class="mx-auto mt-2 max-w-[360px] text-[15px] leading-[1.8] text-muted">
-              @if (hasFilters()) {
-                مفيش نتيجة للبحث ده. جرّب كلمة تانية أو امسح الفلاتر.
-              } @else {
-                لسه مفيش كورسات منشورة. أول ما تنزل هتلاقيها هنا.
-              }
-            </p>
-            @if (hasFilters()) {
-              <button
-                type="button"
-                (click)="clearFilters()"
-                class="mt-5 cursor-pointer rounded-xl border border-plum/30 bg-white px-5 py-2.5 text-sm font-bold text-plum transition-colors hover:bg-plum hover:text-white"
-              >
-                امسح الفلاتر
-              </button>
-            }
-          </div>
-        } @else {
-          <ul class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            @for (course of items(); track course.id) {
-              <li class="min-w-0">
-                <!-- the whole card is a link to that course's page -->
-                <a
-                  [routerLink]="['/courses', course.id]"
-                  class="block h-full rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
-                >
-                  <article
-                    class="group flex h-full flex-row overflow-hidden sm:flex-col rounded-[22px] border border-line bg-white transition duration-200 hover:-translate-y-1 hover:shadow-[0_22px_45px_-26px_rgba(107,45,134,0.55)]"
-                  >
-                    <div
-                      class="relative aspect-[4/3] w-32 shrink-0 self-start overflow-hidden bg-art sm:aspect-video sm:w-auto sm:self-stretch"
-                    >
-                      <img
-                        [src]="course.thumbnail"
-                        [alt]="course.title"
-                        loading="lazy"
-                        width="640"
-                        height="360"
-                        class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                      />
-                      @if (course.category?.name) {
-                        <span
-                          class="absolute top-3 right-3 rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-medium text-plum"
-                        >
-                          {{ course.category?.name }}
-                        </span>
-                      }
-                      @if (isNew(course.createdAt)) {
-                        <span
-                          class="absolute top-3 left-3 rounded-full bg-coral px-2.5 py-1 text-[12px] font-bold text-white"
-                          >جديد</span
-                        >
-                      }
-                    </div>
-
-                    <div class="flex min-w-0 flex-1 flex-col gap-3 p-4">
-                      <h2 class="line-clamp-2 text-[17px] leading-[1.6] font-bold">
-                        {{ course.title }}
-                      </h2>
-
-                      <div class="mt-auto flex min-w-0 items-end justify-between gap-3 pt-1">
-                        <p
-                          class="flex min-w-0 items-center gap-2"
-                          [class.cursor-pointer]="course.Instractor?.slug"
-                          [attr.role]="course.Instractor?.slug ? 'link' : null"
-                          [attr.tabindex]="course.Instractor?.slug ? 0 : null"
-                          (click)="course.Instractor?.slug && openTeacher($event, course.Instractor!.slug!)"
-                          (keydown.enter)="course.Instractor?.slug && openTeacher($event, course.Instractor!.slug!)"
-                        >
-                          @if (realAvatar(course.Instractor?.avatar); as pic) {
-                            <img [src]="pic" alt="" class="size-7 shrink-0 rounded-full object-cover" />
-                          } @else {
-                            <span
-                              aria-hidden="true"
-                              class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint-light text-[12px] font-bold text-mint"
-                            >
-                              {{ course.Instractor?.fullName?.charAt(0) }}
-                            </span>
-                          }
-                          <span
-                            class="truncate text-[13px] text-muted"
-                            [class.hover:text-plum]="course.Instractor?.slug"
-                            [class.hover:underline]="course.Instractor?.slug"
-                            >{{ course.Instractor?.fullName }}</span
-                          >
-                        </p>
-
-                        <div class="flex shrink-0 flex-col items-start">
-                          <span class="text-[17px] font-bold text-plum">{{
-                            priceText(finalPrice(course))
-                          }}</span>
-                          @if (hasDiscount(course)) {
-                            <span class="text-[12px] text-muted line-through">{{
-                              priceText(course.price)
-                            }}</span>
-                          }
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                </a>
-              </li>
-            }
-          </ul>
-
-          <!-- ===== Pages ===== -->
-          @if (totalPages() > 1) {
-            <nav
-              class="mt-9 flex items-center justify-center gap-3"
-              aria-label="التنقل بين الصفحات"
-            >
-              <button
-                type="button"
-                (click)="goToPage(page() - 1)"
-                [disabled]="page() === 1"
-                class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-sm font-medium transition-colors hover:border-plum/40 hover:text-plum disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                السابق
-              </button>
-              <span class="text-sm text-muted">صفحة {{ page() }} من {{ totalPages() }}</span>
-              <button
-                type="button"
-                (click)="goToPage(page() + 1)"
-                [disabled]="page() === totalPages()"
-                class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-sm font-medium transition-colors hover:border-plum/40 hover:text-plum disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                التالي
-              </button>
-            </nav>
-          }
-        }
-      </div>
-    </div>
-    <!-- ===== Teachers ===== -->
-    @if (teachers().length) {
-      <section class="mt-12">
-        <div class="text-start">
-          <h2 class="font-kufi text-[20px] font-black text-ink">المدرسون</h2>
-          <p class="mt-1 text-[12.5px] text-muted">اضغط على أي مدرس تشوف كورساته</p>
+          <span class="flex-1 border-t-2 border-dashed border-line"></span>
+          <span class="hidden text-[11px] text-muted sm:block">اضغط على المدرس تشوف كورساته</span>
         </div>
-        <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          @for (t of teachers(); track t.slug) {
-            <li>
+        <ul class="mt-3 flex gap-2.5 overflow-x-auto pb-1">
+          @for (t of shownTeachers(); track t.slug) {
+            <li class="shrink-0">
               <a
                 [routerLink]="['/t', t.slug]"
-                class="flex h-full items-center gap-3 rounded-[18px] border border-line bg-white p-3 transition-colors hover:border-plum/40"
+                class="group flex w-[80px] flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
               >
-                @if (realAvatar(t.avatar); as pic) {
-                  <img [src]="pic" alt="" class="size-11 shrink-0 rounded-full object-cover" />
-                } @else {
-                  <span
-                    aria-hidden="true"
-                    class="grid size-11 shrink-0 place-items-center rounded-full bg-mint-light text-[15px] font-bold text-mint"
-                  >
-                    {{ t.fullName.charAt(0) }}
-                  </span>
-                }
-                <span class="min-w-0">
-                  <span class="block truncate text-[14px] font-semibold text-ink">{{ t.fullName }}</span>
-                  @if (t.subject) {
-                    <span class="block truncate text-[12px] text-muted">{{ t.subject }}</span>
+                <span class="arch block h-[68px] w-[62px] overflow-hidden bg-sun">
+                  @if (realAvatar(t.avatar); as pic) {
+                    <img
+                      [src]="pic"
+                      [alt]="t.fullName"
+                      loading="lazy"
+                      width="124"
+                      height="136"
+                      class="size-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                  } @else {
+                    <span
+                      aria-hidden="true"
+                      class="grid size-full place-items-center pt-1 font-kufi text-[24px] font-black text-plum-deep"
+                    >
+                      {{ initial(t.fullName) }}
+                    </span>
                   }
                 </span>
+                <span class="mt-1.5 line-clamp-1 w-full text-[10px] text-muted">{{
+                  t.subject || 'مدرس'
+                }}</span>
+                <span
+                  class="line-clamp-2 w-full text-[11.5px] font-semibold leading-[1.35] text-ink group-hover:text-plum"
+                  >{{ t.fullName }}</span
+                >
               </a>
             </li>
           }
         </ul>
       </section>
     }
+
+    <!-- ===== The courses ===== -->
+    <section class="mt-7">
+      <div class="flex items-center gap-2.5">
+        <h2 class="font-kufi text-[17px] font-black text-ink">الكورسات</h2>
+        <span
+          class="rounded-md bg-coral px-2 py-0.5 font-kufi text-[11px] font-extrabold text-white"
+          aria-live="polite"
+          >{{ loading() ? '…' : total() }}</span
+        >
+        <span class="flex-1 border-t-2 border-dashed border-line"></span>
+        <span class="text-[11px] text-muted">{{ loading() ? 'بنجهّز الكورسات...' : '' }}</span>
+      </div>
+
+      <!-- ===== The list: error, or loading, or empty, or the cards ===== -->
+      @if (error()) {
+        <div role="alert" class="mt-4 rounded-2xl border border-line bg-white px-6 py-8 text-center">
+          <p class="text-[14px] font-medium text-alert-ink">{{ error() }}</p>
+          <button
+            type="button"
+            (click)="load()"
+            class="mt-3 cursor-pointer rounded-lg bg-plum px-4 py-2 text-[13px] font-bold text-white transition-colors hover:bg-plum-dark"
+          >
+            جرّب تاني
+          </button>
+        </div>
+      } @else if (loading()) {
+        <!-- Grey placeholder cards so the page does not jump when the data arrives -->
+        <ul class="mt-4 course-grid gap-4">
+          @for (item of skeletons; track item) {
+            <li class="overflow-hidden rounded-[16px] border border-line bg-white">
+              <div class="aspect-[16/9] animate-pulse bg-art"></div>
+              <div class="space-y-2 p-3">
+                <div class="h-3 w-3/4 animate-pulse rounded bg-art"></div>
+                <div class="h-3 w-1/2 animate-pulse rounded bg-art"></div>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else if (items().length === 0) {
+        <div class="mt-4 rounded-[20px] border border-line bg-white px-6 py-12 text-center">
+          <span
+            class="mx-auto mb-3 grid size-14 place-items-center rounded-2xl bg-mint-light text-mint"
+          >
+            <svg
+              aria-hidden="true"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+              <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5" />
+            </svg>
+          </span>
+          <h3 class="text-[17px] font-bold">مفيش كورسات هنا لسه</h3>
+          <p class="mx-auto mt-2 max-w-[340px] text-[13.5px] leading-[1.8] text-muted">
+            @if (hasFilters()) {
+              مفيش نتيجة للبحث ده. جرّب كلمة تانية أو امسح الفلاتر.
+            } @else {
+              لسه مفيش كورسات منشورة. أول ما تنزل هتلاقيها هنا.
+            }
+          </p>
+          @if (hasFilters()) {
+            <button
+              type="button"
+              (click)="clearFilters()"
+              class="mt-4 cursor-pointer rounded-lg border border-plum/30 bg-white px-4 py-2 text-[13px] font-bold text-plum transition-colors hover:bg-plum hover:text-white"
+            >
+              امسح الفلاتر
+            </button>
+          }
+        </div>
+      } @else {
+        <ul class="mt-4 course-grid gap-4">
+          @for (course of items(); track course.id) {
+            <li class="min-w-0">
+              <!-- the whole card is a link to that course's page -->
+              <a
+                [routerLink]="['/courses', course.id]"
+                class="block h-full rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
+              >
+                <article
+                  class="group flex h-full flex-row overflow-hidden rounded-[16px] border border-line bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-24px_rgba(107,45,134,0.55)] sm:flex-col"
+                >
+                  <div
+                    class="relative aspect-[4/3] w-[100px] shrink-0 self-start overflow-hidden bg-art sm:aspect-[2/1] sm:w-auto sm:self-stretch"
+                  >
+                    <img
+                      [src]="course.thumbnail"
+                      [alt]="course.title"
+                      loading="lazy"
+                      width="560"
+                      height="315"
+                      class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                    />
+                    @if (course.category?.name) {
+                      <span
+                        class="absolute top-2 right-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-medium text-plum"
+                      >
+                        {{ course.category?.name }}
+                      </span>
+                    }
+                    @if (isNew(course.createdAt)) {
+                      <span
+                        class="absolute top-2 left-2 rounded-full bg-coral px-2 py-0.5 text-[10px] font-bold text-white"
+                        >جديد</span
+                      >
+                    }
+                  </div>
+
+                  <div class="flex min-w-0 flex-1 flex-col gap-2 p-3">
+                    <h3 class="line-clamp-2 text-[13.5px] leading-[1.55] font-bold">
+                      {{ course.title }}
+                    </h3>
+
+                    <div class="mt-auto flex min-w-0 items-end justify-between gap-2">
+                      <p
+                        class="flex min-w-0 items-center gap-1.5"
+                        [class.cursor-pointer]="course.Instractor?.slug"
+                        [attr.role]="course.Instractor?.slug ? 'link' : null"
+                        [attr.tabindex]="course.Instractor?.slug ? 0 : null"
+                        (click)="course.Instractor?.slug && openTeacher($event, course.Instractor!.slug!)"
+                        (keydown.enter)="course.Instractor?.slug && openTeacher($event, course.Instractor!.slug!)"
+                      >
+                        @if (realAvatar(course.Instractor?.avatar); as pic) {
+                          <img [src]="pic" alt="" class="size-5 shrink-0 rounded-full object-cover" />
+                        } @else {
+                          <span
+                            aria-hidden="true"
+                            class="grid size-5 shrink-0 place-items-center rounded-full bg-mint-light text-[10px] font-bold text-mint"
+                          >
+                            {{ course.Instractor?.fullName?.charAt(0) }}
+                          </span>
+                        }
+                        <span
+                          class="truncate text-[11px] text-muted"
+                          [class.hover:text-plum]="course.Instractor?.slug"
+                          [class.hover:underline]="course.Instractor?.slug"
+                          >{{ course.Instractor?.fullName }}</span
+                        >
+                      </p>
+
+                      <div class="flex shrink-0 flex-col items-start">
+                        <span class="text-[13.5px] font-bold text-plum">{{
+                          priceText(finalPrice(course))
+                        }}</span>
+                        @if (hasDiscount(course)) {
+                          <span class="text-[10.5px] text-muted line-through">{{
+                            priceText(course.price)
+                          }}</span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </a>
+            </li>
+          }
+        </ul>
+
+        <!-- ===== Pages ===== -->
+        @if (totalPages() > 1) {
+          <nav class="mt-7 flex items-center justify-center gap-3" aria-label="التنقل بين الصفحات">
+            <button
+              type="button"
+              (click)="goToPage(page() - 1)"
+              [disabled]="page() === 1"
+              class="cursor-pointer rounded-lg border border-line bg-white px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:border-plum/40 hover:text-plum disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              السابق
+            </button>
+            <span class="text-[13px] text-muted">صفحة {{ page() }} من {{ totalPages() }}</span>
+            <button
+              type="button"
+              (click)="goToPage(page() + 1)"
+              [disabled]="page() === totalPages()"
+              class="cursor-pointer rounded-lg border border-line bg-white px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:border-plum/40 hover:text-plum disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              التالي
+            </button>
+          </nav>
+        }
+      }
+    </section>
   </main>
 
   <app-footer />
-  </div>
+</div>

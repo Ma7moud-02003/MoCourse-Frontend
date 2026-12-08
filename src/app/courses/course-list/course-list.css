@@ -3,3 +3,28 @@
   opacity: 0.13;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-width='1.2'%3E%3Cpath d='M36 4l8 14 16-4-4 16 14 8-14 8 4 16-16-4-8 14-8-14-16 4 4-16-14-8 14-8-4-16 16 4z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
 }
+
+/* The teacher's photo in an arch, the same shape as the public teacher page */
+.arch {
+  border-radius: 60px 60px 12px 12px;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 0 var(--color-line);
+}
+
+/* The grid of the courses. Written here instead of Tailwind's sm:/md: because the design
+   moved "md" to 800px, and then the 800px rules land before the 640px ones in the built CSS,
+   so sm: would win over md: on the same property. One column on a phone, three from 800px. */
+.course-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 560px) {
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 800px) {
+  .course-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
