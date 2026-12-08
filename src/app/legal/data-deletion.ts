@@ -13,7 +13,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
       <main class="mx-auto w-full max-w-[720px] flex-1 px-5 py-10 leading-[1.9]">
         <a routerLink="/" class="text-[14px] font-bold text-plum">MoCourse</a>
         <h1 class="mt-4 mb-1 text-[28px] font-bold">مسح بياناتك</h1>
-        <p class="mb-6 text-[13px] text-muted">آخر تحديث: [تاريخ آخر تحديث]</p>
+        <p class="mb-6 text-[13px] text-muted">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
 
         <h2 class="mt-6 mb-2 text-[18px] font-bold">امسح حسابك بنفسك</h2>
         <ol class="my-4 list-decimal space-y-1 ps-6">

@@ -16,7 +16,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
       <main class="mx-auto w-full max-w-[720px] flex-1 px-5 py-10 leading-[1.9]">
         <a routerLink="/" class="text-[14px] font-bold text-plum">MoCourse</a>
         <h1 class="mt-4 mb-1 text-[28px] font-bold">سياسة الخصوصية</h1>
-        <p class="mb-6 text-[13px] text-muted">آخر تحديث: [تاريخ آخر تحديث]</p>
+        <p class="mb-6 text-[13px] text-muted">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
 
         <div class="rounded-[18px] border border-line bg-art/50 px-4 py-3.5 text-[13.5px]">
           الخلاصة: بنجمع اللي محتاجينه عشان الحساب والكورسات والامتحانات والاشتراكات تشتغل. مبنبيعش
