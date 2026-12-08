@@ -29,6 +29,15 @@ export interface Lesson {
   fileSize?: number | null;
 }
 
+// A unit the teacher deleted. Nothing is lost: it waits here until he restores it.
+export interface DeletedSection {
+  id: number;
+  title: string;
+  order: number;
+  deletedAt: string;
+  lessons: { id: number; title: string; type: 'video' | 'pdf' | 'text'; duration: number | null }[];
+}
+
 // What the teacher sends to open a new lesson.
 export interface NewLesson {
   title: string;
@@ -111,7 +120,17 @@ export class CurriculumService {
     return this.http.patch(`${API_URL}/section/update/${sectionId}`, { price: price ?? null, discountPrice: discountPrice ?? null });
   }
 
-  // DELETE /api/section/delete/:id — removes the section with all its lessons
+  // GET /api/section/deleted/:courseId — the units he deleted, each with the lessons it still holds
+  deletedSections(courseId: number) {
+    return this.http.get<DeletedSection[]>(`${API_URL}/section/deleted/${courseId}`);
+  }
+
+  // POST /api/section/restore/:id — brings a deleted unit back with all its lessons
+  restoreSection(sectionId: number) {
+    return this.http.post<{ message: string }>(`${API_URL}/section/restore/${sectionId}`, {});
+  }
+
+  // DELETE /api/section/delete/:id — hides the section; its lessons are kept and the unit can be restored
   deleteSection(sectionId: number) {
     return this.http.delete(`${API_URL}/section/delete/${sectionId}`);
   }

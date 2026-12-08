@@ -10,6 +10,9 @@ export function errorMessage(err: HttpErrorResponse): string {
   // NestJS sends the message as text, or as a list when validation fails
   const msg = Array.isArray(err.error?.message) ? err.error.message.join(' ') : err.error?.message;
   if (msg === 'Invalid or expired code') return 'الكود غلط أو انتهى. اطلب كود جديد.';
+  if (msg === 'Invalid or expired link') return 'اللينك غلط أو انتهى. اطلب لينك جديد من صفحة نسيت كلمة السر.';
+  if (err.error?.code === 'COURSE_EMPTY')
+    return 'مينفعش تنشر كورس فاضي. ضيف وحدة فيها درس واحد على الأقل بمحتوى (فيديو مرفوع أو ملف أو نص) وبعدها انشره.';
   if (msg === 'Wait a minute before asking for another code') return 'استنى دقيقة قبل ما تطلب كود تاني.';
   if (err.status === 503) return 'مقدرناش نبعت الإيميل دلوقتي، جرّب تاني بعد شوية.';
   if (msg === 'Invalid Cardinality') return 'الإيميل أو كلمة السر غلط.';

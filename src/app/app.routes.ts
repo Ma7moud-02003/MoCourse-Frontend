@@ -21,6 +21,16 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/register/register').then((m) => m.Register),
   },
   {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./auth/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./auth/reset-password/reset-password').then((m) => m.ResetPassword),
+  },
+  {
     // public pages Meta asks for when the Facebook app goes live
     path: 'privacy',
     loadComponent: () => import('./legal/privacy').then((m) => m.Privacy),
