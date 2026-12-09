@@ -8,11 +8,13 @@ import { UserService } from '../../core/user.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { LaptopArt } from '../../shared/art/student-art';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { Badge, BadgesService } from '../../core/badges.service';
+import { BadgeMedal } from '../../shared/badge-medal/badge-medal';
 
 // The student's home: where he stopped, his numbers, his newest courses and ideas for more.
 @Component({
   selector: 'app-student-dashboard',
-  imports: [AppHeader, AppFooter, RouterLink, LaptopArt],
+  imports: [AppHeader, AppFooter, RouterLink, LaptopArt, BadgeMedal],
   styleUrl: './student-dashboard.css',
   templateUrl: './student-dashboard.html',
 })
@@ -22,6 +24,11 @@ export class StudentDashboard implements OnInit {
   private enrollment = inject(EnrollmentService);
   private users = inject(UserService);
   private router = inject(Router);
+  private badgesService = inject(BadgesService);
+
+  // the newest badges he earned, for the small strip on his home page
+  newestBadges = signal<Badge[]>([]);
+  badgeTotal = signal(0);
 
   data = signal<Data | null>(null);
   loading = signal(true);
@@ -49,6 +56,20 @@ export class StudentDashboard implements OnInit {
         this.error.set(errorMessage(err));
         this.loading.set(false);
       },
+    });
+
+    // The badges strip is a bonus too: no strip when it fails.
+    this.badgesService.mine().subscribe({
+      next: (r) => {
+        this.badgeTotal.set(r.earnedCount);
+        this.newestBadges.set(
+          r.badges
+            .filter((b) => b.earned)
+            .sort((a, b) => (b.earnedAt ?? '').localeCompare(a.earnedAt ?? ''))
+            .slice(0, 4),
+        );
+      },
+      error: () => {},
     });
 
     // The suggestions are a bonus: if they fail, the page simply shows no section.

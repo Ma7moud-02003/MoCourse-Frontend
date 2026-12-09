@@ -26,10 +26,11 @@ interface OutlineGroup {
 
 // One lesson, opened from the course page: the video, the file, or the written text.
 import { RichText } from '../../shared/rich-text/rich-text';
+import { LessonNotes } from '../../shared/lesson-notes/lesson-notes';
 
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer, PageHero, MiniArt, RichText],
+  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer, PageHero, MiniArt, RichText, LessonNotes],
   templateUrl: './lesson-page.html',
 })
 export class LessonPage implements OnInit, OnDestroy {
@@ -258,6 +259,16 @@ export class LessonPage implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.flushVideo();
+  }
+
+  // The notes panel asks where the video is, and sends him back to a second he noted.
+  currentSecond = () => (this.videoEl ? Math.floor(this.videoEl.currentTime) : null);
+
+  seekTo(second: number) {
+    if (this.videoEl) {
+      this.videoEl.currentTime = second;
+      this.videoEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   // A PDF or a written lesson: the student tells us he finished it.
