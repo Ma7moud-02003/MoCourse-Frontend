@@ -5,16 +5,19 @@ import { PageHero } from '../../shared/page-hero/page-hero';
 import { MiniArt } from '../../shared/mini-art/mini-art';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { UserService } from '../../core/user.service';
+import { GuardianMessage } from '../guardian-message/guardian-message';
 
 // The teacher picks one of his courses and sees its students with how far each one got.
 @Component({
   selector: 'app-all-students',
-  imports: [MiniArt, PageHero, RouterLink, AppHeader, AppFooter],
+  imports: [MiniArt, PageHero, RouterLink, AppHeader, AppFooter, GuardianMessage],
   templateUrl: './all-students.html',
 })
 export class AllStudents implements OnInit {
   private teacher = inject(TeacherService);
   private route = inject(ActivatedRoute);
+  private users = inject(UserService);
 
   courses = signal<TeacherCourse[]>([]);
   courseId = signal(0);
@@ -24,6 +27,8 @@ export class AllStudents implements OnInit {
   // the percent of each student, by student id; missing until it arrives
   progress = signal<Record<number, number>>({});
   search = signal('');
+  // his own name, so the ready message to a guardian says who is writing
+  teacherName = signal('');
   loading = signal(true);
   failed = signal(false);
 
@@ -46,6 +51,10 @@ export class AllStudents implements OnInit {
     // ?course=16 opens straight on that course (the course page and the codes page link here),
     // so a teacher who just saw one student on his course lands on that same course
     const wanted = Number(this.route.snapshot.queryParamMap.get('course')) || 0;
+    this.users.me().subscribe({
+      next: (me) => this.teacherName.set(me.personalInfo?.fullName ?? ''),
+      error: () => this.teacherName.set(''),
+    });
     this.teacher.myCourses().subscribe({
       next: (list) => {
         // newest first: the course he just made is the one he is looking for
