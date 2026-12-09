@@ -67,6 +67,14 @@
               {{ name().first }}
             }
             <span class="marker">{{ name().last }}</span>
+            @if (d.teacher.verified) {
+              <span
+                class="ms-2 inline-flex translate-y-[-6px] items-center gap-1 rounded-full bg-mint px-2.5 py-1 align-middle font-kufi text-[12px] font-extrabold text-plum-deep"
+                title="مدرّس موثّق من إدارة MoCourse"
+              >
+                <span aria-hidden="true">✓</span> موثّق
+              </span>
+            }
           </h1>
           @if (grades()) {
             <p class="text-[15px] leading-8 text-[#efe3f6] md:text-[17px]">للصفوف: {{ grades() }}</p>
@@ -87,6 +95,15 @@
               >
                 اشترك في كورساته
               </button>
+            }
+            @if (contact(); as chat) {
+              <a
+                [href]="chat"
+                target="_blank"
+                rel="noopener"
+                class="rounded-2xl bg-[#25d366] px-4 py-3 text-[14px] font-bold text-[#0b3d1f]"
+                >كلّمني على واتساب</a
+              >
             }
             <button
               type="button"
@@ -156,6 +173,64 @@
                   <span>المادة</span><b class="font-kufi">{{ d.teacher.subject }}</b>
                 </div>
               }
+            </div>
+          </section>
+        }
+
+        <!-- ===== فيديو تعريفي ===== -->
+        @if (d.teacher.introVideo; as intro) {
+          <section class="mt-10">
+            <div class="mb-3 flex items-center gap-3.5">
+              <h2 class="font-kufi text-[21px] font-black md:text-[26px]">فيديو تعريفي</h2>
+              <span class="flex-1 border-t-2 border-dashed border-line"></span>
+            </div>
+            <div class="overflow-hidden rounded-2xl border-[1.5px] border-line bg-black shadow-[0_1px_2px_rgba(42,22,54,.06)]">
+              <iframe
+                [src]="intro.embedUrl"
+                [title]="'فيديو تعريفي — ' + d.teacher.fullName"
+                class="aspect-video w-full"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+          </section>
+        }
+
+        <!-- ===== درس تجريبي مجاني ===== -->
+        @if (d.trial; as trial) {
+          <section class="mt-10">
+            <div class="mb-3 flex items-center gap-3.5">
+              <h2 class="font-kufi text-[21px] font-black md:text-[26px]">شوف درس مجاني</h2>
+              <span class="rounded-lg bg-mint px-2.5 py-0.5 font-kufi text-[12.5px] font-extrabold text-plum-deep">من غير حساب</span>
+              <span class="flex-1 border-t-2 border-dashed border-line"></span>
+            </div>
+            <div class="overflow-hidden rounded-2xl border-[1.5px] border-line bg-white">
+              <div class="bg-black">
+                @if (trialFailed()) {
+                  <p class="px-4 py-10 text-center text-[13.5px] text-white/80">الفيديو مش شغال دلوقتي، جرّب تاني بعد شوية.</p>
+                } @else {
+                  <app-video-player
+                    [src]="trial.videoUrl"
+                    [knownSeconds]="trial.duration ?? 0"
+                    (failed)="trialFailed.set(true)"
+                  />
+                }
+              </div>
+              <div class="flex flex-wrap items-center gap-3 p-4">
+                <div class="min-w-0 flex-1">
+                  <p class="font-kufi text-[16px] font-extrabold">{{ trial.title }}</p>
+                  @if (trial.description) {
+                    <p class="mt-1 text-[13px] leading-7 text-muted">{{ shortDescription(trial.description) }}</p>
+                  }
+                </div>
+                <a
+                  [routerLink]="['/courses', trial.courseId]"
+                  class="rounded-xl bg-plum px-4 py-2.5 text-[13.5px] font-bold text-white"
+                  >كمّل الكورس</a
+                >
+              </div>
             </div>
           </section>
         }

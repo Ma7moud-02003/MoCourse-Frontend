@@ -84,6 +84,71 @@
           </label>
         </div>
 
+        <div class="mt-5 border-t border-dashed border-line pt-4">
+          <h3 class="text-[15px] font-bold">الزرار والفيديو والدرس المجاني</h3>
+          <p class="mt-1 text-[13px] leading-7 text-muted">
+            التلاتة اختياريين، وبيظهروا على صفحتك بس لما تملأهم.
+          </p>
+          <div class="mt-3 grid gap-3 md:grid-cols-2">
+            <label class="block">
+              <span class="text-[13px] font-medium">رقم الواتساب</span>
+              <input
+                type="tel"
+                dir="ltr"
+                maxlength="20"
+                [value]="whatsapp()"
+                (input)="whatsapp.set($any($event.target).value)"
+                placeholder="+201012345678"
+                class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 font-mono text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+              />
+              <span class="mt-1 block text-[12.5px] leading-6 text-muted">
+                بيظهر زرار «كلّمني على واتساب» يفتح محادثة معاك.
+              </span>
+            </label>
+            <label class="block">
+              <span class="text-[13px] font-medium">فيديو تعريفي</span>
+              <input
+                type="url"
+                dir="ltr"
+                maxlength="300"
+                [value]="introVideoUrl()"
+                (input)="introVideoUrl.set($any($event.target).value)"
+                placeholder="https://youtu.be/..."
+                class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 font-mono text-[13px] outline-none placeholder:text-muted/70 focus:border-plum"
+              />
+              <span class="mt-1 block text-[12.5px] leading-6 text-muted">
+                لينك من يوتيوب أو فيميو، والطالب يشغّله من الصفحة.
+              </span>
+            </label>
+            <label class="block md:col-span-2">
+              <span class="text-[13px] font-medium">درس تجريبي مجاني</span>
+              <select
+                class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
+                (change)="trialLessonId.set($any($event.target).value ? +$any($event.target).value : null)"
+              >
+                <option value="" [selected]="trialLessonId() === null">مفيش درس تجريبي</option>
+                @for (group of lessonGroups(); track group.courseId) {
+                  <optgroup [label]="group.courseTitle">
+                    @for (lesson of group.lessons; track lesson.id) {
+                      <option [value]="lesson.id" [selected]="lesson.id === trialLessonId()">{{ lesson.title }}</option>
+                    }
+                  </optgroup>
+                }
+              </select>
+              <span class="mt-1 block text-[12.5px] leading-6 text-muted">
+                أي حد يفتح صفحتك يشوف الدرس ده من غير حساب. اختار درس فيديو من كورس منشور.
+              </span>
+            </label>
+          </div>
+          <p class="mt-3 rounded-xl bg-bg px-3.5 py-2.5 text-[12.5px] leading-6 text-muted">
+            @if (p.verified) {
+              صفحتك عليها علامة <b class="text-mint">موثّق ✓</b> من الإدارة.
+            } @else {
+              علامة «موثّق» بتديها الإدارة، ومش بتتظبط من هنا.
+            }
+          </p>
+        </div>
+
         @if (note()) {
           <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
         }

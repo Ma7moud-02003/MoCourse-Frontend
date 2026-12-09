@@ -25,6 +25,23 @@ export interface PublicReview {
   courseTitle: string;
 }
 
+// The intro video the teacher chose, as the page needs it: a player link, never the raw paste.
+export interface IntroVideo {
+  provider: 'youtube' | 'vimeo';
+  id: string;
+  embedUrl: string;
+}
+
+// The one lesson a visitor can watch before joining, with its playable link.
+export interface PublicTrial {
+  id: number;
+  courseId: number;
+  title: string;
+  description: string;
+  duration: number | null;
+  videoUrl: string;
+}
+
 export interface PublicTeacherPage {
   teacher: {
     fullName: string;
@@ -34,11 +51,15 @@ export interface PublicTeacherPage {
     city: string;
     subject: string;
     joinedAt: string;
+    whatsapp: string; // digits only, empty when he hid it
+    verified: boolean;
+    introVideo: IntroVideo | null;
   };
   stats: { courses: number; students: number; lessons: number; rating: number | null; reviewsCount: number };
   grades: string[];
   courses: PublicCourse[];
   reviews: PublicReview[];
+  trial: PublicTrial | null;
 }
 
 // What the teacher edits in Settings.
@@ -49,6 +70,20 @@ export interface MyTeacherPage {
   subject: string;
   fullName: string;
   avatar: string | null;
+  whatsapp: string;
+  introVideoUrl: string;
+  verified: boolean;
+  trialLessonId: number | null;
+  trialLessonTitle: string;
+}
+
+// One lesson of his own courses, for the "free lesson" picker.
+export interface MyLesson {
+  id: number;
+  title: string;
+  type: string;
+  courseId: number;
+  courseTitle: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -64,7 +99,15 @@ export class TeacherPageService {
     return this.http.get<MyTeacherPage>(`${API_URL}/teacher-page/me`);
   }
 
-  update(changes: Partial<Pick<MyTeacherPage, 'slug' | 'bio' | 'city' | 'subject'>>) {
+  myLessons() {
+    return this.http.get<MyLesson[]>(`${API_URL}/teacher-page/me/lessons`);
+  }
+
+  update(
+    changes: Partial<
+      Pick<MyTeacherPage, 'slug' | 'bio' | 'city' | 'subject' | 'whatsapp' | 'introVideoUrl' | 'trialLessonId'>
+    >,
+  ) {
     return this.http.patch<MyTeacherPage>(`${API_URL}/teacher-page/me`, changes);
   }
 }

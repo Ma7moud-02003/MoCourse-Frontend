@@ -7,6 +7,8 @@ import { realAvatar } from '../../core/avatar';
 import { levelLabel } from '../../core/course.service';
 import { PublicCourse, PublicTeacherPage, TeacherPageService } from '../../core/teacher-page.service';
 import { facebookShareUrl, pageUrl, splitName, whatsappShareUrl } from '../../core/teacher-page';
+import { whatsappLink } from '../../core/whatsapp';
+import { VideoPlayer } from '../../shared/video-player/video-player';
 import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 
@@ -16,7 +18,7 @@ import { RichText } from '../../shared/rich-text/rich-text';
 
 @Component({
   selector: 'app-public-teacher-page',
-  imports: [RouterLink, DecimalPipe, AppFooter, RichText],
+  imports: [RouterLink, DecimalPipe, AppFooter, RichText, VideoPlayer],
   templateUrl: './teacher-page.html',
   styleUrl: './teacher-page.css',
 })
@@ -44,6 +46,9 @@ export class TeacherProfilePage implements OnInit {
   url = computed(() => pageUrl(window.location.origin, this.data()?.teacher.slug ?? ''));
   whatsapp = computed(() => whatsappShareUrl(this.url(), this.data()?.teacher.fullName ?? ''));
   facebook = computed(() => facebookShareUrl(this.url()));
+  // "كلّمني على واتساب": a chat with the teacher himself, only when he put a number on his page
+  contact = computed(() => whatsappLink(this.data()?.teacher.whatsapp, 'السلام عليكم، جاي من صفحتك على MoCourse'));
+  trialFailed = signal(false);
   grades = computed(() => (this.data()?.grades ?? []).map((g) => levelLabel(g)).join(' · '));
   // the line under the name: what he teaches, and where
   tagline = computed(() => {
@@ -70,6 +75,12 @@ export class TeacherProfilePage implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  // The free lesson's description as one short line; the whole text stays out of the card.
+  shortDescription(text: string | null): string {
+    const line = (text ?? '').trim().replace(/\s+/g, ' ');
+    return line.length > 160 ? line.slice(0, 158).trimEnd() + '…' : line;
   }
 
   finalPrice(c: PublicCourse): number {

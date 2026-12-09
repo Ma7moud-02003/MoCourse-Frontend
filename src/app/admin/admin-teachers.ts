@@ -46,6 +46,9 @@ import { adminError } from './admin-text';
                       @if (t.suspended) {
                         <span class="ms-2 rounded-full bg-alert-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-alert-ink">موقوف</span>
                       }
+                      @if (t.verified) {
+                        <span class="ms-2 rounded-full bg-mint-light px-2.5 py-0.5 text-[11.5px] font-semibold text-mint">موثّق ✓</span>
+                      }
                     </p>
                     <p class="mt-0.5 text-[12.5px] text-muted" dir="ltr">{{ t.email }}</p>
                   </div>
@@ -71,7 +74,12 @@ import { adminError } from './admin-text';
                   </div>
                 </div>
 
-                <div class="mt-3 flex">
+                <div class="mt-3 flex flex-wrap gap-2">
+                  @if (t.verified) {
+                    <app-admin-confirm label="شيل التوثيق" question="تشيل علامة التوثيق من صفحته؟" [busy]="busyId() === t.id" (confirmed)="verify(t, false)" />
+                  } @else {
+                    <app-admin-confirm label="وثّق المدرّس" question="تضيف علامة موثّق على صفحته؟" [busy]="busyId() === t.id" (confirmed)="verify(t, true)" />
+                  }
                   @if (t.suspended) {
                     <app-admin-confirm label="رجّع المدرّس" question="ترجّعه؟ كورساته اللي اتخبت هتظهر تاني." [busy]="busyId() === t.id" (confirmed)="suspend(t, false)" />
                   } @else {
@@ -136,6 +144,21 @@ export class AdminTeachers implements OnInit {
       error: (err) => {
         this.loading.set(false);
         this.note.set(adminError(err));
+      },
+    });
+  }
+
+  verify(t: AdminTeacher, verified: boolean) {
+    this.busyId.set(t.id);
+    this.admin.verifyTeacher(t.id, verified).subscribe({
+      next: () => {
+        this.busyId.set(null);
+        this.toast.success(verified ? 'اتضافت علامة موثّق' : 'اتشالت علامة التوثيق');
+        this.load();
+      },
+      error: (err) => {
+        this.busyId.set(null);
+        this.toast.error(adminError(err));
       },
     });
   }

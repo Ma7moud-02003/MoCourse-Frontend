@@ -31,6 +31,8 @@ export interface TeacherCard {
   avatar: string | null;
   slug: string;
   subject: string;
+  // the "موثّق" mark an admin gave him
+  verified?: boolean;
 }
 
 export interface CourseCard {

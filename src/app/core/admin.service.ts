@@ -74,6 +74,8 @@ export interface AdminTeacher {
   earnings: number;
   pendingTransfers: number;
   assistants: number;
+  // the "موثّق" mark an admin grants on the teacher's public page
+  verified: boolean;
 }
 
 export interface AdminCourse {
@@ -176,6 +178,9 @@ export class AdminService {
 
   teachers(q: Query) {
     return this.http.get<Paged<AdminTeacher>>(`${this.base}/teachers`, { params: params(q) });
+  }
+  verifyTeacher(id: number, verified: boolean) {
+    return this.http.patch<{ message: string; verified: boolean }>(`${this.base}/teachers/${id}/verify`, { verified });
   }
 
   courses(q: Query) {
