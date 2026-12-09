@@ -1,4 +1,4 @@
-import { examCloseText, examLimitText } from './exam-display';
+import { examCloseText, examLimitText, examResultSwitchOn } from './exam-display';
 
 describe('examLimitText', () => {
   it('keeps small values in minutes', () => {
@@ -44,5 +44,21 @@ describe('examCloseText', () => {
   it('has nothing to say when there is no close time', () => {
     expect(examCloseText(null)).toBe('');
     expect(examCloseText(undefined)).toBe('');
+  });
+});
+
+describe('examResultSwitchOn', () => {
+  it('is on for a new exam, so a teacher who does not touch it gets today\'s behaviour', () => {
+    expect(examResultSwitchOn(null)).toBe(true);
+    expect(examResultSwitchOn(undefined)).toBe(true);
+  });
+
+  it('shows what an existing exam has stored', () => {
+    expect(examResultSwitchOn({ showResultImmediately: true })).toBe(true);
+    expect(examResultSwitchOn({ showResultImmediately: false })).toBe(false);
+  });
+
+  it('reads a missing value as on', () => {
+    expect(examResultSwitchOn({})).toBe(true);
   });
 });

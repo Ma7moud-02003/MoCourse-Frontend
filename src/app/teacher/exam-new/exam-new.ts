@@ -3,7 +3,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CourseService } from '../../core/course.service';
 import { ExamService } from '../../core/exam.service';
-import { examSaveError } from '../../core/exam-display';
+import { examResultSwitchOn, examSaveError } from '../../core/exam-display';
 import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
@@ -32,6 +32,8 @@ export class ExamNew implements OnInit {
   timeLimit = signal(''); // minutes for each student; empty = the whole open window
   opensAt = signal(''); // what the date field gives us, like 2026-12-01T09:00
   closesAt = signal('');
+  // on for a new exam: the student sees his score the moment he submits
+  showResultImmediately = signal(examResultSwitchOn(null));
   examError = signal('');
   creating = signal(false);
 
@@ -90,6 +92,7 @@ export class ExamNew implements OnInit {
         closesAt: this.toIso(this.closesAt()),
         courseId: this.courseId,
         timeLimit: this.timeLimit() === '' ? undefined : minutes,
+        showResultImmediately: this.showResultImmediately(),
       })
       .subscribe({
         next: (exam) => {

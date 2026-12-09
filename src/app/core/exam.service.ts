@@ -13,6 +13,8 @@ export interface TeacherExam {
   opensAt: string;
   closesAt: string;
   timeLimit: number; // minutes each student gets once he starts
+  // true = the student sees his score the moment he submits; false = when the exam closes
+  showResultImmediately: boolean;
   isPublished: boolean;
   course: { id: number; title: string };
 }
@@ -38,6 +40,8 @@ export interface NewExam {
   closesAt: string;
   courseId: number;
   timeLimit?: number; // minutes; left out = the whole open window
+  // always sent, so a new exam never depends on the database default
+  showResultImmediately: boolean;
 }
 
 export type QuestionKind = 'mcq' | 'true_false';
@@ -103,10 +107,16 @@ export class ExamService {
     return this.http.post(`${API_URL}/question`, { quizId: examId, questions: [question] });
   }
 
-  // PATCH /api/quiz/:id — changes the name, description, pass mark or minutes of an exam
+  // PATCH /api/quiz/:id — changes the name, description, pass mark, minutes or result switch of an exam
   update(
     examId: number,
-    changes: { title?: string; description?: string; passMark?: number; timeLimit?: number },
+    changes: {
+      title?: string;
+      description?: string;
+      passMark?: number;
+      timeLimit?: number;
+      showResultImmediately?: boolean;
+    },
   ) {
     return this.http.patch<TeacherExam>(`${API_URL}/quiz/${examId}`, changes);
   }

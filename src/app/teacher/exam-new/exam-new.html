@@ -84,6 +84,24 @@
         </label>
       </div>
 
+      <label
+        class="mt-4 flex cursor-pointer items-center justify-between gap-3 rounded-xl bg-bg px-4 py-3.5"
+      >
+        <span>
+          <span class="block text-[14px] font-semibold">إظهار النتيجة للطالب فور التسليم</span>
+          <span class="block text-[12px] text-muted"
+            >لو قفلتها، الطالب يشوف نتيجته لما الامتحان يقفل.</span
+          >
+        </span>
+        <input
+          type="checkbox"
+          role="switch"
+          class="h-6 w-11 shrink-0 cursor-pointer accent-[#2fb58c]"
+          [checked]="showResultImmediately()"
+          (change)="showResultImmediately.set($any($event.target).checked)"
+        />
+      </label>
+
       <p class="mt-3 text-[12.5px] leading-6 text-muted">
         مدة الامتحان بتبدأ لكل طالب من لحظة ما يدخل الامتحان، ومبتعدّيش وقت القفل. لو سيبتها فاضية،
         الطالب ياخد وقت الامتحان كله لحد القفل.

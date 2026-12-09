@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ExamQuestion, ExamService, examStatus, TeacherExam } from '../../core/exam.service';
-import { examLimitText, examSaveError } from '../../core/exam-display';
+import { examLimitText, examResultSwitchOn, examSaveError } from '../../core/exam-display';
 import { errorMessage } from '../../core/error-message';
 import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
@@ -36,6 +36,8 @@ export class ExamDetail implements OnInit {
   editTitle = signal('');
   editDescription = signal('');
   editPassMark = signal('');
+  // the result switch, as the exam has it stored
+  editShowResult = signal(true);
   newLimit = signal('');
   settingsError = signal('');
   savingExam = signal(false);
@@ -65,6 +67,7 @@ export class ExamDetail implements OnInit {
           this.editTitle.set(exam.title);
           this.editDescription.set(exam.description ?? '');
           this.editPassMark.set(String(exam.passMark));
+          this.editShowResult.set(examResultSwitchOn(exam));
         }
       },
       error: () => {
@@ -106,10 +109,17 @@ export class ExamDetail implements OnInit {
       this.settingsError.set('درجة النجاح لازم تكون رقم صحيح بين 0 و100.');
       return;
     }
-    const changes: { title: string; description: string; passMark: number; timeLimit?: number } = {
+    const changes: {
+      title: string;
+      description: string;
+      passMark: number;
+      timeLimit?: number;
+      showResultImmediately: boolean;
+    } = {
       title,
       description: this.editDescription().trim(),
       passMark,
+      showResultImmediately: this.editShowResult(),
     };
     if (this.newLimit() !== '') {
       const minutes = Number(this.newLimit());

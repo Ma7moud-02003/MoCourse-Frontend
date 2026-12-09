@@ -37,6 +37,15 @@ export function examCloseText(iso: string | null | undefined): string {
   return `يوم ${day} ${month} الساعة ${clock}`;
 }
 
+// The result switch on the exam form. A new exam starts with it on, so a teacher who does not
+// touch it gets exactly what he gets today; opening an existing exam shows what is stored.
+export function examResultSwitchOn(
+  exam: { showResultImmediately?: boolean | null } | null | undefined,
+): boolean {
+  if (!exam) return true;
+  return exam.showResultImmediately !== false;
+}
+
 // The words for the errors that saving an exam or a question can bring back.
 export function examSaveError(err: HttpErrorResponse): string {
   if (err.status === 403) return 'الكورس ده مش بتاعك، مينفعش تعدّل فيه.';
