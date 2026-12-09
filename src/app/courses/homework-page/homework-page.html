@@ -1,0 +1,226 @@
+<div class="flex min-h-dvh flex-col">
+  <app-header />
+
+  <main class="mx-auto w-full max-w-[820px] flex-1 px-5 pb-16">
+    <p class="mt-6 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
+      <a [routerLink]="['/courses', courseId]" class="transition-colors hover:text-plum">الكورس</a>
+      <span aria-hidden="true">‹</span>
+      @if (data(); as d) {
+        <a
+          [routerLink]="['/courses', courseId, 'lessons', d.lessonId]"
+          class="transition-colors hover:text-plum"
+          >{{ d.lessonTitle }}</a
+        >
+        <span aria-hidden="true">‹</span>
+      }
+      <span>الواجب</span>
+    </p>
+
+    <app-page-hero
+      eyebrow="{{ data()?.lessonTitle || 'واجب' }}"
+      [title]="data()?.title || 'الواجب'"
+      [sub]="'آخر ميعاد للتسليم: ' + dueText(data()?.dueAt ?? null)"
+      art="exam"
+    >
+      @if (data(); as d) {
+        <span class="rounded-full px-3 py-1 text-[12px] font-semibold" [class]="stateTone(d.submission)">
+          {{ stateLabel(d.submission) }}
+        </span>
+      }
+    </app-page-hero>
+
+    @if (loading()) {
+      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
+        بنجيب الواجب...
+      </p>
+    } @else if (failed()) {
+      <section class="mt-4 rounded-[22px] border border-line bg-white px-5 py-8 text-center">
+        <p class="text-[14px] leading-7 text-ink">{{ failed() }}</p>
+        <a
+          [routerLink]="['/courses', courseId]"
+          class="mt-3 inline-block rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white hover:bg-plum-dark"
+        >
+          رجوع للكورس
+        </a>
+      </section>
+    } @else if (data(); as d) {
+      <!-- ===== المطلوب ===== -->
+      <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+        <h2 class="font-kufi text-[15px] font-black text-plum">المطلوب</h2>
+        <p class="mt-1 whitespace-pre-line text-[13.5px] leading-7 text-ink">{{ d.instructions }}</p>
+        @if (d.maxMark) {
+          <p class="mt-2 text-[12px] text-muted">الواجب ده عليه درجة من {{ d.maxMark }}.</p>
+        }
+      </section>
+
+      <!-- ===== التصحيح (لو اتصحح) ===== -->
+      @if (d.submission?.reviewedAt) {
+        <section class="mt-4 rounded-[22px] border border-mint bg-mint-light p-4 md:p-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="min-w-0 flex-1 font-kufi text-[15px] font-black text-mint">تصحيح المدرّس</h2>
+            @if (markText(d.submission?.mark ?? null, d.maxMark); as mark) {
+              <span class="rounded-full bg-white px-3 py-1 font-kufi text-[15px] font-black text-plum">{{
+                mark
+              }}</span>
+            }
+          </div>
+          @if (d.submission?.feedback) {
+            <p class="mt-2 whitespace-pre-line text-[13.5px] leading-7 text-ink">
+              {{ d.submission?.feedback }}
+            </p>
+          } @else {
+            <p class="mt-2 text-[13px] leading-7 text-ink">المدرّس حدّد الدرجة من غير ملاحظات.</p>
+          }
+          <p class="mt-2 text-[11.5px] text-muted">اتصحح {{ dayText(d.submission?.reviewedAt ?? null) }}</p>
+        </section>
+      }
+
+      <!-- ===== حلّه (لو سلّم) ===== -->
+      @if (d.submission; as submission) {
+        <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="min-w-0 flex-1 font-kufi text-[15px] font-black text-plum">حلّك اللي سلّمته</h2>
+            <span class="text-[12px] text-muted">سلّمت {{ dayText(submission.submittedAt) }}</span>
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            @for (photo of submission.images; track photo.publicId) {
+              <a
+                [href]="photo.url"
+                target="_blank"
+                rel="noopener"
+                class="block overflow-hidden rounded-[14px] border border-line bg-bg"
+              >
+                <img
+                  [src]="photo.url"
+                  alt="صورة من حلّك"
+                  width="240"
+                  height="180"
+                  class="h-[110px] w-full object-cover"
+                />
+              </a>
+            }
+          </div>
+          @if (submission.note) {
+            <p class="mt-3 rounded-xl bg-bg px-3.5 py-2.5 text-[12.5px] leading-7 text-ink">
+              <span class="font-semibold">كلمتك: </span>{{ submission.note }}
+            </p>
+          }
+
+          @if (!submission.reviewedAt && !editing()) {
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <p class="min-w-0 flex-1 text-[12.5px] leading-7 text-muted">
+                حلّك عند المدرّس. لو عايز تغيّره، تقدر لحد ما يصحّحه.
+              </p>
+              <button
+                type="button"
+                (click)="editing.set(true)"
+                class="cursor-pointer rounded-full border border-line px-4 py-1.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-plum/40 hover:text-plum"
+              >
+                غيّر الحل
+              </button>
+            </div>
+          }
+        </section>
+      }
+
+      <!-- ===== التسليم: أول مرة، أو لما يغيّر حلّه ===== -->
+      @if (!d.submission || editing()) {
+        <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+          <h2 class="font-kufi text-[15px] font-black text-plum">
+            {{ d.submission ? 'غيّر حلّك' : 'صوّر حلّك وسلّمه' }}
+          </h2>
+          <p class="mt-1 text-[12.5px] leading-7 text-muted">
+            صوّر الورقة بالموبايل (٤ صور بالكتير). المدرّس بيشوف الصور ويصحّحها، ومحدش غيرك بيشوفها.
+          </p>
+
+          <label
+            class="mt-3 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-[18px] border-[1.5px] border-dashed border-line bg-bg px-4 py-6 text-center transition-colors hover:border-plum/40"
+          >
+            <span class="text-[22px] text-plum" aria-hidden="true">📷</span>
+            <span class="text-[13.5px] font-semibold text-plum">اختار صور الحل</span>
+            <span class="text-[11.5px] text-muted">من الكاميرا أو من الصور · كل صورة أقل من ١٠ ميجا</span>
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              multiple
+              (change)="pick($event)"
+              class="sr-only"
+            />
+          </label>
+
+          @if (previews().length > 0) {
+            <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              @for (preview of previews(); track preview; let i = $index) {
+                <div class="relative overflow-hidden rounded-[14px] border border-line bg-bg">
+                  <img [src]="preview" alt="صورة اخترتها" width="240" height="180" class="h-[110px] w-full object-cover" />
+                  <button
+                    type="button"
+                    (click)="drop(i)"
+                    class="absolute end-1 top-1 cursor-pointer rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-[#a3402a]"
+                  >
+                    شيل
+                  </button>
+                </div>
+              }
+            </div>
+          }
+
+          <label for="hw-note" class="mt-3 block text-[12.5px] font-semibold">كلمة مع الحل (اختياري)</label>
+          <textarea
+            id="hw-note"
+            rows="2"
+            [value]="note()"
+            (input)="note.set($any($event.target).value)"
+            placeholder="مثال: السؤال ٩ مش فاهمه، ممكن تشرحه؟"
+            class="mt-1 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[13.5px] leading-7 outline-none placeholder:text-muted/70 focus:border-plum"
+          ></textarea>
+
+          @if (formError()) {
+            <p class="mt-2 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink" role="alert">
+              {{ formError() }}
+            </p>
+          }
+
+          @if (busy()) {
+            <div class="mt-3">
+              <div
+                class="h-1.5 overflow-hidden rounded-full bg-bg"
+                role="progressbar"
+                aria-label="رفع الصور"
+                [attr.aria-valuenow]="progress()"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="h-full rounded-full bg-mint transition-all" [style.width.%]="progress()"></div>
+              </div>
+              <p class="mt-1 text-[11.5px] text-muted">بنرفع الصور... {{ progress() }}٪</p>
+            </div>
+          }
+
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              (click)="submit()"
+              [disabled]="busy()"
+              class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+            >
+              {{ busy() ? 'بنرفع...' : d.submission ? 'سلّم الحل الجديد' : 'سلّم الواجب' }}
+            </button>
+            @if (editing()) {
+              <button
+                type="button"
+                (click)="editing.set(false)"
+                class="cursor-pointer rounded-full border border-line px-4 py-2 text-[12.5px] font-semibold text-muted"
+              >
+                رجوع
+              </button>
+            }
+          </div>
+        </section>
+      }
+    }
+  </main>
+
+  <app-footer />
+</div>

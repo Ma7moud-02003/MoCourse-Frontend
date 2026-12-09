@@ -241,6 +241,12 @@
                     الامتحانات
                   </a>
                   <a
+                    [routerLink]="['/teacher/courses', course.id, 'homework']"
+                    class="shrink-0 rounded-full border border-line px-3 py-1.5 text-[12.5px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum"
+                  >
+                    الواجب
+                  </a>
+                  <a
                     [routerLink]="['/teacher/courses', course.id, 'students']"
                     class="shrink-0 rounded-full border border-line px-3 py-1.5 text-[12.5px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum"
                   >
