@@ -1,0 +1,24 @@
+@for (block of blocks(); track $index) {
+  @if (block.kind === 'code') {
+    @if (mode() === 'inline') {
+      <code class="code-inline" dir="ltr">{{ block.code }}</code>
+    } @else {
+      <div class="code-block">
+        @if (block.lang) {
+          <span class="code-lang" dir="ltr">{{ block.lang }}</span>
+        }
+        <pre dir="ltr"><code>{{ block.code }}</code></pre>
+      </div>
+    }
+  } @else {
+    <p class="para">
+      @for (piece of block.pieces; track $index) {
+        @if (piece.kind === 'code') {
+          <code class="inline-code" dir="ltr">{{ piece.text }}</code>
+        } @else {
+          {{ piece.text }}
+        }
+      }
+    </p>
+  }
+}

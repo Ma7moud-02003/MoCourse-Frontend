@@ -15,7 +15,7 @@ import { ExamAiPanel } from '../exam-ai-panel/exam-ai-panel';
 // Adding or editing a question opens a separate page.
 @Component({
   selector: 'app-exam-detail',
-  imports: [RouterLink, AppHeader, AppFooter, PageHero, ExamAiPanel, QuestionPicture],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero, ExamAiPanel, QuestionPicture, RichText],
   templateUrl: './exam-detail.html',
 })
 export class ExamDetail implements OnInit {

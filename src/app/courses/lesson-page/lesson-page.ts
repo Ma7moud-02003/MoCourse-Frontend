@@ -25,7 +25,7 @@ interface OutlineGroup {
 // One lesson, opened from the course page: the video, the file, or the written text.
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer, PageHero, MiniArt],
+  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer, PageHero, MiniArt, RichText],
   templateUrl: './lesson-page.html',
 })
 export class LessonPage implements OnInit, OnDestroy {

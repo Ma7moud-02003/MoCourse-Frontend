@@ -28,7 +28,7 @@ import { examLimitText } from '../../core/exam-display';
 // (sections, and the lessons inside each section).
 @Component({
   selector: 'app-course-details',
-  imports: [RouterLink, AppHeader, AppFooter, CourseEnroll, CourseReviews],
+  imports: [RouterLink, AppHeader, AppFooter, CourseEnroll, CourseReviews, RichText],
   styleUrl: './course-details.css',
   templateUrl: './course-details.html',
 })
