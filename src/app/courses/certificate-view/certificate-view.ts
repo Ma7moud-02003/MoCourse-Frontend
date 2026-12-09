@@ -9,6 +9,274 @@ import { AppHeader } from '../../layout/app-header/app-header';
   selector: 'app-certificate-view',
   imports: [AppHeader, AppFooter, RouterLink],
   templateUrl: './certificate-view.html',
+  styles: `
+    /* الشهادة: ورقة واحدة، النص على الشمال ولوحة الرسمة على اليمين.
+       على الموبايل اللوحة بتبقى شريط فوق والنص تحته. */
+    .cert-sheet {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--color-line);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 18px 40px -30px rgba(74, 26, 96, 0.55);
+    }
+
+    .cert-art {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px;
+      background: #f7f0e8;
+      border-bottom: 1px solid #e7dccc;
+    }
+    .cert-art-word {
+      display: none;
+    }
+    .cert-art img {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+    }
+
+    .cert-body {
+      display: flex;
+      flex-direction: column;
+      padding: 22px 20px 20px;
+      background: #fff;
+    }
+
+    .cert-brand {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 9px;
+      width: 100%;
+    }
+    .cert-brand img {
+      width: 32px;
+      height: 32px;
+    }
+    .cert-brand span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #4a1a60;
+    }
+
+    .cert-eyebrow {
+      margin-top: 24px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--color-muted);
+    }
+    .cert-title {
+      margin-top: 6px;
+      font-family: var(--font-kufi);
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.35;
+      color: #4a1a60;
+    }
+    .cert-rule {
+      width: 40px;
+      height: 3px;
+      margin: 13px 0 15px;
+      border-radius: 2px;
+      background: var(--color-mint);
+    }
+
+    .cert-lead {
+      font-size: 12.5px;
+      color: var(--color-muted);
+    }
+    .cert-name {
+      margin-top: 4px;
+      font-family: var(--font-kufi);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--color-ink);
+      overflow-wrap: anywhere;
+    }
+    .cert-course {
+      margin-top: 4px;
+      font-family: var(--font-kufi);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--color-plum);
+      overflow-wrap: anywhere;
+    }
+    .cert-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      font-size: 11px;
+      color: var(--color-muted);
+    }
+    .cert-verify {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      font-size: 10.5px;
+      color: var(--color-muted);
+    }
+    .cert-verify-line {
+      flex: none;
+      width: 26px;
+      height: 1px;
+      background: var(--color-line);
+    }
+
+    .cert-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .cert-sig {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .cert-sigline {
+      height: 1px;
+      margin-bottom: 7px;
+      background: var(--color-line);
+    }
+    .cert-signame {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #4a1a60;
+      overflow-wrap: anywhere;
+    }
+    .cert-sigplat {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: #4a1a60;
+    }
+    .cert-sigrole {
+      margin-top: 2px;
+      font-size: 9.5px;
+      color: var(--color-muted);
+    }
+    .cert-seal {
+      flex: none;
+      width: 54px;
+      height: 54px;
+    }
+    .cert-number {
+      margin-top: 16px;
+      font-size: 10.5px;
+      color: var(--color-muted);
+    }
+
+    /* من 800px وطالع: عمودين زي التصميم */
+    @media (min-width: 800px) {
+      .cert-sheet {
+        flex-direction: row;
+        aspect-ratio: 1122 / 793;
+        min-height: 520px;
+      }
+      .cert-art {
+        width: 40%;
+        padding: 0;
+        border-bottom: 0;
+        border-inline-start: 1px solid #e7dccc;
+      }
+      .cert-art-word {
+        position: absolute;
+        bottom: 26px;
+        left: 0;
+        right: 0;
+        display: block;
+        text-align: center;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.4px;
+        color: #4a1a60;
+      }
+      .cert-art img {
+        width: 100%;
+        max-width: none;
+      }
+      .cert-body {
+        width: 60%;
+        padding: 34px 40px 30px;
+      }
+      .cert-brand img {
+        width: 38px;
+        height: 38px;
+      }
+      .cert-brand span {
+        font-size: 21px;
+      }
+      .cert-eyebrow {
+        margin-top: 30px;
+        font-size: 9.5px;
+      }
+      .cert-title {
+        font-size: 40px;
+      }
+      .cert-lead {
+        font-size: 13px;
+      }
+      .cert-name {
+        font-size: 27px;
+      }
+      .cert-course {
+        font-size: 18px;
+      }
+      .cert-meta {
+        font-size: 12px;
+      }
+      .cert-verify {
+        margin-top: 26px;
+        font-size: 11px;
+      }
+      .cert-foot {
+        margin-top: auto;
+        padding-top: 34px;
+      }
+      .cert-signame {
+        font-size: 21px;
+      }
+      .cert-seal {
+        width: 82px;
+        height: 82px;
+      }
+      .cert-number {
+        margin-top: 20px;
+        font-size: 11px;
+      }
+    }
+
+    /* الطباعة: ورقة A4 بالعرض زي الملف اللي بينزل من السيرفر */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+      .cert-sheet {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  `,
 })
 export class CertificateView implements OnInit {
   private route = inject(ActivatedRoute);

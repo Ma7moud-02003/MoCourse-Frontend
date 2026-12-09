@@ -1,5 +1,5 @@
 /* Global styles: the fonts + the Tailwind theme that carries the design. */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700;800;900&family=Aref+Ruqaa:wght@400&display=swap');
 @import 'tailwindcss';
 
 /* The design values live here once. Tailwind turns each line into classes:
