@@ -26,6 +26,14 @@
         >
           أكواد الاشتراك
         </a>
+        <!-- the same students inside طلابي, opened on this course, for the progress and the numbers -->
+        <a
+          [routerLink]="['/teacher/students']"
+          [queryParams]="{ course: courseId }"
+          class="rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold transition-colors hover:bg-white/25"
+        >
+          في طلابي ‹
+        </a>
       </div>
     </app-page-hero>
 
