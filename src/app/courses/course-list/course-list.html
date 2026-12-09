@@ -27,6 +27,12 @@
       <p class="relative mt-0.5 text-[12.5px] text-white/80">
         دوّر باسم الكورس أو المدرس، أو اختار التخصّص اللي يناسبك.
       </p>
+      <a
+        routerLink="/books"
+        class="relative mt-3 inline-flex min-h-9 items-center rounded-full border-[1.5px] border-white/55 px-4 text-[12.5px] font-medium"
+      >
+        مكتبة الكتب المجانية ‹
+      </a>
     </section>
     <form
       (submit)="$event.preventDefault(); searchNow(box.value)"

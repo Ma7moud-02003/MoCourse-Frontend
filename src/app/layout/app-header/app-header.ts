@@ -47,9 +47,13 @@ const STUDENT_LINKS: NavItem[] = [
   { label: 'تصفّح الكورسات', path: '/courses', icon: ICONS.browse },
   { label: 'كورساتي', path: '/my-courses', icon: ICONS.courses },
   { label: 'شهاداتي', path: '/certificates', icon: ICONS.certificate },
+  { label: 'المكتبة', path: '/books', icon: ICONS.books },
   { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
 ];
+
+// The phone tab bar already holds six tabs, so the library is reached from the courses page there.
+const STUDENT_TABS: NavItem[] = STUDENT_LINKS.filter((item) => item.path !== '/books');
 
 const TEACHER_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true },
@@ -61,6 +65,7 @@ const TEACHER_LINKS: NavItem[] = [
   { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
   { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.books },
+  { label: 'كتبي', path: '/teacher/books', icon: ICONS.books },
   // shown only while the server has the platform commission switched on
   { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
   // account, payment numbers and assistants live together in the settings section
@@ -79,6 +84,7 @@ const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter(
     item.path !== '/teacher/dashboard' &&
     item.path !== '/teacher/reports' &&
     item.path !== '/teacher/questions' &&
+    item.path !== '/teacher/books' &&
     item.path !== '/teacher/transfers' &&
     item.path !== '/teacher/assistants',
 );
@@ -305,8 +311,8 @@ export class AppHeader implements OnInit, OnDestroy {
     const role = this.auth.role();
     if (role === 'admin') return this.withCommission(ADMIN_TABS);
     // on a phone only the transfers tab is added; the students list stays in the desktop menu
-    if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_LINKS, ASSISTANT_EXTRA.slice(0, 1));
-    return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : this.withCommission(TEACHER_TABS);
+    if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_TABS, ASSISTANT_EXTRA.slice(0, 1));
+    return role === 'student' ? STUDENT_TABS : role === 'assistant' ? ASSISTANT_LINKS : this.withCommission(TEACHER_TABS);
   });
   roleLabel = computed(() => {
     const role = this.auth.role();
