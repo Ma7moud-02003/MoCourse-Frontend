@@ -47,6 +47,12 @@ export class AllStudents implements OnInit {
     () => this.courses().find((course) => course.id === this.courseId())?.title ?? '',
   );
 
+  // A WhatsApp link to the guardian's number, or nothing when he never saved one.
+  waLink(raw: string | null | undefined): string | null {
+    const digits = String(raw ?? '').replace(/[^\d]/g, '');
+    return digits.length >= 8 ? `https://wa.me/${digits}` : null;
+  }
+
   ngOnInit() {
     // ?course=16 opens straight on that course (the course page and the codes page link here),
     // so a teacher who just saw one student on his course lands on that same course
