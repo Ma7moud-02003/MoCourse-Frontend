@@ -74,6 +74,7 @@ const TEACHER_LINKS: NavItem[] = [
   { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
   { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.books },
+  { label: 'أسئلة الطلبة', path: '/teacher/community', icon: ICONS.chat },
   { label: 'كتبي', path: '/teacher/books', icon: ICONS.books },
   // shown only while the server has the platform commission switched on
   { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
@@ -93,6 +94,7 @@ const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter(
     item.path !== '/teacher/dashboard' &&
     item.path !== '/teacher/reports' &&
     item.path !== '/teacher/questions' &&
+    item.path !== '/teacher/community' &&
     item.path !== '/teacher/books' &&
     item.path !== '/teacher/transfers' &&
     item.path !== '/teacher/assistants',
