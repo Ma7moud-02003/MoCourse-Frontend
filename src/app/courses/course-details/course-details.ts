@@ -26,6 +26,8 @@ import { examLimitText } from '../../core/exam-display';
 
 // One course page: what the course is about, who teaches it, and its content
 // (sections, and the lessons inside each section).
+import { RichText } from '../../shared/rich-text/rich-text';
+
 @Component({
   selector: 'app-course-details',
   imports: [RouterLink, AppHeader, AppFooter, CourseEnroll, CourseReviews, RichText],

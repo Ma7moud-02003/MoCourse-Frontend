@@ -422,7 +422,9 @@
 
           <section class="rounded-[22px] border border-line bg-white p-5">
             <h2 class="text-[18px] font-bold">عن الكورس</h2>
-            <p class="mt-3 text-[14px] leading-[1.9] text-muted">{{ c.describtion }}</p>
+            <div class="mt-3 text-[14px] leading-[1.9] text-muted">
+              <app-rich-text [text]="c.describtion" />
+            </div>
           </section>
 
           @if (c.requirements?.length) {
