@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject, input, output, signal } from '@angular/core';
+import { Component, OnInit, effect, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COURSE_LEVELS, CourseLevel, levelLabel } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
@@ -10,17 +10,21 @@ import {
   QuestionDifficulty,
 } from '../../core/question-bank.service';
 import { ToastService } from '../../core/toast.service';
+import { RichText } from '../../shared/rich-text/rich-text';
 
 // "من بنك الأسئلة" inside an exam: filter his own questions, tick the ones he wants, or let the
 // bank pick a set by difficulty. Inserting copies them into this exam, so the exam never changes
 // when the bank does.
 @Component({
   selector: 'app-exam-bank-panel',
-  imports: [RouterLink],
+  imports: [RouterLink, RichText],
   templateUrl: './exam-bank-panel.html',
 })
 export class ExamBankPanel implements OnInit {
   examId = input.required<number>();
+  // the grade of the course this exam belongs to: the panel opens on it, so a question from
+  // another grade cannot slip into this exam by accident
+  grade = input<CourseLevel | null>(null);
   saved = output<void>();
 
   private service = inject(QuestionBankService);
@@ -34,7 +38,7 @@ export class ExamBankPanel implements OnInit {
   loading = signal(false);
   items = signal<BankQuestion[]>([]);
   counts = signal({ easy: 0, medium: 0, hard: 0 });
-  grade = signal<CourseLevel | ''>('');
+  gradeFilter = signal<CourseLevel | ''>('');
   difficulty = signal<QuestionDifficulty | ''>('');
   search = signal('');
   picked = signal<number[]>([]);
@@ -44,6 +48,16 @@ export class ExamBankPanel implements OnInit {
   pickEasy = signal('5');
   pickMedium = signal('10');
   pickHard = signal('5');
+
+  // he can widen the filter himself; until he does, the panel follows the exam's own grade
+  private touchedGrade = false;
+
+  constructor() {
+    effect(() => {
+      const grade = this.grade();
+      if (!this.touchedGrade && grade) this.gradeFilter.set(grade);
+    });
+  }
 
   ngOnInit() {
     // nothing loads until he opens the panel, so the exam page stays fast
@@ -59,7 +73,7 @@ export class ExamBankPanel implements OnInit {
     this.note.set('');
     this.service
       .list({
-        grade: this.grade(),
+        grade: this.gradeFilter(),
         difficulty: this.difficulty(),
         search: this.search(),
         limit: 50,
@@ -78,7 +92,8 @@ export class ExamBankPanel implements OnInit {
   }
 
   setGrade(value: CourseLevel | '') {
-    this.grade.set(value);
+    this.touchedGrade = true;
+    this.gradeFilter.set(value);
     this.load();
   }
 
@@ -101,7 +116,7 @@ export class ExamBankPanel implements OnInit {
     this.note.set('');
     this.service
       .autoPick({
-        grade: this.grade(),
+        grade: this.gradeFilter(),
         easy: Number(this.pickEasy()) || 0,
         medium: Number(this.pickMedium()) || 0,
         hard: Number(this.pickHard()) || 0,

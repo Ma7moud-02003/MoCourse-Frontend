@@ -11,6 +11,7 @@ import { PageHero } from '../../shared/page-hero/page-hero';
 import { QuestionPicture } from '../../shared/question-picture/question-picture';
 import { ExamAiPanel } from '../exam-ai-panel/exam-ai-panel';
 import { ExamBankPanel } from '../exam-bank-panel/exam-bank-panel';
+import { CourseService, CourseLevel } from '../../core/course.service';
 
 // One exam on its own page: its settings, its questions, and publishing.
 // Adding or editing a question opens a separate page.
@@ -37,9 +38,12 @@ export class ExamDetail implements OnInit {
   private exams = inject(ExamService);
   private toast = inject(ToastService);
   private router = inject(Router);
+  private courses = inject(CourseService);
 
   courseId = 0;
   examId = 0;
+  // the grade of this exam's course: the bank panel starts there
+  courseLevel = signal<CourseLevel | null>(null);
   exam = signal<TeacherExam | null>(null);
   questions = signal<ExamQuestion[]>([]);
   loading = signal(true);
@@ -64,6 +68,10 @@ export class ExamDetail implements OnInit {
     this.examId = Number(this.route.snapshot.paramMap.get('examId'));
     this.loadExam(true);
     this.loadQuestions();
+    this.courses.details(this.courseId).subscribe({
+      next: (course) => this.courseLevel.set(course.level ?? null),
+      error: () => this.courseLevel.set(null),
+    });
   }
 
   private loadExam(fillForm: boolean) {

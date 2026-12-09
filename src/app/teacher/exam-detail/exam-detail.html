@@ -60,7 +60,11 @@
         @if (!current.isPublished) {
           <app-exam-ai-panel [examId]="current.id" (saved)="loadQuestions()" />
           <!-- his own saved questions: tick them or let the bank pick, then insert copies here -->
-          <app-exam-bank-panel [examId]="current.id" (saved)="addedFromBank()" />
+          <app-exam-bank-panel
+            [examId]="current.id"
+            [grade]="courseLevel()"
+            (saved)="addedFromBank()"
+          />
         }
 
         <ol class="mt-3 flex flex-col gap-3">
