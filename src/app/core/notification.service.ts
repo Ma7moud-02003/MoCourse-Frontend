@@ -12,7 +12,10 @@ export type NotificationType =
   | 'quiz'
   | 'system'
   | 'message'
-  | 'announcement';
+  | 'announcement'
+  | 'homework'
+  // the teacher's monthly platform dues
+  | 'commission';
 
 export interface AppNotification {
   id: number;
