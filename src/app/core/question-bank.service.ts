@@ -50,6 +50,7 @@ export interface BankPage {
 export interface BankFilters {
   grade?: CourseLevel | '';
   lessonId?: number | null;
+  type?: 'mcq' | 'true_false' | '';
   courseId?: number | null;
   difficulty?: QuestionDifficulty | '';
   search?: string;
@@ -92,6 +93,7 @@ export class QuestionBankService {
     if (filters.lessonId) params = params.set('lessonId', filters.lessonId);
     if (filters.courseId) params = params.set('courseId', filters.courseId);
     if (filters.difficulty) params = params.set('difficulty', filters.difficulty);
+    if (filters.type) params = params.set('type', filters.type);
     if (filters.search?.trim()) params = params.set('search', filters.search.trim());
     if (filters.page) params = params.set('page', filters.page);
     if (filters.limit) params = params.set('limit', filters.limit);
@@ -123,6 +125,7 @@ export class QuestionBankService {
     grade?: CourseLevel | '';
     lessonId?: number | null;
     courseId?: number | null;
+    type?: 'mcq' | 'true_false' | '';
     easy?: number;
     medium?: number;
     hard?: number;

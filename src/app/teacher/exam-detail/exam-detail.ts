@@ -44,6 +44,8 @@ export class ExamDetail implements OnInit {
   examId = 0;
   // the grade of this exam's course: the bank panel starts there
   courseLevel = signal<CourseLevel | null>(null);
+  // the lesson this exam belongs to, when it belongs to one
+  examLesson = signal<number | null>(null);
   exam = signal<TeacherExam | null>(null);
   questions = signal<ExamQuestion[]>([]);
   loading = signal(true);
@@ -71,6 +73,10 @@ export class ExamDetail implements OnInit {
     this.courses.details(this.courseId).subscribe({
       next: (course) => this.courseLevel.set(course.level ?? null),
       error: () => this.courseLevel.set(null),
+    });
+    this.exams.details(this.examId).subscribe({
+      next: (exam) => this.examLesson.set(exam.lessonId ?? null),
+      error: () => this.examLesson.set(null),
     });
   }
 

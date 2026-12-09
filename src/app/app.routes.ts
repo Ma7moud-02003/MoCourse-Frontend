@@ -227,6 +227,20 @@ export const routes: Routes = [
       import('./teacher/teacher-dashboard/teacher-dashboard').then((m) => m.TeacherDashboard),
   },
   {
+    // الواجب: every homework the teacher wrote on this course's lessons
+    path: 'teacher/courses/:id/homework',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./teacher/course-homework/course-homework').then((m) => m.CourseHomeworkPage),
+  },
+  {
+    // correcting one homework: every student's solution, and the correction he writes
+    path: 'teacher/courses/:courseId/homework/:homeworkId',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./teacher/homework-review/homework-review').then((m) => m.HomeworkReviewPage),
+  },
+  {
     // the teacher's reports: every course's students, money and completion
     path: 'teacher/reports',
     canActivate: [authGuard],
@@ -399,6 +413,13 @@ export const routes: Routes = [
     path: 'courses/:courseId/lessons/:lessonId',
     canActivate: [authGuard],
     loadComponent: () => import('./courses/lesson-page/lesson-page').then((m) => m.LessonPage),
+  },
+  {
+    // الواجب as the student sees it: the teacher's words, his photos, the correction
+    path: 'courses/:courseId/homework/:homeworkId',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./courses/homework-page/homework-page').then((m) => m.HomeworkPage),
   },
   {
     // one exam: answer its questions and see the score
