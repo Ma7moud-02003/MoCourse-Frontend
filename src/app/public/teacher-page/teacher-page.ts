@@ -1,6 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { realAvatar } from '../../core/avatar';
@@ -26,6 +27,7 @@ export class TeacherProfilePage implements OnInit {
   private route = inject(ActivatedRoute);
   private api = inject(TeacherPageService);
   private toasts = inject(ToastService);
+  private sanitizer = inject(DomSanitizer);
   readonly auth = inject(AuthService);
 
   readonly realAvatar = realAvatar;
@@ -49,6 +51,12 @@ export class TeacherProfilePage implements OnInit {
   // "كلّمني على واتساب": a chat with the teacher himself, only when he put a number on his page
   contact = computed(() => whatsappLink(this.data()?.teacher.whatsapp, 'السلام عليكم، جاي من صفحتك على MoCourse'));
   trialFailed = signal(false);
+  // An iframe src is a "resource URL": Angular throws NG0904 on a plain string there, which
+  // would blank the rest of the page. The API already checks the link is a YouTube/Vimeo embed.
+  introEmbed = computed<SafeResourceUrl | ''>(() => {
+    const url = this.data()?.teacher.introVideo?.embedUrl;
+    return url ? this.sanitizer.bypassSecurityTrustResourceUrl(url) : '';
+  });
   grades = computed(() => (this.data()?.grades ?? []).map((g) => levelLabel(g)).join(' · '));
   // the line under the name: what he teaches, and where
   tagline = computed(() => {
