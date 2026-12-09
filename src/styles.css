@@ -34,6 +34,29 @@ body {
   @apply bg-bg font-sans text-ink;
 }
 
+/* Scrollbars are hidden everywhere: the page and the side menu still scroll, by wheel,
+   trackpad, touch or keyboard, but the bar itself is not drawn. */
+html,
+body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* old Edge */
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* anything that scrolls inside a page (the side menu, a long list) uses the same quiet style */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
 /* The shell (see app-header): on desktop a side menu sits fixed on the right,
    so the page content and the footer start after it (the menu is 220px wide).
    On a phone the tabs sit at the bottom, so the page gets room at the bottom. */
