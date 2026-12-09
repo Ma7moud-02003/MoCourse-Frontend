@@ -53,6 +53,7 @@ const STUDENT_LINKS: NavItem[] = [
 const TEACHER_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true },
   { label: 'الإحصائيات', path: '/teacher/dashboard', icon: ICONS.stats },
+  { label: 'التقارير', path: '/teacher/reports', icon: ICONS.stats },
   { label: 'الطلبات', path: '/teacher/requests', icon: ICONS.requests, badge: true },
   { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer },
   { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
@@ -74,6 +75,7 @@ const TEACHER_LINKS: NavItem[] = [
 const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter(
   (item) =>
     item.path !== '/teacher/dashboard' &&
+    item.path !== '/teacher/reports' &&
     item.path !== '/teacher/transfers' &&
     item.path !== '/teacher/assistants',
 );

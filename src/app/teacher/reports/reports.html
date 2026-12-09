@@ -1,0 +1,214 @@
+<div class="flex min-h-dvh flex-col">
+  <app-header />
+
+  <main class="mx-auto w-full max-w-[1000px] flex-1 px-5 pb-16">
+    <p class="mt-6 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
+      <a routerLink="/teacher" class="transition-colors hover:text-plum">لوحة المدرّس</a>
+      <span aria-hidden="true">‹</span>
+      <span>التقارير</span>
+    </p>
+
+    <app-page-hero
+      eyebrow="أرقام الكورسات"
+      title="تقاريرك"
+      sub="كل كورس لوحده: الطلبة اللي فيه، فلوسه، ونسبة اللي خلّصوه."
+      art="chart"
+    />
+
+    <!-- ===== The money period ===== -->
+    <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <p class="text-[13px] font-semibold">فلوس الفترة:</p>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="فترة الفلوس">
+          @for (p of periods; track p.key) {
+            <button
+              type="button"
+              (click)="choose(p.key)"
+              [attr.aria-pressed]="period() === p.key"
+              class="cursor-pointer rounded-full px-3 py-1 text-[12.5px] font-semibold transition-colors"
+              [class]="
+                period() === p.key
+                  ? 'bg-plum text-white'
+                  : 'bg-bg text-ink hover:bg-art hover:text-plum'
+              "
+            >
+              {{ p.label }}
+            </button>
+          }
+        </div>
+      </div>
+      <p class="mt-2 text-[12px] leading-6 text-muted">
+        الفلوس بتتحسب على الفترة اللي تختارها. عدد الطلبة ونسبة الإكمال على وضعهم دلوقتي.
+      </p>
+    </section>
+
+    @if (loading()) {
+      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
+        بنجهّز التقارير...
+      </p>
+    } @else if (failed()) {
+      <section class="mt-4 rounded-[22px] border border-line bg-white px-5 py-8 text-center">
+        <p class="text-[14px] leading-7 text-ink">{{ failed() }}</p>
+        <button
+          type="button"
+          (click)="choose(period())"
+          class="mt-3 cursor-pointer rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white hover:bg-plum-dark"
+        >
+          جرّب تاني
+        </button>
+      </section>
+    } @else if (report(); as r) {
+      @if (r.overall.courses === 0) {
+        <section class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center">
+          <app-mini-art kind="books" />
+          <p class="mt-2 text-[14px] leading-7 text-muted">
+            لسه مفيش كورسات. أول ما تعمل كورس، أرقامه هتظهر هنا.
+          </p>
+          <a
+            routerLink="/teacher/courses/new"
+            class="mt-3 inline-block rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white hover:bg-plum-dark"
+          >
+            اعمل كورس
+          </a>
+        </section>
+      } @else {
+        <!-- ===== All the courses together ===== -->
+        <section class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div class="rounded-[18px] border border-line bg-white p-4">
+            <p class="text-[12px] font-medium text-muted">الطلبة</p>
+            <p class="mt-1 font-kufi text-[24px] font-black text-plum">
+              {{ r.overall.students | number: '1.0-0' }}
+            </p>
+            <p class="text-[11.5px] text-muted">في {{ r.overall.courses }} كورس</p>
+          </div>
+          <div class="rounded-[18px] border border-line bg-white p-4">
+            <p class="text-[12px] font-medium text-muted">خلّصوا الكورس</p>
+            <p class="mt-1 font-kufi text-[24px] font-black text-plum">
+              {{ r.overall.completedStudents | number: '1.0-0' }}
+            </p>
+            <p class="text-[11.5px] text-muted">{{ r.overall.completionPercent }}٪ من الطلبة</p>
+          </div>
+          <div class="rounded-[18px] border border-line bg-white p-4">
+            <p class="text-[12px] font-medium text-muted">الفلوس ({{ periodLabel() }})</p>
+            <p class="mt-1 font-kufi text-[24px] font-black text-mint">
+              {{ r.overall.revenuePeriod | number: '1.0-0' }}
+            </p>
+            <p class="text-[11.5px] text-muted">ج.م</p>
+          </div>
+          <div class="rounded-[18px] border border-line bg-white p-4">
+            <p class="text-[12px] font-medium text-muted">متوسط التقدّم</p>
+            <p class="mt-1 font-kufi text-[24px] font-black text-plum">
+              {{ r.overall.avgProgressPercent }}٪
+            </p>
+            <p class="text-[11.5px] text-muted">الطالب العادي وصل فين</p>
+          </div>
+        </section>
+
+        <!-- ===== Course by course ===== -->
+        <section class="mt-5">
+          <h2 class="font-kufi text-[16px] font-black text-plum">كورس بكورس</h2>
+
+          @if (withStudents().length === 0) {
+            <p class="mt-2 rounded-[18px] border border-line bg-white px-4 py-6 text-center text-[13.5px] text-muted">
+              مفيش كورس فيه طلبة لحد دلوقتي.
+            </p>
+          } @else {
+            <ul class="mt-2 space-y-3">
+              @for (c of withStudents(); track c.id) {
+                <li class="rounded-[22px] border border-line bg-white p-4 md:p-5">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="truncate text-[15px] font-semibold">{{ c.title }}</p>
+                      <p class="text-[12px] text-muted">
+                        {{ c.students }} طالب · {{ c.price | number: '1.0-0' }} ج.م للكورس
+                      </p>
+                    </div>
+                    <div class="flex shrink-0 flex-wrap gap-1.5">
+                      @if (c.isFinished) {
+                        <span class="rounded-full bg-art px-2.5 py-0.5 text-[11.5px] font-semibold text-plum">
+                          مقفول
+                        </span>
+                      } @else if (!c.isPublished) {
+                        <span class="rounded-full bg-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-muted">
+                          مسودة
+                        </span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-[14px] bg-bg px-2 py-2">
+                      <p class="text-[15px] font-bold text-plum">{{ c.students }}</p>
+                      <p class="text-[11px] text-muted">طالب</p>
+                    </div>
+                    <div class="rounded-[14px] bg-bg px-2 py-2">
+                      <p class="text-[15px] font-bold text-plum">{{ c.completedStudents }}</p>
+                      <p class="text-[11px] text-muted">خلّصوا ({{ c.completionPercent }}٪)</p>
+                    </div>
+                    <div class="rounded-[14px] bg-bg px-2 py-2">
+                      <p class="text-[15px] font-bold text-mint">
+                        {{ c.revenuePeriod | number: '1.0-0' }}
+                      </p>
+                      <p class="text-[11px] text-muted">ج.م ({{ periodLabel() }})</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-3">
+                    <div class="flex items-center justify-between text-[11.5px] text-muted">
+                      <span>متوسط التقدّم</span>
+                      <span class="font-semibold text-ink">{{ c.avgProgressPercent }}٪</span>
+                    </div>
+                    <div
+                      class="mt-1 h-2 overflow-hidden rounded-full bg-bg"
+                      role="progressbar"
+                      [attr.aria-valuenow]="c.avgProgressPercent"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      [attr.aria-label]="'متوسط تقدّم طلبة ' + c.title"
+                    >
+                      <div class="h-full rounded-full bg-mint" [style.width.%]="c.avgProgressPercent"></div>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+                    <p class="text-[12px] text-muted">
+                      إجمالي الكورس من الأول:
+                      <span class="font-semibold text-ink">{{ c.revenueTotal | number: '1.0-0' }} ج.م</span>
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                      <a
+                        [routerLink]="['/teacher/courses', c.id, 'students']"
+                        class="rounded-full border border-line px-3 py-1 text-[12px] font-semibold text-plum hover:border-plum/40"
+                      >
+                        طلابه
+                      </a>
+                      <a
+                        [routerLink]="['/teacher/courses', c.id, 'edit']"
+                        class="rounded-full border border-line px-3 py-1 text-[12px] font-semibold text-ink hover:border-plum/40"
+                      >
+                        الكورس
+                      </a>
+                    </div>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+
+          @if (empty().length > 0) {
+            <div class="mt-3 rounded-[18px] border border-line bg-white p-4">
+              <p class="text-[13px] font-semibold">كورسات لسه محدش اشترك فيها ({{ empty().length }})</p>
+              <ul class="mt-1 flex flex-wrap gap-1.5">
+                @for (c of empty(); track c.id) {
+                  <li class="rounded-full bg-bg px-2.5 py-0.5 text-[11.5px] text-muted">{{ c.title }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </section>
+      }
+    }
+  </main>
+
+  <app-footer />
+</div>

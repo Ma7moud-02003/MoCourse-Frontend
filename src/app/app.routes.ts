@@ -208,6 +208,12 @@ export const routes: Routes = [
       import('./teacher/teacher-dashboard/teacher-dashboard').then((m) => m.TeacherDashboard),
   },
   {
+    // the teacher's reports: every course's students, money and completion
+    path: 'teacher/reports',
+    canActivate: [authGuard],
+    loadComponent: () => import('./teacher/reports/reports').then((m) => m.TeacherReports),
+  },
+  {
     // a teacher opens a new course
     path: 'teacher/courses/new',
     canActivate: [authGuard],
