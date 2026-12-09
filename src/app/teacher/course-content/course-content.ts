@@ -231,6 +231,12 @@ export class CourseContent implements OnInit {
   // 0-100 while a video/PDF goes straight to Cloudinary; null when no upload is running
   uploadProgress = signal<number | null>(null);
   lessonError = signal('');
+  // A section whose lessons could not be loaded. It must never look like "no lessons": that is how a
+  // failed request used to read, and the teacher thinks his lesson was not saved.
+  lessonListError = signal<Record<number, boolean>>({});
+  // The lesson row exists but its file is not attached yet. Pressing save again must only retry the
+  // file, never create a second lesson.
+  private pendingUpload = signal<{ lessonId: number; sectionId: number; kind: LessonKind } | null>(null);
   addingLesson = signal(false);
 
   readonly unitsCountText = unitsCountText;
@@ -272,8 +278,18 @@ export class CourseContent implements OnInit {
 
   loadLessons(sectionId: number) {
     this.curriculum.lessons(sectionId).subscribe({
-      next: (list) => this.lessons.update((all) => ({ ...all, [sectionId]: list })),
+      next: (list) => {
+        this.lessons.update((all) => ({ ...all, [sectionId]: list }));
+        this.lessonListError.update((all) => ({ ...all, [sectionId]: false }));
+      },
+      // a failed refresh keeps what was on screen and says so, instead of showing an empty unit
+      error: () => this.lessonListError.update((all) => ({ ...all, [sectionId]: true })),
     });
+  }
+
+  retryLessons(sectionId: number) {
+    this.lessonListError.update((all) => ({ ...all, [sectionId]: false }));
+    this.loadLessons(sectionId);
   }
 
   lessonsOf(section: Section): Lesson[] {
@@ -348,12 +364,24 @@ export class CourseContent implements OnInit {
   }
 
   addLesson(section: Section) {
+    // one press at a time: a second press while the first is still saving must not make a second lesson
+    if (this.addingLesson()) return;
     const problem = this.lessonProblem();
     if (problem) {
       this.lessonError.set(problem);
       return;
     }
     this.lessonError.set('');
+
+    // the lesson was saved before and only its file failed: send the file again, do not save it twice
+    const pending = this.pendingUpload();
+    const file = this.lessonFile();
+    if (pending && pending.sectionId === section.id && file) {
+      this.addingLesson.set(true);
+      this.uploadLessonFile(pending.lessonId, pending.kind, file, section);
+      return;
+    }
+
     this.addingLesson.set(true);
 
     const kind = this.lessonKind();
@@ -397,7 +425,7 @@ export class CourseContent implements OnInit {
             this.uploadProgress.set(null);
             this.lessonDone(section);
           },
-          error: (err: HttpErrorResponse) => this.lessonFileFailed(section, err),
+          error: (err: HttpErrorResponse) => this.lessonFileFailed(section, err, lessonId, kind),
         });
       },
       error: (err: unknown) =>
@@ -406,21 +434,28 @@ export class CourseContent implements OnInit {
           err instanceof Error && err.message === 'too-big'
             ? ({ status: 413 } as HttpErrorResponse)
             : (err as HttpErrorResponse),
+          lessonId,
+          kind,
         ),
     });
   }
 
-  private lessonFileFailed(section: Section, err: HttpErrorResponse) {
-    // the lesson exists already, so we say that, and show the list again
+  private lessonFileFailed(section: Section, err: HttpErrorResponse, lessonId?: number, kind?: LessonKind) {
+    // the lesson exists already, so we say that, keep the form open, and let him send the file again
     this.uploadProgress.set(null);
     this.addingLesson.set(false);
+    if (lessonId && kind) this.pendingUpload.set({ lessonId, sectionId: section.id, kind });
     this.loadLessons(section.id);
-    this.lessonError.set('الدرس اتحفظ، بس الملف ما اترفعش. ' + this.saveError(err));
+    this.lessonError.set(
+      'الدرس اتحفظ، بس الملف ما اترفعش. جرّب ترفعه تاني من نفس الفورم. ' + this.saveError(err),
+    );
   }
 
   private lessonDone(section: Section) {
     this.toasts.success('تم رفع الدرس');
     this.addingLesson.set(false);
+    this.pendingUpload.set(null);
+    this.lessonError.set('');
     this.openSectionId.set(null);
     this.loadLessons(section.id);
   }

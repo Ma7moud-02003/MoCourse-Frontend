@@ -370,7 +370,18 @@
                     </li>
                   } @empty {
                     <li class="py-2.5 text-[13.5px] text-muted">
-                      {{ lessons()[section.id] ? 'الوحدة دي لسه فاضية.' : 'بنحمّل الدروس...' }}
+                      @if (lessonListError()[section.id]) {
+                        <span class="text-alert-ink">مقدرناش نحمّل دروس الوحدة دي.</span>
+                        <button
+                          type="button"
+                          (click)="retryLessons(section.id)"
+                          class="ms-2 cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-semibold hover:border-plum/40 hover:text-plum"
+                        >
+                          جرّب تاني
+                        </button>
+                      } @else {
+                        {{ lessons()[section.id] ? 'الوحدة دي لسه فاضية.' : 'بنحمّل الدروس...' }}
+                      }
                     </li>
                   }
                 </ul>
@@ -451,7 +462,17 @@
                     </label>
 
                     @if (lessonError()) {
-                      <p class="text-[13px] text-red-700" role="alert">{{ lessonError() }}</p>
+                      <div class="rounded-xl bg-alert-bg px-3.5 py-2.5" role="alert">
+                        <p class="text-[13px] leading-6 text-alert-ink">{{ lessonError() }}</p>
+                        <button
+                          type="button"
+                          (click)="addLesson(section)"
+                          [disabled]="addingLesson()"
+                          class="mt-2 cursor-pointer rounded-full border border-plum/40 px-3.5 py-1.5 text-[12.5px] font-semibold text-plum hover:bg-art disabled:opacity-50"
+                        >
+                          جرّب تاني
+                        </button>
+                      </div>
                     }
                     @if (addingLesson()) {
                       <p class="text-[13px] text-muted">
@@ -470,7 +491,7 @@
                         [disabled]="addingLesson()"
                         class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
                       >
-                        احفظ الدرس
+                        {{ addingLesson() ? 'بيتحفظ...' : 'احفظ الدرس' }}
                       </button>
                       <button
                         type="button"
