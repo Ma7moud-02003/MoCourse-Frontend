@@ -53,17 +53,18 @@
       <section
         class="relative mt-3 overflow-hidden rounded-[26px] bg-plum px-6 py-8 text-white md:px-10 md:py-10"
       >
-        <!-- the course's own picture behind the title; the plum pattern when it has none -->
+        <!-- The course's own picture sits behind the title as a soft wash, never as a readable
+             picture: cover art usually has the course title printed on it, and showing it clearly
+             doubles the real title and leaves its empty pills floating behind the text. -->
         @if (c.thumbnail) {
           <img
             [src]="c.thumbnail"
             alt=""
-            class="pointer-events-none absolute inset-0 size-full object-cover"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 size-full scale-110 object-cover opacity-20 blur-md"
           />
-          <div class="pointer-events-none absolute inset-0 bg-plum/80" aria-hidden="true"></div>
-        } @else {
-          <div class="pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
         }
+        <div class="pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
         <div class="relative flex flex-wrap gap-2">
           @if (c.category?.name) {
             <span class="rounded-full bg-white/20 px-3 py-1 text-[12px] font-medium">{{
