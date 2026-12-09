@@ -10,6 +10,8 @@ import {
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { PageHero } from '../../shared/page-hero/page-hero';
+import { BadgeMedal } from '../../shared/badge-medal/badge-medal';
+import { Badge, BadgesService } from '../../core/badges.service';
 
 // One section of the lessons list.
 interface SectionGroup {
@@ -28,13 +30,17 @@ interface ExamRow {
 // The record of one student in one course: his percent, his lessons and his exams.
 @Component({
   selector: 'app-student-record',
-  imports: [RouterLink, AppHeader, AppFooter, PageHero],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero, BadgeMedal],
   templateUrl: './student-record.html',
 })
 export class StudentRecord implements OnInit {
   private route = inject(ActivatedRoute);
   private teacher = inject(TeacherService);
   private exams = inject(ExamService);
+  private badgesService = inject(BadgesService);
+
+  // the badges the student earned (the teacher sees only the earned ones)
+  badges = signal<Badge[]>([]);
 
   courseId = 0;
   studentId = 0;
@@ -94,6 +100,10 @@ export class StudentRecord implements OnInit {
       },
     });
     this.loadExams();
+    this.badgesService.forStudent(this.studentId).subscribe({
+      next: (r) => this.badges.set(r.badges),
+      error: () => this.badges.set([]),
+    });
   }
 
   // For each published exam of the course, find out what this student did.

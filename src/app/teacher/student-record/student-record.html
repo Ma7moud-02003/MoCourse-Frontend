@@ -80,6 +80,22 @@
             </div>
           </div>
 
+          <!-- Badges he earned from his grades and progress -->
+          @if (badges().length > 0) {
+            <section class="rounded-[22px] border border-line bg-white p-5">
+              <h2 class="text-[16px] font-bold">الشارات</h2>
+              <p class="text-[12.5px] text-muted">اللي كسبها من درجاته وتقدّمه.</p>
+              <ul class="mt-3 flex flex-wrap gap-2.5">
+                @for (b of badges(); track b.code) {
+                  <li class="flex items-center gap-2 rounded-full border border-line bg-bg/60 py-1 pe-3.5 ps-1">
+                    <app-badge-medal [code]="b.code" [tier]="b.tier" [size]="34" />
+                    <span class="text-[12.5px] font-semibold text-ink">{{ b.name }}</span>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+
           <!-- Lessons by section -->
           <section class="rounded-[22px] border border-line bg-white p-5">
             <h2 class="text-[16px] font-bold">الدروس</h2>

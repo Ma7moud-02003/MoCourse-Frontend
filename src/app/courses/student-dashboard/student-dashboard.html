@@ -158,6 +158,28 @@
       </div>
 
       <!-- ===== The newest courses ===== -->
+      <!-- His newest badges -->
+      <section class="mt-8">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="font-kufi text-[17px] font-extrabold text-plum">شاراتك</h2>
+          <a routerLink="/badges" class="text-[12.5px] font-semibold text-plum">كل الشارات ‹</a>
+        </div>
+        @if (newestBadges().length > 0) {
+          <ul class="mt-3 flex flex-wrap gap-2.5">
+            @for (b of newestBadges(); track b.code) {
+              <li class="flex items-center gap-2 rounded-full border border-line bg-white py-1 pe-4 ps-1">
+                <app-badge-medal [code]="b.code" [tier]="b.tier" [size]="38" />
+                <span class="text-[13px] font-semibold text-ink">{{ b.name }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="mt-2 rounded-[18px] border border-line bg-white px-4 py-3 text-[13px] leading-7 text-muted">
+            خلّص أول درس أو سلّم أول امتحان وأول شارة هتظهر هنا.
+          </p>
+        }
+      </section>
+
       @if (d.lastCourses.length > 0) {
         <section class="mt-8">
           <div class="flex items-center justify-between gap-3">

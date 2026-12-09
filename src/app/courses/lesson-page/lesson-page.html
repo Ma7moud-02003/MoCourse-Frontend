@@ -248,6 +248,14 @@
             }
           </section>
 
+          <!-- ===== His own notes on this lesson ===== -->
+          <app-lesson-notes
+            [lessonId]="lessonId"
+            [isVideo]="item.type === 'video' && !!item.videoUrl"
+            [currentSecond]="currentSecond"
+            (seek)="seekTo($event)"
+          />
+
           <!-- ===== The lesson before and after this one ===== -->
           @if (previousLesson() || nextLesson()) {
             <nav class="mt-3 grid gap-3 sm:grid-cols-2">

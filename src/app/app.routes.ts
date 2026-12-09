@@ -100,6 +100,18 @@ export const routes: Routes = [
     loadComponent: () => import('./courses/certificates/certificates').then((m) => m.Certificates),
   },
   {
+    // the badges a student earned from his grades and progress
+    path: 'badges',
+    canActivate: [authGuard],
+    loadComponent: () => import('./courses/badges/badges').then((m) => m.Badges),
+  },
+  {
+    // every note the student wrote on lessons
+    path: 'my-notes',
+    canActivate: [authGuard],
+    loadComponent: () => import('./courses/my-notes/my-notes').then((m) => m.MyNotes),
+  },
+  {
     // one certificate, ready to print
     path: 'certificates/:id',
     canActivate: [authGuard],

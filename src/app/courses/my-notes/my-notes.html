@@ -1,0 +1,69 @@
+<div class="flex min-h-dvh flex-col">
+  <app-header />
+
+  <main class="mx-auto w-full max-w-[1000px] flex-1 px-5 pb-16">
+    <p class="mt-6 text-[12px] text-muted">الرئيسية ‹ ملاحظاتي</p>
+    <app-page-hero
+      eyebrow="مذاكرتك"
+      title="ملاحظاتي"
+      sub="كل اللي كتبته على الدروس في مكان واحد. محدش يشوفها غيرك."
+      art="books"
+    />
+
+    @if (loading()) {
+      <p class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">بنجيب ملاحظاتك...</p>
+    }
+    @if (!loading() && error()) {
+      <p class="mt-5 rounded-[12px] bg-alert-bg px-4 py-3 text-[13px] text-alert-ink">{{ error() }}</p>
+    }
+
+    @if (!loading() && notes().length === 0 && !error()) {
+      <p class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] leading-8 text-ink">
+        لسه مكتبتش ملاحظات. افتح أي درس واضغط على "ملاحظاتي على الدرس".
+      </p>
+    }
+
+    @if (notes().length > 0) {
+      @if (courses().length > 1) {
+        <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="الكورس">
+          <button type="button" (click)="courseFilter.set(0)" class="cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold"
+            [class]="courseFilter() === 0 ? 'border-plum bg-plum text-white' : 'border-line bg-white text-ink'">كل الكورسات</button>
+          @for (c of courses(); track c.id) {
+            <button type="button" (click)="courseFilter.set(c.id)" class="cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold"
+              [class]="courseFilter() === c.id ? 'border-plum bg-plum text-white' : 'border-line bg-white text-ink'">{{ c.title }}</button>
+          }
+        </div>
+      }
+
+      <div class="mt-4 space-y-3">
+        @for (g of groups(); track g.lessonId) {
+          <section class="rounded-[22px] border border-line bg-white p-4 md:p-5">
+            <a [routerLink]="['/courses', g.courseId, 'lessons', g.lessonId]" class="flex items-center gap-2">
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-kufi text-[15px] font-extrabold text-plum">{{ g.lessonTitle }}</span>
+                <span class="block truncate text-[11.5px] text-muted">{{ g.courseTitle }}</span>
+              </span>
+              <span class="text-[12px] font-semibold text-plum">افتح الدرس ‹</span>
+            </a>
+            <ul class="mt-3 space-y-2">
+              @for (n of g.notes; track n.id) {
+                <li class="rounded-[14px] bg-bg/70 p-3">
+                  <div class="flex items-center gap-2">
+                    @if (n.second !== null) {
+                      <span class="rounded-full bg-plum px-2.5 py-0.5 text-[12px] font-bold text-white" dir="ltr">▶ {{ clock(n.second) }}</span>
+                    }
+                    <span class="flex-1"></span>
+                    <button type="button" (click)="remove(n)" class="cursor-pointer text-[12px] font-semibold text-coral">مسح</button>
+                  </div>
+                  <p class="mt-1.5 whitespace-pre-line text-[14px] leading-7 text-ink">{{ n.body }}</p>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    }
+  </main>
+
+  <app-footer />
+</div>
