@@ -20,6 +20,32 @@ export function examLimitText(minutes: number | null | undefined): string {
   return days <= 10 ? `${days} أيام` : `${days} يوم`;
 }
 
+// "يوم ١٢ ديسمبر الساعة ١٠ مساءً": an exam time as Cairo reads it, for the lines that tell the
+// student when the result and the answers review open.
+export function examCloseText(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const at = new Date(iso);
+  const zone = 'Africa/Cairo';
+  const day = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', timeZone: zone }).format(at);
+  const month = new Intl.DateTimeFormat('ar-EG', { month: 'long', timeZone: zone }).format(at);
+  const hour24 = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: zone }).format(at));
+  const minute = Number(new Intl.DateTimeFormat('en-GB', { minute: '2-digit', timeZone: zone }).format(at));
+  const number = (value: number) => new Intl.NumberFormat('ar-EG').format(value);
+  const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+  const half = hour24 < 12 ? 'صباحاً' : 'مساءً';
+  const clock = minute === 0 ? `${number(hour12)} ${half}` : `${number(hour12)}:${number(minute)} ${half}`;
+  return `يوم ${day} ${month} الساعة ${clock}`;
+}
+
+// The result switch on the exam form. A new exam starts with it on, so a teacher who does not
+// touch it gets exactly what he gets today; opening an existing exam shows what is stored.
+export function examResultSwitchOn(
+  exam: { showResultImmediately?: boolean | null } | null | undefined,
+): boolean {
+  if (!exam) return true;
+  return exam.showResultImmediately !== false;
+}
+
 // The words for the errors that saving an exam or a question can bring back.
 export function examSaveError(err: HttpErrorResponse): string {
   if (err.status === 403) return 'الكورس ده مش بتاعك، مينفعش تعدّل فيه.';

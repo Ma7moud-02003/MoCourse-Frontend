@@ -1,18 +1,21 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Observable, filter, map, of } from 'rxjs';
 import { ExamQuestion, ExamService, QuestionKind } from '../../core/exam.service';
+import { UploadService } from '../../core/upload.service';
 import { examSaveError } from '../../core/exam-display';
 import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { PageHero } from '../../shared/page-hero/page-hero';
+import { PickedImage, QuestionImagePicker } from '../question-image-picker/question-image-picker';
 
 // One page for one question: a new question, or the edit of an existing one
 // (the address says which). When it is saved he goes back to the exam page.
 @Component({
   selector: 'app-question-form',
-  imports: [RouterLink, AppHeader, AppFooter, PageHero],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero, QuestionImagePicker],
   templateUrl: './question-form.html',
 })
 export class QuestionForm implements OnInit {
@@ -20,6 +23,7 @@ export class QuestionForm implements OnInit {
   private router = inject(Router);
   private exams = inject(ExamService);
   private toast = inject(ToastService);
+  private uploads = inject(UploadService);
 
   courseId = 0;
   examId = 0;
@@ -40,8 +44,31 @@ export class QuestionForm implements OnInit {
   editChoices = signal<{ id: number; text: string }[]>([]);
   editCorrect = signal(0); // the id of the right choice
 
+  // the picture: a new file waits here until he saves; removed = take the current one off
+  image = signal<PickedImage>({ file: null, removed: false });
+  pickerKey = signal(0); // a new key makes the picker start empty again
+
   error = signal('');
   saving = signal(false);
+
+  setImage(picked: PickedImage) {
+    this.image.set(picked);
+  }
+
+  // Sends the chosen file straight to Cloudinary. Answers null when there is no new file.
+  private uploadImage(): Observable<{ imageUrl: string; imagePublicId: string } | null> {
+    const file = this.image().file;
+    if (!file) return of(null);
+    return this.uploads.signAndUpload('question', file).pipe(
+      filter((r) => r.done),
+      map((r) => ({ imageUrl: r.url ?? '', imagePublicId: r.publicId })),
+    );
+  }
+
+  private imageError(err: unknown): string {
+    if (err instanceof Error && err.message === 'too-big') return 'الصورة كبيرة أوي، أكبر حجم 5 ميجا.';
+    return examSaveError(err as HttpErrorResponse);
+  }
 
   ngOnInit() {
     this.courseId = Number(this.route.snapshot.paramMap.get('id'));
@@ -124,12 +151,29 @@ export class QuestionForm implements OnInit {
 
     this.error.set('');
     this.saving.set(true);
+    this.uploadImage().subscribe({
+      next: (uploaded) => this.sendNew(text, mark, filled, again, uploaded),
+      error: (err: unknown) => {
+        this.saving.set(false);
+        this.error.set(this.imageError(err));
+      },
+    });
+  }
+
+  private sendNew(
+    text: string,
+    mark: number,
+    filled: { text: string; index: number }[],
+    again: boolean,
+    uploaded: { imageUrl: string; imagePublicId: string } | null,
+  ) {
     this.exams
       .addQuestion(this.examId, {
         question: text,
         type: this.kind(),
         mark,
         order: this.existingCount + 1,
+        ...(uploaded ?? {}),
         choices: filled.map((choice, position) => ({
           text: choice.text,
           isCorrect: choice.index === this.correct(),
@@ -147,6 +191,8 @@ export class QuestionForm implements OnInit {
             this.choiceTexts.set(['', '', '', '']);
             this.correct.set(0);
             this.kind.set('mcq');
+            this.image.set({ file: null, removed: false });
+            this.pickerKey.update((k) => k + 1);
           } else {
             this.backToExam();
           }
@@ -175,10 +221,23 @@ export class QuestionForm implements OnInit {
     }
     this.saving.set(true);
     this.error.set('');
+    this.uploadImage().subscribe({
+      next: (uploaded) => this.sendEdit(text, mark, uploaded),
+      error: (err: unknown) => {
+        this.saving.set(false);
+        this.error.set(this.imageError(err));
+      },
+    });
+  }
+
+  private sendEdit(text: string, mark: number, uploaded: { imageUrl: string; imagePublicId: string } | null) {
+    // new file = replace, "remove" = take it off, nothing = leave the picture as it is
+    const picture = uploaded ?? (this.image().removed ? { imageUrl: null, imagePublicId: null } : {});
     this.exams
       .updateQuestion(this.questionId, {
         question: text,
         mark,
+        ...picture,
         choices: this.editChoices().map((c) => ({
           id: c.id,
           text: c.text.trim(),

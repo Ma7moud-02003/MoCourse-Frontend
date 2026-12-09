@@ -68,6 +68,7 @@
                 {{ question.order }}. {{ question.question }}
                 <span class="text-[12.5px] font-normal text-muted">({{ question.mark }} درجة)</span>
               </p>
+              <app-question-picture class="mt-2 max-w-[220px]" [url]="question.imageUrl" />
               <ul class="mt-2 flex flex-col gap-1 text-[13.5px]">
                 @for (choice of question.choices; track choice.id) {
                   <li [class]="choice.isCorrect ? 'font-semibold text-plum' : 'text-muted'">
@@ -163,6 +164,21 @@
             [value]="editPassMark()"
             (input)="editPassMark.set($any($event.target).value)"
             class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2 text-[14px] outline-none focus:border-plum"
+          />
+        </label>
+        <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl bg-bg px-3.5 py-2.5">
+          <span>
+            <span class="block text-[13.5px] font-semibold">إظهار النتيجة للطالب فور التسليم</span>
+            <span class="block text-[12px] text-muted"
+              >لو قفلتها، الطالب يشوف نتيجته لما الامتحان يقفل.</span
+            >
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            class="h-6 w-11 shrink-0 cursor-pointer accent-[#2fb58c]"
+            [checked]="editShowResult()"
+            (change)="editShowResult.set($any($event.target).checked)"
           />
         </label>
         @if (!current.isPublished) {
