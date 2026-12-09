@@ -112,7 +112,7 @@
                   >
                     {{ student.status === 'completed' ? 'أكمل الكورس' : 'بيتعلّم' }}
                   </span>
-                  <span class="flex w-28 shrink-0 items-center gap-2 sm:w-52">
+                  <span class="flex w-24 shrink-0 items-center gap-2 sm:w-52">
                     <span class="h-2 flex-1 overflow-hidden rounded-full bg-art">
                       <span
                         class="block h-full rounded-full"
@@ -129,6 +129,29 @@
                     </span>
                   </span>
                 </a>
+                <!-- how to reach him and his guardian, right on the list: the teacher's whole job here -->
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 ps-[52px] text-[12px]">
+                  @if (student.user.phone) {
+                    <a
+                      [href]="'tel:' + student.user.phone"
+                      dir="ltr"
+                      class="font-medium text-plum hover:underline"
+                      >{{ student.user.phone }}</a
+                    >
+                  } @else {
+                    <span class="text-muted/80">مفيش رقم للطالب</span>
+                  }
+                  @if (waLink(student.user.guardianWhatsapp); as link) {
+                    <a
+                      [href]="link"
+                      target="_blank"
+                      rel="noopener"
+                      class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-mint-light px-2.5 py-0.5 font-semibold text-mint hover:bg-mint/15"
+                    >
+                      واتساب ولي الأمر
+                    </a>
+                  }
+                </div>
               </li>
             }
           </ul>
