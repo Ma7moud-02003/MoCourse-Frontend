@@ -5,7 +5,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, debounceTime } from 'rxjs';
 import { realAvatar } from '../../core/avatar';
 import {
-  Category,
   COURSE_LEVELS,
   CourseCard,
   CourseLevel,
@@ -57,13 +56,10 @@ export class CourseList implements OnInit {
   search = signal('');
   level = signal<CourseLevel | ''>('');
   page = signal(1);
-  categoryId = signal<number | null>(null);
   minPrice = signal(0);
   maxPrice = signal(PRICE_TOP);
   readonly priceTop = PRICE_TOP;
 
-  // the category chips and the phone's filter panel
-  categories = signal<Category[]>([]);
   // the teachers row above the courses: a bonus, the page works without it
   teachers = signal<TeacherCard[]>([]);
   // the price slider stays folded behind its chip, so the filters keep one short line
@@ -97,7 +93,6 @@ export class CourseList implements OnInit {
     () =>
       this.search() !== '' ||
       this.level() !== '' ||
-      this.categoryId() !== null ||
       this.priceIsSet(),
   );
 
@@ -121,11 +116,7 @@ export class CourseList implements OnInit {
   }
 
   ngOnInit() {
-    // The chips are a bonus: without them the list still works.
-    this.courseService.categories().subscribe({
-      next: (list) => this.categories.set(list),
-      error: () => {},
-    });
+    // The teachers row is a bonus: without it the list still works.
     this.courseService.teachers().subscribe({
       next: (list) => this.teachers.set(list),
       error: () => {},
@@ -143,7 +134,6 @@ export class CourseList implements OnInit {
       .list({
         title: this.search(),
         level: this.level(),
-        categoryId: this.categoryId(),
         minPrice: this.minPrice(),
         // the top of the slider means "no limit", so we do not send it
         maxPrice: this.maxPrice() < PRICE_TOP ? this.maxPrice() : null,
@@ -203,12 +193,6 @@ export class CourseList implements OnInit {
     this.load();
   }
 
-  setCategory(id: number | null) {
-    this.categoryId.set(id);
-    this.page.set(1);
-    this.load();
-  }
-
   // The two slider handles. The min can never pass the max.
   setMin(value: number) {
     this.minPrice.set(Math.min(value, this.maxPrice()));
@@ -234,7 +218,6 @@ export class CourseList implements OnInit {
   clearFilters() {
     this.search.set('');
     this.level.set('');
-    this.categoryId.set(null);
     this.minPrice.set(0);
     this.maxPrice.set(PRICE_TOP);
     this.page.set(1);
