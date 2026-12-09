@@ -71,6 +71,8 @@ export interface CourseDetails extends CourseCard {
   // finished every lesson. While it is false a finished student just waits for him.
   isFinished?: boolean;
   finishedAt?: string | null;
+  // The teacher's WhatsApp group. The backend gives it only to the course's teacher, an admin and enrolled students.
+  whatsappGroupUrl?: string | null;
 }
 
 // What the page can filter by. Everything is optional: what we do not send, the backend ignores.
@@ -91,6 +93,8 @@ export type SellMode = 'COURSE' | 'SECTION' | 'BOTH';
 
 export interface NewCourse {
   sellMode?: SellMode;
+  // empty text removes the group link on update; the backend checks it is a real WhatsApp link
+  whatsappGroupUrl?: string;
   title: string;
   describtion: string;
   price: number;
@@ -152,6 +156,7 @@ export class CourseService {
     form.append('duration', String(course.duration));
     form.append('level', course.level);
     form.append('categoryId', String(course.categoryId));
+    if (course.whatsappGroupUrl) form.append('whatsappGroupUrl', course.whatsappGroupUrl);
     // a new course has no lessons, so it always starts as a draft: the backend refuses to publish an
     // empty course. He publishes it from the content page once it has a lesson with real content.
     if (course.discountPrice) form.append('discountPrice', String(course.discountPrice));
@@ -176,6 +181,8 @@ export class CourseService {
     form.append('duration', String(course.duration));
     form.append('level', course.level);
     form.append('categoryId', String(course.categoryId));
+    // sent whenever the form has the box (empty text removes the link); a caller that does not know it leaves the link alone
+    if (course.whatsappGroupUrl !== undefined) form.append('whatsappGroupUrl', course.whatsappGroupUrl);
     if (course.discountPrice) form.append('discountPrice', String(course.discountPrice));
     for (const cover of course.covers) form.append('covers[]', cover);
     for (const requirement of course.requirements) form.append('requirements[]', requirement);

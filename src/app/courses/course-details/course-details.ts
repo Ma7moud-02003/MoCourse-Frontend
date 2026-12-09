@@ -23,6 +23,7 @@ import { CourseEnroll } from './course-enroll/course-enroll';
 import { CourseCodeRedeem } from './course-code-redeem/course-code-redeem';
 import { CourseReviews } from './course-reviews/course-reviews';
 import { realAvatar } from '../../core/avatar';
+import { whatsappGroupLink } from '../../core/whatsapp-group';
 import { examLimitText } from '../../core/exam-display';
 
 // One course page: what the course is about, who teaches it, and its content
@@ -227,6 +228,11 @@ export class CourseDetailsPage implements OnInit {
   }
 
   // A student who joined goes back to the lesson he stopped at.
+  // The course's WhatsApp group, only when it is a real WhatsApp link (an empty or odd value shows no button).
+  groupLink(c: CourseDetails): string | null {
+    return whatsappGroupLink(c.whatsappGroupUrl);
+  }
+
   continueLearning(courseId: number) {
     this.progress.resume(courseId).subscribe({
       next: (point) =>

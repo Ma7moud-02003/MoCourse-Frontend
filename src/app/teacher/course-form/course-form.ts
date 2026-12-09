@@ -3,6 +3,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Category, COURSE_LEVELS, CourseLevel, CourseService, SellMode } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
+import { WHATSAPP_GROUP_HINT, whatsappGroupLink } from '../../core/whatsapp-group';
 import { ToastService } from '../../core/toast.service';
 import { UploadService } from '../../core/upload.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
@@ -43,6 +44,11 @@ export class CourseForm implements OnInit {
   sellMode = signal<SellMode>('COURSE');
   level = signal<CourseLevel | null>(null);
   categoryId = signal<number | null>(null);
+  // the course's WhatsApp group invite (optional)
+  whatsappGroup = signal('');
+  readonly whatsappHint = WHATSAPP_GROUP_HINT;
+  // typed but not a real WhatsApp link: the box shows the hint and Save refuses
+  whatsappWrong = computed(() => this.whatsappGroup().trim() !== '' && whatsappGroupLink(this.whatsappGroup()) === null);
   // the two lists: one text box per point, he can add and remove boxes
   covers = signal<string[]>(['']);
   requirements = signal<string[]>(['']);
@@ -113,6 +119,7 @@ export class CourseForm implements OnInit {
         this.sellMode.set(course.sellMode ?? 'COURSE');
         this.duration.set(String(course.duration));
         this.level.set(course.level);
+        this.whatsappGroup.set(course.whatsappGroupUrl ?? '');
         if (course.category?.id) this.categoryId.set(course.category.id);
         this.covers.set(course.covers.length ? course.covers : ['']);
         this.requirements.set(course.requirements.length ? course.requirements : ['']);
@@ -196,6 +203,7 @@ export class CourseForm implements OnInit {
       categoryId: this.categoryId() as number,
       covers: this.lines(this.covers()),
       requirements: this.lines(this.requirements()),
+      whatsappGroupUrl: whatsappGroupLink(this.whatsappGroup()) ?? '',
     };
     // a new course is always a draft (it has no lessons yet); an old one follows the switch,
     // and the backend refuses to publish a course with no lesson that has real content
@@ -226,6 +234,7 @@ export class CourseForm implements OnInit {
     fields: {
       title: string; describtion: string; price: number; sellMode: SellMode; discountPrice: number | null;
       duration: number; level: CourseLevel; categoryId: number; covers: string[]; requirements: string[];
+      whatsappGroupUrl: string;
     },
     visible: boolean,
     thumbnailPublicId: string | null,
@@ -283,6 +292,7 @@ export class CourseForm implements OnInit {
     if (this.lines(this.covers()).length === 0) return 'اكتب نقطة واحدة على الأقل في "هتتعلم إيه".';
     if (this.lines(this.requirements()).length === 0)
       return 'اكتب نقطة واحدة على الأقل في "محتاج تعرف قبل ما تبدأ".';
+    if (this.whatsappWrong()) return 'رابط جروب واتساب مش صح. ' + WHATSAPP_GROUP_HINT;
     // a new course needs a picture; an old one already has one
     if (!this.thumbnail() && this.courseId === null) return 'اختار صورة للكورس.';
 
@@ -294,6 +304,7 @@ export class CourseForm implements OnInit {
     const raw = Array.isArray(body?.message) ? body?.message.join(' ') : body?.message;
     if (raw?.includes('title')) return 'اسم الكورس لازم يكون بين 5 و150 حرف.';
     if (raw?.includes('describtion')) return 'الوصف لازم يكون بين 20 و4000 حرف.';
+    if (raw?.includes('whatsapp')) return 'رابط جروب واتساب مش صح. ' + WHATSAPP_GROUP_HINT;
     if (raw?.includes('Thumbnail')) return 'الصورة مش مقبولة، جرّب صورة تانية.';
     if (err.status === 403) return 'إنشاء كورس متاح لحساب مدرّس بس.';
     return errorMessage(err);
