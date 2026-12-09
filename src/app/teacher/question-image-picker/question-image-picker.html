@@ -1,0 +1,33 @@
+<div class="grid gap-2">
+  <span class="text-[13px] font-medium">صورة للسؤال (اختياري)</span>
+  @if (shown(); as url) {
+    <div class="flex items-start gap-3">
+      <div class="w-[160px] shrink-0"><app-question-picture [url]="url" /></div>
+      <div class="flex flex-wrap gap-2">
+        <label
+          class="cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[12.5px] font-medium"
+        >
+          غيّر الصورة
+          <input type="file" accept="image/*" class="sr-only" (change)="pick($event)" />
+        </label>
+        <button
+          type="button"
+          (click)="remove()"
+          class="cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[12.5px] font-medium text-alert-ink"
+        >
+          شيل الصورة
+        </button>
+      </div>
+    </div>
+  } @else {
+    <label
+      class="w-fit cursor-pointer rounded-full border border-plum px-5 py-2 text-[13px] font-semibold text-plum transition-colors hover:bg-art"
+    >
+      اختار صورة
+      <input type="file" accept="image/*" class="sr-only" (change)="pick($event)" />
+    </label>
+  }
+  @if (error()) {
+    <p class="text-[12.5px] text-red-700" role="alert">{{ error() }}</p>
+  }
+</div>

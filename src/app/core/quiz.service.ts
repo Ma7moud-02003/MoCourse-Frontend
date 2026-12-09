@@ -20,6 +20,7 @@ export interface Quiz {
 export interface QuizQuestion {
   id: number;
   question: string;
+  imageUrl?: string | null;
   mark: number;
   choices: { id: number; text: string }[];
 }
@@ -90,6 +91,7 @@ export interface ReviewChoice {
 export interface ReviewQuestion {
   id: number;
   question: string;
+  imageUrl?: string | null;
   type: string;
   mark: number;
   choices: ReviewChoice[];

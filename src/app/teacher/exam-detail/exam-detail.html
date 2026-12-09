@@ -68,6 +68,7 @@
                 {{ question.order }}. {{ question.question }}
                 <span class="text-[12.5px] font-normal text-muted">({{ question.mark }} درجة)</span>
               </p>
+              <app-question-picture class="mt-2 max-w-[220px]" [url]="question.imageUrl" />
               <ul class="mt-2 flex flex-col gap-1 text-[13.5px]">
                 @for (choice of question.choices; track choice.id) {
                   <li [class]="choice.isCorrect ? 'font-semibold text-plum' : 'text-muted'">

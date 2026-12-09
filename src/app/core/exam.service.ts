@@ -59,6 +59,7 @@ export interface ExamQuestion {
   question: string;
   mark: number;
   order: number;
+  imageUrl?: string | null; // the picture above the question, when it has one
   choices: ExamChoice[];
 }
 
@@ -67,6 +68,8 @@ export interface NewQuestion {
   type: QuestionKind;
   mark: number;
   order: number;
+  imageUrl?: string; // from a finished upload of kind "question"
+  imagePublicId?: string;
   choices: { text: string; isCorrect: boolean; order: number }[];
 }
 
@@ -139,6 +142,9 @@ export class ExamService {
     changes: {
       question?: string;
       mark?: number;
+      // a new picture: both. null on both takes the picture off. Left out = unchanged.
+      imageUrl?: string | null;
+      imagePublicId?: string | null;
       choices?: { id: number; text: string; isCorrect: boolean }[];
     },
   ) {

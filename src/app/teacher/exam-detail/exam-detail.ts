@@ -8,13 +8,14 @@ import { ToastService } from '../../core/toast.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { PageHero } from '../../shared/page-hero/page-hero';
+import { QuestionPicture } from '../../shared/question-picture/question-picture';
 import { ExamAiPanel } from '../exam-ai-panel/exam-ai-panel';
 
 // One exam on its own page: its settings, its questions, and publishing.
 // Adding or editing a question opens a separate page.
 @Component({
   selector: 'app-exam-detail',
-  imports: [RouterLink, AppHeader, AppFooter, PageHero, ExamAiPanel],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero, ExamAiPanel, QuestionPicture],
   templateUrl: './exam-detail.html',
 })
 export class ExamDetail implements OnInit {

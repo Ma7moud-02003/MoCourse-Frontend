@@ -4,7 +4,7 @@ import { Observable, map, filter, switchMap } from 'rxjs';
 import { Upload } from 'tus-js-client';
 import { API_URL } from './config';
 
-export type UploadKind = 'video' | 'pdf' | 'cover' | 'proof';
+export type UploadKind = 'video' | 'pdf' | 'cover' | 'proof' | 'question';
 
 // What the backend's POST /api/upload/sign answers: everything the browser needs
 // to send the file straight to Cloudinary. maxBytes is the cap for this kind,
@@ -43,6 +43,7 @@ export function isBunny(sig: AnyUploadSignature): sig is BunnyUploadSignature {
 
 export interface DirectUploadResult {
   publicId: string;
+  url?: string; // the file's address at Cloudinary, once it is done (not for videos)
   progress: number; // 100 when done
   done: boolean;
 }
@@ -80,15 +81,15 @@ export class UploadService {
     form.append('public_id', sig.publicId);
     if (sig.type) form.append('type', sig.type);
     return this.http
-      .post<{ public_id: string }>(sig.uploadUrl, form, { reportProgress: true, observe: 'events' })
+      .post<{ public_id: string; secure_url?: string }>(sig.uploadUrl, form, { reportProgress: true, observe: 'events' })
       .pipe(
-        map((event: HttpEvent<{ public_id: string }>): DirectUploadResult | null => {
+        map((event: HttpEvent<{ public_id: string; secure_url?: string }>): DirectUploadResult | null => {
           if (event.type === HttpEventType.UploadProgress) {
             const total = event.total ?? file.size;
             return { publicId: '', progress: Math.round((100 * event.loaded) / total), done: false };
           }
           if (event.type === HttpEventType.Response) {
-            return { publicId: event.body?.public_id ?? '', progress: 100, done: true };
+            return { publicId: event.body?.public_id ?? '', url: event.body?.secure_url, progress: 100, done: true };
           }
           return null;
         }),

@@ -39,6 +39,7 @@
               class="mt-1 w-full rounded-xl border-[1.5px] border-line px-3.5 py-2 text-[14px] outline-none focus:border-plum"
             />
           </label>
+          <app-question-image-picker [existingUrl]="question.imageUrl" (changed)="setImage($event)" />
           @for (choice of editChoices(); track choice.id) {
             <div class="flex items-center gap-2">
               <input
@@ -114,6 +115,10 @@
               class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] leading-7 outline-none focus:border-plum"
             ></textarea>
           </label>
+
+          @for (key of [pickerKey()]; track key) {
+            <app-question-image-picker (changed)="setImage($event)" />
+          }
 
           <div class="grid gap-2">
             <span class="text-[13px] font-medium">الاختيارات (علّم على الإجابة الصح)</span>

@@ -1,3 +1,4 @@
+import { QuestionPicture } from '../../shared/question-picture/question-picture';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -21,7 +22,7 @@ import { safePercent } from '../../core/progress.service';
 // then the score at the end.
 @Component({
   selector: 'app-quiz-page',
-  imports: [RouterLink, AppHeader, AppFooter, ExamArt],
+  imports: [RouterLink, AppHeader, AppFooter, ExamArt, QuestionPicture],
   templateUrl: './quiz-page.html',
 })
 export class QuizPage implements OnInit, OnDestroy {
