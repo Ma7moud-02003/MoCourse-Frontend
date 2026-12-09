@@ -27,10 +27,10 @@ describe('QuestionPicture', () => {
     expect(img!.getAttribute('alt')).toBe('صورة السؤال');
   });
 
-  it('scales down: never wider than its box, never taller than 40% of the screen', () => {
+  it('scales down: never wider than its box, never taller than 30% of the screen', () => {
     const img = render('https://res.cloudinary.com/demo/a.png').querySelector('img')!;
     expect(img.className).toContain('max-w-full');
-    expect(img.className).toContain('max-h-[40dvh]');
+    expect(img.className).toContain('max-h-[30dvh]');
     expect(img.className).toContain('h-auto');
   });
 
