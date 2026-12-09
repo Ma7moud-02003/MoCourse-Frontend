@@ -1,7 +1,7 @@
 <div class="flex min-h-dvh flex-col">
   <div class="print:hidden"><app-header /></div>
 
-  <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
+  <main class="mx-auto w-full max-w-[1040px] flex-1 px-4 pb-16 sm:px-5">
     <a
       routerLink="/certificates"
       class="mt-5 inline-flex items-center rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-medium text-ink hover:border-plum/40 print:hidden"
@@ -22,37 +22,90 @@
     }
 
     @if (certificate(); as c) {
-      <!-- The certificate itself -->
-      <section class="mt-6 overflow-hidden rounded-[22px] border border-plum/30 bg-[#fbf9fd]">
-        <div class="h-3 bg-[#55226d]"></div>
-        <div class="m-3 rounded-[16px] border-2 border-double border-plum/40 bg-white px-4 py-8 text-center sm:px-8 md:m-5 md:px-14 md:py-12">
-          <p class="text-[13px] font-semibold tracking-widest text-mint">MoCourse</p>
-          <h1 class="mt-3 text-[26px] font-bold leading-10 text-plum sm:text-[32px] md:text-[38px]">شهادة إتمام كورس</h1>
-          <p class="mt-6 text-[14px] text-muted">بتشهد منصة MoCourse إن</p>
-          <p class="mt-2 break-words text-[24px] font-bold leading-10 md:text-[32px]">{{ c.student.fullName }}</p>
-          <p class="mt-5 text-[14px] text-muted">أتمّ بنجاح كورس</p>
-          <p class="mx-auto mt-2 max-w-full break-words rounded-2xl bg-art px-4 py-2 text-[18px] font-bold leading-9 text-plum md:text-[22px]">{{ c.courseTitle }}</p>
-          @if (c.course.duration) {
-            <p class="mt-3 text-[13px] text-muted">مدة الكورس: {{ c.course.duration }} ساعة</p>
-          }
-          <div class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-1 text-[13px] text-muted">
-            @if (c.completedAt) {
-              <p>تاريخ الإتمام: {{ dateText(c.completedAt) }}</p>
+      <!-- الشهادة: النص على الشمال ولوحة الرسمة على اليمين -->
+      <section class="cert-sheet mt-5">
+        <div class="cert-art">
+          <img src="certificate-progress.svg" alt="رسمة مراحل التعليم من الطفل لحد المتخرج" />
+          <span class="cert-art-word">MoCourse</span>
+        </div>
+
+        <div class="cert-body">
+          <div class="cert-brand">
+            <img src="logo.svg" alt="" />
+            <span>MoCourse</span>
+          </div>
+
+          <p class="cert-eyebrow">CERTIFICATE OF COMPLETION</p>
+          <h1 class="cert-title">شهادة إتمام</h1>
+          <span class="cert-rule"></span>
+
+          <p class="cert-lead">تُمنح هذه الشهادة إلى</p>
+          <p class="cert-name">{{ c.student.fullName }}</p>
+
+          <p class="cert-lead">لإتمامه بنجاح كورس</p>
+          <p class="cert-course">{{ c.courseTitle }}</p>
+
+          <p class="cert-meta">
+            @if (c.course.duration) {
+              <span>{{ c.course.duration }} ساعة تدريبية</span>
             }
-            <p>تاريخ الإصدار: {{ dateText(c.issuedAt) }}</p>
-          </div>
-          <div class="mt-10 grid grid-cols-2 gap-6 text-[12.5px] text-muted md:gap-16">
-            <div class="min-w-0 border-t border-ink/40 pt-2">
-              <p class="break-words font-semibold text-ink">{{ c.course.Instractor ? c.course.Instractor.fullName : '' }}</p>
-              <p>المدرّس</p>
+            @if (c.completedAt) {
+              <span>· أُكمل في {{ dateText(c.completedAt) }}</span>
+            }
+            <span>· صدرت في {{ dateText(c.issuedAt) }}</span>
+          </p>
+
+          <p class="cert-verify">
+            <span class="cert-verify-line" aria-hidden="true"></span>
+            <span>شهادة موثقة برقم يمكن التحقق منه على المنصة</span>
+          </p>
+
+          <div class="cert-foot">
+            <div class="cert-sig">
+              <span class="cert-sigline"></span>
+              <span class="cert-signame">{{ c.course.Instractor ? c.course.Instractor.fullName : 'MoCourse' }}</span>
+              <span class="cert-sigrole">المدرّس</span>
             </div>
-            <div class="min-w-0 border-t border-ink/40 pt-2">
-              <p class="font-semibold text-ink">MoCourse</p>
-              <p>المنصة</p>
+
+            <svg class="cert-seal" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="57" fill="none" stroke="#6b2d86" stroke-width="1.6" />
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#6b2d86" stroke-width="0.9" stroke-dasharray="1.6 4.4" />
+              <circle cx="60" cy="60" r="44" fill="#f4f0f7" />
+              <g transform="translate(36,30) scale(0.78)">
+                <path d="M32 18c-6-4-14-5-24-4v34c10-1 18 0 24 4z" fill="#6b2d86" />
+                <path d="M32 18c6-4 14-5 24-4v34c-10-1-18 0-24 4z" fill="#8a4aa6" />
+                <path
+                  d="M22 28l-5 6 5 6M42 28l5 6-5 6M35 26l-6 16"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+              <text
+                x="60"
+                y="90"
+                text-anchor="middle"
+                font-family="Plus Jakarta Sans, sans-serif"
+                font-size="7"
+                font-weight="800"
+                letter-spacing="1.3"
+                fill="#6b2d86"
+              >
+                MOCOURSE
+              </text>
+            </svg>
+
+            <div class="cert-sig">
+              <span class="cert-sigline"></span>
+              <span class="cert-sigplat">MoCourse</span>
+              <span class="cert-sigrole">المنصة</span>
             </div>
           </div>
-          <p class="mt-8 inline-block max-w-full break-all rounded-lg border border-mint bg-mint-light px-4 py-1.5 text-[12.5px] text-ink">
-            رقم الشهادة: <span dir="ltr" class="font-bold">{{ c.certificateNumber }}</span>
+
+          <p class="cert-number">
+            رقم الشهادة: <b dir="ltr">{{ c.certificateNumber }}</b>
           </p>
         </div>
       </section>
