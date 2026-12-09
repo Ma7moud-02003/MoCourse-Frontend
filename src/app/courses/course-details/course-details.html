@@ -166,6 +166,20 @@
                   >
                 }
               </button>
+              @if (groupLink(c); as group) {
+                <a
+                  [href]="group"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-2 flex w-full items-center justify-center gap-2 rounded-full border border-mint px-5 py-3 text-[14px] font-semibold text-mint hover:bg-mint-light"
+                >
+                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21l1.65-4.9A8.5 8.5 0 1 1 8 19.4L3 21z" />
+                    <path d="M9 10c.5 2 2.5 4 5 5l1.5-1.5-2-1-1 .8c-.8-.4-1.7-1.3-2.1-2.1l.8-1-1-2L9 9z" />
+                  </svg>
+                  جروب الكورس على واتساب
+                </a>
+              }
             } @else if (previewLesson(); as free) {
               <a
                 [routerLink]="['/courses', c.id, 'lessons', free.id]"
