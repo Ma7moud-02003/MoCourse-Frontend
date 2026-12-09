@@ -46,10 +46,15 @@ const STUDENT_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/dashboard', icon: ICONS.home },
   { label: 'تصفّح الكورسات', path: '/courses', icon: ICONS.browse },
   { label: 'كورساتي', path: '/my-courses', icon: ICONS.courses },
+  { label: 'واجباتي', path: '/my-homework', icon: ICONS.books },
   { label: 'شهاداتي', path: '/certificates', icon: ICONS.certificate },
   { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
 ];
+
+// On a phone the student gets six tabs: "شهاداتي" stays in the desktop menu (and in the box on كورساتي),
+// so the bar does not squeeze seven labels.
+const STUDENT_TABS: NavItem[] = STUDENT_LINKS.filter((item) => item.path !== '/certificates');
 
 const TEACHER_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true },
@@ -305,8 +310,8 @@ export class AppHeader implements OnInit, OnDestroy {
     const role = this.auth.role();
     if (role === 'admin') return this.withCommission(ADMIN_TABS);
     // on a phone only the transfers tab is added; the students list stays in the desktop menu
-    if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_LINKS, ASSISTANT_EXTRA.slice(0, 1));
-    return role === 'student' ? STUDENT_LINKS : role === 'assistant' ? ASSISTANT_LINKS : this.withCommission(TEACHER_TABS);
+    if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_TABS, ASSISTANT_EXTRA.slice(0, 1));
+    return role === 'student' ? STUDENT_TABS : role === 'assistant' ? ASSISTANT_LINKS : this.withCommission(TEACHER_TABS);
   });
   roleLabel = computed(() => {
     const role = this.auth.role();

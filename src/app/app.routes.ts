@@ -397,6 +397,12 @@ export const routes: Routes = [
     loadComponent: () => import('./admin/admin-logs').then((m) => m.AdminLogs),
   },
   {
+    // "واجباتي": every homework of every course the student is in, newest first
+    path: 'my-homework',
+    canActivate: [authGuard],
+    loadComponent: () => import('./courses/my-homework/my-homework').then((m) => m.MyHomeworkPage),
+  },
+  {
     // one lesson: its video, its file, or its written text
     path: 'courses/:courseId/lessons/:lessonId',
     canActivate: [authGuard],
