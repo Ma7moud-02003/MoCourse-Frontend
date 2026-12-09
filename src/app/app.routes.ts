@@ -168,6 +168,24 @@ export const routes: Routes = [
     loadComponent: () => import('./teacher/teacher-home').then((m) => m.TeacherHome),
   },
   {
+    // the library: every book the teachers added
+    path: 'books',
+    canActivate: [authGuard],
+    loadComponent: () => import('./books/library').then((m) => m.Library),
+  },
+  {
+    // one book, read page by page on the phone
+    path: 'books/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./books/book-reader').then((m) => m.BookReader),
+  },
+  {
+    // the teacher's own books: add and delete
+    path: 'teacher/books',
+    canActivate: [authGuard],
+    loadComponent: () => import('./teacher/teacher-books/teacher-books').then((m) => m.TeacherBooks),
+  },
+  {
     // the join requests, one tab per status
     path: 'teacher/requests',
     canActivate: [authGuard],

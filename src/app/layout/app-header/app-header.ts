@@ -52,14 +52,16 @@ const STUDENT_LINKS: NavItem[] = [
   { label: 'شهاداتي', path: '/certificates', icon: ICONS.certificate },
   { label: 'شاراتي', path: '/badges', icon: ICONS.badge },
   { label: 'ملاحظاتي', path: '/my-notes', icon: ICONS.note },
+  { label: 'المكتبة', path: '/books', icon: ICONS.books },
   { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
 ];
 
-// The bottom tabs of a student stay at six on a phone: badges, notes and certificates live in the side menu
-// (and on the home page / the box on كورساتي), so the bar does not squeeze nine labels.
+// The bottom tabs of a student stay at six on a phone: badges, notes, certificates and the library live in the
+// side menu (and on the home page / the box on كورساتي / the courses page), so the bar does not squeeze ten labels.
 const STUDENT_TABS: NavItem[] = STUDENT_LINKS.filter(
-  (item) => item.path !== '/badges' && item.path !== '/my-notes' && item.path !== '/certificates',
+  (item) =>
+    item.path !== '/badges' && item.path !== '/my-notes' && item.path !== '/certificates' && item.path !== '/books',
 );
 
 const TEACHER_LINKS: NavItem[] = [
@@ -72,6 +74,7 @@ const TEACHER_LINKS: NavItem[] = [
   { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
   { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.books },
+  { label: 'كتبي', path: '/teacher/books', icon: ICONS.books },
   // shown only while the server has the platform commission switched on
   { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
   // account, payment numbers and assistants live together in the settings section
@@ -90,6 +93,7 @@ const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter(
     item.path !== '/teacher/dashboard' &&
     item.path !== '/teacher/reports' &&
     item.path !== '/teacher/questions' &&
+    item.path !== '/teacher/books' &&
     item.path !== '/teacher/transfers' &&
     item.path !== '/teacher/assistants',
 );

@@ -1,0 +1,64 @@
+<div class="flex min-h-dvh flex-col">
+  <app-header />
+
+  <main class="mx-auto w-full max-w-[940px] flex-1 px-4 pb-16">
+    <app-page-hero
+      eyebrow="مجانًا لكل الطلاب"
+      title="مكتبة الكتب"
+      sub="كتب وملازم PDF من المدرّسين. افتح أي كتاب واقراه على موبايلك."
+      art="books"
+    />
+
+    @if (loading()) {
+      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
+        بنجيب الكتب...
+      </p>
+    } @else if (failed()) {
+      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] leading-7 text-ink">
+        {{ failed() }}
+      </p>
+    } @else if (list().length === 0) {
+      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] leading-7 text-muted">
+        لسه مفيش كتب في المكتبة. أول ما مدرّس يضيف كتاب هتلاقيه هنا.
+      </p>
+    } @else {
+      <ul class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+        @for (book of list(); track book.id) {
+          <li>
+            <a
+              [routerLink]="['/books', book.id]"
+              class="flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-white transition-colors hover:border-plum"
+            >
+              @if (book.coverUrl) {
+                <img
+                  [src]="book.coverUrl"
+                  alt=""
+                  loading="lazy"
+                  class="aspect-[3/4] w-full bg-art object-cover"
+                />
+              } @else {
+                <div class="grid aspect-[3/4] w-full place-items-center bg-art" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" class="size-14" fill="none" stroke="#6b2d86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 8h22a4 4 0 0 1 4 4v28H14a4 4 0 0 1-4-4z" />
+                    <path d="M10 36a4 4 0 0 1 4-4h22M18 16h12M18 22h8" />
+                  </svg>
+                </div>
+              }
+              <div class="flex flex-1 flex-col p-3">
+                <h2 class="line-clamp-2 text-[14px] leading-6 font-bold text-ink">{{ book.title }}</h2>
+                @if (book.teacher) {
+                  <p class="mt-0.5 truncate text-[12px] text-muted">{{ book.teacher.fullName }}</p>
+                }
+                @if (sizeText(book.pdfBytes)) {
+                  <p class="mt-auto pt-2 text-[11.5px] text-muted">PDF · {{ sizeText(book.pdfBytes) }}</p>
+                }
+              </div>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </main>
+
+  <app-footer />
+</div>
