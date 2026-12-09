@@ -1,0 +1,84 @@
+/* Written text: the Arabic keeps the page direction, and anything that is code
+   is cut out of it and drawn left to right, monospace, exactly as it was typed. */
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+/* inside a line of text (an answer choice, a review row) */
+:host(.inline-mode) {
+  display: inline;
+}
+
+.para {
+  /* the new lines the writer typed stay where he put them */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.para + .para {
+  margin-top: 0.85em;
+}
+
+/* `code` inside a sentence: left to right, its own little box, and it wraps
+   instead of pushing the Arabic around it off the page */
+.inline-code,
+.code-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.06em 0.34em;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: #fbf9fd;
+  color: var(--color-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+  font-size: 0.92em;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
+}
+
+/* a fenced block: its own box, left to right, long lines scroll inside it */
+.code-block {
+  direction: ltr;
+  text-align: left;
+  margin: 0.9em 0;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: #fbf9fd;
+}
+
+.code-lang {
+  display: block;
+  padding: 0.3rem 0.9rem;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-art);
+  color: var(--color-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code-block pre code {
+  font: inherit;
+  color: var(--color-ink);
+}

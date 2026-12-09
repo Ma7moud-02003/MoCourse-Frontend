@@ -14,7 +14,7 @@ import { AppFooter } from '../../layout/app-footer/app-footer';
 // post the link in a group: his photo, a short intro, the numbers, his published courses and what students said.
 @Component({
   selector: 'app-public-teacher-page',
-  imports: [RouterLink, DecimalPipe, AppFooter],
+  imports: [RouterLink, DecimalPipe, AppFooter, RichText],
   templateUrl: './teacher-page.html',
   styleUrl: './teacher-page.css',
 })
