@@ -210,7 +210,7 @@ import { AppHeader } from '../../layout/app-header/app-header';
         color: #4a1a60;
       }
       .cert-art img {
-        width: 108%;
+        width: 100%;
         max-width: none;
       }
       .cert-body {
