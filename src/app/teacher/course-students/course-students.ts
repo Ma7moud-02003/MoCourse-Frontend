@@ -1,10 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { map } from 'rxjs';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CourseService } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
 import { CourseStudent, TeacherService } from '../../core/teacher.service';
 import { CourseInviteService, PendingInvites } from '../../core/course-invite.service';
+import { UserService } from '../../core/user.service';
+import { GuardianMessage } from '../guardian-message/guardian-message';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { MiniArt } from '../../shared/mini-art/mini-art';
@@ -14,7 +17,7 @@ import { realAvatar } from '../../core/avatar';
 // The students who joined one course of the teacher.
 @Component({
   selector: 'app-course-students',
-  imports: [RouterLink, AppHeader, AppFooter, PageHero, MiniArt],
+  imports: [RouterLink, AppHeader, AppFooter, PageHero, MiniArt, GuardianMessage],
   templateUrl: './course-students.html',
 })
 export class CourseStudents implements OnInit {
@@ -23,6 +26,7 @@ export class CourseStudents implements OnInit {
   private teacher = inject(TeacherService);
   private courses = inject(CourseService);
   private inviteService = inject(CourseInviteService);
+  private users = inject(UserService);
 
   private courseId = 0;
   courseTitle = signal('');
@@ -31,6 +35,8 @@ export class CourseStudents implements OnInit {
   students = signal<CourseStudent[]>([]);
   loading = signal(true);
   failed = signal(false);
+  // his own name, so the ready message to a guardian says who is writing
+  teacherName = signal('');
 
   ngOnInit() {
     const courseId = Number(this.route.snapshot.paramMap.get('id'));
@@ -38,6 +44,10 @@ export class CourseStudents implements OnInit {
     this.courses.details(courseId).subscribe({
       next: (course) => this.courseTitle.set(course.title),
       error: () => this.courseTitle.set(''),
+    });
+    this.users.me().subscribe({
+      next: (me) => this.teacherName.set(me.personalInfo?.fullName ?? ''),
+      error: () => this.teacherName.set(''),
     });
     this.ngOnInitInvites();
     this.teacher.students(courseId).subscribe({
@@ -115,10 +125,11 @@ export class CourseStudents implements OnInit {
     });
   }
 
-  // A number the teacher can tap on his phone: 01012345678 -> +201012345678
-  waLink(raw: string | null | undefined): string | null {
-    const digits = String(raw ?? '').replace(/[^\d]/g, '');
-    return digits.length >= 8 ? `https://wa.me/${digits}` : null;
+  // how far one student got, asked for only when the teacher opens the guardian message
+  progressLoader(studentId: number) {
+    return () => this.teacher.studentProgress(this.courseId, studentId).pipe(
+      map((p) => p.persentage),
+    );
   }
 
   joined(iso: string): string {

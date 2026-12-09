@@ -146,16 +146,17 @@
                     } @else {
                       <span class="text-muted/80">مفيش رقم للطالب</span>
                     }
-                    @if (waLink(student.user.guardianWhatsapp); as link) {
-                      <a
-                        [href]="link"
-                        target="_blank"
-                        rel="noopener"
-                        class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-mint-light px-2.5 py-0.5 font-semibold text-mint hover:bg-mint/15"
-                      >
-                        واتساب ولي الأمر
-                      </a>
-                    }
+                  </div>
+                  <div class="mt-1.5">
+                    <app-guardian-message
+                      [studentName]="student.user.fullName"
+                      [courseTitle]="courseTitle()"
+                      [teacherName]="teacherName()"
+                      [guardian]="student.user.guardianWhatsapp"
+                      [joinedOn]="joined(student.enrolledAt)"
+                      [defaultTone]="student.status === 'completed' ? 'finished' : 'general'"
+                      [loadProgress]="progressLoader(student.user.id)"
+                    />
                   </div>
                 </div>
                 @if (student.suspendedAt) {
