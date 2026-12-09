@@ -27,10 +27,11 @@ interface OutlineGroup {
 // One lesson, opened from the course page: the video, the file, or the written text.
 import { RichText } from '../../shared/rich-text/rich-text';
 import { LessonNotes } from '../../shared/lesson-notes/lesson-notes';
+import { LessonCommunity } from '../../shared/lesson-community/lesson-community';
 
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer, PageHero, MiniArt, RichText, LessonNotes],
+  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer, PageHero, MiniArt, RichText, LessonNotes, LessonCommunity],
   templateUrl: './lesson-page.html',
 })
 export class LessonPage implements OnInit, OnDestroy {
