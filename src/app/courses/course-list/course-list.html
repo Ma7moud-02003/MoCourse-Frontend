@@ -51,7 +51,7 @@
       </button>
     </form>
 
-    <!-- ===== The filters, in one short bar at the top: the school grade and the category ===== -->
+    <!-- ===== The filters, in one short bar at the top: the school grade and the price ===== -->
     <div class="mt-4 rounded-[16px] border border-line bg-white px-3 py-2">
       <div class="flex items-center gap-2">
         <span class="shrink-0 text-[11px] font-bold text-muted">الصف</span>
@@ -87,40 +87,6 @@
           {{ priceIsSet() ? priceText(minPrice()) + ' – ' + priceText(maxPrice()) : 'السعر' }}
         </button>
       </div>
-
-      @if (categories().length) {
-        <div class="mt-2 flex items-center gap-2 border-t border-line/70 pt-2">
-          <span class="shrink-0 text-[11px] font-bold text-muted">التصنيف</span>
-          <div role="group" aria-label="التخصّص" class="flex flex-1 gap-1.5 overflow-x-auto pb-0.5">
-            <button
-              type="button"
-              (click)="setCategory(null)"
-              class="shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-medium"
-              [class]="
-                categoryId() === null
-                  ? 'border-plum bg-plum text-white'
-                  : 'border-line bg-white text-ink'
-              "
-            >
-              الكل
-            </button>
-            @for (c of categories(); track c.id) {
-              <button
-                type="button"
-                (click)="setCategory(c.id)"
-                class="shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-medium"
-                [class]="
-                  categoryId() === c.id
-                    ? 'border-plum bg-plum text-white'
-                    : 'border-line bg-white text-ink'
-                "
-              >
-                {{ c.name }}
-              </button>
-            }
-          </div>
-        </div>
-      }
 
       @if (priceOpen()) {
         <div class="mt-2 border-t border-line/70 pt-2">
@@ -176,7 +142,9 @@
 
     <!-- ===== The teachers: photos in a row, no cards, above the courses ===== -->
     @if (shownTeachers().length) {
-      <section class="mt-3">
+      <!-- the teachers get room of their own above and below, so they do not sit tight
+           between the filters and the courses -->
+      <section class="mt-10 mb-10 md:mt-12 md:mb-12">
         <!-- The heading starts where the "الكورسات" heading starts; the photos under it sit
              in the middle of the page. -->
         <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
