@@ -186,6 +186,12 @@ export const routes: Routes = [
     loadComponent: () => import('./teacher/teacher-books/teacher-books').then((m) => m.TeacherBooks),
   },
   {
+    // أسئلة الطلبة: the questions students asked on his lessons, answered from one page
+    path: 'teacher/community',
+    canActivate: [authGuard],
+    loadComponent: () => import('./teacher/community/community').then((m) => m.TeacherCommunity),
+  },
+  {
     // the join requests, one tab per status
     path: 'teacher/requests',
     canActivate: [authGuard],
