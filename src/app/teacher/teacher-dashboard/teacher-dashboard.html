@@ -7,7 +7,14 @@
       title="لوحة المدرّس"
       sub="كورساتك وطلابك وفلوسك في مكان واحد."
       art="chart"
-    />
+    >
+      <a
+        routerLink="/teacher/reports"
+        class="inline-block rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold transition-colors hover:bg-white/25"
+      >
+        التقارير: كورس بكورس ‹
+      </a>
+    </app-page-hero>
 
     @if (loading()) {
       <p class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
