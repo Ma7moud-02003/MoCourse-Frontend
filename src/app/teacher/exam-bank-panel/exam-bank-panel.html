@@ -21,7 +21,7 @@
           type="button"
           (click)="setGrade('')"
           [class]="
-            grade() === ''
+            gradeFilter() === ''
               ? 'cursor-pointer rounded-full bg-plum px-3 py-1 text-[12px] font-semibold text-white'
               : 'cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-medium'
           "
@@ -33,7 +33,7 @@
             type="button"
             (click)="setGrade(level.value)"
             [class]="
-              grade() === level.value
+              gradeFilter() === level.value
                 ? 'cursor-pointer rounded-full bg-plum px-3 py-1 text-[12px] font-semibold text-white'
                 : 'cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-medium'
             "
@@ -165,7 +165,7 @@
                       <span class="text-[11px] text-muted">· {{ question.lessonTitle }}</span>
                     }
                   </span>
-                  <span class="mt-1 block text-[13px] leading-6">{{ question.question }}</span>
+                  <app-rich-text class="mt-1 block text-[13px] leading-6" mode="inline" [text]="question.question" />
                 </span>
               </label>
             </li>
