@@ -120,7 +120,9 @@ export class QuestionBankService {
     return this.http.delete<{ deleted: boolean }>(`${API_URL}/question-bank/${id}`);
   }
 
-  // POST /api/question-bank/auto-pick — 5 easy, 10 medium, 5 hard, for example
+  // POST /api/question-bank/auto-pick — 5 easy, 10 medium, 5 hard, for example.
+  // The backend validates every field it is given, so a filter the teacher left on "all"
+  // must be left out of the body: an empty string is a 400, not "no filter".
   autoPick(body: {
     grade?: CourseLevel | '';
     lessonId?: number | null;
@@ -130,7 +132,15 @@ export class QuestionBankService {
     medium?: number;
     hard?: number;
   }) {
-    return this.http.post<PickResult>(`${API_URL}/question-bank/auto-pick`, body);
+    const clean: Record<string, string | number> = {};
+    if (body.grade) clean['grade'] = body.grade;
+    if (body.type) clean['type'] = body.type;
+    if (body.lessonId) clean['lessonId'] = body.lessonId;
+    if (body.courseId) clean['courseId'] = body.courseId;
+    if (body.easy) clean['easy'] = body.easy;
+    if (body.medium) clean['medium'] = body.medium;
+    if (body.hard) clean['hard'] = body.hard;
+    return this.http.post<PickResult>(`${API_URL}/question-bank/auto-pick`, clean);
   }
 
   // POST /api/question-bank/into-exam — copies the chosen questions into the exam
