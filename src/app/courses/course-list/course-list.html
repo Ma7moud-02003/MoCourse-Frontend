@@ -54,28 +54,50 @@
     <!-- ===== The filters, in one short bar at the top: the school grade and the price ===== -->
     <div class="mt-4 rounded-[16px] border border-line bg-white px-3 py-2">
       <div class="flex items-center gap-2">
-        <span class="shrink-0 text-[11px] font-bold text-muted">الصف</span>
-        <div
-          role="group"
-          aria-label="فلترة بالصف الدراسي"
-          class="flex flex-1 gap-1.5 overflow-x-auto pb-0.5"
-        >
-          @for (item of levels; track item.value) {
+        <!-- The school grade: one button that opens a small menu (a sheet on a phone) -->
+        <div class="relative">
+          <button
+            type="button"
+            (click)="levelOpen.set(!levelOpen())"
+            [attr.aria-expanded]="levelOpen()"
+            aria-haspopup="listbox"
+            class="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-medium"
+            [class]="level() ? 'border-plum bg-art text-plum' : 'border-line bg-white text-ink'"
+          >
+            <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path d="M4 6h16M7 12h10M10 18h4" />
+            </svg>
+            {{ level() ? 'الصف: ' + levelLabel() : 'الصف' }}
+          </button>
+
+          @if (levelOpen()) {
             <button
               type="button"
-              (click)="setLevel(item.value)"
-              [attr.aria-pressed]="level() === item.value"
-              class="shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-medium"
-              [class]="
-                level() === item.value
-                  ? 'border-plum bg-plum text-white'
-                  : 'border-line bg-white text-ink'
-              "
-            >
-              {{ item.label }}
-            </button>
+              class="level-backdrop"
+              aria-label="قفل"
+              (click)="levelOpen.set(false)"
+            ></button>
+            <div class="level-menu" role="listbox" aria-label="فلترة بالصف الدراسي">
+              <p class="level-title">اختار الصف</p>
+              @for (item of levels; track item.value) {
+                <button
+                  type="button"
+                  role="option"
+                  [attr.aria-selected]="level() === item.value"
+                  (click)="pickLevel(item.value)"
+                  class="flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-start text-[13px]"
+                  [class]="level() === item.value ? 'bg-art font-bold text-plum' : 'text-ink'"
+                >
+                  {{ item.label }}
+                  @if (level() === item.value) {
+                    <span aria-hidden="true">✓</span>
+                  }
+                </button>
+              }
+            </div>
           }
         </div>
+        <div class="flex-1"></div>
         <!-- The price hides behind this chip so it does not take a column of its own -->
         <button
           type="button"
