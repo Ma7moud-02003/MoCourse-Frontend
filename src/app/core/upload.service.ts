@@ -4,7 +4,7 @@ import { Observable, map, filter, switchMap } from 'rxjs';
 import { Upload } from 'tus-js-client';
 import { API_URL } from './config';
 
-export type UploadKind = 'video' | 'pdf' | 'cover' | 'proof' | 'question';
+export type UploadKind = 'video' | 'pdf' | 'cover' | 'proof' | 'question' | 'homework';
 
 // What the backend's POST /api/upload/sign answers: everything the browser needs
 // to send the file straight to Cloudinary. maxBytes is the cap for this kind,

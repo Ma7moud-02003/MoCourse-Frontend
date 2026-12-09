@@ -11,6 +11,8 @@ import { Quiz, QuizService } from '../../core/quiz.service';
 import { CourseProgress, ProgressService } from '../../core/progress.service';
 import { CourseService } from '../../core/course.service';
 import { CertificateService } from '../../core/certificate.service';
+import { HomeworkForStudent, HomeworkService } from '../../core/homework.service';
+import { dueText, stateLabel, stateTone } from '../../core/homework-display';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { MiniArt } from '../../shared/mini-art/mini-art';
@@ -39,6 +41,7 @@ export class LessonPage implements OnInit, OnDestroy {
   private users = inject(UserService);
   private courses = inject(CourseService);
   private certificates = inject(CertificateService);
+  private homeworks = inject(HomeworkService);
 
   // Text drifting over the video: his name and email. Empty until the account is read.
   watermark = signal('');
@@ -63,6 +66,12 @@ export class LessonPage implements OnInit, OnDestroy {
   // and the exams of the course (they need him to be enrolled, so they may stay empty).
   doneIds = signal<number[]>([]);
   quizzes = signal<Quiz[]>([]);
+
+  // الواجب: the homework the teacher hung on this lesson, with his own state in each
+  homework = signal<HomeworkForStudent[]>([]);
+  readonly dueText = dueText;
+  readonly stateLabel = stateLabel;
+  readonly stateTone = stateTone;
 
   // Progress. It stays empty for a lesson he cannot track (a preview before he joins).
   done = signal(false);
@@ -108,6 +117,7 @@ export class LessonPage implements OnInit, OnDestroy {
     this.lastSent = -1;
     this.videoEl = null;
     this.doneIds.set([]);
+    this.homework.set([]);
     this.courseProgress.set(null);
     this.courseFinished.set(false);
 
@@ -134,6 +144,7 @@ export class LessonPage implements OnInit, OnDestroy {
         this.loadOutline(this.courseId);
         this.loadProgress();
         this.loadQuizzes();
+        this.loadHomework(id);
       },
       error: (err: HttpErrorResponse) => {
         this.loading.set(false);
@@ -171,6 +182,14 @@ export class LessonPage implements OnInit, OnDestroy {
       error: () => undefined,
     });
     this.refreshCourseProgress();
+  }
+
+  // The homework of this lesson. A student who is not enrolled gets nothing here.
+  private loadHomework(lessonId: number) {
+    this.homeworks.forLesson(lessonId).subscribe({
+      next: (list) => this.homework.set(list.homework),
+      error: () => this.homework.set([]),
+    });
   }
 
   private loadQuizzes() {
