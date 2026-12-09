@@ -207,9 +207,11 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
       </div>
     </header>
 
-    <!-- Side menu: desktop only, fixed on the right -->
+    <!-- Side menu: desktop only, fixed on the right.
+         It scrolls on its own when the list is taller than the screen (a short laptop window),
+         and overscroll-contain stops that scroll from pulling the page behind it. -->
     <nav
-      class="fixed bottom-0 right-0 top-16 z-20 hidden border-s border-line bg-white p-2 lg:block"
+      class="fixed bottom-0 right-0 top-16 z-20 hidden overflow-y-auto overscroll-contain border-s border-line bg-white p-2 pb-6 lg:block"
       [ngClass]="collapsed() ? 'w-[76px]' : 'w-[220px]'"
       aria-label="التنقل الرئيسي"
     >
