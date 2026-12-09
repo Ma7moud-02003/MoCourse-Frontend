@@ -64,14 +64,16 @@
         <ol class="mt-3 flex flex-col gap-3">
           @for (question of questions(); track question.id) {
             <li class="rounded-2xl bg-art/50 p-4">
-              <p class="text-[14px] font-semibold">
-                {{ question.order }}. {{ question.question }}
+              <div class="text-[14px] font-semibold">
+                <span>{{ question.order }}.</span>
+                <app-rich-text mode="inline" [text]="question.question" />
                 <span class="text-[12.5px] font-normal text-muted">({{ question.mark }} درجة)</span>
-              </p>
+              </div>
               <ul class="mt-2 flex flex-col gap-1 text-[13.5px]">
                 @for (choice of question.choices; track choice.id) {
                   <li [class]="choice.isCorrect ? 'font-semibold text-plum' : 'text-muted'">
-                    {{ choice.isCorrect ? '✓' : '•' }} {{ choice.text }}
+                    <span>{{ choice.isCorrect ? '✓' : '•' }}</span>
+                    <app-rich-text mode="inline" [text]="choice.text" />
                   </li>
                 }
               </ul>

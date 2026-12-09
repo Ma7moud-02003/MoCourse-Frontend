@@ -12,6 +12,8 @@ import { ExamAiPanel } from '../exam-ai-panel/exam-ai-panel';
 
 // One exam on its own page: its settings, its questions, and publishing.
 // Adding or editing a question opens a separate page.
+import { RichText } from '../../shared/rich-text/rich-text';
+
 @Component({
   selector: 'app-exam-detail',
   imports: [RouterLink, AppHeader, AppFooter, PageHero, ExamAiPanel, RichText],
