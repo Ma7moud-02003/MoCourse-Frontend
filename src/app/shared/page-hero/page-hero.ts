@@ -49,6 +49,12 @@ import { Component, input } from '@angular/core';
               <circle cx="69" cy="54" r="13" fill="#ffd86b" />
               <path d="M63 54l4 4 8-9" stroke="#4a1a60" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
             }
+            @case ('ticket') {
+              <path d="M12 34h72v10a8 8 0 0 0 0 16v10H12V60a8 8 0 0 0 0-16z" fill="#ffffff" />
+              <path d="M40 34v42" stroke="#cdbbd8" stroke-width="3" stroke-dasharray="5 5" />
+              <circle cx="62" cy="52" r="11" fill="#ffd86b" />
+              <path d="M57 52l3.5 3.5 7-7.5" stroke="#4a1a60" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            }
             @case ('star') {
               <path d="M48 10l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#ffd86b" />
               <circle cx="20" cy="80" r="5" fill="#2fb58c" />
@@ -122,5 +128,6 @@ export class PageHero {
     | 'exam'
     | 'play'
     | 'chart'
+    | 'ticket'
   >('search');
 }

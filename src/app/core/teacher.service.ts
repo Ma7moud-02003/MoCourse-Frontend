@@ -114,7 +114,8 @@ export interface CourseStudent {
   enrolledAt: string;
   status: string; // in_progress or completed
   suspendedAt?: string | null; // set when the teacher stopped this student from opening the course
-  user: { id: number; fullName: string; avatar: string | null };
+  // the student's own phone and his guardian's WhatsApp number: contact data the teacher needs to reach them
+  user: { id: number; fullName: string; avatar: string | null; phone?: string | null; guardianWhatsapp?: string | null };
 }
 
 // Everything the teacher area needs: his courses, the join requests, and his payment numbers.

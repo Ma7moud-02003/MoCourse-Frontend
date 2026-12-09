@@ -20,6 +20,7 @@ import { Quiz, QuizService } from '../../core/quiz.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { CourseEnroll } from './course-enroll/course-enroll';
+import { CourseCodeRedeem } from './course-code-redeem/course-code-redeem';
 import { CourseReviews } from './course-reviews/course-reviews';
 import { realAvatar } from '../../core/avatar';
 import { examLimitText } from '../../core/exam-display';
@@ -30,7 +31,7 @@ import { RichText } from '../../shared/rich-text/rich-text';
 
 @Component({
   selector: 'app-course-details',
-  imports: [RouterLink, AppHeader, AppFooter, CourseEnroll, CourseReviews, RichText],
+  imports: [RouterLink, AppHeader, AppFooter, CourseEnroll, CourseCodeRedeem, CourseReviews, RichText],
   styleUrl: './course-details.css',
   templateUrl: './course-details.html',
 })
@@ -358,6 +359,12 @@ export class CourseDetailsPage implements OnInit {
       this.auth.role() === 'student' && !!course && !course.canAccess && !this.wholeOwned() &&
       course.sellMode !== 'SECTION'
     );
+  }
+
+  // A student who is not in the course may have a code from the teacher instead of paying.
+  canUseCode(): boolean {
+    const course = this.course();
+    return this.auth.role() === 'student' && !!course && !course.canAccess && !this.wholeOwned();
   }
 
   // A section he can buy on its own: the course sells by section, the section has a price, he does not own it yet.

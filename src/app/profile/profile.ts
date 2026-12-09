@@ -49,6 +49,10 @@ export class ProfilePage implements OnInit {
   busy = signal('');
 
   name = signal('');
+  // contact data for the student: his own phone, and his guardian's WhatsApp number
+  phone = signal('');
+  guardianWhatsapp = signal('');
+  contactNote = signal<{ ok: boolean; text: string } | null>(null);
   currentPassword = signal('');
   newPassword = signal('');
   confirmDelete = signal(false);
@@ -59,6 +63,8 @@ export class ProfilePage implements OnInit {
       next: (res) => {
         this.profile.set(res.personalInfo);
         this.name.set(res.personalInfo.fullName ?? '');
+        this.phone.set(res.personalInfo.phone ?? '');
+        this.guardianWhatsapp.set(res.personalInfo.guardianWhatsapp ?? '');
         this.loading.set(false);
       },
       error: (err) => {
@@ -112,6 +118,25 @@ export class ProfilePage implements OnInit {
       },
       error: (err) => {
         this.photoNote.set({ ok: false, text: profileError(err) });
+        this.busy.set('');
+      },
+    });
+  }
+
+  // Saves the phone and the guardian number. Both may stay empty: they are for the teacher to reach him.
+  saveContact() {
+    this.busy.set('contact');
+    this.contactNote.set(null);
+    this.users.saveContact({ phone: this.phone().trim(), guardianWhatsapp: this.guardianWhatsapp().trim() }).subscribe({
+      next: (res) => {
+        this.phone.set(res.phone ?? '');
+        this.guardianWhatsapp.set(res.guardianWhatsapp ?? '');
+        this.profile.update((p) => (p ? { ...p, phone: res.phone, guardianWhatsapp: res.guardianWhatsapp } : p));
+        this.contactNote.set({ ok: true, text: 'اتحفظت بيانات الاتصال.' });
+        this.busy.set('');
+      },
+      error: (err) => {
+        this.contactNote.set({ ok: false, text: profileError(err) });
         this.busy.set('');
       },
     });

@@ -14,12 +14,76 @@
       sub="كل الطلاب اللي اشتركوا في الكورس ده، وتقدر توقّف أي حد منهم أو تلغي اشتراكه."
       art="people"
     >
-      @if (students().length > 0) {
-        <span class="rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold">
-          {{ students().length }} طالب
-        </span>
-      }
+      <div class="flex flex-wrap items-center gap-2">
+        @if (students().length > 0) {
+          <span class="rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold">
+            {{ students().length }} طالب
+          </span>
+        }
+        <a
+          [routerLink]="['/teacher/courses', courseId, 'codes']"
+          class="rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold transition-colors hover:bg-white/25"
+        >
+          أكواد الاشتراك
+        </a>
+      </div>
     </app-page-hero>
+
+    <!-- ===== Add a student for free, by his email ===== -->
+    <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+      <h2 class="font-kufi text-[15px] font-black text-plum">أضف طالب بالإيميل (مجاناً)</h2>
+      <p class="mt-1 text-[12.5px] leading-7 text-muted">
+        اكتب إيميل الطالب وهو هيدخل الكورس من غير دفع. لو الإيميل لسه معملش حساب، هيتعمله دعوة، وأول ما
+        يسجّل بنفس الإيميل الكورس هيتفتح له لوحده.
+      </p>
+      <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+        <label for="invite-email" class="sr-only">إيميل الطالب</label>
+        <input
+          id="invite-email"
+          type="email"
+          dir="ltr"
+          placeholder="student@example.com"
+          [value]="inviteEmail()"
+          (input)="inviteEmail.set($any($event.target).value)"
+          (keydown.enter)="invite()"
+          class="w-full flex-1 rounded-xl border-[1.5px] border-line bg-white px-4 py-2.5 text-[13.5px] outline-none placeholder:text-muted/70 focus:border-plum"
+        />
+        <button
+          type="button"
+          (click)="invite()"
+          [disabled]="inviteBusy()"
+          class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+        >
+          {{ inviteBusy() ? 'بنضيف...' : 'أضف الطالب' }}
+        </button>
+      </div>
+      @if (inviteNote(); as note) {
+        <p
+          class="mt-2 rounded-xl px-3.5 py-2.5 text-[12.5px] leading-6"
+          [class]="note.ok ? 'bg-mint-light text-mint' : 'bg-alert-bg text-alert-ink'"
+          role="status"
+        >
+          {{ note.text }}
+        </p>
+      }
+      @if (pending(); as list) {
+        @if (list.count > 0) {
+          <div class="mt-3 rounded-xl bg-bg px-3.5 py-2.5">
+            <p class="text-[12px] font-semibold text-ink">دعوات مستنية التسجيل ({{ list.count }})</p>
+            <ul class="mt-1 flex flex-wrap gap-1.5">
+              @for (invite of list.invites; track invite.id) {
+                <li
+                  dir="ltr"
+                  class="rounded-full bg-white px-2.5 py-0.5 text-[11.5px] text-muted"
+                >
+                  {{ invite.email }}
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      }
+    </section>
 
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
       @if (loading()) {
@@ -45,7 +109,7 @@
         <ul class="divide-y divide-line">
           @for (student of students(); track student.id) {
             <li class="py-3">
-              <div class="flex items-center gap-3">
+              <div class="flex flex-wrap items-start gap-3">
                 @if (realAvatar(student.user.avatar); as pic) {
                   <img
                     [src]="pic"
@@ -63,6 +127,28 @@
                 <div class="min-w-0 flex-1">
                   <p class="truncate text-[14px] font-semibold">{{ student.user.fullName }}</p>
                   <p class="text-[12.5px] text-muted">اشترك في {{ joined(student.enrolledAt) }}</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+                    @if (student.user.phone) {
+                      <a
+                        [href]="'tel:' + student.user.phone"
+                        dir="ltr"
+                        class="font-medium text-plum hover:underline"
+                        >{{ student.user.phone }}</a
+                      >
+                    } @else {
+                      <span class="text-muted/80">مفيش رقم للطالب</span>
+                    }
+                    @if (waLink(student.user.guardianWhatsapp); as link) {
+                      <a
+                        [href]="link"
+                        target="_blank"
+                        rel="noopener"
+                        class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-mint-light px-2.5 py-0.5 font-semibold text-mint hover:bg-mint/15"
+                      >
+                        واتساب ولي الأمر
+                      </a>
+                    }
+                  </div>
                 </div>
                 @if (student.suspendedAt) {
                   <span class="shrink-0 rounded-full bg-[#fdebe4] px-3 py-1 text-[12px] font-semibold text-[#a3402a]">
@@ -73,11 +159,14 @@
                     {{ student.status === 'completed' ? 'خلّص الكورس' : 'بيتعلم' }}
                   </span>
                 }
+              </div>
+
+              <div class="mt-2 flex flex-wrap gap-2 ps-13">
                 <button
                   type="button"
                   (click)="toggleSuspend(student)"
                   [disabled]="busy() === student.user.id"
-                  class="shrink-0 cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-semibold hover:border-plum/40 disabled:opacity-60"
+                  class="cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-semibold hover:border-plum/40 disabled:opacity-60"
                   [class]="student.suspendedAt ? 'text-plum' : 'text-[#a3402a]'"
                 >
                   {{ student.suspendedAt ? 'رجّعه' : 'وقّفه' }}
@@ -86,7 +175,7 @@
                   type="button"
                   (click)="startCancel(student)"
                   [disabled]="busy() === student.user.id"
-                  class="shrink-0 cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-semibold text-[#a3402a] hover:border-coral/50 hover:text-coral disabled:opacity-60"
+                  class="cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] font-semibold text-[#a3402a] hover:border-coral/50 hover:text-coral disabled:opacity-60"
                 >
                   إلغاء الاشتراك
                 </button>

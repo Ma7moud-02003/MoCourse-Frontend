@@ -227,6 +227,13 @@ export const routes: Routes = [
       import('./teacher/course-students/course-students').then((m) => m.CourseStudents),
   },
   {
+    // per-student subscription codes: the teacher makes them, the student types one instead of paying
+    path: 'teacher/courses/:id/codes',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./teacher/course-codes/course-codes').then((m) => m.CourseCodes),
+  },
+  {
     // a teacher adds sections and lessons to his course
     path: 'teacher/courses/:id/content',
     canActivate: [authGuard],

@@ -202,6 +202,9 @@
           @if (canJoin()) {
             <app-course-enroll [courseId]="c.id" [price]="finalPrice(c)" />
           }
+          @if (canUseCode()) {
+            <app-course-code-redeem [courseId]="c.id" />
+          }
           <div id="section-buy">
             @for (picked of buying(); track picked.id) {
               <app-course-enroll

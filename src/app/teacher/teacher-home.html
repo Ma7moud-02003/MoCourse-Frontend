@@ -247,6 +247,12 @@
                     الطلاب
                   </a>
                   <a
+                    [routerLink]="['/teacher/courses', course.id, 'codes']"
+                    class="shrink-0 rounded-full border border-line px-3 py-1.5 text-[12.5px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum"
+                  >
+                    أكواد الاشتراك
+                  </a>
+                  <a
                     [routerLink]="['/teacher/courses', course.id, 'edit']"
                     class="shrink-0 rounded-full border border-line px-3 py-1.5 text-[12.5px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum"
                   >

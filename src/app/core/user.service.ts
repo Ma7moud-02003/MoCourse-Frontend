@@ -9,6 +9,9 @@ export interface Profile {
   email: string;
   role: string;
   avatar: string | null;
+  // contact data only, never a login: the student's phone and his guardian's WhatsApp number
+  phone?: string | null;
+  guardianWhatsapp?: string | null;
 }
 
 // Reading and changing his own account: name, password, photo, and deleting it.
@@ -24,6 +27,14 @@ export class UserService {
   // PATCH /api/user/update — send only what changes. A new password also needs the current one.
   update(changes: { fullName?: string; password?: string; currentPassword?: string; googleCredential?: string }) {
     return this.http.patch<{ message: string }>(`${API_URL}/user/update`, changes);
+  }
+
+  // PATCH /api/user/contact — the student's phone and his guardian's WhatsApp number (empty string clears one)
+  saveContact(body: { phone: string; guardianWhatsapp: string }) {
+    return this.http.patch<{ message: string; phone: string | null; guardianWhatsapp: string | null }>(
+      `${API_URL}/user/contact`,
+      body,
+    );
   }
 
   // PATCH /api/user/avatar — an image up to 2 MB, in the "avatar" field

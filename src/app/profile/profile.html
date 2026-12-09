@@ -131,6 +131,64 @@
             </button>
           </form>
 
+          @if (isStudent()) {
+            <form
+              class="rounded-[22px] border border-line bg-white p-5"
+              (submit)="$event.preventDefault(); saveContact()"
+            >
+              <h2 class="font-kufi text-[15px] font-extrabold text-plum">بيانات الاتصال</h2>
+              <p class="text-[12px] leading-6 text-muted">
+                المدرّس بيشوف الأرقام دي عشان يكلمك أو يكلم ولي أمرك. الإيميل هو اللي بتسجل بيه، والأرقام مش
+                بتفتح الحساب.
+              </p>
+              <label for="phone" class="mt-4 block text-[13px] font-bold">رقم تليفونك</label>
+              <input
+                id="phone"
+                type="tel"
+                dir="ltr"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="01012345678"
+                [value]="phone()"
+                (input)="phone.set(text($event))"
+                class="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+              />
+              <label for="guardian" class="mt-4 block text-[13px] font-bold"
+                >واتساب ولي الأمر</label
+              >
+              <input
+                id="guardian"
+                type="tel"
+                dir="ltr"
+                inputmode="tel"
+                placeholder="01098765432"
+                [value]="guardianWhatsapp()"
+                (input)="guardianWhatsapp.set(text($event))"
+                class="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+              />
+              <p class="mt-1.5 text-[11.5px] leading-6 text-muted">
+                بنستخدمه عشان المدرّس يطمّن ولي الأمر على تقدّمك. مفيش رسايل بتتبعت لوحده.
+              </p>
+              @if (contactNote(); as note) {
+                <p
+                  class="mt-2 text-[13px]"
+                  [class.text-mint]="note.ok"
+                  [class.text-coral]="!note.ok"
+                  role="status"
+                >
+                  {{ note.text }}
+                </p>
+              }
+              <button
+                type="submit"
+                [disabled]="busy() === 'contact'"
+                class="mt-4 cursor-pointer rounded-full bg-mint px-6 py-2.5 text-[14px] font-bold text-white disabled:opacity-60"
+              >
+                حفظ بيانات الاتصال
+              </button>
+            </form>
+          }
+
           <form
             class="rounded-[22px] border border-line bg-white p-5"
             (submit)="$event.preventDefault(); savePassword()"

@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CourseService } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
 import { CourseStudent, TeacherService } from '../../core/teacher.service';
+import { CourseInviteService, PendingInvites } from '../../core/course-invite.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { MiniArt } from '../../shared/mini-art/mini-art';
@@ -21,6 +22,7 @@ export class CourseStudents implements OnInit {
   private route = inject(ActivatedRoute);
   private teacher = inject(TeacherService);
   private courses = inject(CourseService);
+  private inviteService = inject(CourseInviteService);
 
   private courseId = 0;
   courseTitle = signal('');
@@ -37,6 +39,7 @@ export class CourseStudents implements OnInit {
       next: (course) => this.courseTitle.set(course.title),
       error: () => this.courseTitle.set(''),
     });
+    this.ngOnInitInvites();
     this.teacher.students(courseId).subscribe({
       next: (list) => {
         this.students.set(list);
@@ -68,6 +71,54 @@ export class CourseStudents implements OnInit {
         this.problem.set('معرفناش ننفّذ الطلب. جرّب تاني.');
       },
     });
+  }
+
+  // ===== Adding a student for free by email =====
+  inviteEmail = signal('');
+  inviteBusy = signal(false);
+  inviteNote = signal<{ ok: boolean; text: string } | null>(null);
+  pending = signal<PendingInvites | null>(null);
+
+  ngOnInitInvites() {
+    this.inviteService.list(this.courseId).subscribe({
+      next: (list) => this.pending.set(list),
+      error: () => this.pending.set(null),
+    });
+  }
+
+  invite() {
+    const email = this.inviteEmail().trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      this.inviteNote.set({ ok: false, text: 'اكتب إيميل صح، مثلاً name@gmail.com' });
+      return;
+    }
+    this.inviteBusy.set(true);
+    this.inviteNote.set(null);
+    this.inviteService.invite(this.courseId, email).subscribe({
+      next: (result) => {
+        this.inviteBusy.set(false);
+        this.inviteNote.set({ ok: true, text: result.message });
+        this.inviteEmail.set('');
+        if (result.enrolled) {
+          // he is in the course now, so he belongs on the list
+          this.teacher.students(this.courseId).subscribe({
+            next: (list) => this.students.set(list),
+          });
+        } else {
+          this.ngOnInitInvites();
+        }
+      },
+      error: (err: HttpErrorResponse) => {
+        this.inviteBusy.set(false);
+        this.inviteNote.set({ ok: false, text: errorMessage(err) });
+      },
+    });
+  }
+
+  // A number the teacher can tap on his phone: 01012345678 -> +201012345678
+  waLink(raw: string | null | undefined): string | null {
+    const digits = String(raw ?? '').replace(/[^\d]/g, '');
+    return digits.length >= 8 ? `https://wa.me/${digits}` : null;
   }
 
   joined(iso: string): string {
