@@ -32,6 +32,7 @@ const ICONS = {
   transfer: 'M3 7h18v10H3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 10v4M18 10v4',
   students: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M18 15c2 .5 3 2 3 5',
   exams: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
+  books: 'M4 4h5v16H4zM10.5 4h3.5v16h-3.5zM16 5.4l4 1.1-3.7 14.3-4-1.1z',
   wallet: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13h3',
   stats: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   assistants: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
@@ -58,6 +59,7 @@ const TEACHER_LINKS: NavItem[] = [
   { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
   { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
+  { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.books },
   // shown only while the server has the platform commission switched on
   { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
   // account, payment numbers and assistants live together in the settings section
@@ -74,6 +76,7 @@ const TEACHER_LINKS: NavItem[] = [
 const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter(
   (item) =>
     item.path !== '/teacher/dashboard' &&
+    item.path !== '/teacher/questions' &&
     item.path !== '/teacher/transfers' &&
     item.path !== '/teacher/assistants',
 );

@@ -183,6 +183,13 @@ export const routes: Routes = [
       import('./teacher/student-record/student-record').then((m) => m.StudentRecord),
   },
   {
+    // the teacher's own questions, written once and used in any exam
+    path: 'teacher/questions',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./teacher/question-bank/question-bank').then((m) => m.QuestionBank),
+  },
+  {
     // every student of every course
     path: 'teacher/students',
     canActivate: [authGuard],

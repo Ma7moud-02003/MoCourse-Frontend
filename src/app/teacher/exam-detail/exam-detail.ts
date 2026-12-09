@@ -10,6 +10,7 @@ import { AppHeader } from '../../layout/app-header/app-header';
 import { PageHero } from '../../shared/page-hero/page-hero';
 import { QuestionPicture } from '../../shared/question-picture/question-picture';
 import { ExamAiPanel } from '../exam-ai-panel/exam-ai-panel';
+import { ExamBankPanel } from '../exam-bank-panel/exam-bank-panel';
 
 // One exam on its own page: its settings, its questions, and publishing.
 // Adding or editing a question opens a separate page.
@@ -17,7 +18,16 @@ import { RichText } from '../../shared/rich-text/rich-text';
 
 @Component({
   selector: 'app-exam-detail',
-  imports: [RouterLink, AppHeader, AppFooter, PageHero, ExamAiPanel, QuestionPicture, RichText],
+  imports: [
+    RouterLink,
+    AppHeader,
+    AppFooter,
+    PageHero,
+    ExamAiPanel,
+    ExamBankPanel,
+    QuestionPicture,
+    RichText,
+  ],
   templateUrl: './exam-detail.html',
 })
 export class ExamDetail implements OnInit {
@@ -146,6 +156,12 @@ export class ExamDetail implements OnInit {
         this.settingsError.set(examSaveError(err));
       },
     });
+  }
+
+  // The bank copied questions in: the list and the total marks both moved.
+  addedFromBank() {
+    this.loadQuestions();
+    this.loadExam(false);
   }
 
   // ----- the questions -----
