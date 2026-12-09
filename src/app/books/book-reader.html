@@ -1,0 +1,88 @@
+<div class="flex min-h-dvh flex-col">
+  <app-header />
+
+  <main class="mx-auto w-full max-w-[940px] flex-1 px-4 pb-16">
+    <a routerLink="/books" class="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-plum">
+      <span aria-hidden="true">→</span> المكتبة
+    </a>
+
+    @if (failed()) {
+      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] leading-7 text-ink">
+        {{ failed() }}
+      </p>
+    } @else {
+      @if (book(); as b) {
+        <h1 class="mt-2 text-[20px] leading-8 font-bold text-ink">{{ b.title }}</h1>
+        @if (b.teacher) {
+          <p class="text-[13px] text-muted">{{ b.teacher.fullName }}</p>
+        }
+        @if (b.description) {
+          <p class="mt-2 text-[13.5px] leading-7 text-muted">{{ b.description }}</p>
+        }
+      }
+
+      @if (loading()) {
+        <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
+          بنفتح الكتاب...
+        </p>
+      } @else if (drawFailed()) {
+        <div class="mt-4 rounded-[22px] border border-line bg-white px-5 py-8 text-center">
+          <p class="text-[14px] leading-7 text-ink">مقدرناش نعرض الكتاب هنا. تقدر تفتحه في صفحة لوحده.</p>
+          @if (fileUrl(); as url) {
+            <a
+              [href]="url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex min-h-11 items-center rounded-full bg-plum px-6 text-[14px] font-bold text-white"
+            >
+              افتح الـ PDF
+            </a>
+          }
+        </div>
+      } @else {
+        <div
+          class="sticky top-2 z-10 mt-4 flex items-center justify-between rounded-full border border-line bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur"
+        >
+          <span class="px-2 text-[13px] font-semibold text-ink" dir="ltr">{{ current() }} / {{ pages().length }}</span>
+          <span class="flex items-center gap-1">
+            <button
+              type="button"
+              (click)="zoomOut()"
+              [disabled]="zoom() <= 1"
+              aria-label="تصغير"
+              class="grid size-10 place-items-center rounded-full text-[20px] font-bold text-plum disabled:opacity-30"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              (click)="zoomIn()"
+              [disabled]="zoom() >= 3"
+              aria-label="تكبير"
+              class="grid size-10 place-items-center rounded-full text-[20px] font-bold text-plum disabled:opacity-30"
+            >
+              +
+            </button>
+          </span>
+        </div>
+
+        <!-- zoomed pages grow wider than the screen and the student slides sideways -->
+        <div class="mt-3 overflow-x-auto rounded-[18px]" dir="ltr">
+          <div #pagesBox class="flex flex-col gap-3" [style.width.%]="zoom() * 100">
+            @for (p of pages(); track p.number) {
+              <div
+                [attr.data-page]="p.number"
+                class="w-full overflow-hidden rounded-[10px] border border-line bg-white"
+                [style.aspect-ratio]="'1 / ' + p.ratio"
+              >
+                <canvas class="block" [attr.aria-label]="'صفحة ' + p.number"></canvas>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    }
+  </main>
+
+  <app-footer />
+</div>

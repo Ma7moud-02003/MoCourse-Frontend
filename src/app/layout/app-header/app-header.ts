@@ -48,15 +48,21 @@ const STUDENT_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/dashboard', icon: ICONS.home },
   { label: 'تصفّح الكورسات', path: '/courses', icon: ICONS.browse },
   { label: 'كورساتي', path: '/my-courses', icon: ICONS.courses },
+  { label: 'واجباتي', path: '/my-homework', icon: ICONS.books },
   { label: 'شهاداتي', path: '/certificates', icon: ICONS.certificate },
   { label: 'شاراتي', path: '/badges', icon: ICONS.badge },
   { label: 'ملاحظاتي', path: '/my-notes', icon: ICONS.note },
+  { label: 'المكتبة', path: '/books', icon: ICONS.books },
   { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
 ];
 
-// The bottom tabs of a student stay at six: badges and notes live in the side menu and on the home page.
-const STUDENT_TABS: NavItem[] = STUDENT_LINKS.filter((item) => item.path !== '/badges' && item.path !== '/my-notes');
+// The bottom tabs of a student stay at six on a phone: badges, notes, certificates and the library live in the
+// side menu (and on the home page / the box on كورساتي / the courses page), so the bar does not squeeze ten labels.
+const STUDENT_TABS: NavItem[] = STUDENT_LINKS.filter(
+  (item) =>
+    item.path !== '/badges' && item.path !== '/my-notes' && item.path !== '/certificates' && item.path !== '/books',
+);
 
 const TEACHER_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true },
@@ -68,6 +74,7 @@ const TEACHER_LINKS: NavItem[] = [
   { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
   { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
   { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.books },
+  { label: 'كتبي', path: '/teacher/books', icon: ICONS.books },
   // shown only while the server has the platform commission switched on
   { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
   // account, payment numbers and assistants live together in the settings section
@@ -86,6 +93,7 @@ const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter(
     item.path !== '/teacher/dashboard' &&
     item.path !== '/teacher/reports' &&
     item.path !== '/teacher/questions' &&
+    item.path !== '/teacher/books' &&
     item.path !== '/teacher/transfers' &&
     item.path !== '/teacher/assistants',
 );
@@ -203,9 +211,11 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
       </div>
     </header>
 
-    <!-- Side menu: desktop only, fixed on the right -->
+    <!-- Side menu: desktop only, fixed on the right.
+         It scrolls on its own when the list is taller than the screen (a short laptop window),
+         and overscroll-contain stops that scroll from pulling the page behind it. -->
     <nav
-      class="fixed bottom-0 right-0 top-16 z-20 hidden border-s border-line bg-white p-2 lg:block"
+      class="no-scrollbar fixed bottom-0 right-0 top-16 z-20 hidden overflow-y-auto overscroll-contain border-s border-line bg-white p-2 pb-6 lg:block"
       [ngClass]="collapsed() ? 'w-[76px]' : 'w-[220px]'"
       aria-label="التنقل الرئيسي"
     >

@@ -1,0 +1,187 @@
+<div class="flex min-h-dvh flex-col">
+  <app-header />
+
+  <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
+    <app-page-hero
+      eyebrow="مكتبتك"
+      title="كتبي"
+      sub="ارفع كتاب أو ملزمة PDF، وكل الطلاب يقدروا يفتحوها ويقروها من موبايلهم."
+      art="books"
+    >
+      <a routerLink="/teacher" class="font-kufi text-[13px] font-extrabold text-sun">رجوع للرئيسية ‹</a>
+    </app-page-hero>
+
+    @if (!adding()) {
+      <button
+        type="button"
+        (click)="openForm()"
+        class="mt-4 min-h-11 cursor-pointer rounded-full bg-plum px-6 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark"
+      >
+        + كتاب جديد
+      </button>
+    } @else {
+      <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+        <h2 class="font-kufi text-[16px] font-extrabold text-ink">كتاب جديد</h2>
+
+        <label class="mt-4 block">
+          <span class="text-[13px] font-medium">اسم الكتاب</span>
+          <input
+            type="text"
+            maxlength="150"
+            [value]="title()"
+            (input)="title.set($any($event.target).value)"
+            placeholder="مثال: ملزمة الفيزياء، الباب الأول"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+          />
+        </label>
+
+        <label class="mt-3 block">
+          <span class="text-[13px] font-medium">وصف قصير (اختياري)</span>
+          <textarea
+            rows="3"
+            maxlength="1000"
+            [value]="description()"
+            (input)="description.set($any($event.target).value)"
+            class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
+          ></textarea>
+        </label>
+
+        <div class="mt-3 grid gap-3 md:grid-cols-2">
+          <label class="block">
+            <span class="text-[13px] font-medium">ملف الـ PDF (لحد 10 م.ب)</span>
+            <input
+              #pdfInput
+              type="file"
+              accept="application/pdf,.pdf"
+              (change)="pickPdf(pdfInput)"
+              class="mt-1.5 block w-full text-[13px] file:me-3 file:rounded-full file:border-0 file:bg-art file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-plum"
+            />
+            @if (pdf(); as f) {
+              <span class="mt-1 block text-[12px] text-muted">{{ f.name }} · {{ sizeText(f.size) }}</span>
+            }
+          </label>
+          <label class="block">
+            <span class="text-[13px] font-medium">صورة الغلاف (اختياري)</span>
+            <input
+              #coverInput
+              type="file"
+              accept="image/*"
+              (change)="pickCover(coverInput)"
+              class="mt-1.5 block w-full text-[13px] file:me-3 file:rounded-full file:border-0 file:bg-art file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-plum"
+            />
+            @if (cover(); as f) {
+              <span class="mt-1 block text-[12px] text-muted">{{ f.name }}</span>
+            }
+          </label>
+        </div>
+
+        @if (formNote()) {
+          <p class="mt-3 rounded-xl bg-[#fdecec] px-3.5 py-2.5 text-[13px] leading-6 text-[#a12b2b]" role="alert">
+            {{ formNote() }}
+          </p>
+        }
+
+        @if (saving()) {
+          <div class="mt-4" role="status">
+            <div class="h-2 overflow-hidden rounded-full bg-art">
+              <div class="h-full rounded-full bg-mint transition-all" [style.width.%]="progress()"></div>
+            </div>
+            <p class="mt-1.5 text-[12.5px] text-muted">بنرفع الكتاب... {{ progress() }}%</p>
+          </div>
+        }
+
+        <div class="mt-4 flex gap-2">
+          <button
+            type="button"
+            (click)="save()"
+            [disabled]="saving()"
+            class="min-h-11 cursor-pointer rounded-full bg-plum px-6 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+          >
+            {{ saving() ? 'بنرفع...' : 'ضيف للمكتبة' }}
+          </button>
+          <button
+            type="button"
+            (click)="cancelForm()"
+            [disabled]="saving()"
+            class="min-h-11 cursor-pointer rounded-full border border-line px-5 text-[14px] font-medium text-ink disabled:opacity-60"
+          >
+            إلغاء
+          </button>
+        </div>
+      </section>
+    }
+
+    <section class="mt-4">
+      @if (loading()) {
+        <p class="rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[14px] text-muted">بنجيب كتبك...</p>
+      } @else if (loadNote()) {
+        <p class="rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[14px] text-ink">{{ loadNote() }}</p>
+      } @else if (list().length === 0) {
+        <p class="rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[13.5px] leading-7 text-muted">
+          لسه مضفتش كتب. اضغط "كتاب جديد" وارفع أول ملزمة.
+        </p>
+      } @else {
+        <ul class="space-y-3">
+          @for (book of list(); track book.id) {
+            <li class="rounded-[18px] border border-line bg-white p-3">
+              <div class="flex gap-3">
+                @if (book.coverUrl) {
+                  <img [src]="book.coverUrl" alt="" loading="lazy" class="h-24 w-[72px] shrink-0 rounded-lg bg-art object-cover" />
+                } @else {
+                  <div class="grid h-24 w-[72px] shrink-0 place-items-center rounded-lg bg-art text-[11px] font-semibold text-plum" aria-hidden="true">PDF</div>
+                }
+                <div class="min-w-0 flex-1">
+                  <h3 class="line-clamp-2 text-[14.5px] leading-6 font-bold text-ink">{{ book.title }}</h3>
+                  @if (sizeText(book.pdfBytes)) {
+                    <p class="text-[12px] text-muted">PDF · {{ sizeText(book.pdfBytes) }}</p>
+                  }
+                  <div class="mt-2 flex flex-wrap gap-2">
+                    <a
+                      [routerLink]="['/books', book.id]"
+                      class="inline-flex min-h-9 items-center rounded-full border border-line px-4 text-[12.5px] font-medium text-plum"
+                    >
+                      فتح
+                    </a>
+                    @if (confirmingId() !== book.id) {
+                      <button
+                        type="button"
+                        (click)="askDelete(book.id)"
+                        class="min-h-9 cursor-pointer rounded-full border border-line px-4 text-[12.5px] font-medium text-[#a12b2b]"
+                      >
+                        حذف
+                      </button>
+                    }
+                  </div>
+                </div>
+              </div>
+              @if (confirmingId() === book.id) {
+                <div class="mt-3 rounded-xl bg-[#fdecec] p-3">
+                  <p class="text-[13px] leading-6 text-[#a12b2b]">تحذف الكتاب ده؟ هيتشال من المكتبة ومن عند كل الطلاب.</p>
+                  <div class="mt-2 flex gap-2">
+                    <button
+                      type="button"
+                      (click)="remove(book.id)"
+                      [disabled]="deleting()"
+                      class="min-h-9 cursor-pointer rounded-full bg-[#a12b2b] px-4 text-[12.5px] font-semibold text-white disabled:opacity-60"
+                    >
+                      أيوه، احذف
+                    </button>
+                    <button
+                      type="button"
+                      (click)="confirmingId.set(null)"
+                      class="min-h-9 cursor-pointer rounded-full border border-line bg-white px-4 text-[12.5px] font-medium text-ink"
+                    >
+                      لا
+                    </button>
+                  </div>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </main>
+
+  <app-footer />
+</div>

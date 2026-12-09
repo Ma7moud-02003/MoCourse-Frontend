@@ -273,10 +273,39 @@
 
         <section class="rounded-[22px] border border-line bg-white p-5 md:p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-[17px] font-bold">النشر</h2>
+            <h2 class="text-[17px] font-bold">جروب الكورس على واتساب</h2>
             <span
               class="flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white"
               >6</span
+            >
+          </div>
+          <p class="mt-1 text-[13px] text-muted">
+            اختياري. حط رابط دعوة جروب الكورس، وهيظهر للطلاب المشتركين زرار "جروب الكورس على واتساب" في صفحة الكورس. سيبه فاضي لو مفيش جروب.
+          </p>
+          <input
+            type="url"
+            dir="ltr"
+            inputmode="url"
+            [value]="whatsappGroup()"
+            (input)="whatsappGroup.set($any($event.target).value)"
+            placeholder="https://chat.whatsapp.com/..."
+            aria-label="رابط جروب واتساب"
+            [attr.aria-invalid]="whatsappWrong()"
+            class="mt-4 w-full rounded-xl border-[1.5px] bg-white px-3.5 py-2.5 text-left text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+            [class.border-line]="!whatsappWrong()"
+            [class.border-coral]="whatsappWrong()"
+          />
+          @if (whatsappWrong()) {
+            <p class="mt-2 text-[12.5px] leading-6 text-coral">{{ whatsappHint }}</p>
+          }
+        </section>
+
+        <section class="rounded-[22px] border border-line bg-white p-5 md:p-6">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-[17px] font-bold">النشر</h2>
+            <span
+              class="flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white"
+              >7</span
             >
           </div>
           <p class="mt-1 text-[13px] text-muted">
