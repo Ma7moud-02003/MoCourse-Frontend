@@ -13,6 +13,7 @@ import {
   QuizService,
 } from '../../core/quiz.service';
 import { ExamArt } from '../../shared/art/student-art';
+import { RichText } from '../../shared/rich-text/rich-text';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { examCloseText, examLimitText } from '../../core/exam-display';
@@ -22,7 +23,7 @@ import { safePercent } from '../../core/progress.service';
 // then the score at the end.
 @Component({
   selector: 'app-quiz-page',
-  imports: [RouterLink, AppHeader, AppFooter, ExamArt, QuestionPicture],
+  imports: [RouterLink, AppHeader, AppFooter, ExamArt, QuestionPicture, RichText],
   templateUrl: './quiz-page.html',
 })
 export class QuizPage implements OnInit, OnDestroy {

@@ -23,9 +23,11 @@ interface OutlineGroup {
 }
 
 // One lesson, opened from the course page: the video, the file, or the written text.
+import { RichText } from '../../shared/rich-text/rich-text';
+
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer, PageHero, MiniArt],
+  imports: [RouterLink, AppHeader, AppFooter, VideoPlayer, PageHero, MiniArt, RichText],
   templateUrl: './lesson-page.html',
 })
 export class LessonPage implements OnInit, OnDestroy {
@@ -307,14 +309,6 @@ export class LessonPage implements OnInit, OnDestroy {
   }
 
   // The written lesson comes as one long text. We show every empty line as a new paragraph.
-  paragraphs(text: string | null): string[] {
-    if (!text) return [];
-    return text
-      .split(/\n{2,}/)
-      .map((part) => part.trim())
-      .filter((part) => part.length > 0);
-  }
-
   // The course outline can be folded away on every screen: folded, the video gets the full width.
   outlineOpen = signal(true);
   // Wide screens: the course-content panel folds to the side so the player can grow

@@ -140,11 +140,11 @@
         <!-- ===== About ===== -->
         @if (d.teacher.bio) {
           <section class="mt-10 grid gap-6 md:grid-cols-[1.4fr_1fr]">
-            <p
+            <div
               class="rounded-md border-s-[6px] border-mint bg-white px-6 py-5 text-[16px] leading-[2.1] shadow-[0_1px_0_var(--color-line)]"
             >
-              {{ d.teacher.bio }}
-            </p>
+              <app-rich-text [text]="d.teacher.bio" />
+            </div>
             <div class="flex flex-col gap-3">
               @if (grades()) {
                 <div class="flex justify-between gap-3 rounded-xl border-[1.5px] border-ink bg-white px-4 py-3 shadow-[2px_2px_0_var(--color-line)]">

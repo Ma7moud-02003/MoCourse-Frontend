@@ -12,9 +12,11 @@ import { AppFooter } from '../../layout/app-footer/app-footer';
 
 // The public page of one teacher (/t/<link name>). Opens without a login, so a teacher can
 // post the link in a group: his photo, a short intro, the numbers, his published courses and what students said.
+import { RichText } from '../../shared/rich-text/rich-text';
+
 @Component({
   selector: 'app-public-teacher-page',
-  imports: [RouterLink, DecimalPipe, AppFooter],
+  imports: [RouterLink, DecimalPipe, AppFooter, RichText],
   templateUrl: './teacher-page.html',
   styleUrl: './teacher-page.css',
 })

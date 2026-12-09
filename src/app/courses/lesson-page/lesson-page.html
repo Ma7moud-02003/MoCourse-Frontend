@@ -201,11 +201,9 @@
             <!-- ===== Written lesson ===== -->
             @if (item.type === 'text') {
               <div class="p-5 md:p-7">
-                @if (paragraphs(item.content).length > 0) {
-                  <div class="space-y-4 text-[15px] leading-8 text-ink">
-                    @for (part of paragraphs(item.content); track $index) {
-                      <p>{{ part }}</p>
-                    }
+                @if (item.content?.trim()) {
+                  <div class="text-[15px] leading-8 text-ink">
+                    <app-rich-text [text]="item.content" />
                   </div>
                 } @else {
                   <p class="text-[14px] text-muted">المدرّس لسه مكتوبش محتوى للدرس ده.</p>
