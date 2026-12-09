@@ -15,7 +15,7 @@
     <app-page-hero
       eyebrow="كورس"
       [title]="'أكواد اشتراك ' + (courseTitle() || 'الكورس')"
-      sub="كود لكل طالب بدل الدفع. الكود بيتستخدم مرة واحدة، وتقدر تحدد آخر يوم ليه، وتلغيه في أي وقت."
+      sub="كود لكل طالب بدل الدفع. إنت بتختار بيفتح إيه: الكورس كله أو وحدة واحدة بس. الكود بيتستخدم مرة واحدة، وتقدر تحدد آخر يوم ليه، وتلغيه في أي وقت."
       art="ticket"
     >
       @if (data(); as list) {
@@ -29,8 +29,50 @@
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
       <h2 class="font-kufi text-[16px] font-black">اعمل كود جديد</h2>
       <p class="mt-1 text-[12.5px] leading-6 text-muted">
-        الكود بيدّي الكورس كله. الطالب بيكتبه في صفحة الكورس، والكورس بيتفتح له على طول.
+        الطالب بيكتب الكود في صفحة الكورس، واللي إنت بتختاره بيتفتح له على طول.
       </p>
+
+      <div class="mt-4">
+        <p class="block text-[12.5px] font-semibold">الكود بيفتح إيه؟</p>
+        <div class="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="الكود بيفتح إيه؟">
+          @if (wholeCourse()) {
+            <button
+              type="button"
+              role="radio"
+              [attr.aria-checked]="scopeId() === null"
+              (click)="scopeId.set(null)"
+              [class]="pillClass(scopeId() === null)"
+            >
+              الكورس كله
+            </button>
+          }
+          @for (section of sellable(); track section.id) {
+            <button
+              type="button"
+              role="radio"
+              [attr.aria-checked]="scopeId() === section.id"
+              (click)="scopeId.set(section.id)"
+              [class]="pillClass(scopeId() === section.id)"
+            >
+              {{ section.title }}
+              <span class="opacity-70">· {{ sectionPriceText(section) }}</span>
+            </button>
+          }
+        </div>
+
+        @if (!wholeCourse() && sellable().length === 0) {
+          <p class="mt-2 rounded-xl bg-alert-bg px-4 py-3 text-[12.5px] leading-7 text-alert-ink">
+            الكورس ده بيتباع بالوحدة، ولسه مفيش وحدة ليها سعر. حدّد سعر وحدة الأول من
+            <a
+              [routerLink]="['/teacher/courses', courseId, 'content']"
+              class="font-semibold underline"
+              >محتوى الكورس</a
+            >، وبعدها اعمل الكود.
+          </p>
+        } @else {
+          <p class="mt-2 text-[11.5px] leading-6 text-muted">{{ scopeHint() }}</p>
+        }
+      </div>
 
       <div class="mt-4 grid gap-3 sm:grid-cols-3">
         <div>
@@ -75,7 +117,7 @@
       <button
         type="button"
         (click)="create()"
-        [disabled]="busy()"
+        [disabled]="busy() || !canCreate()"
         class="mt-4 cursor-pointer rounded-full bg-plum px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
       >
         {{ busy() ? 'بنعمل الكود...' : 'اعمل الكود' }}
@@ -139,6 +181,9 @@
                   [class]="stateClass(code.state)"
                   >{{ code.stateLabel }}</span
                 >
+                <span class="rounded-full bg-bg px-2.5 py-0.5 text-[11.5px] font-medium text-plum">{{
+                  scopeLabel(code)
+                }}</span>
                 @if (code.studentEmail) {
                   <span class="text-[11.5px] text-muted" dir="ltr">{{ code.studentEmail }}</span>
                 }
@@ -183,8 +228,9 @@
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5">
       <h2 class="font-kufi text-[15px] font-black text-plum">الكود بيتحسب إزاي؟</h2>
       <p class="mt-2 text-[12.5px] leading-7 text-muted">
-        الكود مش بيدفع فلوس ولا بيتخصم من رصيدك. لما طالب يستخدمه، سعر الكورس وقتها بيتسجل ضمن أرباحك في
-        الشهر، ونسبة المنصة (١٠٪) بتتحسب عليها في مستحقات الشهر اللي بتدفعها في آخر الشهر زي المعتاد.
+        الكود مش بيدفع فلوس ولا بيتخصم من رصيدك. لما طالب يستخدمه، سعر اللي الكود بيفتحه بيتسجل ضمن أرباحك
+        في الشهر: الكورس كله لو الكود للكورس، أو سعر الوحدة لو الكود لوحدة. ونسبة المنصة (١٠٪) بتتحسب على
+        المبلغ ده في مستحقات الشهر اللي بتدفعها في آخر الشهر زي المعتاد.
       </p>
     </section>
   </main>

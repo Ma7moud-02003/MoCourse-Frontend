@@ -6,6 +6,7 @@ import { API_URL } from './config';
 export interface SubscriptionCode {
   id: number;
   code: string;
+  section: { id: number; title: string } | null; // empty = the whole course
   state: 'available' | 'used' | 'revoked' | 'expired';
   stateLabel: string;
   studentEmail: string | null;
@@ -27,6 +28,7 @@ export interface CodeList {
 export interface GenerateCodesBody {
   courseId: number;
   count?: number;
+  sectionId?: number; // empty = the whole course; set = the code opens only this section
   expiresOn?: string; // YYYY-MM-DD, the whole day counts
   email?: string; // only this student may use the code
 }
@@ -36,6 +38,7 @@ export interface RedeemResult {
   message: string;
   courseId: number;
   courseTitle: string;
+  sectionTitle: string | null; // set when the code opened one section only
   amount: number;
 }
 
