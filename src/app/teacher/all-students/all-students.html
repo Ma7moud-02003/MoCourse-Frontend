@@ -2,7 +2,16 @@
   <app-header />
 
   <main class="mx-auto w-full max-w-[1000px] flex-1 px-5 pb-16">
-    <app-page-hero eyebrow="طلابك" title="طلابي" sub="اختار الكورس وشوف كل طالب وصل لفين." art="people" />
+    <app-page-hero
+      eyebrow="طلابك"
+      title="طلابي"
+      [sub]="
+        selectedTitle()
+          ? 'بتشوف طلاب: ' + selectedTitle() + '. اختار كورس تاني من فوق لو عايز.'
+          : 'اختار الكورس وشوف كل طالب وصل لفين.'
+      "
+      art="people"
+    />
 
     <!-- One chip per course -->
     <div class="mt-4 flex gap-2 overflow-x-auto">
@@ -16,6 +25,11 @@
           "
         >
           {{ course.title }}
+          @if (counts()[course.id]; as total) {
+            <span class="ms-1.5 rounded-full bg-mint-light px-1.5 py-0.5 text-[11px] font-bold text-mint"
+              >{{ total }}</span
+            >
+          }
         </button>
       }
     </div>
@@ -57,6 +71,14 @@
 
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنحمّل الطلاب...</p>
+        } @else if (students().length === 0) {
+          <div class="mt-4 rounded-[14px] bg-bg px-4 py-6 text-center">
+            <app-mini-art kind="people" [small]="true" />
+            <p class="mt-1 text-[13.5px] text-muted">لسه محدش اشترك في الكورس ده.</p>
+            <p class="mt-1 text-[12.5px] leading-6 text-muted">
+              لو طالب دخل بكود اشتراك، شوف الكورس الصح فوق: الكورس اللي جنبه رقم فيه طلاب.
+            </p>
+          </div>
         } @else if (shown().length === 0) {
           <div class="mt-4 py-4 text-center">
             <app-mini-art kind="people" />

@@ -7,6 +7,7 @@ import { API_URL } from './config';
 export interface TeacherCourse {
   id: number;
   title: string;
+  createdAt?: string; // newest first is how the students page orders his courses
   describtion: string | null;
   price: number;
   discountPrice: number | null;
@@ -165,6 +166,12 @@ export class TeacherService {
     return this.http
       .get<CourseStudent[] | { messsage: string }>(`${API_URL}/enrollment/students/${courseId}`)
       .pipe(map((answer) => (Array.isArray(answer) ? answer : [])));
+  }
+
+  // GET /api/enrollment/course/studentsCount/:courseId — how many students joined one course.
+  // Shown on the course chips of the students page, so he can see which course his students are in.
+  studentsCount(courseId: number) {
+    return this.http.get<number>(`${API_URL}/enrollment/course/studentsCount/${courseId}`);
   }
 
   // PATCH /api/enrollment/suspend/:courseId/:studentId (or unsuspend): stop or allow one student in one course
