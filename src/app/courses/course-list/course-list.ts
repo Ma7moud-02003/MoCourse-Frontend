@@ -64,6 +64,9 @@ export class CourseList implements OnInit {
   teachers = signal<TeacherCard[]>([]);
   // the price slider stays folded behind its chip, so the filters keep one short line
   priceOpen = signal(false);
+  // the grade menu
+  levelOpen = signal(false);
+  levelLabel = computed(() => this.levels.find((l) => l.value === this.level())?.label ?? '');
 
   // What came back from the server
   items = signal<CourseCard[]>([]);
@@ -185,6 +188,11 @@ export class CourseList implements OnInit {
     this.search.set(text);
     this.page.set(1);
     this.load();
+  }
+
+  pickLevel(level: CourseLevel | '') {
+    this.levelOpen.set(false);
+    this.setLevel(level);
   }
 
   setLevel(level: CourseLevel | '') {
