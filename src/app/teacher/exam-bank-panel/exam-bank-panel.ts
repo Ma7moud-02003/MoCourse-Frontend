@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, effect, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COURSE_LEVELS, CourseLevel, levelLabel } from '../../core/course.service';
+import { CurriculumService } from '../../core/curriculum.service';
 import { errorMessage } from '../../core/error-message';
 import {
   BankQuestion,
@@ -25,9 +26,14 @@ export class ExamBankPanel implements OnInit {
   // the grade of the course this exam belongs to: the panel opens on it, so a question from
   // another grade cannot slip into this exam by accident
   grade = input<CourseLevel | null>(null);
+  // the course this exam lives in, so the picker can offer its lessons
+  courseId = input<number | null>(null);
+  // the lesson of the exam itself, when it belongs to one: the picker starts there
+  lessonId = input<number | null>(null);
   saved = output<void>();
 
   private service = inject(QuestionBankService);
+  private curriculum = inject(CurriculumService);
   private toast = inject(ToastService);
 
   readonly levels = COURSE_LEVELS;
@@ -40,6 +46,10 @@ export class ExamBankPanel implements OnInit {
   counts = signal({ easy: 0, medium: 0, hard: 0 });
   gradeFilter = signal<CourseLevel | ''>('');
   difficulty = signal<QuestionDifficulty | ''>('');
+  lessonFilter = signal<number | null>(null);
+  typeFilter = signal<'mcq' | 'true_false' | ''>('');
+  lessons = signal<{ id: number; label: string }[]>([]);
+  lessonsLoading = signal(false);
   search = signal('');
   picked = signal<number[]>([]);
   inserting = signal(false);
@@ -49,18 +59,74 @@ export class ExamBankPanel implements OnInit {
   pickMedium = signal('10');
   pickHard = signal('5');
 
-  // he can widen the filter himself; until he does, the panel follows the exam's own grade
+  // he can widen the filters himself; until he does, the panel follows the exam's own grade and lesson
   private touchedGrade = false;
+  private touchedLesson = false;
 
   constructor() {
     effect(() => {
       const grade = this.grade();
       if (!this.touchedGrade && grade) this.gradeFilter.set(grade);
+      const lesson = this.lessonId();
+      if (!this.touchedLesson && lesson) this.lessonFilter.set(lesson);
     });
   }
 
   ngOnInit() {
-    // nothing loads until he opens the panel, so the exam page stays fast
+    // the lesson list is small and only his own course, so it loads with the page
+    this.loadLessons(this.courseId());
+  }
+
+  // The lessons of the exam's course, grouped by their unit.
+  loadLessons(courseId: number | null) {
+    if (!courseId) return;
+    this.lessonsLoading.set(true);
+    this.curriculum.sections(courseId).subscribe({
+      next: (page) => {
+        const sections = page.data ?? [];
+        const rows: { id: number; label: string }[] = [];
+        let pending = sections.length;
+        if (!pending) {
+          this.lessons.set([]);
+          this.lessonsLoading.set(false);
+          return;
+        }
+        for (const section of sections) {
+          this.curriculum.lessons(section.id).subscribe({
+            next: (list) => {
+              for (const lesson of list) {
+                rows.push({ id: lesson.id, label: `${section.title} › ${lesson.title}` });
+              }
+              if (--pending === 0) {
+                this.lessons.set(rows);
+                this.lessonsLoading.set(false);
+              }
+            },
+            error: () => {
+              if (--pending === 0) {
+                this.lessons.set(rows);
+                this.lessonsLoading.set(false);
+              }
+            },
+          });
+        }
+      },
+      error: () => {
+        this.lessons.set([]);
+        this.lessonsLoading.set(false);
+      },
+    });
+  }
+
+  setLesson(value: string) {
+    this.touchedLesson = true;
+    this.lessonFilter.set(Number(value) || null);
+    this.load();
+  }
+
+  setType(value: 'mcq' | 'true_false' | '') {
+    this.typeFilter.set(value);
+    this.load();
   }
 
   toggle() {
@@ -75,6 +141,8 @@ export class ExamBankPanel implements OnInit {
       .list({
         grade: this.gradeFilter(),
         difficulty: this.difficulty(),
+        type: this.typeFilter(),
+        lessonId: this.lessonFilter(),
         search: this.search(),
         limit: 50,
       })
@@ -117,6 +185,8 @@ export class ExamBankPanel implements OnInit {
     this.service
       .autoPick({
         grade: this.gradeFilter(),
+        lessonId: this.lessonFilter(),
+        type: this.typeFilter(),
         easy: Number(this.pickEasy()) || 0,
         medium: Number(this.pickMedium()) || 0,
         hard: Number(this.pickHard()) || 0,

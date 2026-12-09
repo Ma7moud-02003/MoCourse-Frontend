@@ -78,6 +78,14 @@ export interface NewQuestion {
 export class ExamService {
   private http = inject(HttpClient);
 
+  // GET /api/quiz/quiz-details/:id — one exam with the lesson it belongs to, when it belongs to one.
+  // The exam list does not carry the lesson, so the picker asks here to start on it.
+  details(examId: number) {
+    return this.http.get<{ id: number; lessonId: number | null; sectionId: number | null }>(
+      `${API_URL}/quiz/quiz-details/${examId}`,
+    );
+  }
+
   // GET /api/quiz/insQuizes returns the exams of ALL his courses, so we keep this course's only.
   forCourse(courseId: number) {
     return this.http

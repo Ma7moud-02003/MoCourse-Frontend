@@ -63,6 +63,8 @@
           <app-exam-bank-panel
             [examId]="current.id"
             [grade]="courseLevel()"
+            [courseId]="courseId"
+            [lessonId]="examLesson()"
             (saved)="addedFromBank()"
           />
         }
