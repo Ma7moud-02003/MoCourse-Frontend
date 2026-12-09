@@ -55,11 +55,29 @@ export function handedInText(submitted: number, students: number): string {
   return `${submitted} من ${students} سلّموا`;
 }
 
-// "8 من 10" when the homework has a total, "8" when it does not. Written with a word, not a slash:
-// in a right-to-left line "8 / 10" is drawn as "10 / 8", and the mark reads backwards.
+// "8/10" when the homework has a total, "8" when it does not. The two numbers and the slash are
+// wrapped in left-to-right isolates (U+2066 … U+2069): inside an Arabic line a bare "8/10" is drawn
+// as "10/8", and the isolate keeps the mark reading the right way round wherever it appears.
 export function markText(mark: number | null, maxMark: number | null): string {
   if (mark === null) return '';
-  return maxMark === null ? `${mark}` : `${mark} من ${maxMark}`;
+  return maxMark === null ? `${mark}` : `\u2066${mark}/${maxMark}\u2069`;
+}
+
+// One line of "واجباتي": where the student stands on a homework, in his own words.
+export function rowStateLabel(state: HomeworkState, mark: number | null, maxMark: number | null): string {
+  if (state === 'reviewed') {
+    const mark_ = markText(mark, maxMark);
+    return mark_ ? `اتصحح · ${mark_}` : 'اتصحح';
+  }
+  if (state === 'pending') return 'مسلّم ومستني التصحيح';
+  return 'مستني تسليم';
+}
+
+// The same three colours as the homework page, so a state looks the same everywhere.
+export function rowStateTone(state: HomeworkState): string {
+  if (state === 'reviewed') return 'bg-mint-light text-mint';
+  if (state === 'pending') return 'bg-art text-plum';
+  return 'bg-bg text-muted';
 }
 
 // A homework the teacher made today reads "النهارده"; anything older says when.

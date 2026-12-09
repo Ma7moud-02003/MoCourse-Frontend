@@ -48,6 +48,7 @@ const STUDENT_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/dashboard', icon: ICONS.home },
   { label: 'تصفّح الكورسات', path: '/courses', icon: ICONS.browse },
   { label: 'كورساتي', path: '/my-courses', icon: ICONS.courses },
+  { label: 'واجباتي', path: '/my-homework', icon: ICONS.books },
   { label: 'شهاداتي', path: '/certificates', icon: ICONS.certificate },
   { label: 'شاراتي', path: '/badges', icon: ICONS.badge },
   { label: 'ملاحظاتي', path: '/my-notes', icon: ICONS.note },
@@ -55,8 +56,11 @@ const STUDENT_LINKS: NavItem[] = [
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
 ];
 
-// The bottom tabs of a student stay at six: badges and notes live in the side menu and on the home page.
-const STUDENT_TABS: NavItem[] = STUDENT_LINKS.filter((item) => item.path !== '/badges' && item.path !== '/my-notes');
+// The bottom tabs of a student stay at six on a phone: badges, notes and certificates live in the side menu
+// (and on the home page / the box on كورساتي), so the bar does not squeeze nine labels.
+const STUDENT_TABS: NavItem[] = STUDENT_LINKS.filter(
+  (item) => item.path !== '/badges' && item.path !== '/my-notes' && item.path !== '/certificates',
+);
 
 const TEACHER_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true },

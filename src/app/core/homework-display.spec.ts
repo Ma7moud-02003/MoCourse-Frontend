@@ -6,6 +6,8 @@ import {
   dueText,
   handedInText,
   markText,
+  rowStateLabel,
+  rowStateTone,
   stateLabel,
   stateTone,
   submissionState,
@@ -76,13 +78,41 @@ describe('handedInText', () => {
 });
 
 describe('markText', () => {
-  it('shows the mark out of the total', () => {
-    expect(markText(8, 10)).toBe('8 من 10');
+  it('shows the mark out of the total with a slash', () => {
+    expect(markText(8, 10)).toBe('\u20668/10\u2069');
+  });
+
+  it('keeps the slash run left to right, so an Arabic line cannot flip it', () => {
+    const shown = markText(9, 10);
+    // U+2066 (left-to-right isolate) … U+2069 (pop directional isolate)
+    expect(shown.startsWith('\u2066')).toBe(true);
+    expect(shown.endsWith('\u2069')).toBe(true);
+    expect(shown.replace(/[\u2066\u2069]/g, '')).toBe('9/10');
   });
 
   it('shows the mark alone when the homework has no total', () => {
     expect(markText(8, null)).toBe('8');
     expect(markText(null, 10)).toBe('');
+  });
+});
+
+describe('rowStateLabel', () => {
+  it('says when he still has to hand it in', () => {
+    expect(rowStateLabel('new', null, 10)).toBe('مستني تسليم');
+  });
+
+  it('says when it is waiting for the teacher', () => {
+    expect(rowStateLabel('pending', null, 10)).toBe('مسلّم ومستني التصحيح');
+  });
+
+  it('shows the mark once it is corrected', () => {
+    expect(rowStateLabel('reviewed', 9, 10)).toBe('اتصحح · \u20669/10\u2069');
+    expect(rowStateLabel('reviewed', null, 10)).toBe('اتصحح');
+  });
+
+  it('gives the three states three different colours', () => {
+    const tones = new Set([rowStateTone('new'), rowStateTone('pending'), rowStateTone('reviewed')]);
+    expect(tones.size).toBe(3);
   });
 });
 

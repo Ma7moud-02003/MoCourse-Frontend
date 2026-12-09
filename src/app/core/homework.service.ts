@@ -67,6 +67,28 @@ export interface LessonHomework {
   homework: HomeworkForStudent[];
 }
 
+// "واجباتي": one line of the student's homework list — the homework, its course and lesson, and
+// where he stands on it.
+export interface MyHomeworkRow {
+  id: number;
+  courseId: number;
+  courseTitle: string;
+  lessonId: number;
+  lessonTitle: string;
+  title: string;
+  dueAt: string | null;
+  maxMark: number | null;
+  createdAt: string;
+  state: 'new' | 'pending' | 'reviewed';
+  mark: number | null;
+  submittedAt: string | null;
+  reviewedAt: string | null;
+}
+
+export interface MyHomework {
+  homework: MyHomeworkRow[];
+}
+
 export interface NewHomework {
   lessonId: number;
   title: string;
@@ -117,6 +139,11 @@ export class HomeworkService {
   // GET /api/homework/:id/mine — one homework as the student sees it
   mine(id: number) {
     return this.http.get<HomeworkForStudent>(`${API_URL}/homework/${id}/mine`);
+  }
+
+  // GET /api/homework/mine — "واجباتي": every homework in his courses, newest first
+  allMine() {
+    return this.http.get<MyHomework>(`${API_URL}/homework/mine`);
   }
 
   // POST /api/homework/:id/submission — hand in, or replace the photos until it is corrected
