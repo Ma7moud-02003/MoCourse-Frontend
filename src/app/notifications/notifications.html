@@ -15,6 +15,117 @@
       }
     </app-page-hero>
 
+    <!-- إشعارات الموبايل: the notification that arrives while the site is closed. On iPhone this panel
+         explains the home-screen step instead of showing a button, because Safari only delivers push there. -->
+    @if (push.state() === 'on') {
+      <section class="mt-5 rounded-[22px] border border-line bg-white p-5">
+        <div class="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            class="grid size-10 shrink-0 place-items-center rounded-xl bg-mint-light text-[18px] text-mint"
+          >
+            ✓
+          </span>
+          <div class="min-w-0 flex-1">
+            <h2 class="text-[15px] font-bold">إشعارات الموبايل شغالة</h2>
+            <p class="mt-1 text-[13px] leading-7 text-muted">
+              هنبعتلك إشعار على الجهاز ده أول ما يحصل حاجة تخصك، حتى لو المنصة مقفولة.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                (click)="testPush()"
+                [disabled]="push.busy()"
+                class="cursor-pointer rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white disabled:opacity-60"
+              >
+                {{ push.busy() ? 'بنجرب...' : 'جرّب إشعار' }}
+              </button>
+              <button
+                type="button"
+                (click)="disablePush()"
+                [disabled]="push.busy()"
+                class="cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink disabled:opacity-60"
+              >
+                اقفل الإشعارات
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (push.state() === 'off') {
+      <section class="mt-5 rounded-[22px] border border-line bg-white p-5">
+        <div class="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            class="grid size-10 shrink-0 place-items-center rounded-xl bg-art text-[18px] text-plum"
+          >
+            ★
+          </span>
+          <div class="min-w-0 flex-1">
+            <h2 class="text-[15px] font-bold">فعّل إشعارات الموبايل</h2>
+            <p class="mt-1 text-[13px] leading-7 text-muted">
+              عشان تعرف أول ما يحصل حاجة تخصك — طالب دفع، مدرس صحّح واجبك، رسالة جديدة — من غير ما تفتح
+              المنصة كل شوية.
+            </p>
+            <button
+              type="button"
+              (click)="enablePush()"
+              [disabled]="push.busy()"
+              class="mt-3 cursor-pointer rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white disabled:opacity-60"
+            >
+              {{ push.busy() ? 'بنفعّل...' : 'فعّل الإشعارات' }}
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (push.state() === 'ios-install') {
+      <section class="mt-5 rounded-[22px] border border-line bg-white p-5">
+        <div class="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            class="grid size-10 shrink-0 place-items-center rounded-xl bg-art text-[18px] text-plum"
+          >
+            ★
+          </span>
+          <div class="min-w-0 flex-1">
+            <h2 class="text-[15px] font-bold">إشعارات الموبايل على الآيفون</h2>
+            <p class="mt-1 text-[13px] leading-7 text-muted">
+              على الآيفون الإشعارات مش بتشتغل من سفاري على طول. لازم تضيف المنصة لشاشة الموبايل الأول:
+            </p>
+            <ol class="mt-2 list-decimal space-y-1 ps-5 text-[13px] leading-7 text-ink">
+              <li>افتح المنصة في سفاري.</li>
+              <li>دوس زرار المشاركة (المربع اللي فيه سهم لفوق).</li>
+              <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
+              <li>افتح المنصة من الأيقونة اللي ظهرت، وفعّل الإشعارات من هنا.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (push.state() === 'denied') {
+      <section class="mt-5 rounded-[22px] border border-line bg-white p-5">
+        <div class="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fdebe4] text-[18px] text-[#a3402a]"
+          >
+            ✕
+          </span>
+          <div class="min-w-0 flex-1">
+            <h2 class="text-[15px] font-bold">الإشعارات مقفولة من المتصفح</h2>
+            <p class="mt-1 text-[13px] leading-7 text-muted">
+              افتح إعدادات الموقع في المتصفح، اسمح بالإشعارات، وارجع للصفحة دي.
+            </p>
+          </div>
+        </div>
+      </section>
+    }
+
     <div role="tablist" class="mt-5 inline-flex rounded-full border border-line bg-white p-1">
       <button
         type="button"

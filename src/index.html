@@ -11,6 +11,13 @@
   <link rel="alternate icon" href="favicon.ico">
   <!-- the colour of the browser bar on a phone -->
   <meta name="theme-color" content="#6b2d86">
+  <!-- Adding the site to the phone's home screen (manifest + Apple tags): on iPhone this is also the only
+       way Safari delivers web push notifications, see src/app/core/push.service.ts -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MoCourse">
 </head>
 <body>
   <!-- Angular puts the whole app inside this tag -->
