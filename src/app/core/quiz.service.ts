@@ -55,11 +55,15 @@ export function isFinishedResult(answer: StartResponse): answer is QuizResult {
 export interface QuizResult {
   attemptId: number;
   quizId: number;
-  score: number;
-  totalMarks: number;
-  percentage: number;
-  passMark: number;
-  passed: boolean;
+  // a teacher who turned "show the result immediately" off holds the score back until the exam closes:
+  // then resultHidden is true, resultOpensAt says when it appears, and the score fields are not sent at all
+  resultHidden: boolean;
+  resultOpensAt: string | null;
+  score?: number;
+  totalMarks?: number;
+  percentage?: number;
+  passMark?: number;
+  passed?: boolean;
   submittedAt: string;
   // the answers review opens only when the exam window closes: another student may still
   // be sitting the same exam, so the answer key cannot be out before that

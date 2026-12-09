@@ -64,10 +64,16 @@
             <div class="mt-5 rounded-[14px] bg-art px-5 py-4">
               <p class="text-[14.5px] font-bold text-plum">إنت سلّمت الامتحان ده خلاص.</p>
               @if (mine()?.result; as done) {
-                <p class="mt-1 text-[13px] leading-7 text-muted">
-                  درجتك {{ done.score }} من {{ done.totalMarks }} ({{ percent(done) }}%) —
-                  {{ done.passed ? 'ناجح' : 'محتاج درجة أعلى' }}.
-                </p>
+                @if (done.resultHidden) {
+                  <p class="mt-1 text-[13px] leading-7 text-muted">
+                    النتيجة هتظهر لما الامتحان يقفل {{ cairoWhen(done.resultOpensAt) }}.
+                  </p>
+                } @else {
+                  <p class="mt-1 text-[13px] leading-7 text-muted">
+                    درجتك {{ done.score }} من {{ done.totalMarks }} ({{ percent(done) }}%) —
+                    {{ done.passed ? 'ناجح' : 'محتاج درجة أعلى' }}.
+                  </p>
+                }
               }
               <button
                 type="button"
@@ -153,6 +159,7 @@
                 {{ quiz() ? quiz()!.title : 'امتحان الكورس' }}
               </h1>
             </div>
+            @if (!r.resultHidden) {
             <!-- a light drawing: a medal when he passed, a target when he needs another look -->
             <svg
               viewBox="0 0 96 96"
@@ -199,8 +206,18 @@
                 />
               }
             </svg>
+            }
           </div>
 
+          @if (r.resultHidden) {
+            <!-- the teacher holds the result back until the exam closes: no score, no total, no pass state -->
+            <div class="mt-5 rounded-[16px] bg-white/10 px-4 py-4">
+              <p class="text-[13.5px] leading-7 font-semibold">تم تسليم الامتحان</p>
+              <p class="mt-1 text-[13px] leading-7 text-white/85">
+                النتيجة هتظهر لما الامتحان يقفل {{ cairoWhen(r.resultOpensAt) }}.
+              </p>
+            </div>
+          } @else {
           <div class="mt-5 flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
             <!-- the ring: the colored part is the percentage he got -->
             <div class="relative size-[132px] shrink-0">
@@ -255,6 +272,7 @@
             </div>
           </div>
 
+          }
           <div class="mt-5 flex flex-wrap items-center gap-2.5">
             <a
               routerLink="/courses/{{ courseId }}"
@@ -270,6 +288,7 @@
             </a>
           </div>
 
+          @if (!r.resultHidden) {
           <!-- The answers review. It opens only after the exam window closes: while other
                students may still be sitting the same exam, the answer key stays on the server. -->
           <div class="mt-5 rounded-[16px] bg-white/10 px-4 py-4">
@@ -302,11 +321,11 @@
               <p class="text-[12.5px] text-white/70">بنجهّز مراجعة إجاباتك…</p>
             } @else {
               <p class="text-[13px] leading-7 text-white/85">
-                مراجعة الإجابات بتفتح بعد ما الامتحان يقفل{{ r.reviewOpensAt ? ' — ' + whenText(r.reviewOpensAt) : '' }}،
-                عشان محدش يشوف الإجابات الصح وإحنا لسه بنمتحن.
+                المراجعة هتفتح لما الامتحان يقفل {{ cairoWhen(r.reviewOpensAt) }}.
               </p>
             }
           </div>
+          }
         </div>
       </section>
     }

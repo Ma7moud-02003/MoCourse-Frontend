@@ -14,7 +14,7 @@ import {
 import { ExamArt } from '../../shared/art/student-art';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
-import { examLimitText } from '../../core/exam-display';
+import { examCloseText, examLimitText } from '../../core/exam-display';
 import { safePercent } from '../../core/progress.service';
 
 // Taking one exam: one question at a time, an answer saved as soon as it is picked,
@@ -139,6 +139,12 @@ export class QuizPage implements OnInit, OnDestroy {
   // An exam time in Arabic, in the user's local time.
   whenText(iso: string): string {
     return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  // "يوم ١٢ ديسمبر الساعة ١٠ مساءً": when the exam closes, for the lines that say when the result
+  // and the answers review open.
+  cairoWhen(iso: string | null): string {
+    return examCloseText(iso);
   }
 
   // "ابدأ الامتحان": starting also tells us whether he already has an attempt:
