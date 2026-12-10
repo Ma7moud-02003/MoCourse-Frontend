@@ -10,16 +10,43 @@ import { AppHeader } from '../../layout/app-header/app-header';
   imports: [AppHeader, AppFooter, RouterLink],
   templateUrl: './certificate-view.html',
   styles: `
+    /* الشهادة نفسها زي ما هي. اللي بيتغير الإطار اللي حواليها: مساحة هادية
+       بلون المنصة، والشهادة قاعدة جواها بحد رفيع وظل خفيف على طبقتين. */
+    .cert-stage {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(107, 45, 134, 0.09);
+      background:
+        radial-gradient(90% 120% at 100% 0%, #f1e5f8 0%, rgba(241, 229, 248, 0) 62%),
+        radial-gradient(80% 100% at 0% 100%, #e4f7f0 0%, rgba(228, 247, 240, 0) 62%),
+        #faf6fc;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
     /* الشهادة: ورقة واحدة، النص على الشمال ولوحة الرسمة على اليمين.
        على الموبايل اللوحة بتبقى شريط فوق والنص تحته. */
     .cert-sheet {
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      border: 1px solid var(--color-line);
-      border-radius: 20px;
+      border: 1px solid rgba(107, 45, 134, 0.14);
+      border-radius: 22px;
       background: #fff;
-      box-shadow: 0 18px 40px -30px rgba(74, 26, 96, 0.55);
+      box-shadow:
+        inset 0 1px 0 #fff,
+        0 1px 2px rgba(42, 22, 54, 0.05),
+        0 18px 34px -26px rgba(74, 26, 96, 0.5),
+        0 48px 80px -60px rgba(74, 26, 96, 0.5);
+    }
+
+    /* أزرار الشهادة: على الموبايل شريط ثابت فوق التابات عشان ميبقوش تحت الشاشة،
+       وعلى الديسكتوب صف عادي تحت الشهادة. */
+    @media (min-width: 1024px) {
+      .cert-stage {
+        padding: 20px;
+        border-radius: 34px;
+      }
     }
 
     .cert-art {
@@ -270,6 +297,12 @@ import { AppHeader } from '../../layout/app-header/app-header';
         size: A4 landscape;
         margin: 0;
       }
+      .cert-stage {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+      }
       .cert-sheet {
         border: 0;
         border-radius: 0;
@@ -288,6 +321,9 @@ export class CertificateView implements OnInit {
 
   downloading = signal(false);
   downloadError = signal('');
+
+  // the copy button next to the number
+  copied = signal(false);
 
   // saves the designed PDF from the server
   download(id: number) {
@@ -328,6 +364,17 @@ export class CertificateView implements OnInit {
 
   print() {
     window.print();
+  }
+
+  // Copies the number so he can send it to whoever asks for it.
+  async copyNumber(number: string) {
+    try {
+      await navigator.clipboard.writeText(number);
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 1800);
+    } catch {
+      // the browser refused the clipboard: the number is on the sheet to select by hand
+    }
   }
 
   dateText(value: string): string {
