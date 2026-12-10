@@ -5,45 +5,6 @@
     <p class="mt-6 text-[12px] text-muted">الرئيسية ‹ شهاداتي</p>
     <app-page-hero eyebrow="إنجازاتك" title="شهاداتي" sub="الشهادات اللي حصلت عليها لحد دلوقتي." art="cert" />
 
-    <!-- Intro card (a drawing comes in step 5) -->
-    <section
-      class="mt-4 rounded-[22px] border border-line bg-white p-5 md:flex md:items-center md:gap-5 md:p-6"
-    >
-      <div
-        aria-hidden="true"
-        class="mb-4 grid h-24 place-items-center rounded-2xl bg-art md:mb-0 md:h-28 md:w-48 md:shrink-0"
-      >
-        <svg viewBox="0 0 80 60" class="h-16">
-          <rect
-            x="10"
-            y="8"
-            width="60"
-            height="42"
-            rx="6"
-            fill="#fff"
-            stroke="#6b2d86"
-            stroke-width="3"
-          />
-          <circle cx="40" cy="26" r="9" fill="#2fb58c" />
-          <path
-            d="M35 26l4 4 7-8"
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path d="M20 42h40" stroke="#ded4e6" stroke-width="3" stroke-linecap="round" />
-        </svg>
-      </div>
-      <div>
-        <h2 class="text-[20px] font-bold text-plum">شهاداتك بتثبت اللي تعبت فيه</h2>
-        <p class="mt-1 text-[13px] leading-7 text-muted">
-          كل كورس بتخلّصه بتاخد عليه شهادة برقم فريد، وأي حد يقدر يتأكد منها.
-        </p>
-      </div>
-    </section>
-
     @if (loading()) {
       <p
         class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
@@ -61,150 +22,327 @@
     }
 
     @if (!loading() && !error()) {
-      <div class="mt-5 grid grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,1fr)_320px]">
-        <!-- The chosen certificate -->
-        <section class="rounded-[22px] border border-line bg-white p-4 md:order-1">
-          @if (items().length === 0) {
-            <div class="px-3 py-10 text-center">
-              <p class="text-[15px] leading-8 text-ink">
-                لسه معندكش شهادات. الشهادة بتتصدر لما تخلّص كل دروس الكورس، والمدرّس يقفل الكورس.
-              </p>
-              <p class="mt-2 text-[13px] leading-7 text-muted">
-                خلّصت الدروس خلاص؟ استنى المدرّس يقفل الكورس، والشهادة هتظهر هنا على طول.
-              </p>
-              <a
-                routerLink="/my-courses"
-                class="mt-5 inline-block rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white"
-                >كورساتي</a
-              >
-            </div>
-          } @else if (selected(); as c) {
-            <div class="overflow-hidden rounded-[18px] border border-plum/30 bg-[#fbf9fd]">
-              <div class="h-2.5 bg-[#55226d]"></div>
-              <div class="m-2.5 rounded-[14px] border-2 border-double border-plum/40 bg-white px-4 py-6 text-center sm:px-6">
-                <p class="text-[12px] font-semibold tracking-widest text-mint">MoCourse</p>
-                <h2 class="mt-2 text-[22px] font-bold text-plum sm:text-[26px]">شهادة إتمام كورس</h2>
-                <p class="mt-4 text-[12px] text-muted">بتشهد MoCourse إن</p>
-                <p class="mt-1 break-words text-[22px] font-bold">{{ c.student.fullName }}</p>
-                <p class="mt-3 text-[12px] text-muted">أتمّ بنجاح كورس</p>
-                <p class="mx-auto mt-1 max-w-full break-words rounded-2xl bg-art px-4 py-1.5 text-[15px] font-bold text-plum">
-                  {{ c.courseTitle }}
-                </p>
-                @if (c.course.duration) {
-                  <p class="mt-2 text-[12px] text-muted">مدة الكورس: {{ c.course.duration }} ساعة</p>
-                }
-                @if (c.course.Instractor) {
-                  <p class="mt-2 break-words text-[12px] text-muted">مع المدرّس {{ c.course.Instractor.fullName }}</p>
-                }
-                <div class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[12px] text-muted">
-                  @if (c.completedAt) {
-                    <p>تاريخ الإتمام: {{ dateText(c.completedAt) }}</p>
-                  }
-                  <p>تاريخ الإصدار: {{ dateText(c.issuedAt) }}</p>
+      @if (items().length === 0) {
+        <!-- Nothing yet: a quiet card that still shows what a certificate is -->
+        <section class="cert-empty mt-4">
+          <span class="cert-empty-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <circle
+                cx="60"
+                cy="60"
+                r="50"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="0.9"
+                stroke-dasharray="1.6 4.4"
+              />
+              <circle cx="60" cy="60" r="43" fill="#fff" />
+              <g transform="translate(36,30) scale(0.78)">
+                <path d="M32 18c-6-4-14-5-24-4v34c10-1 18 0 24 4z" fill="currentColor" />
+                <path d="M32 18c6-4 14-5 24-4v34c-10-1-18 0-24 4z" fill="currentColor" opacity="0.55" />
+                <path
+                  d="M22 28l-5 6 5 6M42 28l5 6-5 6M35 26l-6 16"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </svg>
+          </span>
+          <h2 class="mt-4 font-kufi text-[17px] font-extrabold text-plum">لسه معندكش شهادات</h2>
+          <p class="mt-2 max-w-[420px] text-[13px] leading-7 text-ink">
+            الشهادة بتتصدر لما تخلّص كل دروس الكورس، والمدرّس يقفل الكورس.
+          </p>
+          <p class="mt-1 max-w-[420px] text-[12.5px] leading-7 text-muted">
+            خلّصت الدروس خلاص؟ استنى المدرّس يقفل الكورس، والشهادة هتظهر هنا على طول.
+          </p>
+          <a
+            routerLink="/my-courses"
+            class="mt-5 inline-block rounded-full bg-plum px-6 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark"
+            >كورساتي</a
+          >
+        </section>
+      } @else {
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_318px] md:gap-5">
+          <!-- ===== The certificate itself, in its new shell ===== -->
+          <section class="min-w-0">
+            @if (selected(); as c) {
+              <article class="cert-frame">
+                <span class="cert-foil" aria-hidden="true"></span>
+                <span class="cert-grain" aria-hidden="true"></span>
+
+
+                <div class="relative">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                      <img src="logo.svg" alt="" class="size-7" />
+                      <span class="cert-wordmark">MoCourse</span>
+                    </div>
+                    <span class="cert-chip">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" class="size-3.5">
+                        <path
+                          d="M12 3l7.5 2.8v5.4c0 4.4-3.1 7.6-7.5 8.8-4.4-1.2-7.5-4.4-7.5-8.8V5.8z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M8.8 12.2l2.3 2.3 4.2-4.6"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      موثقة
+                    </span>
+                  </div>
+
+                  <div class="mt-6 text-center">
+                    <h2 class="font-kufi text-[21px] font-extrabold text-plum-deep">
+                      شهادة إتمام كورس
+                    </h2>
+                    <p class="mt-4 text-[12px] text-muted">بتشهد MoCourse إن</p>
+                    <p class="cert-name">{{ c.student.fullName }}</p>
+                    <p class="mt-3 text-[12px] text-muted">أتمّ بنجاح كورس</p>
+                    <p class="cert-course">{{ c.courseTitle }}</p>
+
+                    <div class="cert-facts">
+                      @if (c.course.duration) {
+                        <div>
+                          <span>مدة الكورس</span>
+                          <b>{{ c.course.duration }} ساعة</b>
+                        </div>
+                      }
+                      @if (c.course.Instractor) {
+                        <div>
+                          <span>المدرّس</span>
+                          <b>{{ c.course.Instractor.fullName }}</b>
+                        </div>
+                      }
+                      @if (c.completedAt) {
+                        <div>
+                          <span>تاريخ الإتمام</span>
+                          <b>{{ dateText(c.completedAt) }}</b>
+                        </div>
+                      }
+                      <div>
+                        <span>تاريخ الإصدار</span>
+                        <b>{{ dateText(c.issuedAt) }}</b>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- The number sits on the stub, like the tear-off part of a pass -->
+                  <div class="cert-stub">
+                    <span class="min-w-0">
+                      <span class="block text-[10.5px] font-semibold text-muted">رقم الشهادة</span>
+                      <b dir="ltr" class="cert-stub-num">{{ c.certificateNumber }}</b>
+                    </span>
+                    <button
+                      type="button"
+                      class="cert-copy"
+                      (click)="copyNumber(c.certificateNumber)"
+                      [attr.aria-label]="'نسخ رقم الشهادة ' + c.certificateNumber"
+                    >
+                      @if (copied()) {
+                        <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">
+                          <path
+                            d="M4.5 12.5l4.6 4.6L19.5 6.7"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        اتنسخ
+                      } @else {
+                        <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">
+                          <rect
+                            x="9"
+                            y="9"
+                            width="11"
+                            height="11"
+                            rx="2.4"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.9"
+                          />
+                          <path
+                            d="M15 5.5H6.4A1.9 1.9 0 0 0 4.5 7.4V16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.9"
+                            stroke-linecap="round"
+                          />
+                        </svg>
+                        نسخ
+                      }
+                    </button>
+                  </div>
                 </div>
-                <p class="mt-5 inline-block max-w-full break-all rounded-lg border border-mint bg-mint-light px-3 py-1 text-[12px] text-ink">
-                  رقم الشهادة: <span dir="ltr" class="font-bold">{{ c.certificateNumber }}</span>
-                </p>
-              </div>
-            </div>
-            <div class="mt-3 flex flex-wrap justify-end gap-2">
+              </article>
+            } @else {
+              <p class="cert-frame px-5 py-16 text-center text-[13px] text-muted">بنجيب الشهادة...</p>
+            }
+
+            <div class="mt-3 grid grid-cols-2 gap-2.5">
               <button
                 type="button"
-                (click)="download(c.id)"
+                (click)="download(selectedId())"
                 [disabled]="downloading()"
-                class="cursor-pointer rounded-full border border-plum px-5 py-2.5 text-[14px] font-semibold text-plum disabled:opacity-60"
+                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-plum px-4 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
               >
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">
+                  <path
+                    d="M12 4v11m0 0l-4.2-4.2M12 15l4.2-4.2M5 19.5h14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
                 {{ downloading() ? 'بنجهز الملف...' : 'تحميل PDF' }}
               </button>
               <a
-                [routerLink]="['/certificates', c.id]"
-                class="rounded-full bg-plum px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-plum-dark"
-                >عرض الشهادة</a
+                [routerLink]="['/certificates', selectedId()]"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-plum/35 bg-white px-4 py-3 text-[13.5px] font-semibold text-plum transition-colors hover:border-plum"
               >
+                عرض الشهادة
+                <span aria-hidden="true">‹</span>
+              </a>
             </div>
             @if (downloadError()) {
-              <p class="mt-2 text-end text-[13px] text-red-700" role="alert">{{ downloadError() }}</p>
-            }
-          } @else {
-            <p class="px-3 py-10 text-center text-[14px] text-muted">بنجيب الشهادة...</p>
-          }
-        </section>
-
-        <div class="space-y-4 md:order-2">
-          <!-- The list -->
-          @if (items().length > 0) {
-            <ul class="overflow-hidden rounded-[22px] border border-line bg-white">
-              @for (item of items(); track item.id) {
-                <li class="border-b border-line last:border-b-0">
-                  <button
-                    type="button"
-                    (click)="select(item.id)"
-                    class="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-start"
-                    [class]="selectedId() === item.id ? 'bg-art' : 'bg-white'"
-                  >
-                    <span class="min-w-0">
-                      <span class="block truncate text-[14px] font-bold">{{
-                        item.courseTitle
-                      }}</span>
-                      <span class="block text-[12px] text-muted"
-                        ><span dir="ltr">{{ item.certificateNumber }}</span> ·
-                        {{ dateText(item.issuedAt) }}</span
-                      >
-                    </span>
-                  </button>
-                </li>
-              }
-            </ul>
-          }
-
-          <!-- Check a number -->
-          <section class="rounded-[22px] border border-line bg-white p-5">
-            <h2 class="text-[16px] font-bold">اتأكد من شهادة</h2>
-            <p class="mt-1 text-[12px] text-muted">اكتب رقم الشهادة ونقولك إذا كانت صحيحة.</p>
-            <form class="mt-3 flex gap-2" (submit)="$event.preventDefault(); check(number.value)">
-              <input
-                #number
-                type="text"
-                dir="ltr"
-                placeholder="Mo-"
-                aria-label="رقم الشهادة"
-                class="min-w-0 flex-1 rounded-xl border border-line px-3 py-2.5 text-[14px] focus:border-plum focus:outline-none"
-              />
-              <button
-                type="submit"
-                [disabled]="checking()"
-                class="shrink-0 cursor-pointer rounded-xl bg-mint px-5 text-[14px] font-bold text-white disabled:opacity-60"
-              >
-                {{ checking() ? '...' : 'تحقق' }}
-              </button>
-            </form>
-            @if (checkError()) {
-              <p
-                class="mt-3 rounded-xl bg-alert-bg px-3 py-2.5 text-[13px] leading-7 text-alert-ink"
-              >
-                {{ checkError() }}
-              </p>
-            }
-            @if (checkResult(); as r) {
-              @if (r.certificateNumber) {
-                <p
-                  class="mt-3 rounded-xl bg-mint-light px-3 py-2.5 text-[13px] leading-7 font-semibold text-mint"
-                >
-                  ✓ الشهادة صحيحة · صادرة لـ {{ r.student?.fullName }} · {{ r.courseTitle }}
-                </p>
-              } @else {
-                <p
-                  class="mt-3 rounded-xl bg-alert-bg px-3 py-2.5 text-[13px] leading-7 text-alert-ink"
-                >
-                  مفيش شهادة بالرقم ده. راجِع الرقم وجرّب تاني.
-                </p>
-              }
+              <p class="mt-2 text-end text-[12.5px] text-alert-ink" role="alert">{{ downloadError() }}</p>
             }
           </section>
+
+          <!-- ===== The other certificates + the check box ===== -->
+          <aside class="min-w-0 space-y-4 md:sticky md:top-20">
+            @if (items().length > 1) {
+              <section>
+                <h2 class="mb-2 font-kufi text-[14px] font-extrabold text-plum">
+                  شهاداتك ({{ items().length }})
+                </h2>
+                <ul class="space-y-2">
+                  @for (item of items(); track item.id) {
+                    <li>
+                      <button
+                        type="button"
+                        (click)="select(item.id)"
+                        class="cert-pick"
+                        [class.cert-pick-on]="selectedId() === item.id"
+                      >
+                        <span class="cert-pick-thumb" aria-hidden="true">
+                          <svg viewBox="0 0 32 40">
+                            <rect x="1" y="1" width="30" height="38" rx="5" fill="#fff" />
+                            <rect x="1" y="1" width="30" height="38" rx="5" fill="none" stroke="currentColor" stroke-width="1.4" />
+                            <rect x="6" y="7" width="20" height="2.6" rx="1.3" fill="currentColor" opacity="0.75" />
+                            <rect x="9" y="14" width="14" height="2.2" rx="1.1" fill="currentColor" opacity="0.3" />
+                            <rect x="7" y="19" width="18" height="2.2" rx="1.1" fill="currentColor" opacity="0.3" />
+                            <circle cx="16" cy="29" r="5.4" fill="none" stroke="currentColor" stroke-width="1.4" />
+                            <path d="M13.6 29l1.8 1.8 3.2-3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </span>
+                        <span class="min-w-0 flex-1 text-start">
+                          <span class="block truncate text-[13px] font-bold text-ink">{{
+                            item.courseTitle
+                          }}</span>
+                          <span class="mt-0.5 block text-[11px] text-muted"
+                            ><span dir="ltr">{{ item.certificateNumber }}</span> ·
+                            {{ dateText(item.issuedAt) }}</span
+                          >
+                        </span>
+                        <span class="cert-pick-dot" aria-hidden="true"></span>
+                      </button>
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+
+            <section class="rounded-[22px] border border-line bg-white p-4">
+              <div class="flex items-start gap-2.5">
+                <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-art">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4 text-plum">
+                    <path
+                      d="M12 3l7.5 2.8v5.4c0 4.4-3.1 7.6-7.5 8.8-4.4-1.2-7.5-4.4-7.5-8.8V5.8z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M8.8 12.2l2.3 2.3 4.2-4.6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <h2 class="font-kufi text-[14px] font-extrabold text-plum">اتأكد من شهادة</h2>
+                  <p class="mt-0.5 text-[11.5px] leading-6 text-muted">
+                    اكتب رقم الشهادة ونقولك إذا كانت صحيحة.
+                  </p>
+                </div>
+              </div>
+
+              <form class="mt-3 flex gap-2" (submit)="$event.preventDefault(); check(number.value)">
+                <input
+                  #number
+                  type="text"
+                  dir="ltr"
+                  placeholder="Mo-"
+                  aria-label="رقم الشهادة"
+                  class="min-w-0 flex-1 rounded-xl border border-line bg-bg/50 px-3 py-2.5 text-[13px] font-semibold tracking-wide focus:border-plum focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  [disabled]="checking()"
+                  class="shrink-0 cursor-pointer rounded-xl bg-mint px-4 text-[13px] font-bold text-white transition-opacity disabled:opacity-60"
+                >
+                  {{ checking() ? '...' : 'تحقق' }}
+                </button>
+              </form>
+
+              @if (checkError()) {
+                <p class="mt-3 rounded-xl bg-alert-bg px-3 py-2.5 text-[12.5px] leading-7 text-alert-ink">
+                  {{ checkError() }}
+                </p>
+              }
+              @if (checkResult(); as r) {
+                @if (r.certificateNumber) {
+                  <p
+                    class="mt-3 rounded-xl bg-mint-light px-3 py-2.5 text-[12.5px] leading-7 font-semibold text-mint"
+                  >
+                    ✓ الشهادة صحيحة · صادرة لـ {{ r.student?.fullName }} · {{ r.courseTitle }}
+                  </p>
+                } @else {
+                  <p class="mt-3 rounded-xl bg-alert-bg px-3 py-2.5 text-[12.5px] leading-7 text-alert-ink">
+                    مفيش شهادة بالرقم ده. راجِع الرقم وجرّب تاني.
+                  </p>
+                }
+              }
+            </section>
+
+            <p class="px-1 text-[11.5px] leading-7 text-muted">
+              كل كورس بتخلّصه بتاخد عليه شهادة برقم فريد، وأي حد يقدر يتأكد منها من هنا.
+            </p>
+          </aside>
         </div>
-      </div>
+      }
     }
   </main>
 
   <app-footer />
-  </div>
+</div>
