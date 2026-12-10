@@ -90,6 +90,10 @@ export class CourseList implements OnInit {
     );
   });
 
+  // Only the grade is chosen (no search text): the empty state then talks about the grade itself,
+  // because "جرّب كلمة تانية" makes no sense when the student picked a grade and typed nothing.
+  levelOnly = computed(() => this.level() !== '' && this.search().trim() === '');
+
   // Any filter is on? Used to show the "امسح الفلاتر" button in the empty state.
   priceIsSet = computed(() => this.minPrice() > 0 || this.maxPrice() < PRICE_TOP);
   hasFilters = computed(

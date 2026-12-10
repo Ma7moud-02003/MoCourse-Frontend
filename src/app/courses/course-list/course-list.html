@@ -292,9 +292,13 @@
               <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5" />
             </svg>
           </span>
-          <h3 class="text-[17px] font-bold">مفيش كورسات هنا لسه</h3>
+          <h3 class="text-[17px] font-bold">
+            {{ levelOnly() ? 'لسه مفيش كورسات للصف ده' : 'مفيش كورسات هنا لسه' }}
+          </h3>
           <p class="mx-auto mt-2 max-w-[340px] text-[13.5px] leading-[1.8] text-muted">
-            @if (hasFilters()) {
+            @if (levelOnly()) {
+              أول ما ينزل كورس للصف ده هتلاقيه هنا. جرّب صف تاني أو امسح الفلتر.
+            } @else if (hasFilters()) {
               مفيش نتيجة للبحث ده. جرّب كلمة تانية أو امسح الفلاتر.
             } @else {
               لسه مفيش كورسات منشورة. أول ما تنزل هتلاقيها هنا.
