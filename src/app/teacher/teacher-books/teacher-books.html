@@ -306,6 +306,11 @@
                       <span>· PDF · {{ sizeText(book.pdfBytes) }}</span>
                     }
                   </p>
+                  @if (book.fileProtected === false) {
+                    <p class="mt-1 rounded-lg bg-alert-bg px-2.5 py-1.5 text-[11.5px] leading-5 text-alert-ink">
+                      ملف الكتاب ده اتضاف قبل ما نحمي الملفات، ولينكه لسه مفتوح لأي حد. ارفع الكتاب تاني بملف جديد لو عايز تحطله سعر.
+                    </p>
+                  }
                   @if (!book.courseId) {
                     <p class="mt-1 rounded-lg bg-alert-bg px-2.5 py-1.5 text-[11.5px] leading-5 text-alert-ink">
                       الكتاب ده اتضاف قبل ما نربط الكتب بالكورسات، ولسه ظاهر لكل الطلاب. اختارله كورس عشان يبقى لطلبة الكورس بس.

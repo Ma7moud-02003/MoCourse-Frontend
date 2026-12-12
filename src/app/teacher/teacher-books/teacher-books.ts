@@ -165,7 +165,8 @@ export class TeacherBooks implements OnInit {
     this.progress.set(0);
 
     // the PDF first, then the cover; the book is added only when both reached Cloudinary
-    this.uploads.signAndUpload('pdf', pdf).subscribe({
+    // 'book-pdf' is the protected kind: Cloudinary keeps it private and the API signs a short-lived link
+    this.uploads.signAndUpload('book-pdf', pdf).subscribe({
       next: (res) => {
         this.progress.set(res.progress);
         if (!res.done) return;
