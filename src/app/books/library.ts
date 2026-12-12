@@ -1,13 +1,13 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Book, BookService } from '../core/book.service';
-import { sizeText } from '../core/book-display';
+import { bookPriceText, isPricedBook, sizeText } from '../core/book-display';
 import { errorMessage } from '../core/error-message';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
 import { PageHero } from '../shared/page-hero/page-hero';
 
-// مكتبة الكتب: every book the teachers added, as covers the student taps to read.
+// مكتبة الكتب: the books of the courses he is in, as covers he taps to read.
 @Component({
   selector: 'app-library',
   imports: [RouterLink, AppHeader, AppFooter, PageHero],
@@ -20,6 +20,8 @@ export class Library implements OnInit {
   loading = signal(true);
   failed = signal('');
   readonly sizeText = sizeText;
+  readonly bookPriceText = bookPriceText;
+  readonly isPricedBook = isPricedBook;
 
   ngOnInit() {
     this.books.list().subscribe({

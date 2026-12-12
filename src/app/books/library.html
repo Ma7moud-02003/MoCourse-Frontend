@@ -3,9 +3,9 @@
 
   <main class="mx-auto w-full max-w-[940px] flex-1 px-4 pb-16">
     <app-page-hero
-      eyebrow="مجانًا لكل الطلاب"
+      eyebrow="كتب كورساتك"
       title="مكتبة الكتب"
-      sub="كتب وملازم PDF من المدرّسين. افتح أي كتاب واقراه على موبايلك."
+      sub="كتب وملازم PDF من مدرّسي كورساتك. افتح أي كتاب واقراه على موبايلك."
       art="books"
     />
 
@@ -19,7 +19,7 @@
       </p>
     } @else if (list().length === 0) {
       <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] leading-7 text-muted">
-        لسه مفيش كتب في المكتبة. أول ما مدرّس يضيف كتاب هتلاقيه هنا.
+        لسه مفيش كتب في كورساتك. أول ما مدرّس يضيف كتاب لكورس إنت مشترك فيه هتلاقيه هنا.
       </p>
     } @else {
       <ul class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -27,8 +27,13 @@
           <li>
             <a
               [routerLink]="['/books', book.id]"
-              class="flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-white transition-colors hover:border-plum"
+              class="relative flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-white transition-colors hover:border-plum"
             >
+              @if (book.locked) {
+                <span class="absolute top-2 end-2 z-10 rounded-full bg-ink/80 px-2 py-0.5 text-[10.5px] font-semibold text-white">
+                  🔒 بسعر
+                </span>
+              }
               @if (book.coverUrl) {
                 <img
                   [src]="book.coverUrl"
@@ -49,9 +54,12 @@
                 @if (book.teacher) {
                   <p class="mt-0.5 truncate text-[12px] text-muted">{{ book.teacher.fullName }}</p>
                 }
-                @if (sizeText(book.pdfBytes)) {
-                  <p class="mt-auto pt-2 text-[11.5px] text-muted">PDF · {{ sizeText(book.pdfBytes) }}</p>
-                }
+                <p class="mt-auto flex items-center gap-1 pt-2 text-[11.5px] text-muted">
+                  <span [class]="isPricedBook(book.price) ? 'font-semibold text-plum' : ''">{{ bookPriceText(book.price) }}</span>
+                  @if (sizeText(book.pdfBytes)) {
+                    <span>· PDF · {{ sizeText(book.pdfBytes) }}</span>
+                  }
+                </p>
               </div>
             </a>
           </li>

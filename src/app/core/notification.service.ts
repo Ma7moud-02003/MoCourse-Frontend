@@ -15,7 +15,9 @@ export type NotificationType =
   | 'announcement'
   | 'homework'
   // the teacher's monthly platform dues
-  | 'commission';
+  | 'commission'
+  // a book a student asked to buy, and the teacher's answer
+  | 'book';
 
 export interface AppNotification {
   id: number;
