@@ -42,6 +42,13 @@ export class BookReader implements OnInit, OnDestroy {
   readonly bookPriceText = bookPriceText;
   readonly sizeText = sizeText;
 
+  // The address of the PDF is a signed link that lives ten minutes. It is renewed in the background well before
+  // that, so a student reading slowly never lands on a page that cannot be fetched.
+  private static readonly URL_RENEW_MS = 8 * 60 * 1000;
+  private renewTimer: ReturnType<typeof setTimeout> | null = null;
+  // one retry with a fresh link when the document does not open (the link may have aged out while the page sat open)
+  private retried = false;
+
   private pdf: PDFDocumentProxy | null = null;
   private loadingTask: PDFDocumentLoadingTask | null = null;
   private observer: IntersectionObserver | null = null;
@@ -60,6 +67,7 @@ export class BookReader implements OnInit, OnDestroy {
     this.failed.set('');
     this.loading.set(true);
     this.drawFailed.set(false);
+    this.retried = false;
     this.books.get(id).subscribe({
       next: (book) => {
         this.book.set(book);
@@ -84,6 +92,7 @@ export class BookReader implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.destroyed = true;
+    if (this.renewTimer) clearTimeout(this.renewTimer);
     this.observer?.disconnect();
     this.middle?.disconnect();
     for (const task of this.tasks.values()) task.cancel();
@@ -127,12 +136,64 @@ export class BookReader implements OnInit, OnDestroy {
       const ratio = v.height / v.width;
       this.pages.set(Array.from({ length: pdf.numPages }, (_, i) => ({ number: i + 1, ratio, drawn: false })));
       this.loading.set(false);
+      this.scheduleRenew();
       // wait for the page boxes to be on screen, then watch them
       setTimeout(() => this.watch(), 0);
     } catch {
+      // the signed link may simply have aged out while the tab sat open: ask for a fresh one once before giving up
+      if (!this.retried) {
+        this.retried = true;
+        this.load();
+        return;
+      }
       this.drawFailed.set(true);
       this.loading.set(false);
     }
+  }
+
+  /** Ask for a fresh signed link before the current one dies, and keep reading where he is. */
+  private scheduleRenew() {
+    if (this.renewTimer) clearTimeout(this.renewTimer);
+    this.renewTimer = setTimeout(() => void this.renewUrl(), BookReader.URL_RENEW_MS);
+  }
+
+  private renewUrl() {
+    const book = this.book();
+    if (this.destroyed || !book || book.locked) return;
+    const page = this.current();
+    this.books.get(book.id).subscribe({
+      next: (fresh) => {
+        if (this.destroyed || fresh.locked || !fresh.pdfUrl) return;
+        // the same address (a public file, or a link Cloudinary did not change): nothing to reopen
+        if (fresh.pdfUrl === book.pdfUrl) {
+          this.scheduleRenew();
+          return;
+        }
+        this.book.set(fresh);
+        void this.reopen(fresh, page);
+      },
+      // a failed renew is not a broken book: what is drawn stays, and the next draw asks again
+      error: () => this.scheduleRenew(),
+    });
+  }
+
+  /** Open the same book again on its fresh address, at the page he was reading. */
+  private async reopen(book: BookToRead, page: number) {
+    for (const task of this.tasks.values()) task.cancel();
+    this.tasks.clear();
+    try {
+      await this.loadingTask?.destroy();
+    } catch {
+      // already gone
+    }
+    this.loadingTask = null;
+    this.pdf = null;
+    this.pages.set([]);
+    await this.open(book);
+    setTimeout(() => {
+      const el = this.pagesBox()?.nativeElement?.querySelector<HTMLElement>(`[data-page="${page}"]`);
+      el?.scrollIntoView({ block: 'start' });
+    }, 60);
   }
 
   private watch() {

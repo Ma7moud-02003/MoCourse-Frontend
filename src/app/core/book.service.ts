@@ -26,6 +26,8 @@ export interface Book {
   price: number | null;
   // a priced book this student has not bought yet: the reader asks him to pay first
   locked?: boolean;
+  // the teacher's own list: false when the file was uploaded before PDFs were protected, so it cannot be priced
+  fileProtected?: boolean;
   teacher?: BookTeacher; // not sent on the teacher's own list
 }
 
