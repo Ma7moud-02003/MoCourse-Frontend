@@ -1,4 +1,4 @@
-import { safePdfUrl, sizeText } from './book-display';
+import { audienceText, bookPriceText, isPricedBook, safePdfUrl, sizeText } from './book-display';
 
 describe('sizeText', () => {
   it('shows megabytes and kilobytes', () => {
@@ -21,5 +21,28 @@ describe('safePdfUrl', () => {
     expect(safePdfUrl('javascript:alert(1)')).toBeNull();
     expect(safePdfUrl('')).toBeNull();
     expect(safePdfUrl(null)).toBeNull();
+  });
+});
+
+describe('bookPriceText and isPricedBook', () => {
+  it('says "مجانًا" when there is no price', () => {
+    expect(bookPriceText(null)).toBe('مجانًا');
+    expect(bookPriceText(0)).toBe('مجانًا');
+    expect(bookPriceText(undefined)).toBe('مجانًا');
+    expect(isPricedBook(null)).toBe(false);
+    expect(isPricedBook(0)).toBe(false);
+  });
+  it('shows the price in pounds when the book costs something', () => {
+    expect(bookPriceText(75)).toBe('75 ج.م');
+    expect(bookPriceText(1250)).toBe('1,250 ج.م');
+    expect(isPricedBook(75)).toBe(true);
+  });
+});
+
+describe('audienceText', () => {
+  it('names the course whose students see the book', () => {
+    expect(audienceText('فيزياء تالتة ثانوي')).toBe('لطلبة فيزياء تالتة ثانوي');
+    expect(audienceText(null)).toBe('لكل الطلاب');
+    expect(audienceText('   ')).toBe('لكل الطلاب');
   });
 });

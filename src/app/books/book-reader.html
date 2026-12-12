@@ -19,9 +19,24 @@
         @if (b.description) {
           <p class="mt-2 text-[13.5px] leading-7 text-muted">{{ b.description }}</p>
         }
+        @if (b.courseTitle || b.price) {
+          <p class="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-muted">
+            @if (b.courseTitle) {
+              <span class="rounded-full bg-art px-2.5 py-0.5 font-semibold text-plum">{{ b.courseTitle }}</span>
+            }
+            <span>{{ bookPriceText(b.price) }}</span>
+            @if (sizeText(b.pdfBytes)) {
+              <span>· PDF · {{ sizeText(b.pdfBytes) }}</span>
+            }
+          </p>
+        }
       }
 
-      @if (loading()) {
+      @if (book()?.locked && book(); as locked) {
+        <div class="mt-4">
+          <app-book-pay [bookId]="locked.id" [price]="locked.price ?? 0" [title]="locked.title" (unlocked)="reload()" />
+        </div>
+      } @else if (loading()) {
         <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
           بنفتح الكتاب...
         </p>

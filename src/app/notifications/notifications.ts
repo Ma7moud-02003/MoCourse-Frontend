@@ -49,6 +49,7 @@ export class Notifications implements OnInit {
       announcement: { sign: '📣', style: 'bg-art text-plum' },
       homework: { sign: '✎', style: 'bg-[#fdebe4] text-[#a3402a]' },
       commission: { sign: '٪', style: 'bg-art text-plum' },
+      book: { sign: '📖', style: 'bg-art text-plum' },
     };
     return kinds[type] ?? { sign: '!', style: 'bg-art text-plum' };
   }
@@ -121,6 +122,12 @@ export class Notifications implements OnInit {
       return ['/admin/feedback'];
     // A teacher's "someone asked to join" notice is handled on his home page.
     if (item.type === 'purchase' && this.auth.role() !== 'student') return ['/teacher'];
+    // A book sale: the student opens the book, the teacher opens the page that answers it.
+    if (item.type === 'book') {
+      if ((this.auth.role() ?? '').toLowerCase() === 'instructor') return ['/teacher/books'];
+      if (item.resourceId) return ['/books', String(item.resourceId)];
+      return null;
+    }
     if (['purchase', 'enrollment', 'course'].includes(item.type) && item.resourceId) {
       return ['/courses', String(item.resourceId)];
     }

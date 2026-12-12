@@ -5,11 +5,132 @@
     <app-page-hero
       eyebrow="مكتبتك"
       title="كتبي"
-      sub="ارفع كتاب أو ملزمة PDF، وكل الطلاب يقدروا يفتحوها ويقروها من موبايلهم."
+      sub="ارفع كتاب أو ملزمة PDF على كورس من كورساتك. طلبة الكورس ده بس هما اللي يشوفوه، وتقدر تحدد له سعر أو تسيبه مجاني."
       art="books"
     >
       <a routerLink="/teacher" class="font-kufi text-[13px] font-extrabold text-sun">رجوع للرئيسية ‹</a>
     </app-page-hero>
+
+    <!-- ===== the students who asked to buy a book ===== -->
+    @if (salesLoading()) {
+      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-6 text-center text-[13.5px] text-muted">
+        بنجيب طلبات شراء الكتب...
+      </p>
+    } @else if (sales().length > 0) {
+      <section class="mt-4 rounded-[22px] border border-plum/30 bg-white p-5 md:p-6">
+        <h2 class="font-kufi text-[16px] font-extrabold text-ink">طلبات شراء كتب مستنية موافقتك</h2>
+        <p class="mt-1 text-[12.5px] leading-6 text-muted">
+          الطالب حوّل فلوس الكتاب، وراجع الصورة ورقم العملية قبل ما تقبل. القبول بيفتح له الكتاب.
+        </p>
+
+        <ul class="mt-3 space-y-3">
+          @for (sale of sales(); track sale.id) {
+            <li class="rounded-xl border border-line p-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <p class="text-[14.5px] font-semibold">{{ sale.user.fullName }}</p>
+                  <p class="mt-0.5 text-[12.5px] text-muted">{{ sale.user.email }}</p>
+                </div>
+                <span class="rounded-full bg-art px-3 py-1 text-[12.5px] font-semibold text-plum">
+                  {{ priceText(sale.amount) }}
+                </span>
+              </div>
+              <p class="mt-2 text-[13px]">
+                الكتاب: <span class="font-semibold">{{ sale.book.title }}</span>
+              </p>
+              <p class="mt-1 text-[12.5px] text-muted">
+                {{ methodText(sale.paymentMethod) }}
+                @if (sale.transactionId) {
+                  — رقم العملية {{ sale.transactionId }}
+                }
+              </p>
+              @if (sale.suspicious) {
+                <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12.5px] leading-6 text-alert-ink">
+                  ⚠️ {{ sale.suspiciousReason || 'الطلب ده محتاج مراجعة زيادة قبل القبول.' }}
+                </p>
+              }
+              @if (sale.thumbnail) {
+                <a
+                  [href]="sale.thumbnail"
+                  target="_blank"
+                  rel="noopener"
+                  class="mt-2 inline-block text-[12.5px] font-medium text-plum underline"
+                >
+                  شوف صورة التحويل
+                </a>
+              }
+
+              <label class="mt-3 flex cursor-pointer items-center gap-2 text-[13px]">
+                <input
+                  type="checkbox"
+                  class="size-4 accent-[#2fb58c]"
+                  [checked]="confirmed().has(sale.id)"
+                  (change)="toggleConfirmed(sale.id)"
+                />
+                اتأكدت إن المبلغ وصل حسابي
+              </label>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  (click)="decide(sale, 'PAID')"
+                  [disabled]="deciding() === sale.id || !confirmed().has(sale.id)"
+                  class="cursor-pointer rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+                >
+                  {{ deciding() === sale.id ? 'بنحفظ...' : 'أكّد الشراء' }}
+                </button>
+                <button
+                  type="button"
+                  (click)="startReason(sale)"
+                  [disabled]="deciding() === sale.id"
+                  class="cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-coral/50 hover:text-coral disabled:opacity-60"
+                >
+                  ارفض
+                </button>
+              </div>
+
+              @if (reasonFor() === sale.id) {
+                <div class="mt-3 rounded-xl border border-line bg-bg p-3">
+                  <label [attr.for]="'book-reason-' + sale.id" class="block text-[12.5px] font-medium">
+                    اكتب للطالب سبب الرفض (هيظهر له، ويقدر يطلب تاني)
+                  </label>
+                  <textarea
+                    [id]="'book-reason-' + sale.id"
+                    [value]="reason()"
+                    (input)="reason.set($any($event.target).value)"
+                    rows="2"
+                    maxlength="500"
+                    placeholder="مثال: صورة التحويل مش واضحة، أو المبلغ ناقص."
+                    class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3 py-2 text-[13px] text-ink outline-none focus:border-plum"
+                  ></textarea>
+                  <div class="mt-2 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      (click)="decide(sale, 'FAILED')"
+                      [disabled]="deciding() === sale.id"
+                      class="cursor-pointer rounded-full bg-coral px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-coral/90 disabled:opacity-60"
+                    >
+                      {{ deciding() === sale.id ? 'بنحفظ...' : 'تأكيد الرفض' }}
+                    </button>
+                    <button
+                      type="button"
+                      (click)="cancelReason()"
+                      class="cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink"
+                    >
+                      رجوع
+                    </button>
+                  </div>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+
+        @if (salesNote()) {
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ salesNote() }}</p>
+        }
+      </section>
+    }
 
     @if (!adding()) {
       <button
@@ -45,6 +166,48 @@
             class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
           ></textarea>
         </label>
+
+        <div class="mt-3 grid gap-3 md:grid-cols-2">
+          <label class="block">
+            <span class="text-[13px] font-medium">الكورس اللي الكتاب بتاعه</span>
+            @if (courses().length === 0) {
+              <p class="mt-1.5 rounded-xl bg-art px-3.5 py-2.5 text-[12.5px] leading-6 text-plum">
+                لسه مفيش كورسات على حسابك. اعمل كورس الأول، وبعدها تقدر تضيف له كتب.
+              </p>
+            } @else {
+              <select
+                [value]="courseId() ?? ''"
+                (change)="courseId.set($any($event.target).value ? +$any($event.target).value : null)"
+                class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] text-ink outline-none focus:border-plum"
+              >
+                <option value="">اختار الكورس</option>
+                @for (course of courses(); track course.id) {
+                  <option [value]="course.id">{{ course.title }}</option>
+                }
+              </select>
+              <span class="mt-1 block text-[11.5px] leading-5 text-muted">
+                طلبة الكورس ده بس هما اللي هيشوفوا الكتاب.
+              </span>
+            }
+          </label>
+
+          <label class="block">
+            <span class="text-[13px] font-medium">سعر الكتاب (اختياري)</span>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              inputmode="numeric"
+              [value]="price() ?? ''"
+              (input)="onPrice($event)"
+              placeholder="سيبه فاضي لو مجاني"
+              class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
+            />
+            <span class="mt-1 block text-[11.5px] leading-5 text-muted">
+              فاضي = مجاني لكل طلبة الكورس. لو حطيت سعر، الطالب بيحوّل لك وبيستنى موافقتك زي الاشتراك.
+            </span>
+          </label>
+        </div>
 
         <div class="mt-3 grid gap-3 md:grid-cols-2">
           <label class="block">
@@ -132,8 +295,21 @@
                 }
                 <div class="min-w-0 flex-1">
                   <h3 class="line-clamp-2 text-[14.5px] leading-6 font-bold text-ink">{{ book.title }}</h3>
-                  @if (sizeText(book.pdfBytes)) {
-                    <p class="text-[12px] text-muted">PDF · {{ sizeText(book.pdfBytes) }}</p>
+                  <p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
+                    <span class="rounded-full bg-art px-2 py-0.5 font-semibold text-plum">
+                      {{ book.courseTitle || 'من غير كورس' }}
+                    </span>
+                    <span [class]="bookPriceText(book.price) === 'مجانًا' ? '' : 'font-semibold text-plum'">
+                      {{ bookPriceText(book.price) }}
+                    </span>
+                    @if (sizeText(book.pdfBytes)) {
+                      <span>· PDF · {{ sizeText(book.pdfBytes) }}</span>
+                    }
+                  </p>
+                  @if (!book.courseId) {
+                    <p class="mt-1 rounded-lg bg-alert-bg px-2.5 py-1.5 text-[11.5px] leading-5 text-alert-ink">
+                      الكتاب ده اتضاف قبل ما نربط الكتب بالكورسات، ولسه ظاهر لكل الطلاب. اختارله كورس عشان يبقى لطلبة الكورس بس.
+                    </p>
                   }
                   <div class="mt-2 flex flex-wrap gap-2">
                     <a

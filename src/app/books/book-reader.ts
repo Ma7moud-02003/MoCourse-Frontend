@@ -2,7 +2,8 @@ import { Component, ElementRef, OnDestroy, OnInit, inject, signal, viewChild } f
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 import { BookService, BookToRead } from '../core/book.service';
-import { safePdfUrl } from '../core/book-display';
+import { bookPriceText, safePdfUrl, sizeText } from '../core/book-display';
+import { BookPay } from './book-pay/book-pay';
 import { errorMessage } from '../core/error-message';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
@@ -21,7 +22,7 @@ interface PageBox {
 
 @Component({
   selector: 'app-book-reader',
-  imports: [RouterLink, AppHeader, AppFooter],
+  imports: [RouterLink, AppHeader, AppFooter, BookPay],
   templateUrl: './book-reader.html',
 })
 export class BookReader implements OnInit, OnDestroy {
@@ -38,6 +39,8 @@ export class BookReader implements OnInit, OnDestroy {
   failed = signal('');
   // the PDF could not be drawn here: the student can still open the file itself
   drawFailed = signal(false);
+  readonly bookPriceText = bookPriceText;
+  readonly sizeText = sizeText;
 
   private pdf: PDFDocumentProxy | null = null;
   private loadingTask: PDFDocumentLoadingTask | null = null;
@@ -47,17 +50,36 @@ export class BookReader implements OnInit, OnDestroy {
   private destroyed = false;
 
   ngOnInit() {
+    this.load();
+  }
+
+  // A priced book the student has not bought comes back locked: the page asks him to pay instead of
+  // reading. When the teacher accepts the payment, the same book is asked for again and it opens.
+  private load() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.failed.set('');
+    this.loading.set(true);
+    this.drawFailed.set(false);
     this.books.get(id).subscribe({
       next: (book) => {
         this.book.set(book);
+        if (book.locked) {
+          // nothing to draw: the pay card takes the place of the pages
+          this.loading.set(false);
+          return;
+        }
         void this.open(book);
       },
       error: (err) => {
-        this.failed.set(err?.status === 404 ? 'الكتاب ده مش موجود أو اتشال من المكتبة.' : errorMessage(err));
+        this.failed.set(err?.status === 404 ? 'الكتاب ده مش موجود أو اتشال من المكتبة، أو مش من كتب كورساتك.' : errorMessage(err));
         this.loading.set(false);
       },
     });
+  }
+
+  /** the teacher accepted the payment: open the book for real */
+  reload() {
+    this.load();
   }
 
   ngOnDestroy() {

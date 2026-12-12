@@ -17,3 +17,25 @@ export function safePdfUrl(url: string | null | undefined): string | null {
     return null;
   }
 }
+
+/**
+ * What a book costs, in the words the student reads on the card: "مجانًا" or "75 ج.م".
+ * An empty or zero price is a free book (the backend stores it as no price at all).
+ */
+export function bookPriceText(price: number | null | undefined): string {
+  const value = Number(price ?? 0);
+  if (!Number.isFinite(value) || value <= 0) return 'مجانًا';
+  return `${new Intl.NumberFormat('en-US').format(value)} ج.م`;
+}
+
+/** true when the book costs something (and so needs a purchase before it opens). */
+export function isPricedBook(price: number | null | undefined): boolean {
+  const value = Number(price ?? 0);
+  return Number.isFinite(value) && value > 0;
+}
+
+/** The line that says who may see the book: "لطلبة فيزياء تالتة ثانوي". */
+export function audienceText(courseTitle: string | null | undefined): string {
+  const title = String(courseTitle ?? '').trim();
+  return title ? `لطلبة ${title}` : 'لكل الطلاب';
+}
