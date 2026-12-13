@@ -30,10 +30,12 @@ export interface AdminStats {
 export type TransferStatus = 'PENDING' | 'WAITING_APPROVAL' | 'PAID' | 'FAILED';
 
 export interface AdminTransfer {
-  id: number;
+  // a course transfer is numbered "12", a book sale "book-12": the two tables number their rows separately
+  id: number | string;
+  kind: 'course' | 'book';
   status: TransferStatus;
   amount: number;
-  expectedAmount: number;
+  expectedAmount: number | null;
   amountMismatch: boolean;
   paymentMethod: string | null;
   transactionId: string | null;
@@ -43,8 +45,9 @@ export interface AdminTransfer {
   suspiciousReason: string | null;
   reviewedById: number | null;
   reviewedByName: string | null;
-  student: { id: number; name: string; email: string };
-  course: { id: number; title: string };
+  student: { id: number | null; name: string; email: string };
+  course: { id: number | null; title: string };
+  book: { id: number; title: string } | null;
   teacher: { id: number; name: string };
 }
 
@@ -169,7 +172,7 @@ export class AdminService {
   transfers(q: Query) {
     return this.http.get<Paged<AdminTransfer> & { totalAmount: number }>(`${this.base}/transfers`, { params: params(q) });
   }
-  decideTransfer(id: number, status: 'PAID' | 'FAILED') {
+  decideTransfer(id: number | string, status: 'PAID' | 'FAILED') {
     return this.http.patch<{ message: string }>(`${this.base}/transfers/${id}`, { status });
   }
 

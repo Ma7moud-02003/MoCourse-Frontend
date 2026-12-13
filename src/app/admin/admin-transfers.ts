@@ -21,7 +21,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
         <app-admin-tabs />
         <h1 class="mt-6 text-[24px] font-bold">التحويلات</h1>
         <p class="mt-1 text-[14px] text-muted">
-          كل تحويلات المدرّسين. تقدر تقبل أو ترفض بدلهم، والقرار بيتسجّل باسمك.
+          كل تحويلات المدرّسين، كورسات وكتب. تقدر تقبل أو ترفض بدلهم، والقرار بيتسجّل باسمك.
         </p>
 
         <form
@@ -32,7 +32,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
             type="search"
             [value]="q()"
             (input)="q.set($any($event.target).value)"
-            placeholder="اسم، إيميل، رقم العملية أو كورس"
+            placeholder="اسم، إيميل، رقم العملية، كورس أو كتاب"
             class="min-w-[220px] flex-1 rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
           />
           <select
@@ -105,7 +105,11 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
                 </div>
 
                 <p class="mt-2 text-[13px]">
-                  الكورس: <span class="font-semibold">{{ t.course.title }}</span>
+                  @if (t.kind === 'book') {
+                    الكتاب: <span class="font-semibold">{{ t.book?.title }}</span>
+                  } @else {
+                    الكورس: <span class="font-semibold">{{ t.course.title }}</span>
+                  }
                   — المدرّس: <span class="font-semibold">{{ t.teacher.name }}</span>
                 </p>
                 <p class="mt-1 text-[12.5px] text-muted">
@@ -140,13 +144,13 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
                     <span class="ms-auto flex gap-2">
                       <app-admin-confirm
                         label="قبول"
-                        question="تقبل التحويل ده؟ الطالب هيتسجّل في الكورس."
+                        [question]="t.kind === 'book' ? 'تقبل شراء الكتاب ده؟' : 'تقبل التحويل ده؟ الطالب هيتسجّل في الكورس.'"
                         [busy]="busyId() === t.id"
                         (confirmed)="decide(t, 'PAID')"
                       />
                       <app-admin-confirm
                         label="رفض"
-                        question="ترفض التحويل ده؟"
+                        [question]="t.kind === 'book' ? 'ترفض شراء الكتاب ده؟' : 'ترفض التحويل ده؟'"
                         [danger]="true"
                         [busy]="busyId() === t.id"
                         (confirmed)="decide(t, 'FAILED')"
@@ -190,7 +194,7 @@ export class AdminTransfers implements OnInit {
   total = signal(0);
   totalAmount = signal(0);
   loading = signal(true);
-  busyId = signal<number | null>(null);
+  busyId = signal<number | string | null>(null);
   note = signal('');
 
   ngOnInit() {
@@ -245,7 +249,11 @@ export class AdminTransfers implements OnInit {
     this.admin.decideTransfer(t.id, status).subscribe({
       next: () => {
         this.busyId.set(null);
-        this.toast.success(status === 'PAID' ? 'اتقبل التحويل والطالب اتسجّل في الكورس' : 'اترفض التحويل');
+        this.toast.success(
+          t.kind === 'book'
+            ? (status === 'PAID' ? 'اتقبل شراء الكتاب' : 'اترفض شراء الكتاب')
+            : (status === 'PAID' ? 'اتقبل التحويل والطالب اتسجّل في الكورس' : 'اترفض التحويل'),
+        );
         this.load();
       },
       error: (err) => {
