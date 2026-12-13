@@ -21,6 +21,7 @@ import { errorMessage } from '../../core/error-message';
 import { AuthService } from '../../core/auth.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PublicHeader } from '../../layout/public-header/public-header';
 
 // How many cards we ask for at a time (the backend's default is 10, we like 9: 3 rows of 3).
 const PAGE_SIZE = 9;
@@ -36,13 +37,14 @@ export const PRICE_TOP = 1000;
 
 @Component({
   selector: 'app-course-list',
-  imports: [AppHeader, AppFooter, RouterLink],
+  imports: [AppHeader, PublicHeader, AppFooter, RouterLink],
   styleUrl: './course-list.css',
   templateUrl: './course-list.html',
 })
 export class CourseList implements OnInit {
   private courseService = inject(CourseService);
-  private auth = inject(AuthService);
+  // the template picks the top bar: the full one when logged in, the visitor one otherwise
+  readonly auth = inject(AuthService);
   private router = inject(Router);
   readonly realAvatar = realAvatar;
 
@@ -154,7 +156,8 @@ export class CourseList implements OnInit {
         error: (err: HttpErrorResponse) => {
           if (requestId !== this.lastRequest) return;
           // The token is old or wrong: send the student to the login page.
-          if (err.status === 401) {
+          // A visitor has no token, so a 401 there is a real answer and not a dead session.
+          if (err.status === 401 && this.auth.isLoggedIn()) {
             this.auth.logout();
             return;
           }

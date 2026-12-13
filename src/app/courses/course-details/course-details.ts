@@ -19,6 +19,7 @@ import { CertificateService } from '../../core/certificate.service';
 import { Quiz, QuizService } from '../../core/quiz.service';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PublicHeader } from '../../layout/public-header/public-header';
 import { CourseEnroll } from './course-enroll/course-enroll';
 import { CourseCodeRedeem } from './course-code-redeem/course-code-redeem';
 import { CourseReviews } from './course-reviews/course-reviews';
@@ -32,7 +33,7 @@ import { RichText } from '../../shared/rich-text/rich-text';
 
 @Component({
   selector: 'app-course-details',
-  imports: [RouterLink, AppHeader, AppFooter, CourseEnroll, CourseCodeRedeem, CourseReviews, RichText],
+  imports: [RouterLink, AppHeader, PublicHeader, AppFooter, CourseEnroll, CourseCodeRedeem, CourseReviews, RichText],
   styleUrl: './course-details.css',
   templateUrl: './course-details.html',
 })
@@ -43,7 +44,8 @@ export class CourseDetailsPage implements OnInit {
   private courseService = inject(CourseService);
   private curriculum = inject(CurriculumService);
   private quizService = inject(QuizService);
-  private auth = inject(AuthService);
+  // the template picks the top bar, and asks whether this is a visitor with no account
+  readonly auth = inject(AuthService);
   private progress = inject(ProgressService);
   private certificates = inject(CertificateService);
   private router = inject(Router);
@@ -136,6 +138,9 @@ export class CourseDetailsPage implements OnInit {
     });
   }
 
+  // true for somebody with no account: the page shows him the course, and asks him to sign up for the rest
+  isVisitor = computed(() => !this.auth.isLoggedIn());
+
   ngOnInit() {
     this.load();
   }
@@ -156,7 +161,8 @@ export class CourseDetailsPage implements OnInit {
         this.course.set(course);
         this.loading.set(false);
         this.loadSections(id);
-        this.loadQuizzes(id);
+        if (this.auth.isLoggedIn()) this.loadQuizzes(id);
+        else this.quizzesNote.set('سجّل دخولك عشان تشوف امتحانات الكورس.');
         if (course.isEnrolled) {
           this.progress.course(id).subscribe({
             next: (p) => this.myProgress.set(p),
@@ -251,6 +257,9 @@ export class CourseDetailsPage implements OnInit {
     }
 
     this.openSection.set(section.id);
+
+    // a visitor sees the units and their prices; the lesson list itself needs an account
+    if (this.isVisitor()) return;
 
     // already downloaded before? then just show it
     if (this.lessons()[section.id]) return;

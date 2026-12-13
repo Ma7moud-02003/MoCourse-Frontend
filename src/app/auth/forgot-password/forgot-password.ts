@@ -6,8 +6,9 @@ import { AuthService } from '../../core/auth.service';
 import { errorMessage } from '../../core/error-message';
 import { AuthShell } from '../auth-shell/auth-shell';
 
-// He forgot his password: he types his email and gets a link that sets a new one.
-// The answer is the same for every email, so the page never says whether an account exists.
+// He forgot his password: he types his phone number (or his email) and gets a link on the email he gave.
+// A student who gave no email cannot be reached that way, so the page tells him to ask the admin.
+// The answer is the same for every number and address, so the page never says whether an account exists.
 @Component({
   selector: 'app-forgot-password',
   imports: [ReactiveFormsModule, RouterLink, AuthShell],
@@ -17,7 +18,7 @@ export class ForgotPassword {
   private auth = inject(AuthService);
 
   form = inject(FormBuilder).nonNullable.group({
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(100)]],
+    identifier: ['', [Validators.required, Validators.maxLength(100)]],
   });
 
   loading = signal(false);
@@ -31,7 +32,7 @@ export class ForgotPassword {
     }
     this.loading.set(true);
     this.serverError.set('');
-    this.auth.forgotPassword(this.form.controls.email.value.trim()).subscribe({
+    this.auth.forgotPassword(this.form.controls.identifier.value.trim()).subscribe({
       next: () => {
         this.sent.set(true);
         this.loading.set(false);
@@ -43,8 +44,8 @@ export class ForgotPassword {
     });
   }
 
-  showEmailError() {
-    const c = this.form.controls.email;
+  showError() {
+    const c = this.form.controls.identifier;
     return c.invalid && c.touched;
   }
 }

@@ -75,9 +75,8 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/verify-email/verify-email').then((m) => m.VerifyEmail),
   },
   {
-    // only for logged-in users (the guard checks)
+    // the catalogue opens for everybody: a visitor sees the courses before he has an account
     path: 'courses',
-    canActivate: [authGuard],
     loadComponent: () => import('./courses/course-list/course-list').then((m) => m.CourseList),
   },
   {
@@ -155,9 +154,8 @@ export const routes: Routes = [
     loadComponent: () => import('./notifications/notifications').then((m) => m.Notifications),
   },
   {
-    // one course: its details and its lessons
+    // one course: its details, its units and their prices. Public; the lessons themselves need an account.
     path: 'courses/:id',
-    canActivate: [authGuard],
     loadComponent: () =>
       import('./courses/course-details/course-details').then((m) => m.CourseDetailsPage),
   },

@@ -61,6 +61,16 @@ export interface AdminUser {
   courses: number;
 }
 
+// What the admin gets back after opening a teacher account (or asking for a fresh link).
+export interface CreatedTeacher {
+  id: number;
+  fullName: string;
+  phone: string | null;
+  email: string | null;
+  setupUrl: string;
+  setupExpiresAt: string;
+}
+
 export interface AdminTeacher {
   id: number;
   fullName: string;
@@ -175,12 +185,24 @@ export class AdminService {
   deleteUser(id: number) {
     return this.http.delete<{ message: string }>(`${this.base}/users/${id}`);
   }
+  // a new password for a student who cannot reset one himself (no email). The answer carries it once.
+  resetUserPassword(id: number) {
+    return this.http.patch<{ message: string; password: string }>(`${this.base}/users/${id}/password`, {});
+  }
 
   teachers(q: Query) {
     return this.http.get<Paged<AdminTeacher>>(`${this.base}/teachers`, { params: params(q) });
   }
   verifyTeacher(id: number, verified: boolean) {
     return this.http.patch<{ message: string; verified: boolean }>(`${this.base}/teachers/${id}/verify`, { verified });
+  }
+  // a teacher account: the teacher sets his own password through the link in the answer
+  createTeacher(body: { fullName: string; phone: string; email?: string }) {
+    return this.http.post<CreatedTeacher>(`${this.base}/teachers`, body);
+  }
+  // a fresh one-use link, when the first one expired or never arrived
+  teacherSetupLink(id: number) {
+    return this.http.post<CreatedTeacher>(`${this.base}/teachers/${id}/setup-link`, {});
   }
 
   courses(q: Query) {

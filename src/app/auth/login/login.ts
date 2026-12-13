@@ -20,8 +20,9 @@ export class Login {
   private route = inject(ActivatedRoute);
 
   // The form: each field has its rules. These rules mirror the backend (password 6+ characters).
+  // The identifier is the phone number; a teacher or an admin types the email they were given.
   form = inject(FormBuilder).nonNullable.group({
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(100)]],
+    identifier: ['', [Validators.required, Validators.maxLength(100)]],
     password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(150)]],
   });
 
@@ -43,14 +44,15 @@ export class Login {
     this.loading.set(true);
     this.serverError.set('');
 
-    // Send email + password. On success we go to the courses page.
+    // Send the number (or email) + password. On success we go to the page for this role.
     this.auth.login(this.form.getRawValue()).subscribe({
       next: () => this.router.navigateByUrl(this.afterLogin()),
       error: (err: HttpErrorResponse) => {
         // right password but the email was never confirmed: go enter the code
+        // an account made before the phone sign-up may still be waiting for its email code
         if (err.status === 403 && err.error?.code === 'EMAIL_NOT_VERIFIED') {
           this.router.navigate(['/verify-email'], {
-            queryParams: { email: this.form.controls.email.value },
+            queryParams: { email: this.form.controls.identifier.value },
           });
           return;
         }
@@ -61,7 +63,7 @@ export class Login {
   }
 
   // Helper for the template: should we show the red error on this field?
-  showError(name: 'email' | 'password') {
+  showError(name: 'identifier' | 'password') {
     const c = this.form.controls[name];
     return c.invalid && c.touched;
   }

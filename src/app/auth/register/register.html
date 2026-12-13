@@ -1,10 +1,22 @@
 <app-auth-shell
   image="images/6-register.jpg"
   headline="مكان واحد للمدرّس والطالب"
-  caption="اتعلّم من مدرّسين بتثق فيهم، أو اشرح اللي تعرفه وساعد غيرك."
+  caption="اتعلّم من مدرّسين بتثق فيهم، وكمّل دروسك من أي مكان."
 >
   <h1 class="mb-1.5 text-[26px] font-bold">يلا نبدأ، أنشئ حسابك</h1>
-  <p class="mb-6 text-muted">اختار أنت مين، وكمّل بياناتك في دقيقة.</p>
+  <p class="mb-6 text-muted">
+    @if (step() === 1) {
+      خطوة 1 من 2: اسمك الرباعي.
+    } @else {
+      خطوة 2 من 2: رقمك ورقم ولي الأمر وكلمة السر.
+    }
+  </p>
+
+  <!-- the two steps as a small progress line -->
+  <div class="mb-5 flex items-center gap-2" aria-hidden="true">
+    <span class="h-1.5 flex-1 rounded-full" [ngClass]="'bg-plum'"></span>
+    <span class="h-1.5 flex-1 rounded-full" [ngClass]="step() === 2 ? 'bg-plum' : 'bg-line'"></span>
+  </div>
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     @if (serverError()) {
@@ -13,80 +25,147 @@
       </div>
     }
 
-    <!-- Student or instructor: the chosen card gets a mint border and background -->
-    <div role="radiogroup" aria-label="نوع الحساب" class="mb-5 grid grid-cols-2 gap-3">
-      @for (r of roles; track r.value) {
-        <button
-          type="button"
-          role="radio"
-          [attr.aria-checked]="form.controls.role.value === r.value"
-          (click)="chooseRole(r.value)"
-          class="flex cursor-pointer flex-col gap-0.5 rounded-xl border-[1.5px] bg-white p-3 text-start text-ink"
-          [ngClass]="form.controls.role.value === r.value ? 'border-mint bg-mint-light' : 'border-line'"
-        >
-          <strong>{{ r.label }}</strong>
-          <small class="text-muted">{{ r.hint }}</small>
-        </button>
+    @if (step() === 1) {
+      <!-- the four names, one field each -->
+      <div class="mb-[18px] grid grid-cols-2 gap-3">
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-medium">الاسم الأول</span>
+          <input
+            type="text"
+            formControlName="firstName"
+            placeholder="محمد"
+            autocomplete="given-name"
+            class="w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
+            [ngClass]="showError('firstName') ? 'border-coral' : 'border-line focus:border-plum'"
+          />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-medium">الاسم الثاني</span>
+          <input
+            type="text"
+            formControlName="secondName"
+            placeholder="أحمد"
+            autocomplete="additional-name"
+            class="w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
+            [ngClass]="showError('secondName') ? 'border-coral' : 'border-line focus:border-plum'"
+          />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-medium">الاسم الثالث</span>
+          <input
+            type="text"
+            formControlName="thirdName"
+            placeholder="علي"
+            autocomplete="off"
+            class="w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
+            [ngClass]="showError('thirdName') ? 'border-coral' : 'border-line focus:border-plum'"
+          />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-medium">الاسم الرابع</span>
+          <input
+            type="text"
+            formControlName="fourthName"
+            placeholder="حسن"
+            autocomplete="family-name"
+            class="w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
+            [ngClass]="showError('fourthName') ? 'border-coral' : 'border-line focus:border-plum'"
+          />
+        </label>
+      </div>
+      @if (showError('firstName') || showError('secondName') || showError('thirdName') || showError('fourthName')) {
+        <p class="-mt-2 mb-4 text-[13px] text-coral">اكتب الأربع أسماء كلها.</p>
       }
-    </div>
 
-    <label class="mb-[18px] block">
-      <span class="mb-1.5 block text-sm font-medium">الاسم</span>
-      <input
-        type="text"
-        formControlName="fullName"
-        placeholder="محمد أحمد"
-        autocomplete="name"
-        class="w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
-        [ngClass]="showError('fullName') ? 'border-coral' : 'border-line focus:border-plum'"
-      />
-      @if (showError('fullName')) {
-        <p class="mt-1.5 text-[13px] text-coral">اكتب اسمك.</p>
-      }
-    </label>
+      <button
+        type="submit"
+        class="w-full cursor-pointer rounded-xl bg-plum p-3.5 font-bold text-white transition-colors not-disabled:hover:bg-plum-dark"
+      >
+        كمّل
+      </button>
+    } @else {
+      <label class="mb-[18px] block">
+        <span class="mb-1.5 block text-sm font-medium">رقم الموبايل</span>
+        <input
+          type="tel"
+          formControlName="phone"
+          placeholder="01012345678"
+          autocomplete="tel"
+          inputmode="tel"
+          class="[direction:ltr] w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-left text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
+          [ngClass]="showError('phone') ? 'border-coral' : 'border-line focus:border-plum'"
+        />
+        @if (showError('phone')) {
+          <p class="mt-1.5 text-[13px] text-coral">اكتب رقم موبايل صح، مثلاً 01012345678.</p>
+        } @else {
+          <p class="mt-1.5 text-[12.5px] text-muted">هو ده اللي هتدخل بيه، فخليه رقمك.</p>
+        }
+      </label>
 
-    <label class="mb-[18px] block">
-      <span class="mb-1.5 block text-sm font-medium">الإيميل</span>
-      <!-- Email and password are typed left-to-right even on an RTL page ([direction:ltr] text-left) -->
-      <input
-        type="email"
-        formControlName="email"
-        placeholder="you@example.com"
-        autocomplete="email"
-        class="[direction:ltr] w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-left text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
-        [ngClass]="showError('email') ? 'border-coral' : 'border-line focus:border-plum'"
-      />
-      @if (showError('email')) {
-        <p class="mt-1.5 text-[13px] text-coral">اكتب إيميل صحيح.</p>
-      }
-    </label>
+      <label class="mb-[18px] block">
+        <span class="mb-1.5 block text-sm font-medium">رقم ولي الأمر</span>
+        <input
+          type="tel"
+          formControlName="guardianPhone"
+          placeholder="01098765432"
+          autocomplete="tel"
+          inputmode="tel"
+          class="[direction:ltr] w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-left text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
+          [ngClass]="showError('guardianPhone') ? 'border-coral' : 'border-line focus:border-plum'"
+        />
+        @if (showError('guardianPhone')) {
+          <p class="mt-1.5 text-[13px] text-coral">اكتب رقم موبايل ولي الأمر، مثلاً 01012345678.</p>
+        }
+      </label>
 
-    <label class="mb-[18px] block">
-      <span class="mb-1.5 block text-sm font-medium">كلمة السر</span>
-      <input
-        type="password"
-        formControlName="password"
-        placeholder="6 حروف على الأقل"
-        autocomplete="new-password"
-        class="[direction:ltr] w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-left text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
-        [ngClass]="showError('password') ? 'border-coral' : 'border-line focus:border-plum'"
-      />
-      @if (showError('password')) {
-        <p class="mt-1.5 text-[13px] text-coral">كلمة السر لازم تكون 6 حروف أو أكتر.</p>
-      }
-    </label>
+      <label class="mb-[18px] block">
+        <span class="mb-1.5 block text-sm font-medium">كلمة السر</span>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="6 حروف على الأقل"
+          autocomplete="new-password"
+          class="[direction:ltr] w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-left text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
+          [ngClass]="showError('password') ? 'border-coral' : 'border-line focus:border-plum'"
+        />
+        @if (showError('password')) {
+          <p class="mt-1.5 text-[13px] text-coral">كلمة السر لازم تكون 6 حروف أو أكتر.</p>
+        }
+      </label>
 
-    <button
-      type="submit"
-      [disabled]="loading()"
-      class="w-full cursor-pointer rounded-xl bg-plum p-3.5 font-bold text-white transition-colors not-disabled:hover:bg-plum-dark disabled:cursor-not-allowed disabled:opacity-60"
-    >
-      {{ loading() ? 'ثانية واحدة...' : 'إنشاء الحساب' }}
-    </button>
+      <label class="mb-[18px] block">
+        <span class="mb-1.5 block text-sm font-medium">الإيميل <span class="font-normal text-muted">(اختياري)</span></span>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          class="[direction:ltr] w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-left text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
+          [ngClass]="emailWrong() ? 'border-coral' : 'border-line focus:border-plum'"
+        />
+        @if (emailWrong()) {
+          <p class="mt-1.5 text-[13px] text-coral">اكتب إيميل صح، أو سيبه فاضي.</p>
+        } @else {
+          <p class="mt-1.5 text-[12.5px] text-muted">مش مطلوب، بس لو نسيته كلمة السر بنبعتهولك عليه.</p>
+        }
+      </label>
+
+      <button
+        type="submit"
+        [disabled]="loading()"
+        class="w-full cursor-pointer rounded-xl bg-plum p-3.5 font-bold text-white transition-colors not-disabled:hover:bg-plum-dark disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {{ loading() ? 'ثانية واحدة...' : 'إنشاء الحساب' }}
+      </button>
+      <button
+        type="button"
+        (click)="back()"
+        class="mt-2 w-full cursor-pointer rounded-xl border-[1.5px] border-line bg-white p-3 font-semibold text-ink"
+      >
+        رجوع
+      </button>
+    }
   </form>
-
-  <!-- Google sign-in (works once GOOGLE_CLIENT_ID is set in core/config.ts) -->
-  <app-social-buttons [role]="form.controls.role.value" />
 
   <p class="mt-5 text-center text-sm text-muted">
     عندك حساب؟ <a routerLink="/login" class="font-bold text-plum">سجّل دخولك</a>

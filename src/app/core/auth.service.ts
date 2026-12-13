@@ -7,26 +7,27 @@ import { API_URL } from './config';
 
 // What we send to the backend. The names must match the backend DTOs exactly,
 // because the backend rejects any extra field with a 400 error.
+// The login is the phone number; an older account (a teacher, an admin) signs in with its email.
 export interface LoginBody {
-  email: string;
+  identifier: string;
   password: string;
 }
-export interface RegisterBody extends LoginBody {
-  fullName: string;
-  role: 'student' | 'Instructor'; // the backend writes Instructor with a capital I
+// Sign-up page 1: the four names. Page 2: the two numbers, the password and an optional email.
+export interface RegisterBody {
+  firstName: string;
+  secondName: string;
+  thirdName: string;
+  fourthName: string;
+  phone: string;
+  guardianPhone: string;
+  password: string;
+  email?: string;
 }
 
 // What the backend answers for both login and register.
 interface AuthResponse {
   message: string;
   token: string;
-}
-
-// Register with email codes switched on: no token yet, the backend emailed a code instead.
-export interface PendingVerification {
-  message: string;
-  requiresVerification: true;
-  email: string;
 }
 
 const TOKEN_KEY = 'mocourse_token';
@@ -63,16 +64,11 @@ export class AuthService {
       .pipe(tap((res) => this.saveToken(res.token)));
   }
 
-  // Register returns a token (logged in right away) when email codes are off,
-  // or { requiresVerification: true } when a confirmation code was emailed.
+  // Sign-up never waits for an email: the answer is the token, and the student is signed in right away.
   register(body: RegisterBody) {
     return this.http
-      .post<AuthResponse | PendingVerification>(`${API_URL}/user/auth/register`, body)
-      .pipe(
-        tap((res) => {
-          if ('token' in res) this.saveToken(res.token);
-        }),
-      );
+      .post<AuthResponse>(`${API_URL}/user/auth/register`, body)
+      .pipe(tap((res) => this.saveToken(res.token)));
   }
 
   // The 6-digit code from the email. On success the backend logs the user in (token).
@@ -86,9 +82,8 @@ export class AuthService {
   // role only matters when this Google account is new.
   // signInOnly: the login page only signs in, so no account is created there. The backend answers
   // 404 GOOGLE_NO_ACCOUNT with the email, and the login page sends the person to sign-up with it.
-  googleLogin(credential: string, role?: RegisterBody['role'], signInOnly = false) {
-    const body: { credential: string; role?: RegisterBody['role']; signInOnly?: boolean } = { credential };
-    if (role) body.role = role;
+  googleLogin(credential: string, signInOnly = false) {
+    const body: { credential: string; signInOnly?: boolean } = { credential };
     if (signInOnly) body.signInOnly = true;
     return this.http
       .post<AuthResponse>(`${API_URL}/user/auth/google`, body)
@@ -99,9 +94,10 @@ export class AuthService {
     return this.http.post<{ message: string }>(`${API_URL}/user/auth/resend-code`, { email });
   }
 
-  // Forgot password: the backend always answers the same, whether or not the email has an account.
-  forgotPassword(email: string) {
-    return this.http.post<{ message: string }>(`${API_URL}/user/auth/forgot-password`, { email });
+  // Forgot password: a phone number or an email. The backend always answers the same, so the page
+  // cannot be used to find out which numbers or addresses have accounts.
+  forgotPassword(identifier: string) {
+    return this.http.post<{ message: string }>(`${API_URL}/user/auth/forgot-password`, { identifier });
   }
 
   // The token comes from the link in the email. It works once and for one hour.
