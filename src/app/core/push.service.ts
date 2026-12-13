@@ -22,6 +22,12 @@ export type PushState =
 
 export type PushActionResult = 'ok' | 'denied' | 'server-off' | 'error';
 
+// A device that was asked once is not asked again by itself: the browser's own box must not come back
+// every time the dashboard opens. The notifications page keeps its button for whoever wants them later.
+const ASKED_KEY = 'mocourse_push_asked';
+// when the browser refuses storage (private mode), the memory above only lasts for this page load
+let askedThisVisit = false;
+
 /**
  * Web push from the browser side: the permission, the subscription, and turning it off again.
  *
@@ -72,8 +78,48 @@ export class PushService {
     }
   }
 
-  /** Ask the browser for permission, subscribe, and tell the server. */
-  async enable(): Promise<PushActionResult> {
+  /**
+   * Ask for the phone-notification permission by itself, the first time the dashboard opens.
+   * Once per device, and never after a "block": a browser that already answered is left alone.
+   * Nothing here can throw at the page: a phone that cannot subscribe still sees the dashboard.
+   */
+  async promptOnce(): Promise<void> {
+    try {
+      await this.init();
+      if (this.state() !== 'off') return;
+      if (Notification.permission === 'granted') {
+        // the permission is there but the subscription is not: finish it, nothing to ask the user
+        await this.enable();
+        return;
+      }
+      if (!shouldPromptNow(this.state(), Notification.permission, this.askedBefore())) return;
+      this.rememberAsk();
+      await this.enable();
+    } catch {
+      // the dashboard must open whatever the browser does with notifications
+    }
+  }
+
+  /** Was this device asked before? (a browser with no storage answers from memory only) */
+  private askedBefore(): boolean {
+    if (askedThisVisit) return true;
+    try {
+      return localStorage.getItem(ASKED_KEY) !== null;
+    } catch {
+      return false;
+    }
+  }
+
+  private rememberAsk(): void {
+    askedThisVisit = true;
+    try {
+      localStorage.setItem(ASKED_KEY, '1');
+    } catch {
+      // storage blocked (private mode): this visit is the one ask
+    }
+  }
+
+  /** Ask the browser for permission, subscribe, and tell the server. */  async enable(): Promise<PushActionResult> {
     if (this.busy()) return 'error';
     this.busy.set(true);
     try {
@@ -169,6 +215,16 @@ export class PushService {
     const standalone = (navigator as unknown as { standalone?: boolean }).standalone === true;
     return standalone || window.matchMedia('(display-mode: standalone)').matches;
   }
+}
+
+/**
+ * The decision behind promptOnce, kept pure so it can be checked without a browser.
+ * Only a device that could get notifications, has never been asked, and has not answered yet asks.
+ */
+export function shouldPromptNow(state: PushState, permission: string, askedBefore: boolean): boolean {
+  if (state !== 'off') return false;
+  if (permission !== 'default') return false;
+  return !askedBefore;
 }
 
 /** The browser gives the keys as ArrayBuffer; the server wants base64. */

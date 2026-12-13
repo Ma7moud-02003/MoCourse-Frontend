@@ -13,6 +13,7 @@ import {
 import { UserService } from '../core/user.service';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
+import { PushService } from '../core/push.service';
 
 // Where a teacher lands after login: his courses, the students asking to join them,
 // and the payment numbers his students need.
@@ -27,6 +28,7 @@ export class TeacherHome implements OnInit {
   private dashboard = inject(DashboardService);
   private user = inject(UserService);
   private courseApi = inject(CourseService);
+  private push = inject(PushService);
 
   // the greeting, the numbers and the two small boxes
   name = signal('');
@@ -51,6 +53,8 @@ export class TeacherHome implements OnInit {
   decideNote = signal('');
 
   ngOnInit() {
+    // where a teacher lands after login: ask for the phone notifications once per device
+    this.push.promptOnce();
     this.user.me().subscribe({ next: (r) => this.name.set(r.personalInfo.fullName ?? '') });
     this.dashboard.teacherNumbers().subscribe({ next: (n) => this.numbers.set(n) });
     this.dashboard.teacherLastInfo().subscribe({ next: (l) => this.last.set(l) });

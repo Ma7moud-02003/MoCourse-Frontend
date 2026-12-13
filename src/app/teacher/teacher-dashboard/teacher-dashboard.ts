@@ -9,6 +9,7 @@ import {
 import { errorMessage } from '../../core/error-message';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
+import { PushService } from '../../core/push.service';
 import { PageHero } from '../../shared/page-hero/page-hero';
 
 // The teacher's dashboard: his numbers, plus what happened lately.
@@ -19,6 +20,7 @@ import { PageHero } from '../../shared/page-hero/page-hero';
 })
 export class TeacherDashboard implements OnInit {
   private dashboard = inject(DashboardService);
+  private push = inject(PushService);
 
   numbers = signal<TeacherNumbers | null>(null);
   last = signal<TeacherLastInfo | null>(null);
@@ -26,6 +28,8 @@ export class TeacherDashboard implements OnInit {
   error = signal('');
 
   ngOnInit() {
+    // the first time he opens his dashboard: ask for the phone notifications once, and never again
+    this.push.promptOnce();
     this.dashboard.teacherNumbers().subscribe({
       next: (n) => {
         this.numbers.set(n);

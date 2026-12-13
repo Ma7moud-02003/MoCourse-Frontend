@@ -9,6 +9,7 @@ import { AppFooter } from '../../layout/app-footer/app-footer';
 import { LaptopArt } from '../../shared/art/student-art';
 import { AppHeader } from '../../layout/app-header/app-header';
 import { Badge, BadgesService } from '../../core/badges.service';
+import { PushService } from '../../core/push.service';
 import { BadgeMedal } from '../../shared/badge-medal/badge-medal';
 
 // The student's home: where he stopped, his numbers, his newest courses and ideas for more.
@@ -25,6 +26,7 @@ export class StudentDashboard implements OnInit {
   private users = inject(UserService);
   private router = inject(Router);
   private badgesService = inject(BadgesService);
+  private push = inject(PushService);
 
   // the newest badges he earned, for the small strip on his home page
   newestBadges = signal<Badge[]>([]);
@@ -41,6 +43,8 @@ export class StudentDashboard implements OnInit {
   suggestions = signal<SuggestedCourse[]>([]);
 
   ngOnInit() {
+    // the first time he opens his home: ask for the phone notifications once, and never again
+    this.push.promptOnce();
     this.users.me().subscribe({
       next: (r) => this.firstName.set((r.personalInfo.fullName ?? '').split(' ')[0]),
       error: () => {},

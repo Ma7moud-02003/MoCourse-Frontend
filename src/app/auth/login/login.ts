@@ -19,7 +19,7 @@ export class Login {
   private route = inject(ActivatedRoute);
 
   // The form: each field has its rules. These rules mirror the backend (password 6+ characters).
-  // The identifier is the phone number; a teacher or an admin types the email they were given.
+  // The identifier is the phone number; a teacher or an admin may type the email or the number.
   form = inject(FormBuilder).nonNullable.group({
     identifier: ['', [Validators.required, Validators.maxLength(100)]],
     password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(150)]],

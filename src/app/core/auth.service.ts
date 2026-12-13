@@ -7,7 +7,7 @@ import { API_URL } from './config';
 
 // What we send to the backend. The names must match the backend DTOs exactly,
 // because the backend rejects any extra field with a 400 error.
-// The login is the phone number; an older account (a teacher, an admin) signs in with its email.
+// The login is the phone number for a student; a teacher or an admin may use the email or the number.
 export interface LoginBody {
   identifier: string;
   password: string;
