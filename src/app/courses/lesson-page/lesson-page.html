@@ -134,8 +134,7 @@
                       [knownSeconds]="item.duration || 0"
                       (failed)="videoFailed.set(true)"
                       (ready)="onVideoReady($event)"
-                      (tick)="saveVideo($event, false)"
-                      (paused)="saveVideo($event, true)"
+                      (paused)="saveVideo($event)"
                     >
                       @if (watermark(); as mark) {
                         <!-- the student's name and email drift over the video, so a shared screen recording points back to him -->
