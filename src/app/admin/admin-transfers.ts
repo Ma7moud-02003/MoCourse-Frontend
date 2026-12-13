@@ -129,7 +129,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
                       {{ t.suspiciousReason }}
                     }
                     @if (t.amountMismatch) {
-                      سعر الكورس دلوقتي {{ t.expectedAmount }} ج.م، والمحوّل {{ t.amount }} ج.م.
+                      {{ t.kind === 'book' ? 'سعر الكتاب' : 'سعر الكورس' }} دلوقتي {{ t.expectedAmount }} ج.م، والمحوّل {{ t.amount }} ج.م.
                     }
                   </p>
                 }
