@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { AfterViewInit, Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService, RegisterBody } from '../../core/auth.service';
+import { AuthService } from '../../core/auth.service';
 import { GOOGLE_CLIENT_ID } from '../../core/config';
 import { errorMessage } from '../../core/error-message';
 
@@ -29,8 +29,6 @@ export class SocialButtons implements AfterViewInit {
   private auth = inject(AuthService);
   private router = inject(Router);
 
-  // On the register page: the role the person picked (used only if the Google account is new).
-  role = input<RegisterBody['role']>();
   // On the login page: only sign in. If there is no account, we send him to sign-up instead of
   // quietly creating one behind his back.
   signInOnly = input(false);
@@ -82,11 +80,11 @@ export class SocialButtons implements AfterViewInit {
 
   private onGoogle(credential: string) {
     this.error.set('');
-    this.auth.googleLogin(credential, this.role(), this.signInOnly()).subscribe({
+    this.auth.googleLogin(credential, this.signInOnly()).subscribe({
       next: () => this.router.navigateByUrl(this.auth.home()),
       error: (err: HttpErrorResponse) => {
         // The login page: this Google address has no account yet, so take him to sign-up with
-        // the email already filled in (he picks طالب or مدرّس there).
+        // the email already filled in.
         if (this.signInOnly() && err.status === 404 && err.error?.code === 'GOOGLE_NO_ACCOUNT') {
           this.router.navigate(['/register'], {
             queryParams: { email: err.error?.email ?? '', google: '1' },

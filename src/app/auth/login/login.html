@@ -4,7 +4,7 @@
   caption="كمّل رحلتك من حيث وقفت، وخلّي النهارده يوم مذاكرة حلو."
 >
   <h1 class="mb-1.5 text-[26px] font-bold">أهلًا بيك، يلا نكمّل</h1>
-  <p class="mb-6 text-muted">سجّل دخولك وارجع لدروسك من حيث وقفت.</p>
+  <p class="mb-6 text-muted">سجّل دخولك برقم موبايلك وكلمة السر، وارجع لدروسك من حيث وقفت.</p>
 
   <!-- (ngSubmit) runs submit() when the user presses the button or Enter -->
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
@@ -16,19 +16,22 @@
     }
 
     <label class="mb-[18px] block">
-      <span class="mb-1.5 block text-sm font-medium">الإيميل</span>
-      <!-- Email is typed left-to-right even on an RTL page ([direction:ltr] text-left).
+      <span class="mb-1.5 block text-sm font-medium">رقم الموبايل</span>
+      <!-- The number (or an email for a teacher / admin) is typed left-to-right on an RTL page.
            ngClass picks the border: red when there is an error, normal + plum focus otherwise -->
       <input
-        type="email"
-        formControlName="email"
-        placeholder="you@example.com"
-        autocomplete="email"
+        type="text"
+        formControlName="identifier"
+        placeholder="01012345678"
+        autocomplete="username"
+        inputmode="tel"
         class="[direction:ltr] w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-left text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
-        [ngClass]="showError('email') ? 'border-coral' : 'border-line focus:border-plum'"
+        [ngClass]="showError('identifier') ? 'border-coral' : 'border-line focus:border-plum'"
       />
-      @if (showError('email')) {
-        <p class="mt-1.5 text-[13px] text-coral">اكتب إيميل صحيح.</p>
+      @if (showError('identifier')) {
+        <p class="mt-1.5 text-[13px] text-coral">اكتب رقم موبايلك.</p>
+      } @else {
+        <p class="mt-1.5 text-[12.5px] text-muted">المدرّس أو الإدارة: اكتب الإيميل بدل الرقم.</p>
       }
     </label>
 

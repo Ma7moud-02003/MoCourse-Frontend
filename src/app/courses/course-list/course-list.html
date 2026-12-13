@@ -1,6 +1,10 @@
 <!-- The top bar (logo, links, log out) -->
 <div class="flex min-h-dvh flex-col">
-  <app-header />
+  @if (auth.isLoggedIn()) {
+    <app-header />
+  } @else {
+    <app-public-header />
+  }
 
   <main class="mx-auto w-full max-w-[940px] flex-1 px-4 pb-14">
     <p class="mt-5 text-[11.5px] text-muted">الرئيسية ‹ تصفّح الكورسات</p>

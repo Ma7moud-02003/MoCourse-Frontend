@@ -95,6 +95,15 @@ import { adminError, dateText, roleText } from './admin-text';
                         (confirmed)="suspend(u, true)"
                       />
                     }
+                    <!-- كلمة سر جديدة: للطالب اللي مسجلش إيميل ومش قادر يسترجعها بنفسه -->
+                    @if (u.role === 'student') {
+                      <app-admin-confirm
+                        label="كلمة سر جديدة"
+                        question="تعمل للطالب كلمة سر جديدة؟ هتظهر لك مرة واحدة، ابعتها له."
+                        [busy]="busyId() === u.id"
+                        (confirmed)="resetPassword(u)"
+                      />
+                    }
                     <span class="ms-auto">
                       <app-admin-confirm label="مسح الحساب" question="تمسح الحساب نهائي؟" [danger]="true" [busy]="busyId() === u.id" (confirmed)="remove(u)" />
                     </span>
@@ -107,6 +116,22 @@ import { adminError, dateText, roleText } from './admin-text';
             <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">مفيش نتايج.</p>
           }
           <app-admin-pager [page]="page()" [pages]="pages()" (change)="goTo($event)" />
+        }
+
+        @if (newPassword(); as np) {
+          <div class="mt-3 rounded-xl bg-mint-light px-4 py-3">
+            <p class="text-[13.5px] font-semibold">كلمة السر الجديدة لـ {{ np.name }}</p>
+            <p class="mt-1 text-[12.5px] text-muted">بتظهر مرة واحدة بس، ابعتها للطالب دلوقتي.</p>
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <code dir="ltr" class="rounded-lg border border-line bg-white px-3 py-2 text-[15px] font-bold tracking-wide">{{ np.password }}</code>
+              <button type="button" (click)="copyPassword()" class="cursor-pointer rounded-xl bg-plum px-4 py-2 text-[13px] font-semibold text-white">
+                انسخها
+              </button>
+              <button type="button" (click)="newPassword.set(null)" class="cursor-pointer rounded-xl border-[1.5px] border-line bg-white px-4 py-2 text-[13px] font-semibold text-ink">
+                خلاص
+              </button>
+            </div>
+          </div>
         }
 
         @if (note()) {
@@ -134,6 +159,8 @@ export class AdminUsers implements OnInit {
   total = signal(0);
   loading = signal(true);
   busyId = signal<number | null>(null);
+  // the password the admin just made, shown once so he can hand it over
+  newPassword = signal<{ name: string; password: string } | null>(null);
   note = signal('');
 
   ngOnInit() {
@@ -193,6 +220,29 @@ export class AdminUsers implements OnInit {
 
   suspend(u: AdminUser, suspended: boolean) {
     this.run(u, this.admin.suspend(u.id, suspended), suspended ? 'اتوقف الحساب' : 'اترجّع الحساب');
+  }
+
+  resetPassword(u: AdminUser) {
+    this.busyId.set(u.id);
+    this.admin.resetUserPassword(u.id).subscribe({
+      next: (res) => {
+        this.busyId.set(null);
+        this.newPassword.set({ name: u.fullName, password: res.password });
+      },
+      error: (err) => {
+        this.busyId.set(null);
+        this.toast.error(adminError(err));
+      },
+    });
+  }
+
+  copyPassword() {
+    const np = this.newPassword();
+    if (!np) return;
+    navigator.clipboard?.writeText(np.password).then(
+      () => this.toast.success('اتنسخت كلمة السر'),
+      () => this.toast.error('مش عارفين ننسخ، حددها وانسخها بإيدك'),
+    );
   }
 
   remove(u: AdminUser) {
