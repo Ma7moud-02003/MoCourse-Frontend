@@ -134,6 +134,7 @@
                       [knownSeconds]="item.duration || 0"
                       (failed)="videoFailed.set(true)"
                       (ready)="onVideoReady($event)"
+                      (tick)="trackPosition($event)"
                       (paused)="saveVideo($event)"
                     >
                       @if (watermark(); as mark) {

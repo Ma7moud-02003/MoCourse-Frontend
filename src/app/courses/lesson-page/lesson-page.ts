@@ -88,6 +88,8 @@ export class LessonPage implements OnInit, OnDestroy {
   private startAt = 0; // the second to open the video at
   private lastSent = -1; // the second we last sent, so the same second is never sent twice
   private startSaved = false; // we already told the server he opened this lesson
+  private liveSecond = 0; // the last second the player reported, kept so leaving can still send it
+  private liveDuration = 0; // the video's own length, as the player reported it
   private videoEl: HTMLVideoElement | null = null; // the player, so we can still read it as the page closes
 
   // helpers the template uses
@@ -117,6 +119,8 @@ export class LessonPage implements OnInit, OnDestroy {
     this.startAt = 0;
     this.lastSent = -1;
     this.startSaved = false;
+    this.liveSecond = 0;
+    this.liveDuration = 0;
     this.videoEl = null;
     this.doneIds.set([]);
     this.homework.set([]);
@@ -219,7 +223,16 @@ export class LessonPage implements OnInit, OnDestroy {
   onVideoReady(video: HTMLVideoElement) {
     this.videoEl = video;
     if (this.startAt > 5 && this.startAt < video.duration - 5) video.currentTime = this.startAt;
+    this.trackPosition(video);
     this.saveStart(video.currentTime, video.duration);
+  }
+
+  // Where the player is, remembered without sending anything. The player is torn down when he leaves
+  // the lesson and its video resets to zero, so the last position has to be kept here or leaving
+  // would lose it. This is the whole of the old "every minute" job, minus the request.
+  trackPosition(video: HTMLVideoElement) {
+    if (video.currentTime >= 0) this.liveSecond = video.currentTime;
+    if (Number.isFinite(video.duration) && video.duration > 0) this.liveDuration = video.duration;
   }
 
   // "He started this lesson": one save when he opens it, so his teacher's report and the resume point
@@ -239,6 +252,7 @@ export class LessonPage implements OnInit, OnDestroy {
   // There is no timer any more: the old build wrote every minute, which was a request per minute for
   // every student watching. A second he already sent is not sent again.
   saveVideo(video: HTMLVideoElement) {
+    this.trackPosition(video);
     if (video.currentTime < 1) return;
     const second = Math.floor(video.currentTime);
     if (second === this.lastSent) return; // he has not moved: nothing new to say
@@ -253,11 +267,11 @@ export class LessonPage implements OnInit, OnDestroy {
   // next lesson): send the last position now, in a request that survives the page going away.
   // Without a timer this is the save that keeps his place, so it must not be lost.
   private flushVideo() {
-    const video = this.videoEl;
-    if (!video || video.currentTime < 1) return;
-    if (Math.floor(video.currentTime) === this.lastSent) return;
-    this.lastSent = Math.floor(video.currentTime);
-    this.progress.saveOnExit(this.lessonId, video.currentTime, video.duration);
+    const second = Math.floor(this.liveSecond);
+    if (second < 1) return;
+    if (second === this.lastSent) return;
+    this.lastSent = second;
+    this.progress.saveOnExit(this.lessonId, this.liveSecond, this.liveDuration || undefined);
   }
 
   @HostListener('document:visibilitychange')
@@ -275,7 +289,7 @@ export class LessonPage implements OnInit, OnDestroy {
   }
 
   // The notes panel asks where the video is, and sends him back to a second he noted.
-  currentSecond = () => (this.videoEl ? Math.floor(this.videoEl.currentTime) : null);
+  currentSecond = () => (this.liveSecond ? Math.floor(this.liveSecond) : null);
 
   seekTo(second: number) {
     if (this.videoEl) {
