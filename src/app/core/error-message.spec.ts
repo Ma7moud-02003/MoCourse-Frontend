@@ -9,6 +9,11 @@ describe('errorMessage', () => {
     expect(errorMessage(err)).toBe('الإيميل أو كلمة السر غلط.');
   });
 
+  it('explains a wrong phone or password', () => {
+    const err = new HttpErrorResponse({ status: 400, error: { message: 'الرقم أو كلمة السر غلط' } });
+    expect(errorMessage(err)).toContain('الرقم أو كلمة السر غلط');
+  });
+
   it('explains a used email', () => {
     const err = new HttpErrorResponse({ status: 400, error: { message: 'Email is already used' } });
     expect(errorMessage(err)).toContain('مسجّل قبل كده');
