@@ -25,7 +25,7 @@ export class UserService {
   }
 
   // PATCH /api/user/update — send only what changes. A new password also needs the current one.
-  update(changes: { fullName?: string; password?: string; currentPassword?: string; googleCredential?: string }) {
+  update(changes: { fullName?: string; password?: string; currentPassword?: string }) {
     return this.http.patch<{ message: string }>(`${API_URL}/user/update`, changes);
   }
 
@@ -45,8 +45,8 @@ export class UserService {
   }
 
   // DELETE /api/user/delete — needs his password. A teacher with courses that have students cannot delete.
-  // A Google account has no password: it sends a fresh Google token (googleCredential) instead.
-  deleteAccount(proof: { password: string } | { googleCredential: string }) {
+  // Deleting the account requires the current password.
+  deleteAccount(proof: { password: string }) {
     return this.http.delete(`${API_URL}/user/delete`, { body: proof });
   }
 }

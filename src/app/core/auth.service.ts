@@ -78,18 +78,6 @@ export class AuthService {
       .pipe(tap((res) => this.saveToken(res.token)));
   }
 
-  // Google gave the browser a signed token (credential); the backend checks it and answers with our own token.
-  // role only matters when this Google account is new.
-  // signInOnly: the login page only signs in, so no account is created there. The backend answers
-  // 404 GOOGLE_NO_ACCOUNT with the email, and the login page sends the person to sign-up with it.
-  googleLogin(credential: string, signInOnly = false) {
-    const body: { credential: string; signInOnly?: boolean } = { credential };
-    if (signInOnly) body.signInOnly = true;
-    return this.http
-      .post<AuthResponse>(`${API_URL}/user/auth/google`, body)
-      .pipe(tap((res) => this.saveToken(res.token)));
-  }
-
   resendCode(email: string) {
     return this.http.post<{ message: string }>(`${API_URL}/user/auth/resend-code`, { email });
   }

@@ -8,7 +8,6 @@ import { RouterLink } from '@angular/router';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
 import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
-import { GoogleConfirm } from './google-confirm/google-confirm';
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024; // the backend refuses a bigger image
 
@@ -17,9 +16,6 @@ function profileError(err: HttpErrorResponse): string {
   const msg = String(err.error?.message ?? '');
   if (msg.includes('Current password is incorrect')) return 'كلمة السر الحالية غلط.';
   if (msg.includes('Password is incorrect')) return 'كلمة السر غلط.';
-  if (msg.includes('not the one used')) return 'حساب جوجل ده مش هو اللي مسجل بيه الحساب.';
-  if (msg.includes('too old')) return 'التأكيد قديم، جرّب تاني.';
-  if (msg.includes('Invalid Google')) return 'مقدرناش نتأكد من جوجل، جرّب تاني.';
   if (msg.includes('too large')) return 'الصورة أكبر من 2 ميجا.';
   if (msg.includes('still has')) return 'الحساب ده لسه عنده كورسات فيها طلبة، فمينفعش يتحذف.';
   return errorMessage(err);
@@ -29,7 +25,7 @@ function profileError(err: HttpErrorResponse): string {
 @Component({
   selector: 'app-profile',
   styleUrl: './profile.css',
-  imports: [AppHeader, AppFooter, RouterLink, SettingsTabs, GoogleConfirm],
+  imports: [AppHeader, AppFooter, RouterLink, SettingsTabs],
   templateUrl: './profile.html',
 })
 export class ProfilePage implements OnInit {
@@ -163,9 +159,8 @@ export class ProfilePage implements OnInit {
     });
   }
 
-  // googleCredential: for an account that signed up with Google (no current password to type)
-  savePassword(googleCredential?: string) {
-    if (!googleCredential && !this.currentPassword()) {
+  savePassword() {
+    if (!this.currentPassword()) {
       this.passwordNote.set({ ok: false, text: 'اكتب كلمة السر الحالية.' });
       return;
     }
@@ -175,36 +170,28 @@ export class ProfilePage implements OnInit {
     }
     this.busy.set('password');
     this.passwordNote.set(null);
-    this.users
-      .update(
-        googleCredential
-          ? { password: this.newPassword(), googleCredential }
-          : { password: this.newPassword(), currentPassword: this.currentPassword() },
-      )
-      .subscribe({
-        next: () => {
-          this.currentPassword.set('');
-          this.newPassword.set('');
-          this.passwordNote.set({ ok: true, text: 'اتغيرت كلمة السر.' });
-          this.busy.set('');
-        },
-        error: (err) => {
-          this.passwordNote.set({ ok: false, text: profileError(err) });
-          this.busy.set('');
-        },
-      });
+    this.users.update({ password: this.newPassword(), currentPassword: this.currentPassword() }).subscribe({
+      next: () => {
+        this.currentPassword.set('');
+        this.newPassword.set('');
+        this.passwordNote.set({ ok: true, text: 'اتغيرت كلمة السر.' });
+        this.busy.set('');
+      },
+      error: (err) => {
+        this.passwordNote.set({ ok: false, text: profileError(err) });
+        this.busy.set('');
+      },
+    });
   }
 
-  // googleCredential: for an account that signed up with Google (no password to type)
-  deleteAccount(googleCredential?: string) {
-    if (!googleCredential && !this.deletePassword()) {
+  deleteAccount() {
+    if (!this.deletePassword()) {
       this.deleteNote.set('اكتب كلمة السر عشان تأكد.');
       return;
     }
     this.busy.set('delete');
     this.deleteNote.set('');
-    const proof = googleCredential ? { googleCredential } : { password: this.deletePassword() };
-    this.users.deleteAccount(proof).subscribe({
+    this.users.deleteAccount({ password: this.deletePassword() }).subscribe({
       next: () => this.auth.logout(),
       error: (err) => {
         this.deleteNote.set(profileError(err));

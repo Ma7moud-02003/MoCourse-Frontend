@@ -6,12 +6,11 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { errorMessage } from '../../core/error-message';
 import { AuthShell } from '../auth-shell/auth-shell';
-import { SocialButtons } from '../social-buttons/social-buttons';
 import { safeReturnUrl } from '../../core/return-url';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, NgClass, AuthShell, SocialButtons],
+  imports: [ReactiveFormsModule, RouterLink, NgClass, AuthShell],
   templateUrl: './login.html',
 })
 export class Login {

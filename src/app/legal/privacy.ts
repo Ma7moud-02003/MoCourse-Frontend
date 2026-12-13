@@ -6,7 +6,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
 // purchase/enrollments/section_access, progress, quiz attempts and answers, reviews,
 // certificates, conversations/messages, feedback, notifications, admin_logs, payment_info,
 // plus the services the platform runs on (Neon, Vercel, Cloudflare, Cloudinary, Bunny,
-// Google sign-in and Gmail, Groq or Cloudflare Workers AI for exam generation, Sentry).
+// Gmail, Groq or Cloudflare Workers AI for exam generation, Sentry).
 // Anything the code does not decide (retention, legal entity, age limit) stays in [brackets].
 @Component({
   selector: 'app-privacy',
@@ -41,10 +41,6 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <li>الاسم الكامل، البريد الإلكتروني، ونوع الحساب (طالب، مدرّس، مساعد، أدمن).</li>
           <li>كلمة السر متخزنة مشفّرة (bcrypt)، يعني محدش يقدر يقراها، لا إحنا ولا أي حد تاني.</li>
           <li>الصورة الشخصية لو رفعتها، وحالة تأكيد البريد الإلكتروني، وتاريخ إنشاء الحساب.</li>
-          <li>
-            لو سجلت بحساب جوجل: بناخد من جوجل اسمك وإيميلك وصورتك عشان نعمل الحساب. مش بناخد كلمة سر
-            جوجل، ومش بنحتفظ بأي توكن وصول لحسابك عند جوجل.
-          </li>
           <li>
             كود تأكيد الإيميل: بنحتفظ ببصمة الكود (hash) ووقت انتهاء صلاحيته وعدد المحاولات الغلط،
             مش الكود نفسه.
@@ -187,8 +183,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           </li>
           <li><span class="font-semibold">Bunny.net:</span> تخزين وتوصيل فيديوهات الدروس.</li>
           <li>
-            <span class="font-semibold">جوجل:</span> تسجيل الدخول بحساب جوجل، وإرسال إيميلات تأكيد
-            الحساب من حساب بريد المنصة، وخطوط الصفحة.
+            <span class="font-semibold">جوجل:</span> إرسال إيميلات المنصة وخطوط الصفحة.
           </li>
           <li>
             <span class="font-semibold">Groq أو Cloudflare Workers AI:</span> توليد أسئلة الامتحانات

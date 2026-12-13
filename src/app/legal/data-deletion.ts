@@ -3,8 +3,8 @@ import { RouterLink } from '@angular/router';
 import { AppFooter } from '../layout/app-footer/app-footer';
 
 // Public page (no login needed): how a user deletes his account and data, in the same words
-// the backend enforces (a password or a fresh Google confirmation; refused while the account
-// has exam attempts, enrollments, or courses).
+// the backend enforces (password confirmation; refused while the account has exam attempts,
+// enrollments, or courses).
 @Component({
   selector: 'app-data-deletion',
   imports: [RouterLink, AppFooter],
@@ -21,8 +21,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <li>افتح صفحة «حسابي».</li>
           <li>في آخر الصفحة اضغط «مسح حسابي» وأكّد.</li>
           <li>
-            التأكيد بكلمة السر، أو بحساب جوجل لو سجلت بجوجل (بتسجل دخول بجوجل تاني عشان نتأكد إنك
-            صاحب الحساب).
+            أكّد مسح الحساب بكلمة السر.
           </li>
         </ol>
 
@@ -59,10 +58,9 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           سنين بعد الحذف لأنها سجلات محاسبية مطلوبة قانونًا، وبعدها بتتمسح هي كمان.
         </p>
 
-        <h2 class="mt-6 mb-2 text-[18px] font-bold">لو عندك حساب بجوجل</h2>
+        <h2 class="mt-6 mb-2 text-[18px] font-bold">بعد حذف الحساب</h2>
         <p>
-          لو سجلت بحساب جوجل، إحنا مش بنحتفظ بأي توكن أو بيانات وصول لحسابك عند جوجل، فمفيش حاجة
-          إضافية نمسحها من ناحية جوجل. حذف حساب MoCourse بيمسح اللي عندنا بس.
+          حذف حساب MoCourse يمسح البيانات المسجلة على المنصة حسب التفاصيل أعلاه.
         </p>
 
         <p class="mt-8 text-[13px] text-muted">

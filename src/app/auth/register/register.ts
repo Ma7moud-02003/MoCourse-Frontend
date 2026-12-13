@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { NgClass } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { errorMessage } from '../../core/error-message';
 import { AuthShell } from '../auth-shell/auth-shell';
@@ -20,7 +20,6 @@ import { PHONE_RE } from './signup-rules';
 export class Register {
   private auth = inject(AuthService);
   private router = inject(Router);
-  private route = inject(ActivatedRoute);
 
   step = signal<1 | 2>(1);
 
@@ -38,12 +37,6 @@ export class Register {
 
   loading = signal(false);
   serverError = signal('');
-
-  constructor() {
-    // coming from the login page with a Google address that has no account here: keep the email
-    const email = this.route.snapshot.queryParamMap.get('email');
-    if (email) this.form.controls.email.setValue(email);
-  }
 
   private readonly names = ['firstName', 'secondName', 'thirdName', 'fourthName'] as const;
 
