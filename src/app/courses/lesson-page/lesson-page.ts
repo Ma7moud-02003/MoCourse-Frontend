@@ -86,8 +86,8 @@ export class LessonPage implements OnInit, OnDestroy {
   hasCertificate = signal(false);
   savingDone = signal(false);
   private startAt = 0; // the second to open the video at
-  private lastSaved = 0; // when we last sent the video position (ms)
   private lastSent = -1; // the second we last sent, so the same second is never sent twice
+  private startSaved = false; // we already told the server he opened this lesson
   private videoEl: HTMLVideoElement | null = null; // the player, so we can still read it as the page closes
 
   // helpers the template uses
@@ -115,8 +115,8 @@ export class LessonPage implements OnInit, OnDestroy {
     this.loading.set(true);
     this.done.set(false);
     this.startAt = 0;
-    this.lastSaved = 0;
     this.lastSent = -1;
+    this.startSaved = false;
     this.videoEl = null;
     this.doneIds.set([]);
     this.homework.set([]);
@@ -179,6 +179,8 @@ export class LessonPage implements OnInit, OnDestroy {
         this.done.set(p.completed);
         // A finished video starts from the beginning. An unfinished one continues where he stopped.
         this.startAt = p.completed ? 0 : p.lastPosition;
+        // A pdf or a written lesson has no player to report from, so opening it is the only start signal.
+        if (!p.completed && this.lesson()?.type !== 'video') this.saveStart(0);
       },
       // 401 here just means he is not enrolled, so there is nothing to track
       error: () => undefined,
@@ -213,22 +215,33 @@ export class LessonPage implements OnInit, OnDestroy {
     });
   }
 
-  // The video is ready: jump to the second he stopped at.
+  // The video is ready: jump to the second he stopped at, and tell the server he opened the lesson.
   onVideoReady(video: HTMLVideoElement) {
     this.videoEl = video;
     if (this.startAt > 5 && this.startAt < video.duration - 5) video.currentTime = this.startAt;
+    this.saveStart(video.currentTime, video.duration);
   }
 
-  // Send the video position. While playing we send it once a minute: one row per student per
-  // minute is what the server can carry with a class watching at the same time. On pause or end
-  // it goes at once, and so does the last position when he closes the tab or switches away
-  // (flushVideo). A second he already sent is not sent again.
-  saveVideo(video: HTMLVideoElement, now: boolean) {
+  // "He started this lesson": one save when he opens it, so his teacher's report and the resume point
+  // know he is on it even if he leaves before touching the video. Nothing is sent for a lesson he
+  // already finished: there is no position left to track there.
+  private saveStart(position: number, duration?: number) {
+    if (this.startSaved || this.done()) return;
+    this.startSaved = true;
+    this.lastSent = Math.floor(position);
+    this.progress.save(this.lessonId, position, false, duration).subscribe({
+      next: (p) => this.markDone(p.completed),
+      error: () => undefined,
+    });
+  }
+
+  // Send the video position now. This runs when he pauses and when he leaves the lesson (flushVideo).
+  // There is no timer any more: the old build wrote every minute, which was a request per minute for
+  // every student watching. A second he already sent is not sent again.
+  saveVideo(video: HTMLVideoElement) {
     if (video.currentTime < 1) return;
     const second = Math.floor(video.currentTime);
     if (second === this.lastSent) return; // he has not moved: nothing new to say
-    if (!now && Date.now() - this.lastSaved < 60000) return;
-    this.lastSaved = Date.now();
     this.lastSent = second;
     this.progress.save(this.lessonId, video.currentTime, false, video.duration).subscribe({
       next: (p) => this.markDone(p.completed),
@@ -236,15 +249,14 @@ export class LessonPage implements OnInit, OnDestroy {
     });
   }
 
-  // The tab is closing or he is switching away: send the last position now, in a request that
-  // survives the page going away. The minute timer would otherwise lose up to a minute of his
-  // watching, and the mark at 90% with it.
+  // He is leaving the lesson (closing the tab, switching to another app, going back, moving to the
+  // next lesson): send the last position now, in a request that survives the page going away.
+  // Without a timer this is the save that keeps his place, so it must not be lost.
   private flushVideo() {
     const video = this.videoEl;
     if (!video || video.currentTime < 1) return;
     if (Math.floor(video.currentTime) === this.lastSent) return;
     this.lastSent = Math.floor(video.currentTime);
-    this.lastSaved = Date.now();
     this.progress.saveOnExit(this.lessonId, video.currentTime, video.duration);
   }
 
