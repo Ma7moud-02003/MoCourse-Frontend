@@ -20,7 +20,7 @@ const GSI_SRC = 'https://accounts.google.com/gsi/client';
 
 // Google sign-in button.
 // Real once GOOGLE_CLIENT_ID (core/config.ts) is filled in. Google draws its own button and
-// gives us a signed token; the backend checks it and logs the person in (or creates the account).
+// gives us a signed token; the backend checks it and signs in an existing account only.
 @Component({
   selector: 'app-social-buttons',
   templateUrl: './social-buttons.html',
