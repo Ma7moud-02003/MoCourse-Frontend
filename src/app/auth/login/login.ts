@@ -7,6 +7,7 @@ import { AuthService } from '../../core/auth.service';
 import { errorMessage } from '../../core/error-message';
 import { AuthShell } from '../auth-shell/auth-shell';
 import { safeReturnUrl } from '../../core/return-url';
+import { DEMO_EMAIL, DEMO_PASSWORD, isDemoEntry } from '../../core/demo';
 
 @Component({
   selector: 'app-login',
@@ -28,6 +29,18 @@ export class Login {
   loading = signal(false); // true while we wait for the server
   serverError = signal(''); // the server's answer when it fails
 
+  // The demo entry (/demo or /login?demo=1): the demo teacher account is already typed in,
+  // so a teacher only has to tap one button. A normal login never sets this.
+  demo = signal(false);
+
+  constructor() {
+    if (!isDemoEntry(this.route.snapshot.queryParamMap.get('demo'), this.route.snapshot.data)) {
+      return;
+    }
+    this.demo.set(true);
+    this.form.setValue({ identifier: DEMO_EMAIL, password: DEMO_PASSWORD });
+  }
+
   // the page he wanted before the login (from a teacher's public page), or his own home
   private afterLogin() {
     return safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl'), this.auth.home());
@@ -47,6 +60,15 @@ export class Login {
     this.auth.login(this.form.getRawValue()).subscribe({
       next: () => this.router.navigateByUrl(this.afterLogin()),
       error: (err: HttpErrorResponse) => {
+        // The demo account would not open: say it in Arabic and leave the email
+        // where he can read it and type it himself, instead of a dead end.
+        if (this.demo()) {
+          this.serverError.set(
+            `الحساب التجريبي مش فاتح دلوقتي. تقدر تدخل بنفسك بالإيميل ${DEMO_EMAIL}، أو كلّمنا ونفتحهولك.`,
+          );
+          this.loading.set(false);
+          return;
+        }
         // right password but the email was never confirmed: go enter the code
         // an account made before the phone sign-up may still be waiting for its email code
         if (err.status === 403 && err.error?.code === 'EMAIL_NOT_VERIFIED') {
