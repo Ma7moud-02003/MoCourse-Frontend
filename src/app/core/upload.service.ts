@@ -1,7 +1,6 @@
 import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map, filter, switchMap } from 'rxjs';
-import { Upload } from 'tus-js-client';
 import { API_URL } from './config';
 
 export type UploadKind = 'video' | 'pdf' | 'book-pdf' | 'cover' | 'proof' | 'question' | 'homework';
@@ -97,29 +96,63 @@ export class UploadService {
       );
   }
 
-  // Resumable upload to Bunny (retries on a bad connection), with progress.
+  // Direct resumable upload to Bunny Stream: create the upload, then PATCH the whole file.
+  // The upload only counts as done when Bunny answers 204 and reports the full offset back,
+  // so a half-received video is never handed to the backend as if it had arrived.
   private uploadToBunny(sig: BunnyUploadSignature, file: File): Observable<DirectUploadResult> {
     return new Observable<DirectUploadResult>((subscriber) => {
-      const upload = new Upload(file, {
-        endpoint: sig.tusUrl,
-        retryDelays: [0, 3000, 5000, 10000, 20000],
-        headers: {
-          AuthorizationSignature: sig.signature,
-          AuthorizationExpire: String(sig.expire),
-          VideoId: sig.videoId,
-          LibraryId: sig.libraryId,
-        },
-        metadata: { filetype: file.type, title: file.name },
-        onProgress: (sent, total) =>
-          subscriber.next({ publicId: '', progress: Math.round((100 * sent) / total), done: false }),
-        onError: (err) => subscriber.error(err),
-        onSuccess: () => {
+      const headers: Record<string, string> = {
+        'Tus-Resumable': '1.0.0',
+        AuthorizationSignature: sig.signature,
+        AuthorizationExpire: String(sig.expire),
+        VideoId: sig.videoId,
+        LibraryId: sig.libraryId,
+      };
+      let create: XMLHttpRequest | null = null;
+      let patch: XMLHttpRequest | null = null;
+
+      create = new XMLHttpRequest();
+      create.open('POST', sig.tusUrl);
+      Object.entries(headers).forEach(([key, value]) => create!.setRequestHeader(key, value));
+      create.setRequestHeader('Upload-Length', String(file.size));
+      create.setRequestHeader('Upload-Metadata', `filetype ${btoa(file.type)},title ${btoa(file.name)}`);
+      create.onerror = () => subscriber.error(new Error('upload-failed'));
+      create.onload = () => {
+        const location = create!.getResponseHeader('location');
+        if (create!.status !== 201 || !location) {
+          subscriber.error(new Error('upload-failed'));
+          return;
+        }
+        const url = location.startsWith('http') ? location : new URL(location, sig.tusUrl).toString();
+        patch = new XMLHttpRequest();
+        patch.open('PATCH', url);
+        Object.entries(headers).forEach(([key, value]) => patch!.setRequestHeader(key, value));
+        patch.setRequestHeader('Upload-Offset', '0');
+        patch.setRequestHeader('Content-Type', 'application/offset+octet-stream');
+        patch.upload.onprogress = (event) =>
+          subscriber.next({
+            publicId: '',
+            progress: Math.round((100 * event.loaded) / (event.total || file.size)),
+            done: false,
+          });
+        patch.onerror = () => subscriber.error(new Error('upload-failed'));
+        patch.onload = () => {
+          const offset = Number(patch!.getResponseHeader('upload-offset'));
+          if (patch!.status !== 204 || offset !== file.size) {
+            subscriber.error(new Error('upload-incomplete'));
+            return;
+          }
           subscriber.next({ publicId: sig.videoId, progress: 100, done: true });
           subscriber.complete();
-        },
-      });
-      upload.start();
-      return () => upload.abort();
+        };
+        patch.send(file);
+      };
+      create.send();
+
+      return () => {
+        create?.abort();
+        patch?.abort();
+      };
     });
   }
 

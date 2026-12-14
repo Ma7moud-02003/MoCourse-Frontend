@@ -112,24 +112,29 @@ export class LessonRow {
         }
         this.curriculum.attachFile(this.lesson().id, r.publicId).subscribe({
           next: () => this.saved(),
-          error: (err: HttpErrorResponse) => this.fileFailed(err),
+          error: (err: unknown) => this.fileFailed(err),
         });
       },
       error: (err: unknown) =>
         this.fileFailed(
-          err instanceof Error && err.message === 'too-big'
-            ? ({ status: 413 } as HttpErrorResponse)
-            : (err as HttpErrorResponse),
+          err instanceof Error && err.message === 'too-big' ? ({ status: 413 } as HttpErrorResponse) : err,
         ),
     });
   }
 
-  private fileFailed(err: HttpErrorResponse) {
+  private fileFailed(err: unknown) {
     this.progress.set(null);
     this.busy.set(false);
+    const what = this.lesson().type === 'pdf' ? 'الملف' : 'الفيديو';
+    const uploadFailed =
+      err instanceof Error && (err.message === 'upload-failed' || err.message === 'upload-incomplete');
     this.note.set(
-      'التعديلات اتحفظت، بس الملف الجديد ما اترفعش. ' +
-        (err.status === 413 ? 'الملف كبير أوي.' : errorMessage(err)),
+      `التعديلات اتحفظت، بس ${what} الجديد ما اترفعش. ` +
+        (uploadFailed
+          ? `${what} ما وصلش كامل للمخزن، جرّب ترفعه تاني.`
+          : (err as HttpErrorResponse).status === 413
+            ? 'الملف كبير أوي.'
+            : errorMessage(err as HttpErrorResponse)),
     );
     this.changed.emit();
   }
