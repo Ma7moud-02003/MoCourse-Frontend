@@ -3,6 +3,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COURSE_LEVELS, CourseLevel, levelLabel } from '../../core/course.service';
 import { CurriculumService } from '../../core/curriculum.service';
+import { ConfirmService } from '../../core/confirm.service';
 import { errorMessage } from '../../core/error-message';
 import { TeacherCourse, TeacherService } from '../../core/teacher.service';
 import {
@@ -32,6 +33,7 @@ export class QuestionBank implements OnInit {
   private teacher = inject(TeacherService);
   private curriculum = inject(CurriculumService);
   private toast = inject(ToastService);
+  private confirms = inject(ConfirmService);
 
   readonly levels = COURSE_LEVELS;
   readonly difficulties = DIFFICULTIES;
@@ -310,8 +312,12 @@ export class QuestionBank implements OnInit {
     });
   }
 
-  remove(question: BankQuestion) {
-    if (!confirm('تحذف السؤال من البنك؟ الامتحانات اللي فيه نسخة منه مش هتتأثر.')) return;
+  async remove(question: BankQuestion) {
+    const sure = await this.confirms.ask({
+      message: 'تحذف السؤال من البنك؟ الامتحانات اللي فيه نسخة منه مش هتتأثر.',
+      danger: true,
+    });
+    if (!sure) return;
     this.service.remove(question.id).subscribe({
       next: () => {
         this.toast.success('السؤال اتشال من البنك');

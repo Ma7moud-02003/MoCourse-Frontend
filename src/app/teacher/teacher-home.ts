@@ -3,6 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DashboardService, TeacherLastInfo, TeacherNumbers } from '../core/dashboard.service';
+import { ConfirmService } from '../core/confirm.service';
 import { CourseService } from '../core/course.service';
 import { errorMessage } from '../core/error-message';
 import {
@@ -28,6 +29,7 @@ export class TeacherHome implements OnInit {
   private dashboard = inject(DashboardService);
   private user = inject(UserService);
   private courseApi = inject(CourseService);
+  private confirms = inject(ConfirmService);
   private push = inject(PushService);
 
   // the greeting, the numbers and the two small boxes
@@ -123,10 +125,11 @@ export class TeacherHome implements OnInit {
 
   // Removing a course. The backend deletes it when nothing hangs on it, and hides it when students
   // or requests do: they keep their access, nobody new finds it. Both answers are shown as they are.
-  removeCourse(course: TeacherCourse) {
-    const sure = confirm(
-      `تحذف «${course.title}»؟\n\nلو عليه طلاب أو طلبات مش هيتحذف — هيتخبّى: طلابك بيفضلوا فاتحينه، ومش هيظهر لحد جديد.`,
-    );
+  async removeCourse(course: TeacherCourse) {
+    const sure = await this.confirms.ask({
+      message: `تحذف «${course.title}»؟\n\nلو عليه طلاب أو طلبات مش هيتحذف — هيتخبّى: طلابك بيفضلوا فاتحينه، ومش هيظهر لحد جديد.`,
+      danger: true,
+    });
     if (!sure) return;
     this.deleting.set(course.id);
     this.courseNote.set('');

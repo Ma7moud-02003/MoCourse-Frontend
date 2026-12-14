@@ -3,6 +3,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EMPTY, expand, reduce } from 'rxjs';
 import { CourseService, SellMode } from '../../core/course.service';
+import { ConfirmService } from '../../core/confirm.service';
 import { priceText } from '../../core/course-display';
 import { CurriculumService, Section } from '../../core/curriculum.service';
 import { errorMessage } from '../../core/error-message';
@@ -26,6 +27,7 @@ export class CourseCodes implements OnInit {
   private courses = inject(CourseService);
   private curriculum = inject(CurriculumService);
   private service = inject(SubscriptionCodeService);
+  private confirms = inject(ConfirmService);
 
   courseId = 0;
   courseTitle = signal('');
@@ -192,8 +194,12 @@ export class CourseCodes implements OnInit {
     });
   }
 
-  revoke(code: SubscriptionCode) {
-    if (!confirm(`تلغي الكود ${code.code}؟ مش هينفع حد يستخدمه بعد كده.`)) return;
+  async revoke(code: SubscriptionCode) {
+    const sure = await this.confirms.ask({
+      message: `تلغي الكود ${code.code}؟ مش هينفع حد يستخدمه بعد كده.`,
+      danger: true,
+    });
+    if (!sure) return;
     this.problem.set('');
     this.service.revoke(code.id).subscribe({
       next: () => {
