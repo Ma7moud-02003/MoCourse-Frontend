@@ -138,12 +138,22 @@ export class UploadService {
         patch.onerror = () => subscriber.error(new Error('upload-failed'));
         patch.onload = () => {
           const offset = Number(patch!.getResponseHeader('upload-offset'));
-          if (patch!.status !== 204 || offset !== file.size) {
-            subscriber.error(new Error('upload-incomplete'));
+          if (patch!.status === 204 && offset === file.size) {
+            subscriber.next({ publicId: sig.videoId, progress: 100, done: true });
+            subscriber.complete();
             return;
           }
-          subscriber.next({ publicId: sig.videoId, progress: 100, done: true });
-          subscriber.complete();
+          // Bunny sometimes finishes the upload but the browser cannot read the PATCH response
+          // (it comes back as status 0 with no headers). Ask Bunny directly how many bytes it holds
+          // and only then decide; a full offset means the video really arrived.
+          UploadService.confirmOffset(url, headers, file.size).then((held) => {
+            if (held !== file.size) {
+              subscriber.error(new Error('upload-incomplete'));
+              return;
+            }
+            subscriber.next({ publicId: sig.videoId, progress: 100, done: true });
+            subscriber.complete();
+          });
         };
         patch.send(file);
       };
@@ -153,6 +163,22 @@ export class UploadService {
         create?.abort();
         patch?.abort();
       };
+    });
+  }
+
+
+  /** How many bytes Bunny says it holds for this upload, or -1 when it will not tell us. */
+  private static confirmOffset(url: string, headers: Record<string, string>, size: number): Promise<number> {
+    return new Promise((resolve) => {
+      const check = new XMLHttpRequest();
+      check.open('HEAD', url);
+      Object.entries(headers).forEach(([key, value]) => check.setRequestHeader(key, value));
+      check.onload = () => {
+        const held = Number(check.getResponseHeader('upload-offset'));
+        resolve(Number.isFinite(held) && held >= 0 ? held : -1);
+      };
+      check.onerror = () => resolve(-1);
+      check.send();
     });
   }
 
