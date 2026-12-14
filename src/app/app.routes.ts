@@ -17,6 +17,12 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/login/login').then((m) => m.Login),
   },
   {
+    // the demo entry: the demo teacher account, already typed in and one tap away
+    path: 'demo',
+    data: { demo: true },
+    loadComponent: () => import('./auth/login/login').then((m) => m.Login),
+  },
+  {
     path: 'register',
     loadComponent: () => import('./auth/register/register').then((m) => m.Register),
   },
