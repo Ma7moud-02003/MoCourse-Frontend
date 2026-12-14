@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { EnrollmentService } from '../core/enrollment.service';
+import { ConfirmService } from '../core/confirm.service';
 import { errorMessage } from '../core/error-message';
 import { ReviewService } from '../core/review.service';
 import { PageHero } from '../shared/page-hero/page-hero';
@@ -37,6 +38,7 @@ interface JoinedCourse {
 })
 export class MyReviews implements OnInit {
   private reviewService = inject(ReviewService);
+  private confirms = inject(ConfirmService);
   private enrollments = inject(EnrollmentService);
 
   readonly stars = [1, 2, 3, 4, 5];
@@ -141,8 +143,9 @@ export class MyReviews implements OnInit {
     this.formError.set('');
   }
 
-  remove(review: MyReview) {
-    if (!confirm('تمسح التقييم ده؟')) return;
+  async remove(review: MyReview) {
+    const sure = await this.confirms.ask({ message: 'تمسح التقييم ده؟', danger: true });
+    if (!sure) return;
     this.reviewService.remove(review.courseId, review.id).subscribe({
       next: () => {
         this.cancelEdit();

@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { AssistantService, MyAssistant } from '../../core/assistant.service';
+import { ConfirmService } from '../../core/confirm.service';
 import { errorMessage } from '../../core/error-message';
 import { AppFooter } from '../../layout/app-footer/app-footer';
 import { AppHeader } from '../../layout/app-header/app-header';
@@ -18,6 +19,7 @@ import { SettingsTabs } from '../settings-tabs/settings-tabs';
 })
 export class AssistantsPage implements OnInit {
   private service = inject(AssistantService);
+  private confirms = inject(ConfirmService);
 
   assistants = signal<MyAssistant[]>([]);
   loading = signal(true);
@@ -64,9 +66,13 @@ export class AssistantsPage implements OnInit {
     });
   }
 
-  remove(item: MyAssistant) {
+  async remove(item: MyAssistant) {
     if (this.removing() !== null) return;
-    if (!confirm(`تحذف ${item.assistant.fullName} من المساعدين؟`)) return;
+    const sure = await this.confirms.ask({
+      message: `تحذف ${item.assistant.fullName} من المساعدين؟`,
+      danger: true,
+    });
+    if (!sure) return;
     this.removing.set(item.assistant.id);
     this.note.set('');
     this.ok.set('');

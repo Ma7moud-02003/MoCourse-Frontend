@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { map } from 'rxjs';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ConfirmService } from '../../core/confirm.service';
 import { CourseService } from '../../core/course.service';
 import { errorMessage } from '../../core/error-message';
 import { CourseStudent, TeacherService } from '../../core/teacher.service';
@@ -24,6 +25,7 @@ export class CourseStudents implements OnInit {
   readonly realAvatar = realAvatar;
   private route = inject(ActivatedRoute);
   private teacher = inject(TeacherService);
+  private confirms = inject(ConfirmService);
   private courses = inject(CourseService);
   private inviteService = inject(CourseInviteService);
   private users = inject(UserService);
@@ -64,9 +66,15 @@ export class CourseStudents implements OnInit {
   }
 
   // Stop (or allow again) one student, for example after his video was shared. Asks first when stopping.
-  toggleSuspend(student: CourseStudent) {
+  async toggleSuspend(student: CourseStudent) {
     const stop = !student.suspendedAt;
-    if (stop && !confirm(`توقّف ${student.user.fullName} من الكورس؟ مش هيقدر يفتح الدروس لحد ما ترجّعه.`)) return;
+    if (stop) {
+      const sure = await this.confirms.ask({
+        message: `توقّف ${student.user.fullName} من الكورس؟ مش هيقدر يفتح الدروس لحد ما ترجّعه.`,
+        danger: true,
+      });
+      if (!sure) return;
+    }
     this.busy.set(student.user.id);
     this.problem.set('');
     this.teacher.setSuspended(this.courseId, student.user.id, stop).subscribe({
