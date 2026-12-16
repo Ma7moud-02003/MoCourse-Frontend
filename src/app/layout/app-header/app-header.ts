@@ -310,13 +310,15 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
                   >{{ count(item) }}</span
                 >
               }
+              <!-- The stroke is a plain hex value, not currentColor: the icon has to draw even
+                   when the stylesheet's colour variables do not resolve on an older phone. -->
               <svg
                 aria-hidden="true"
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="currentColor"
+                [attr.stroke]="isOn(item) ? '#6b2d86' : '#6b5c78'"
                 stroke-width="1.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -341,7 +343,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
-                fill="currentColor"
+                fill="#6b5c78"
               >
                 <circle cx="5" cy="12" r="1.9" />
                 <circle cx="12" cy="12" r="1.9" />
@@ -391,7 +393,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
                     height="18"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="currentColor"
+                    [attr.stroke]="isOn(item) ? '#6b2d86' : '#2a1636'"
                     stroke-width="1.8"
                     stroke-linecap="round"
                     stroke-linejoin="round"
