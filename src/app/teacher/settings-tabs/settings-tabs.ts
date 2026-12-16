@@ -8,17 +8,14 @@ import { AuthService } from '../../core/auth.service';
   selector: 'app-settings-tabs',
   imports: [RouterLink, RouterLinkActive],
   template: `
+    <h1 class="mt-6 text-[26px] font-bold">{{ isTeacher() ? 'الإعدادات' : 'حسابي' }}</h1>
     @if (isTeacher()) {
-      <h1 class="mt-6 text-[26px] font-bold">الإعدادات</h1>
-      <nav
-        class="mt-3 flex gap-1.5 overflow-x-auto rounded-full border border-line bg-white p-1.5"
-        aria-label="أقسام الإعدادات"
-      >
+      <nav class="mt-2 flex gap-1 overflow-x-auto border-b border-line" aria-label="أقسام الإعدادات">
         @for (tab of tabs; track tab.path) {
           <a
             [routerLink]="tab.path"
-            routerLinkActive="bg-plum text-white"
-            class="flex-1 whitespace-nowrap rounded-full px-4 py-2 text-center text-[14px] font-semibold text-muted transition-colors hover:text-plum"
+            routerLinkActive="border-plum text-plum"
+            class="whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-[14px] font-semibold text-muted transition-colors hover:text-plum"
           >
             {{ tab.label }}
           </a>
