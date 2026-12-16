@@ -66,7 +66,7 @@ import { adminError, levelText } from './admin-text';
                     } @else if (c.adminHiddenReason === 'teacher_suspended') {
                       <span class="rounded-full bg-alert-bg px-2.5 py-0.5 text-[12px] font-semibold text-alert-ink">مخفي (المدرّس موقوف)</span>
                     } @else if (c.isPublished) {
-                      <span class="rounded-full bg-mint-light px-2.5 py-0.5 text-[12px] font-semibold text-mint">منشور</span>
+                      <span class="rounded-full bg-mint-light px-2.5 py-0.5 text-[12px] font-semibold text-mint-ink">منشور</span>
                     } @else {
                       <span class="rounded-full bg-bg px-2.5 py-0.5 text-[12px] font-semibold text-muted">مسودة</span>
                     }

@@ -17,7 +17,7 @@ import { GuardianTone, guardianMessage, whatsappLink } from '../../core/whatsapp
         type="button"
         (click)="toggle()"
         [attr.aria-expanded]="open()"
-        class="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full bg-mint-light px-2.5 py-0.5 text-[12px] font-semibold text-mint hover:bg-mint/15"
+        class="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full bg-mint-light px-2.5 py-0.5 text-[12px] font-semibold text-mint-ink hover:bg-mint/15"
       >
         متابعة ولي الأمر
       </button>

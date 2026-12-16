@@ -76,7 +76,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="text-[14px] font-bold text-ink">{{ q.authorName }}</span>
                   @if (roleLabel(q.authorRole)) {
-                    <span class="rounded-full bg-mint-light px-2 py-0.5 text-[12px] font-semibold text-mint">{{ roleLabel(q.authorRole) }}</span>
+                    <span class="rounded-full bg-mint-light px-2 py-0.5 text-[12px] font-semibold text-mint-ink">{{ roleLabel(q.authorRole) }}</span>
                   }
                   <span class="text-[12px] text-muted">{{ messageTime(q.createdAt) }}</span>
                   @if (q.mine || canModerate()) {
@@ -98,7 +98,7 @@
                         <div class="flex flex-wrap items-center gap-2">
                           <span class="text-[12px] font-bold text-plum">{{ a.authorName }}</span>
                           @if (roleLabel(a.authorRole)) {
-                            <span class="rounded-full bg-mint-light px-2 py-0.5 text-[12px] font-semibold text-mint">{{ roleLabel(a.authorRole) }}</span>
+                            <span class="rounded-full bg-mint-light px-2 py-0.5 text-[12px] font-semibold text-mint-ink">{{ roleLabel(a.authorRole) }}</span>
                           }
                           <span class="text-[12px] text-muted">{{ messageTime(a.createdAt) }}</span>
                           @if (a.mine || canModerate()) {

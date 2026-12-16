@@ -132,12 +132,12 @@ import { adminError } from './admin-text';
                         <span class="ms-2 rounded-full bg-alert-bg px-2.5 py-0.5 text-[12px] font-semibold text-alert-ink">موقوف</span>
                       }
                       @if (t.verified) {
-                        <span class="ms-2 rounded-full bg-mint-light px-2.5 py-0.5 text-[12px] font-semibold text-mint">موثّق ✓</span>
+                        <span class="ms-2 rounded-full bg-mint-light px-2.5 py-0.5 text-[12px] font-semibold text-mint-ink">موثّق ✓</span>
                       }
                     </p>
                     <p class="mt-0.5 text-[12px] text-muted" dir="ltr">{{ t.email }}</p>
                   </div>
-                  <span class="rounded-full bg-mint-light px-3 py-1 text-[14px] font-semibold text-mint">{{ t.earnings }} ج.م مقبول</span>
+                  <span class="rounded-full bg-mint-light px-3 py-1 text-[14px] font-semibold text-mint-ink">{{ t.earnings }} ج.م مقبول</span>
                 </div>
 
                 <div class="mt-3 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">

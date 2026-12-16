@@ -238,7 +238,7 @@ export class ExamBankPanel implements OnInit {
   }
 
   difficultyClass(value: QuestionDifficulty): string {
-    if (value === 'easy') return 'bg-mint-light text-mint';
+    if (value === 'easy') return 'bg-mint-light text-mint-ink';
     if (value === 'hard') return 'bg-[#fdebe4] text-[#a3402a]';
     return 'bg-art text-plum';
   }

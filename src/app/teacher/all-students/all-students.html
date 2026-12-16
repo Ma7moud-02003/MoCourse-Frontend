@@ -26,7 +26,7 @@
         >
           {{ course.title }}
           @if (counts()[course.id]; as total) {
-            <span class="ms-1.5 rounded-full bg-mint-light px-1.5 py-0.5 text-[12px] font-bold text-mint"
+            <span class="ms-1.5 rounded-full bg-mint-light px-1.5 py-0.5 text-[12px] font-bold text-mint-ink"
               >{{ total }}</span
             >
           }
@@ -47,7 +47,7 @@
           <p class="text-[26px] font-bold leading-none">{{ students().length }}</p>
           <p class="mt-1.5 text-[12px]">طلاب في الكورس ده</p>
         </div>
-        <div class="bg-white px-3 py-4 text-mint">
+        <div class="bg-white px-3 py-4 text-mint-ink">
           <p class="text-[26px] font-bold leading-none">{{ learning() }}</p>
           <p class="mt-1.5 text-[12px]">بيتعلّموا دلوقتي</p>
         </div>
@@ -107,7 +107,7 @@
                     class="hidden shrink-0 rounded-full px-3 py-1 text-[12px] font-medium sm:inline"
                     [class]="
                       student.status === 'completed'
-                        ? 'bg-mint-light text-mint'
+                        ? 'bg-mint-light text-mint-ink'
                         : 'bg-art text-plum'
                     "
                   >
@@ -148,7 +148,7 @@
                       [href]="link"
                       target="_blank"
                       rel="noopener"
-                      class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-mint-light px-2.5 py-0.5 font-semibold text-mint hover:bg-mint/15"
+                      class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-mint-light px-2.5 py-0.5 font-semibold text-mint-ink hover:bg-mint/15"
                     >
                       واتساب ولي الأمر
                     </a>

@@ -64,7 +64,7 @@ import { adminError } from './admin-text';
               <p class="mt-1 text-[12px] text-muted">مستني تأكيد ({{ d.totals.submitted }})</p>
             </div>
             <div class="rounded-[18px] border border-line bg-white p-4 text-center">
-              <p class="text-[20px] font-bold text-[#2fb58c]">{{ d.totals.paidAmount }}</p>
+              <p class="text-[20px] font-bold text-[#1b7a5c]">{{ d.totals.paidAmount }}</p>
               <p class="mt-1 text-[12px] text-muted">اتحصل ({{ d.totals.paid }})</p>
             </div>
             <div class="rounded-[18px] border border-line bg-white p-4 text-center">
@@ -90,7 +90,7 @@ import { adminError } from './admin-text';
                         [class]="
                           'rounded-full px-3 py-1 text-[12px] font-semibold ' +
                           (invoice.status === 'paid'
-                            ? 'bg-mint-light text-mint'
+                            ? 'bg-mint-light text-mint-ink'
                             : invoice.status === 'submitted'
                               ? 'bg-art text-plum'
                               : invoice.status === 'pending'
@@ -148,7 +148,7 @@ import { adminError } from './admin-text';
         }
 
         @if (done()) {
-          <p class="mt-3 rounded-xl bg-mint-light px-4 py-3 text-[14px] leading-7 text-mint">{{ done() }}</p>
+          <p class="mt-3 rounded-xl bg-mint-light px-4 py-3 text-[14px] leading-7 text-mint-ink">{{ done() }}</p>
         }
         @if (note()) {
           <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>

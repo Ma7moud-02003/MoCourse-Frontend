@@ -40,12 +40,12 @@ export class Notifications implements OnInit {
   // A small round icon for each kind of notification: its letter-like sign and its colors.
   icon(type: string): { sign: string; style: string } {
     const kinds: Record<string, { sign: string; style: string }> = {
-      purchase: { sign: '✓', style: 'bg-mint-light text-mint' },
-      enrollment: { sign: '✓', style: 'bg-mint-light text-mint' },
+      purchase: { sign: '✓', style: 'bg-mint-light text-mint-ink' },
+      enrollment: { sign: '✓', style: 'bg-mint-light text-mint-ink' },
       certificate: { sign: '★', style: 'bg-[#fdebe4] text-[#a3402a]' },
       course: { sign: '◎', style: 'bg-art text-plum' },
       quiz: { sign: '✎', style: 'bg-[#fdebe4] text-[#a3402a]' },
-      message: { sign: '✉', style: 'bg-mint-light text-mint' },
+      message: { sign: '✉', style: 'bg-mint-light text-mint-ink' },
       announcement: { sign: '📣', style: 'bg-art text-plum' },
       homework: { sign: '✎', style: 'bg-[#fdebe4] text-[#a3402a]' },
       commission: { sign: '٪', style: 'bg-art text-plum' },

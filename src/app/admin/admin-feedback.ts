@@ -79,7 +79,7 @@ import { adminError, dateText } from './admin-text';
                       <span
                         [class]="
                           'rounded-full px-2.5 py-0.5 text-[12px] font-semibold ' +
-                          (m.senderRole === 'student' ? 'bg-mint-light text-mint' : 'bg-[#efe6f5] text-plum')
+                          (m.senderRole === 'student' ? 'bg-mint-light text-mint-ink' : 'bg-[#efe6f5] text-plum')
                         "
                       >
                         {{ m.senderRole === 'student' ? 'طالب' : 'مدرّس' }}
@@ -96,7 +96,7 @@ import { adminError, dateText } from './admin-text';
                         (m.status === 'new'
                           ? 'bg-coral text-white'
                           : m.status === 'resolved'
-                            ? 'bg-mint-light text-mint'
+                            ? 'bg-mint-light text-mint-ink'
                             : 'bg-bg text-muted')
                       "
                     >
@@ -110,7 +110,7 @@ import { adminError, dateText } from './admin-text';
 
                 @if (m.adminReply) {
                   <div class="mt-3 rounded-xl bg-mint-light px-4 py-3">
-                    <p class="text-[12px] font-semibold text-mint">ردّك ({{ date(m.repliedAt || m.createdAt) }})</p>
+                    <p class="text-[12px] font-semibold text-mint-ink">ردّك ({{ date(m.repliedAt || m.createdAt) }})</p>
                     <p class="mt-1 whitespace-pre-line text-[14px] leading-7" dir="auto">{{ m.adminReply }}</p>
                   </div>
                 }
@@ -147,7 +147,7 @@ import { adminError, dateText } from './admin-text';
                       type="button"
                       [disabled]="busyId() === m.id"
                       (click)="mark(m, 'resolved')"
-                      class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-[14px] font-medium text-mint disabled:opacity-50"
+                      class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-[14px] font-medium text-mint-ink disabled:opacity-50"
                     >
                       تم الحل
                     </button>

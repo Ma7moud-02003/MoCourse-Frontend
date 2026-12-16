@@ -36,7 +36,7 @@
             <span
               class="mt-1 inline-block rounded-full px-3 py-0.5 text-[12px] font-medium"
               [class]="
-                student()?.status === 'completed' ? 'bg-mint-light text-mint' : 'bg-art text-plum'
+                student()?.status === 'completed' ? 'bg-mint-light text-mint-ink' : 'bg-art text-plum'
               "
             >
               {{ student()?.status === 'completed' ? 'أكمل الكورس' : 'بيتعلّم' }}
@@ -71,7 +71,7 @@
               <p class="text-[12px] text-muted">درس خلّصه</p>
             </div>
             <div class="rounded-2xl bg-white p-3.5">
-              <p class="text-[20px] font-bold text-mint">{{ passedExams() }}/{{ rows().length }}</p>
+              <p class="text-[20px] font-bold text-mint-ink">{{ passedExams() }}/{{ rows().length }}</p>
               <p class="text-[12px] text-muted">امتحانات نجح فيها</p>
             </div>
             <div class="rounded-2xl bg-[#fbe9e4] p-3.5">
@@ -164,7 +164,7 @@
                     <span
                       class="shrink-0 rounded-full px-3 py-1 text-[12px] font-medium"
                       [class]="
-                        row.state === 'passed' ? 'bg-mint-light text-mint' : 'bg-art text-plum'
+                        row.state === 'passed' ? 'bg-mint-light text-mint-ink' : 'bg-art text-plum'
                       "
                     >
                       {{ stateText(row.state) }}

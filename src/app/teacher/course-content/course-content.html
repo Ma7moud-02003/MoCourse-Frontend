@@ -22,7 +22,7 @@
           <p class="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-muted">
             <span
               class="rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
-              [class]="coursePublished() ? 'bg-mint-light text-mint' : 'bg-art text-plum'"
+              [class]="coursePublished() ? 'bg-mint-light text-mint-ink' : 'bg-art text-plum'"
             >
               {{ coursePublished() ? 'منشور' : 'مسودة' }}
             </span>
@@ -124,7 +124,7 @@
           <p class="font-kufi text-[14px] font-bold">
             {{ courseFinished() ? 'الكورس مقفول' : 'الكورس لسه مفتوح' }}
           </p>
-          <p class="mt-1 text-[12px] leading-6" [class]="courseFinished() ? 'text-mint' : 'text-muted'">
+          <p class="mt-1 text-[12px] leading-6" [class]="courseFinished() ? 'text-mint-ink' : 'text-muted'">
             @if (courseFinished()) {
               الشهادات اتصدرت للطلبة اللي خلّصوا كل الدروس. لو عايز تضيف دروس جديدة، افتح الكورس تاني.
             } @else {
@@ -180,7 +180,7 @@
             <button
               type="button"
               (click)="confirmReopen.set(true)"
-              class="cursor-pointer rounded-full border border-mint bg-white px-5 py-2.5 text-[14px] font-semibold text-mint"
+              class="cursor-pointer rounded-full border border-mint bg-white px-5 py-2.5 text-[14px] font-semibold text-mint-ink"
             >
               فتح الكورس تاني
             </button>

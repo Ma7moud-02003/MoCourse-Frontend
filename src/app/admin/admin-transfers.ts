@@ -93,7 +93,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
                       [class]="
                         'rounded-full px-3 py-1 text-[12px] font-semibold ' +
                         (t.status === 'PAID'
-                          ? 'bg-mint-light text-mint'
+                          ? 'bg-mint-light text-mint-ink'
                           : t.status === 'FAILED'
                             ? 'bg-alert-bg text-alert-ink'
                             : 'bg-bg text-muted')

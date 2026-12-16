@@ -93,7 +93,7 @@ import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
                     <span
                       [class]="
                         'rounded-full px-3 py-1 text-[12px] font-semibold ' +
-                        (m.status === 'resolved' ? 'bg-mint-light text-mint' : 'bg-bg text-muted')
+                        (m.status === 'resolved' ? 'bg-mint-light text-mint-ink' : 'bg-bg text-muted')
                       "
                     >
                       {{ statusText(m.status) }}
@@ -105,7 +105,7 @@ import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
                 <p class="mt-1 whitespace-pre-line text-[14px] leading-7" dir="auto">{{ m.body }}</p>
                 @if (m.adminReply) {
                   <div class="mt-3 rounded-xl bg-mint-light px-4 py-3">
-                    <p class="text-[12px] font-semibold text-mint">رد الإدارة</p>
+                    <p class="text-[12px] font-semibold text-mint-ink">رد الإدارة</p>
                     <p class="mt-1 whitespace-pre-line text-[14px] leading-7" dir="auto">{{ m.adminReply }}</p>
                   </div>
                 } @else {

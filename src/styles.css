@@ -11,10 +11,11 @@
   --color-ink: #2a1636; /* dark text */
   --color-plum: #6b2d86; /* main brand color */
   --color-plum-dark: #55226d; /* button on hover */
-  --color-mint: #2fb58c; /* second color */
+  --color-mint: #2fb58c; /* the green fill: only under white text */
+  --color-mint-ink: #1b7a5c; /* green as text: 5.2:1 on white */
   --color-mint-light: #eafaf4; /* background of the chosen role card */
   --color-coral: #e5484d; /* errors and small accents */
-  --color-muted: #85768f; /* grey-purple helper text */
+  --color-muted: #6b5c78; /* grey-purple helper text: 4.9:1 on white, 4.5:1 on the page */
   --color-line: #ded4e6; /* input borders */
   --color-art: #ebe3f2; /* picture side background on desktop */
   --color-alert-bg: #fdecec; /* server error box background */

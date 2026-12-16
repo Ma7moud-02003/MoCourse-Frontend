@@ -57,7 +57,7 @@
       @if (d.submission?.reviewedAt) {
         <section class="mt-4 rounded-[22px] border border-mint bg-mint-light p-4 md:p-5">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="min-w-0 flex-1 font-kufi text-[14px] font-bold text-mint">تصحيح المدرّس</h2>
+            <h2 class="min-w-0 flex-1 font-kufi text-[14px] font-bold text-mint-ink">تصحيح المدرّس</h2>
             @if (markText(d.submission?.mark ?? null, d.maxMark); as mark) {
               <span class="rounded-full bg-white px-3 py-1 font-kufi text-[14px] font-bold text-plum">{{
                 mark

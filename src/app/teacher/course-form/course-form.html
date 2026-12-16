@@ -67,7 +67,7 @@
                     class="flex-1 cursor-pointer rounded-xl border-[1.5px] px-2 py-2.5 text-[14px] font-medium transition-colors"
                     [class]="
                       level() === item.value
-                        ? 'border-mint bg-mint-light text-mint'
+                        ? 'border-mint bg-mint-light text-mint-ink'
                         : 'border-line bg-white text-ink hover:border-plum/40'
                     "
                   >
@@ -115,7 +115,7 @@
                 alt="الصورة المختارة"
                 class="h-32 rounded-xl object-cover"
               />
-              <span class="text-[12px] text-mint"
+              <span class="text-[12px] text-mint-ink"
                 >{{ thumbnail()?.name || 'الصورة الحالية' }} · اضغط لتغييرها</span
               >
             } @else {
@@ -407,14 +407,14 @@
           </div>
           <ul class="mt-3 space-y-1.5 text-[14px]">
             @for (check of checks(); track check.label) {
-              <li [class]="check.done ? 'text-mint font-medium' : 'text-muted'">
+              <li [class]="check.done ? 'text-mint-ink font-medium' : 'text-muted'">
                 {{ check.done ? '✓' : '○' }} {{ check.label }}
               </li>
             }
           </ul>
         </div>
 
-        <p class="rounded-[22px] bg-mint-light p-4 text-[14px] leading-7 text-mint">
+        <p class="rounded-[22px] bg-mint-light p-4 text-[14px] leading-7 text-mint-ink">
           بعد الإنشاء هتضيف الوحدات والدروس. أول درس هو أصعب خطوة، وبعدها بتمشي.
         </p>
       </aside>

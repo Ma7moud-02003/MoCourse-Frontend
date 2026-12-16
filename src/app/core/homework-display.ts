@@ -19,7 +19,7 @@ export function stateLabel(submission: HomeworkSubmission | null): string {
 // The colour of the state chip, so the three states never look alike.
 export function stateTone(submission: HomeworkSubmission | null): string {
   const state = submissionState(submission);
-  if (state === 'reviewed') return 'bg-mint-light text-mint';
+  if (state === 'reviewed') return 'bg-mint-light text-mint-ink';
   if (state === 'pending') return 'bg-art text-plum';
   return 'bg-bg text-muted';
 }
@@ -75,7 +75,7 @@ export function rowStateLabel(state: HomeworkState, mark: number | null, maxMark
 
 // The same three colours as the homework page, so a state looks the same everywhere.
 export function rowStateTone(state: HomeworkState): string {
-  if (state === 'reviewed') return 'bg-mint-light text-mint';
+  if (state === 'reviewed') return 'bg-mint-light text-mint-ink';
   if (state === 'pending') return 'bg-art text-plum';
   return 'bg-bg text-muted';
 }

@@ -22,7 +22,7 @@ import { RouterLink } from '@angular/router';
             <a routerLink="/privacy" class="hover:text-plum">الخصوصية</a>
           </nav>
         </div>
-        <p class="mt-5 text-center text-[14px] font-medium text-mint sm:text-start">
+        <p class="mt-5 text-center text-[14px] font-medium text-mint-ink sm:text-start">
           «كل درس بتخلّصه بيقرّبك لهدفك.»
         </p>
         <p class="mt-4 border-t border-line pt-4 text-center text-[12px] text-muted sm:text-start">

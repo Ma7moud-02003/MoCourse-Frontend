@@ -238,7 +238,7 @@ export class CourseCodes implements OnInit {
   }
 
   stateClass(state: SubscriptionCode['state']): string {
-    if (state === 'available') return 'bg-mint-light text-mint';
+    if (state === 'available') return 'bg-mint-light text-mint-ink';
     if (state === 'used') return 'bg-art text-plum';
     return 'bg-[#fdebe4] text-[#a3402a]';
   }
