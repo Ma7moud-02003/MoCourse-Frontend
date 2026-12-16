@@ -20,7 +20,7 @@
   /* A thick rule under the words instead of a band behind them: the band cut the Arabic
      descenders (ي، ر، ج). The padding keeps the letters clear of the rule. */
   border-bottom: 6px solid var(--color-mint);
-  padding: 0 2px 2px;
+  padding: 0 2px 7px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
