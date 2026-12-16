@@ -2,6 +2,7 @@ import { QuestionPicture } from '../../shared/question-picture/question-picture'
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ConfirmService } from '../../core/confirm.service';
 import { errorMessage } from '../../core/error-message';
 import {
   AttemptReview,
@@ -29,6 +30,7 @@ import { safePercent } from '../../core/progress.service';
 export class QuizPage implements OnInit, OnDestroy {
   readonly limitText = examLimitText;
   private route = inject(ActivatedRoute);
+  private confirm = inject(ConfirmService);
   private quizzes = inject(QuizService);
 
   // where we came from, for the "back to the course" link
@@ -186,7 +188,7 @@ export class QuizPage implements OnInit, OnDestroy {
     // time is up: hand the exam in with the answers he already saved
     if (left === 0) {
       this.stopCountdown();
-      this.submit();
+      this.send();
     }
   }
 
@@ -290,8 +292,23 @@ export class QuizPage implements OnInit, OnDestroy {
     if (this.current() > 0) this.current.update((i) => i - 1);
   }
 
+  // The one way to hand the exam in: one button at the end, and it asks before it sends.
+  async submit() {
+    const total = this.questions().length;
+    const missing = total - this.answeredCount();
+    const ok = await this.confirm.ask({
+      message:
+        missing > 0
+          ? `لسه ${missing} سؤال من ${total} من غير إجابة. تسلّم الامتحان كده؟`
+          : 'تسلّم الامتحان؟ مش هتقدر تعدّل إجاباتك بعد كده.',
+      confirmText: 'سلّم الامتحان',
+      cancelText: 'لسه بفكر',
+    });
+    if (ok) this.send();
+  }
+
   // Hand the exam in. The backend grades it and sends the score back.
-  submit() {
+  private send() {
     const attemptId = this.attemptId();
     if (!attemptId) return;
 

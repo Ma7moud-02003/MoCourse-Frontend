@@ -38,8 +38,8 @@ export interface TeacherQuestion {
 export function messageTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
-  const day = date.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
-  const time = date.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+  const day = date.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
+  const time = date.toLocaleTimeString('ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit' });
   return `${day}، ${time}`;
 }
 
