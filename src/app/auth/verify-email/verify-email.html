@@ -2,13 +2,14 @@
   image="images/6-register.jpg"
   headline="خطوة أخيرة"
   caption="بعتنالك كود من 6 أرقام على إيميلك. اكتبه هنا وحسابك يبقى جاهز."
+  variant="card"
 >
-  <h1 class="mb-1.5 text-[26px] font-bold">أكّد الإيميل</h1>
-  <p class="mb-6 text-muted">
+  <h1 class="mb-1.5 text-center text-[26px] font-bold min-[900px]:text-right">أكّد الإيميل</h1>
+  <p class="mb-6 text-center text-muted min-[900px]:text-right">
     بعتنا الكود على
     <span class="[direction:ltr] inline-block font-medium text-ink">{{ email }}</span>
   </p>
-  <p class="-mt-4 mb-6 text-[14px] text-muted">الكود شغال 10 دقايق.</p>
+  <p class="-mt-4 mb-6 text-center text-[14px] text-muted min-[900px]:text-right">الكود شغال 10 دقايق.</p>
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     @if (serverError()) {
