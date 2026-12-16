@@ -53,21 +53,16 @@
         </button>
       </div>
     } @else if (course(); as c) {
-      <!-- ===== Banner ===== -->
-      <section
-        class="relative mt-3 overflow-hidden rounded-[20px] bg-plum px-6 py-8 text-white md:px-10 md:py-10"
-      >
-        <!-- The course's own picture sits behind the title as a soft wash, never as a readable
-             picture: cover art usually has the course title printed on it, and showing it clearly
-             doubles the real title and leaves its empty pills floating behind the text. -->
+      <!-- ===== Banner: the cover as a real picture, then the plum band with the title ===== -->
+      <section class="mt-3 overflow-hidden rounded-[20px] border border-line bg-white">
         @if (c.thumbnail) {
           <img
             [src]="c.thumbnail"
-            alt=""
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-0 size-full scale-110 object-cover opacity-20 blur-md"
+            [alt]="c.title"
+            class="h-40 w-full object-cover md:h-64"
           />
         }
+        <div class="relative bg-plum px-6 py-6 text-white md:px-10 md:py-8">
         <div class="pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
         <div class="relative flex flex-wrap gap-2">
           @if (c.category?.name) {
@@ -107,6 +102,7 @@
             </span>
           }
         </p>
+        </div>
       </section>
 
       <div class="mt-5 grid items-start gap-5 md:grid-cols-[1fr_320px] xl:grid-cols-[1fr_360px]">
