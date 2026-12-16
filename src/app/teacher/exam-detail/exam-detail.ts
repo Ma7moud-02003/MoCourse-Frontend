@@ -96,6 +96,7 @@ export class ExamDetail implements OnInit {
           this.editPassMark.set(String(exam.passMark));
           this.editShowResult.set(examResultSwitchOn(exam));
         }
+        this.applyOneMarkPassMark();
       },
       error: () => {
         this.loading.set(false);
@@ -114,6 +115,33 @@ export class ExamDetail implements OnInit {
   // Shows an exam time in Arabic, in the user's local time.
   when(iso: string): string {
     return new Date(iso).toLocaleString('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  // The new-exam form starts the pass mark at 50%. On an exam worth a single mark that is
+  // half a mark, and half a mark cannot be scored, so an untouched 50 becomes 100: the only
+  // way to pass a one-mark exam is to get the mark. A pass mark the teacher set on purpose is
+  // left alone, and so is a published exam (the backend refuses settings once a student starts).
+  private oneMarkPassMarkApplied = false;
+  private applyOneMarkPassMark() {
+    const exam = this.exam();
+    if (!exam || this.oneMarkPassMarkApplied) return;
+    if (exam.isPublished || exam.totalMarks !== 1 || exam.passMark !== 50) return;
+    this.oneMarkPassMarkApplied = true;
+    this.exams
+      .update(exam.id, {
+        title: exam.title,
+        description: exam.description ?? '',
+        passMark: 100,
+        showResultImmediately: examResultSwitchOn(exam),
+      })
+      .subscribe({
+        next: () => {
+          this.editPassMark.set('100');
+          this.loadExam(false);
+        },
+        // if the backend says no, the exam keeps the pass mark it already has
+        error: () => undefined,
+      });
   }
 
   // ----- the exam settings (the backend refuses once a student started it) -----
