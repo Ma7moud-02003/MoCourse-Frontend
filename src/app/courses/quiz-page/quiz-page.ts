@@ -142,7 +142,7 @@ export class QuizPage implements OnInit, OnDestroy {
 
   // An exam time in Arabic, in the user's local time.
   whenText(iso: string): string {
-    return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+    return new Date(iso).toLocaleString('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
   }
 
   // "يوم ١٢ ديسمبر الساعة ١٠ مساءً": when the exam closes, for the lines that say when the result

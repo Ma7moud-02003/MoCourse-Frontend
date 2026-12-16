@@ -222,7 +222,7 @@ export class CourseCodes implements OnInit {
 
   day(iso: string | null): string {
     if (!iso) return '';
-    return new Date(iso).toLocaleDateString('ar-EG', { dateStyle: 'medium' });
+    return new Date(iso).toLocaleDateString('ar-EG-u-nu-latn', { dateStyle: 'medium' });
   }
 
   scopeLabel(code: SubscriptionCode): string {

@@ -106,7 +106,7 @@ export class MyReviews implements OnInit {
 
   // "12 نوفمبر 2026"
   day(iso: string): string {
-    return new Date(iso).toLocaleDateString('ar-EG', {
+    return new Date(iso).toLocaleDateString('ar-EG-u-nu-latn', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',

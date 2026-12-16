@@ -141,7 +141,7 @@ export class CourseStudents implements OnInit {
   }
 
   joined(iso: string): string {
-    return new Date(iso).toLocaleDateString('ar-EG', { dateStyle: 'medium' });
+    return new Date(iso).toLocaleDateString('ar-EG-u-nu-latn', { dateStyle: 'medium' });
   }
 
   // Cancelling a subscription he had accepted: which student, and why. The reason is required

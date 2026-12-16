@@ -353,7 +353,7 @@ export class CourseDetailsPage implements OnInit {
 
   // An exam time in Arabic, in the user's local time.
   whenText(iso: string): string {
-    return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+    return new Date(iso).toLocaleString('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
   }
 
   // The shortcut in the side card: scroll down to the exams of the course.

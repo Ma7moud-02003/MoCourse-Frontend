@@ -113,7 +113,7 @@ export class ExamDetail implements OnInit {
 
   // Shows an exam time in Arabic, in the user's local time.
   when(iso: string): string {
-    return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+    return new Date(iso).toLocaleString('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
   }
 
   // ----- the exam settings (the backend refuses once a student started it) -----
