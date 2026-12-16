@@ -26,7 +26,7 @@ interface ContactLine {
         @if (lines.length > 0) {
           <ul class="mt-4 space-y-3">
             @for (l of lines; track l.label) {
-              <li class="flex flex-wrap items-center justify-between gap-2 rounded-[18px] border border-line bg-white px-4 py-3">
+              <li class="flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-line bg-white px-4 py-3">
                 <span class="text-[14px] font-semibold">{{ l.label }}</span>
                 <a
                   [href]="l.href"

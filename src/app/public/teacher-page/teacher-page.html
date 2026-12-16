@@ -83,7 +83,7 @@
             @if (mainButtonLink(); as link) {
               <a
                 [routerLink]="link"
-                class="w-full rounded-2xl bg-sun px-7 py-3.5 text-center font-kufi text-[16px] font-bold text-plum-deep shadow-[0_2px_0_#c9a22f] md:w-auto"
+                class="w-full rounded-[20px] bg-sun px-7 py-3.5 text-center font-kufi text-[16px] font-bold text-plum-deep shadow-[0_2px_0_#c9a22f] md:w-auto"
               >
                 اشترك في كورساته
               </a>
@@ -91,7 +91,7 @@
               <button
                 type="button"
                 (click)="scrollToCourses()"
-                class="w-full rounded-2xl bg-sun px-7 py-3.5 font-kufi text-[16px] font-bold text-plum-deep shadow-[0_2px_0_#c9a22f] md:w-auto"
+                class="w-full rounded-[20px] bg-sun px-7 py-3.5 font-kufi text-[16px] font-bold text-plum-deep shadow-[0_2px_0_#c9a22f] md:w-auto"
               >
                 اشترك في كورساته
               </button>
@@ -101,14 +101,14 @@
                 [href]="chat"
                 target="_blank"
                 rel="noopener"
-                class="rounded-2xl bg-[#25d366] px-4 py-3 text-[14px] font-bold text-[#0b3d1f]"
+                class="rounded-[20px] bg-[#25d366] px-4 py-3 text-[14px] font-bold text-[#0b3d1f]"
                 >كلّمني على واتساب</a
               >
             }
             <button
               type="button"
               (click)="copyLink()"
-              class="rounded-2xl border-[1.5px] border-white/55 px-4 py-3 text-[14px] font-medium"
+              class="rounded-[20px] border-[1.5px] border-white/55 px-4 py-3 text-[14px] font-medium"
             >
               نسخ الرابط
             </button>
@@ -116,14 +116,14 @@
               [href]="whatsapp()"
               target="_blank"
               rel="noopener"
-              class="rounded-2xl border-[1.5px] border-white/55 px-4 py-3 text-[14px] font-medium"
+              class="rounded-[20px] border-[1.5px] border-white/55 px-4 py-3 text-[14px] font-medium"
               >واتساب</a
             >
             <a
               [href]="facebook()"
               target="_blank"
               rel="noopener"
-              class="rounded-2xl border-[1.5px] border-white/55 px-4 py-3 text-[14px] font-medium"
+              class="rounded-[20px] border-[1.5px] border-white/55 px-4 py-3 text-[14px] font-medium"
               >فيسبوك</a
             >
           </div>
@@ -158,7 +158,7 @@
         @if (d.teacher.bio) {
           <section class="mt-10 grid gap-6 md:grid-cols-[1.4fr_1fr]">
             <div
-              class="rounded-md border-s-[6px] border-mint bg-white px-6 py-5 text-[16px] leading-[2.1] shadow-[0_1px_0_var(--color-line)]"
+              class="rounded-lg border-s-[6px] border-mint bg-white px-6 py-5 text-[16px] leading-[2.1] shadow-[0_1px_0_var(--color-line)]"
             >
               <app-rich-text [text]="d.teacher.bio" />
             </div>
@@ -184,7 +184,7 @@
               <h2 class="font-kufi text-[26px] font-bold md:text-[26px]">فيديو تعريفي</h2>
               <span class="flex-1 border-t-2 border-dashed border-line"></span>
             </div>
-            <div class="overflow-hidden rounded-2xl border-[1.5px] border-line bg-black shadow-[0_1px_2px_rgba(42,22,54,.06)]">
+            <div class="overflow-hidden rounded-[20px] border-[1.5px] border-line bg-black shadow-[0_1px_2px_rgba(42,22,54,.06)]">
               <iframe
                 [src]="introEmbed()"
                 [title]="'فيديو تعريفي — ' + d.teacher.fullName"
@@ -206,7 +206,7 @@
               <span class="rounded-lg bg-mint-light px-2.5 py-0.5 font-kufi text-[12px] font-bold text-mint-ink">من غير حساب</span>
               <span class="flex-1 border-t-2 border-dashed border-line"></span>
             </div>
-            <div class="overflow-hidden rounded-2xl border-[1.5px] border-line bg-white">
+            <div class="overflow-hidden rounded-[20px] border-[1.5px] border-line bg-white">
               <div class="bg-black">
                 @if (trialFailed()) {
                   <p class="px-4 py-10 text-center text-[14px] text-white/80">الفيديو مش شغال دلوقتي، جرّب تاني بعد شوية.</p>
@@ -243,14 +243,14 @@
         </div>
 
         @if (d.courses.length === 0) {
-          <p class="rounded-2xl border border-line bg-white px-5 py-8 text-center text-muted">
+          <p class="rounded-[20px] border border-line bg-white px-5 py-8 text-center text-muted">
             لسه مفيش كورسات منشورة عند {{ d.teacher.fullName }}.
           </p>
         } @else {
           <ul class="grid gap-5 md:grid-cols-2">
             @for (c of d.courses; track c.id) {
               <li
-                class="ticket relative grid grid-cols-[1fr_104px] rounded-2xl border-[1.5px] border-line bg-white shadow-[0_1px_2px_rgba(42,22,54,.06)] md:grid-cols-[1fr_128px]"
+                class="ticket relative grid grid-cols-[1fr_104px] rounded-[20px] border-[1.5px] border-line bg-white shadow-[0_1px_2px_rgba(42,22,54,.06)] md:grid-cols-[1fr_128px]"
               >
                 @if (topCourseId() === c.id) {
                   <span class="absolute top-3.5 -start-2 z-10 bg-coral py-0.5 ps-2.5 pe-3 font-kufi text-[12px] font-bold text-white">
@@ -282,7 +282,7 @@
                   }
                   <a
                     [routerLink]="['/courses', c.id]"
-                    class="rounded-[10px] px-3.5 py-1.5 text-[14px] font-bold text-white"
+                    class="rounded-[12px] px-3.5 py-1.5 text-[14px] font-bold text-white"
                     [class.bg-mint]="topCourseId() === c.id"
                     [class.bg-plum]="topCourseId() !== c.id"
                   >

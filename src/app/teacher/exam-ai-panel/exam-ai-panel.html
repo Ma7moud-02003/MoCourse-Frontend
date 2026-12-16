@@ -1,4 +1,4 @@
-<section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+<section class="mt-4 rounded-[20px] border border-line bg-white p-5 md:p-6">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
       <h2 class="text-[16px] font-bold">ولّد أسئلة بالذكاء الاصطناعي</h2>
@@ -34,7 +34,7 @@
         <span class="text-[14px] font-medium">ملف الدرس (PDF)</span>
 
         @if (file(); as picked) {
-          <div class="flex flex-wrap items-center gap-3 rounded-2xl border-[1.5px] border-mint bg-mint-light/40 p-3.5">
+          <div class="flex flex-wrap items-center gap-3 rounded-[20px] border-[1.5px] border-mint bg-mint-light/40 p-3.5">
             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[12px] font-bold text-plum">PDF</span>
             <div class="min-w-0 flex-1">
               <p class="truncate text-[14px] font-semibold">{{ picked.name }}</p>
@@ -55,7 +55,7 @@
         } @else {
           <label
             for="exam-ai-file"
-            class="grid cursor-pointer place-items-center gap-1 rounded-2xl border-[1.5px] border-dashed border-line bg-bg px-4 py-6 text-center transition-colors hover:border-plum hover:bg-art/40"
+            class="grid cursor-pointer place-items-center gap-1 rounded-[20px] border-[1.5px] border-dashed border-line bg-bg px-4 py-6 text-center transition-colors hover:border-plum hover:bg-art/40"
           >
             <span class="text-[14px] font-semibold text-plum">دوس هنا واختار ملف الدرس (PDF)</span>
             <span class="text-[12px] text-muted">لحد ١٠ ميجا</span>
@@ -208,7 +208,7 @@
       }
 
       @if (generating()) {
-        <div class="flex items-center gap-4 rounded-2xl border border-plum/30 bg-art/50 p-4" role="status" aria-live="polite">
+        <div class="flex items-center gap-4 rounded-[20px] border border-plum/30 bg-art/50 p-4" role="status" aria-live="polite">
           <span class="h-9 w-9 shrink-0 animate-spin rounded-full border-4 border-plum/20 border-t-plum" aria-hidden="true"></span>
           <div>
             <p class="text-[14px] font-bold text-plum">بنكتب الأسئلة من الدرس...</p>
@@ -263,7 +263,7 @@
 
       <ol class="mt-3 flex flex-col gap-3">
         @for (q of draft(); track $index; let qi = $index) {
-          <li class="rounded-2xl bg-art/50 p-4">
+          <li class="rounded-[20px] bg-art/50 p-4">
             <div class="flex items-start gap-2">
               <span class="mt-2 text-[14px] font-semibold text-muted">{{ qi + 1 }}</span>
               <div class="flex-1">

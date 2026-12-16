@@ -78,7 +78,7 @@
     <div class="mt-5 grid gap-5 lg:grid-cols-3">
       <div class="lg:col-span-2">
       <!-- ===== Students asking to join ===== -->
-      <section class="rounded-[22px] border border-line bg-white p-5">
+      <section class="rounded-[20px] border border-line bg-white p-5">
         <div class="flex items-center justify-between gap-3">
           <h2 class="font-kufi text-[16px] font-bold">طلبات الاشتراك</h2>
           @if (requests().length > 0) {
@@ -172,7 +172,7 @@
 
       <!-- The two small boxes beside the requests -->
       <aside class="space-y-3">
-        <section class="rounded-[22px] border border-line bg-white p-5">
+        <section class="rounded-[20px] border border-line bg-white p-5">
           <h2 class="font-kufi text-[16px] font-bold">الأكتر مبيعًا</h2>
           @if (last()?.mostCoursePurshaced; as c) {
             <p class="mt-3 text-[14px] font-semibold">{{ c.courseTitle }}</p>
@@ -181,7 +181,7 @@
             <p class="mt-3 text-[14px] text-muted">لسه مفيش مبيعات.</p>
           }
         </section>
-        <section class="rounded-[22px] border border-line bg-white p-5">
+        <section class="rounded-[20px] border border-line bg-white p-5">
           <h2 class="font-kufi text-[16px] font-bold">أكتر درس اتكمّل</h2>
           @if (last()?.mostCompletedLesson; as m) {
             <p class="mt-3 text-[14px] font-semibold">{{ m.lessonTitle }}</p>
@@ -195,7 +195,7 @@
 
     <div class="mt-5">
       <!-- ===== His courses ===== -->
-      <section id="courses" class="scroll-mt-20 rounded-[22px] border border-line bg-white p-5">
+      <section id="courses" class="scroll-mt-20 rounded-[20px] border border-line bg-white p-5">
         <div class="flex items-center justify-between gap-3">
           <h2 class="font-kufi text-[16px] font-bold">كورساتي</h2>
           <a
@@ -327,7 +327,7 @@
     <!-- ===== The payment numbers live on their own page ===== -->
     <a
       routerLink="/teacher/payment-info"
-      class="mt-5 flex items-center justify-between gap-3 rounded-[22px] border border-line bg-white p-5 transition-colors hover:border-plum/40"
+      class="mt-5 flex items-center justify-between gap-3 rounded-[20px] border border-line bg-white p-5 transition-colors hover:border-plum/40"
     >
       <span>
         <span class="block font-kufi text-[16px] font-bold">بيانات الدفع</span>

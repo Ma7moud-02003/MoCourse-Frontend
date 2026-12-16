@@ -54,7 +54,7 @@ import { adminError, levelText } from './admin-text';
           <p class="mt-4 text-[14px] text-muted">{{ total() }} كورس</p>
           <ul class="mt-3 space-y-3">
             @for (c of items(); track c.id) {
-              <li class="flex gap-3 rounded-[18px] border border-line bg-white p-4">
+              <li class="flex gap-3 rounded-[20px] border border-line bg-white p-4">
                 @if (c.thumbnail) {
                   <img [src]="c.thumbnail" alt="" class="hidden size-16 shrink-0 rounded-xl object-cover sm:block" />
                 }

@@ -1,4 +1,4 @@
-<section class="rounded-[24px] border border-line bg-white p-5 md:p-6">
+<section class="rounded-[20px] border border-line bg-white p-5 md:p-6">
   <h2 class="font-kufi text-[20px] font-bold">الاشتراك في {{ label() }}</h2>
 
   <!-- ===== Before he asks to join ===== -->
@@ -29,7 +29,7 @@
   <!-- ===== He still has to pay, then send the proof ===== -->
   @if (step() === 'pay') {
     <!-- the amount, like a small wallet card -->
-    <div class="relative mt-3 flex items-center justify-between gap-3 overflow-hidden rounded-[18px] bg-plum px-5 py-4 text-white">
+    <div class="relative mt-3 flex items-center justify-between gap-3 overflow-hidden rounded-[20px] bg-plum px-5 py-4 text-white">
       <div class="pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="relative">
         <p class="text-[12px] font-semibold text-sun">المبلغ المطلوب</p>

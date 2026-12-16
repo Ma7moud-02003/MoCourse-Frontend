@@ -22,7 +22,7 @@ import { actionText, adminError, dateText } from './admin-text';
         } @else {
           <ul class="mt-4 space-y-2">
             @for (l of items(); track l.id) {
-              <li class="rounded-[14px] border border-line bg-white px-4 py-3 text-[14px]">
+              <li class="rounded-[12px] border border-line bg-white px-4 py-3 text-[14px]">
                 <div>
                   <span class="font-semibold">{{ l.adminName || 'أدمن #' + l.adminId }}</span>
                   {{ action(l.action) }}

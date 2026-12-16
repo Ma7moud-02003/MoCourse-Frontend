@@ -30,11 +30,11 @@
     </app-page-hero>
 
     @if (loading()) {
-      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
+      <p class="mt-4 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
         بنجيب الواجب...
       </p>
     } @else if (failed()) {
-      <section class="mt-4 rounded-[22px] border border-line bg-white px-5 py-8 text-center">
+      <section class="mt-4 rounded-[20px] border border-line bg-white px-5 py-8 text-center">
         <p class="text-[14px] leading-7 text-ink">{{ failed() }}</p>
         <a
           [routerLink]="['/courses', courseId]"
@@ -45,7 +45,7 @@
       </section>
     } @else if (data(); as d) {
       <!-- ===== المطلوب ===== -->
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
         <h2 class="font-kufi text-[14px] font-bold text-plum">المطلوب</h2>
         <p class="mt-1 whitespace-pre-line text-[14px] leading-7 text-ink">{{ d.instructions }}</p>
         @if (d.maxMark) {
@@ -55,7 +55,7 @@
 
       <!-- ===== التصحيح (لو اتصحح) ===== -->
       @if (d.submission?.reviewedAt) {
-        <section class="mt-4 rounded-[22px] border border-mint bg-mint-light p-4 md:p-5">
+        <section class="mt-4 rounded-[20px] border border-mint bg-mint-light p-4 md:p-5">
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="min-w-0 flex-1 font-kufi text-[14px] font-bold text-mint-ink">تصحيح المدرّس</h2>
             @if (markText(d.submission?.mark ?? null, d.maxMark); as mark) {
@@ -77,7 +77,7 @@
 
       <!-- ===== حلّه (لو سلّم) ===== -->
       @if (d.submission; as submission) {
-        <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+        <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="min-w-0 flex-1 font-kufi text-[14px] font-bold text-plum">حلّك اللي سلّمته</h2>
             <span class="text-[12px] text-muted">سلّمت {{ dayText(submission.submittedAt) }}</span>
@@ -88,7 +88,7 @@
                 [href]="photo.url"
                 target="_blank"
                 rel="noopener"
-                class="block overflow-hidden rounded-[14px] border border-line bg-bg"
+                class="block overflow-hidden rounded-[12px] border border-line bg-bg"
               >
                 <img
                   [src]="photo.url"
@@ -125,7 +125,7 @@
 
       <!-- ===== التسليم: أول مرة، أو لما يغيّر حلّه ===== -->
       @if (!d.submission || editing()) {
-        <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+        <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
           <h2 class="font-kufi text-[14px] font-bold text-plum">
             {{ d.submission ? 'غيّر حلّك' : 'صوّر حلّك وسلّمه' }}
           </h2>
@@ -134,7 +134,7 @@
           </p>
 
           <label
-            class="mt-3 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-[18px] border-[1.5px] border-dashed border-line bg-bg px-4 py-6 text-center transition-colors hover:border-plum/40"
+            class="mt-3 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-[20px] border-[1.5px] border-dashed border-line bg-bg px-4 py-6 text-center transition-colors hover:border-plum/40"
           >
             <span class="text-[26px] text-plum" aria-hidden="true">📷</span>
             <span class="text-[14px] font-semibold text-plum">اختار صور الحل</span>
@@ -152,7 +152,7 @@
           @if (previews().length > 0) {
             <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               @for (preview of previews(); track preview; let i = $index) {
-                <div class="relative overflow-hidden rounded-[14px] border border-line bg-bg">
+                <div class="relative overflow-hidden rounded-[12px] border border-line bg-bg">
                   <img [src]="preview" alt="صورة اخترتها" width="240" height="180" class="h-[110px] w-full object-cover" />
                   <button
                     type="button"

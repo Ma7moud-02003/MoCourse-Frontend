@@ -17,11 +17,11 @@
     </app-page-hero>
 
     @if (loading()) {
-      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
+      <p class="mt-4 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
         بنجيب واجباتك...
       </p>
     } @else if (error()) {
-      <section class="mt-4 rounded-[22px] border border-line bg-white px-5 py-8 text-center">
+      <section class="mt-4 rounded-[20px] border border-line bg-white px-5 py-8 text-center">
         <p class="text-[14px] leading-7 text-ink">{{ error() }}</p>
         <a
           routerLink="/my-courses"
@@ -31,7 +31,7 @@
         </a>
       </section>
     } @else if (rows().length === 0) {
-      <section class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center">
+      <section class="mt-4 rounded-[20px] border border-line bg-white px-5 py-10 text-center">
         <app-mini-art kind="books" />
         <p class="mt-2 text-[14px] leading-7 text-ink">لسه مفيش واجب في كورساتك.</p>
         <p class="mt-1 text-[12px] leading-7 text-muted">
@@ -67,7 +67,7 @@
       </div>
 
       @if (shown().length === 0) {
-        <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[14px] text-muted">
+        <p class="mt-4 rounded-[20px] border border-line bg-white px-5 py-8 text-center text-[14px] text-muted">
           {{ tab() === 'corrected' ? 'لسه مفيش واجب اتصحح.' : 'مفيش واجب مستني منّك.' }}
         </p>
       } @else {
@@ -76,7 +76,7 @@
             <li>
               <a
                 [routerLink]="['/courses', row.courseId, 'homework', row.id]"
-                class="block rounded-[22px] border border-line bg-white p-4 transition-colors hover:border-plum/40 md:p-5"
+                class="block rounded-[20px] border border-line bg-white p-4 transition-colors hover:border-plum/40 md:p-5"
               >
                 <div class="flex flex-wrap items-start gap-2">
                   <div class="min-w-0 flex-1">

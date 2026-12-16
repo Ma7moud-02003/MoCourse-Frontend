@@ -10,18 +10,18 @@
       art="star"
     />
 
-    <p class="mt-4 rounded-[18px] border border-line bg-white px-4 py-3 text-[14px] leading-7 text-muted">
+    <p class="mt-4 rounded-[20px] border border-line bg-white px-4 py-3 text-[14px] leading-7 text-muted">
       الشارات بتتحسب من درجاتك في الامتحانات وتقدّمك الحقيقي في الدروس. مفيش حاجة بتتشتري، وأي شارة كسبتها بتفضل ليك.
     </p>
 
     @if (loading()) {
-      <p class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
+      <p class="mt-5 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
         بنجيب شاراتك...
       </p>
     }
 
     @if (!loading() && error()) {
-      <p class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink">
+      <p class="mt-5 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink">
         {{ error() }}
       </p>
     }
@@ -31,13 +31,13 @@
       <section class="mt-5">
         <h2 class="font-kufi text-[16px] font-bold text-plum">اللي كسبتها</h2>
         @if (earned().length === 0) {
-          <p class="mt-2 rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[14px] leading-8 text-ink">
+          <p class="mt-2 rounded-[20px] border border-line bg-white px-5 py-8 text-center text-[14px] leading-8 text-ink">
             لسه معكش شارات. خلّص أول درس أو سلّم أول امتحان وأول شارة هتظهر هنا.
           </p>
         } @else {
           <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             @for (b of earned(); track b.code) {
-              <li class="relative flex items-start gap-3.5 rounded-[22px] border border-line bg-white p-4">
+              <li class="relative flex items-start gap-3.5 rounded-[20px] border border-line bg-white p-4">
                 <app-badge-medal [code]="b.code" [tier]="b.tier" [size]="60" />
                 <div class="min-w-0 flex-1">
                   <p class="flex flex-wrap items-center gap-1.5">
@@ -71,7 +71,7 @@
           <h2 class="font-kufi text-[16px] font-bold text-plum">لسه قدامك</h2>
           <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             @for (b of locked(); track b.code) {
-              <li class="flex items-start gap-3.5 rounded-[22px] border border-dashed border-line bg-white/60 p-4">
+              <li class="flex items-start gap-3.5 rounded-[20px] border border-dashed border-line bg-white/60 p-4">
                 <app-badge-medal [code]="b.code" [tier]="b.tier" [locked]="true" [size]="60" />
                 <div class="min-w-0 flex-1">
                   <p class="font-kufi text-[14px] font-bold text-ink">{{ b.name }}</p>

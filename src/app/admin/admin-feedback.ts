@@ -21,7 +21,7 @@ import { adminError, dateText } from './admin-text';
         <p class="mt-1 text-[14px] text-muted">رسايل المدرّسين والطلاب. ردّك بيوصلهم في إشعار.</p>
 
         <form
-          class="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white p-3"
+          class="mt-4 flex flex-wrap items-center gap-2 rounded-[20px] border border-line bg-white p-3"
           (submit)="$event.preventDefault(); search()"
         >
           <input
@@ -71,7 +71,7 @@ import { adminError, dateText } from './admin-text';
           }
           <ul class="mt-3 space-y-3">
             @for (m of items(); track m.id) {
-              <li class="rounded-[18px] border border-line bg-white p-4">
+              <li class="rounded-[20px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <div class="flex flex-wrap items-center gap-2">

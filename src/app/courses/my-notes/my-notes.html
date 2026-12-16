@@ -11,14 +11,14 @@
     />
 
     @if (loading()) {
-      <p class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">بنجيب ملاحظاتك...</p>
+      <p class="mt-5 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">بنجيب ملاحظاتك...</p>
     }
     @if (!loading() && error()) {
       <p class="mt-5 rounded-[12px] bg-alert-bg px-4 py-3 text-[14px] text-alert-ink">{{ error() }}</p>
     }
 
     @if (!loading() && notes().length === 0 && !error()) {
-      <p class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] leading-8 text-ink">
+      <p class="mt-5 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] leading-8 text-ink">
         لسه مكتبتش ملاحظات. افتح أي درس واضغط على "ملاحظاتي على الدرس".
       </p>
     }
@@ -37,7 +37,7 @@
 
       <div class="mt-4 space-y-3">
         @for (g of groups(); track g.lessonId) {
-          <section class="rounded-[22px] border border-line bg-white p-4 md:p-5">
+          <section class="rounded-[20px] border border-line bg-white p-4 md:p-5">
             <a [routerLink]="['/courses', g.courseId, 'lessons', g.lessonId]" class="flex items-center gap-2">
               <span class="min-w-0 flex-1">
                 <span class="block truncate font-kufi text-[14px] font-bold text-plum">{{ g.lessonTitle }}</span>
@@ -47,7 +47,7 @@
             </a>
             <ul class="mt-3 space-y-2">
               @for (n of g.notes; track n.id) {
-                <li class="rounded-[14px] bg-bg/70 p-3">
+                <li class="rounded-[12px] bg-bg/70 p-3">
                   <div class="flex items-center gap-2">
                     @if (n.second !== null) {
                       <span class="rounded-full bg-plum px-2.5 py-0.5 text-[12px] font-bold text-white" dir="ltr">▶ {{ clock(n.second) }}</span>

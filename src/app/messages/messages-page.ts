@@ -50,7 +50,7 @@ import { AppHeader } from '../layout/app-header/app-header';
           <!-- ===== The conversations ===== -->
           <section
             [class]="activeId() ? 'hidden md:block' : 'block'"
-            class="rounded-[22px] border border-line bg-white p-2"
+            class="rounded-[20px] border border-line bg-white p-2"
             aria-label="المحادثات"
           >
             @if (loadingList()) {
@@ -67,7 +67,7 @@ import { AppHeader } from '../layout/app-header/app-header';
                       type="button"
                       (click)="open(c.id)"
                       [class]="
-                        'mb-1 flex w-full cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2.5 text-start transition-colors ' +
+                        'mb-1 flex w-full cursor-pointer items-center gap-3 rounded-[20px] px-2.5 py-2.5 text-start transition-colors ' +
                         (c.id === activeId() ? 'bg-[#efe6f5]' : 'hover:bg-bg')
                       "
                     >
@@ -110,7 +110,7 @@ import { AppHeader } from '../layout/app-header/app-header';
           <!-- ===== The open conversation ===== -->
           <section
             [class]="activeId() ? 'flex' : 'hidden md:flex'"
-            class="min-h-[420px] flex-col overflow-hidden rounded-[22px] border border-line bg-white"
+            class="min-h-[420px] flex-col overflow-hidden rounded-[20px] border border-line bg-white"
             aria-label="المحادثة"
           >
             @if (!activeId()) {
@@ -166,7 +166,7 @@ import { AppHeader } from '../layout/app-header/app-header';
                   <div [class]="'flex ' + (m.senderId === myId() ? 'justify-end' : 'justify-start')">
                     <div
                       [class]="
-                        'max-w-[85%] rounded-2xl px-3.5 py-2 text-[14px] leading-7 sm:max-w-[70%] ' +
+                        'max-w-[85%] rounded-[20px] px-3.5 py-2 text-[14px] leading-7 sm:max-w-[70%] ' +
                         (m.senderId === myId()
                           ? 'rounded-ee-md bg-plum text-white'
                           : 'rounded-es-md border border-line bg-white text-ink')
@@ -212,12 +212,12 @@ import { AppHeader } from '../layout/app-header/app-header';
 
         <!-- a student: start with one of his teachers -->
         @if (isStudent() && newTeachers().length) {
-          <section class="mt-5 rounded-[22px] border border-line bg-white p-4">
+          <section class="mt-5 rounded-[20px] border border-line bg-white p-4">
             <h2 class="text-[16px] font-bold">ابدأ محادثة</h2>
             <p class="mt-1 text-[14px] text-muted">المدرّسين اللي عندك كورس معاهم.</p>
             <ul class="mt-3 space-y-2">
               @for (t of newTeachers(); track t.id) {
-                <li class="flex items-center justify-between gap-3 rounded-2xl bg-bg px-3 py-2.5">
+                <li class="flex items-center justify-between gap-3 rounded-[20px] bg-bg px-3 py-2.5">
                   <span class="flex min-w-0 items-center gap-2.5">
                     @if (realAvatar(t.avatar); as pic) {
                       <img [src]="pic" alt="" class="size-9 rounded-full object-cover" />

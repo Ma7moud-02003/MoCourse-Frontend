@@ -6,7 +6,7 @@
 
     @if (loading()) {
       <p
-        class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
+        class="mt-4 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
       >
         بنجهّز صفحتك...
       </p>
@@ -14,7 +14,7 @@
 
     @if (!loading() && error()) {
       <p
-        class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
+        class="mt-4 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ error() }}
       </p>
@@ -23,7 +23,7 @@
     @if (data(); as d) {
       <!-- ===== Hero: continue where he stopped ===== -->
       <section
-        class="relative mt-3 grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[22px] bg-plum text-white md:grid-cols-[1fr_1fr]"
+        class="relative mt-3 grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[20px] bg-plum text-white md:grid-cols-[1fr_1fr]"
       >
         <div class="pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
         <div class="relative min-w-0 p-6 md:p-8">
@@ -34,7 +34,7 @@
             </h1>
             <p class="mt-1 text-[14px] text-[#efe3f6]">درس واحد النهارده بيفرق. افتح درسك وكمّل.</p>
 
-            <div class="mt-5 rounded-[18px] bg-white p-4 text-ink">
+            <div class="mt-5 rounded-[20px] bg-white p-4 text-ink">
               <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p class="truncate text-[14px] font-bold">{{ d.lastCourses[0].course.title }}</p>
@@ -88,33 +88,33 @@
         </div>
 
         <!-- The picture side -->
-        <div aria-hidden="true" class="relative m-3 hidden rounded-2xl bg-art p-3 md:block">
+        <div aria-hidden="true" class="relative m-3 hidden rounded-[20px] bg-art p-3 md:block">
           <app-laptop-art class="h-full min-h-[200px]" />
         </div>
       </section>
 
       <!-- ===== The numbers ===== -->
       <div class="mt-4 grid grid-cols-3 gap-3 md:grid-cols-4">
-        <div class="rounded-[18px] border border-line bg-white p-3 md:p-4">
+        <div class="rounded-[20px] border border-line bg-white p-3 md:p-4">
           <p class="text-[26px] font-bold text-plum md:text-[34px]">
             {{ d.coursesNumDetails.total }}
           </p>
           <p class="text-[12px] text-muted">كورسات اشتركت فيها</p>
         </div>
-        <div class="rounded-[18px] border border-line bg-white p-3 md:p-4">
+        <div class="rounded-[20px] border border-line bg-white p-3 md:p-4">
           <p class="text-[26px] font-bold text-plum md:text-[34px]">
             {{ d.coursesNumDetails.inProgress }}
           </p>
           <p class="text-[12px] text-muted">بتعلمها دلوقتي</p>
         </div>
-        <div class="rounded-[18px] border border-line bg-white p-3 md:p-4">
+        <div class="rounded-[20px] border border-line bg-white p-3 md:p-4">
           <p class="text-[26px] font-bold text-mint-ink md:text-[34px]">
             {{ d.coursesNumDetails.completed }}
           </p>
           <p class="text-[12px] text-muted">خلّصتهم</p>
         </div>
         <div
-          class="col-span-3 flex items-center justify-between gap-3 rounded-[18px] bg-[#fdebe4] p-4 md:col-span-1"
+          class="col-span-3 flex items-center justify-between gap-3 rounded-[20px] bg-[#fdebe4] p-4 md:col-span-1"
         >
           <p class="text-[12px] leading-6 text-[#a3402a]">نسبة الكورسات اللي خلّصتها</p>
           <div class="relative grid size-16 shrink-0 place-items-center">
@@ -146,7 +146,7 @@
             <path d="M8 6l-5 6 5 6M16 6l5 6-5 6" />
           </svg>
         </span>
-        <p class="rounded-[18px] rounded-br-[6px] bg-[#e8f7f1] px-4 py-2.5 text-[14px] leading-7 text-[#1d6e57]">
+        <p class="rounded-[20px] rounded-br-[6px] bg-[#e8f7f1] px-4 py-2.5 text-[14px] leading-7 text-[#1d6e57]">
           @if (d.coursesNumDetails.inProgress > 0) {
             عندك {{ d.coursesNumDetails.inProgress }} كورس شغّال. درس كل يوم كفاية.
           } @else if (d.coursesNumDetails.total > 0) {
@@ -174,7 +174,7 @@
             }
           </ul>
         } @else {
-          <p class="mt-2 rounded-[18px] border border-line bg-white px-4 py-3 text-[14px] leading-7 text-muted">
+          <p class="mt-2 rounded-[20px] border border-line bg-white px-4 py-3 text-[14px] leading-7 text-muted">
             خلّص أول درس أو سلّم أول امتحان وأول شارة هتظهر هنا.
           </p>
         }
@@ -191,7 +191,7 @@
               <li class="min-w-0">
                 <a
                   [routerLink]="['/courses', item.course.id]"
-                  class="flex min-w-0 overflow-hidden rounded-[18px] border border-line bg-white transition-colors hover:border-plum/40"
+                  class="flex min-w-0 overflow-hidden rounded-[20px] border border-line bg-white transition-colors hover:border-plum/40"
                 >
                   <img
                     [src]="item.course.thumbnail"
@@ -238,7 +238,7 @@
               <li>
                 <a
                   [routerLink]="['/courses', course.id]"
-                  class="block overflow-hidden rounded-[18px] border border-line bg-white transition-colors hover:border-plum/40"
+                  class="block overflow-hidden rounded-[20px] border border-line bg-white transition-colors hover:border-plum/40"
                 >
                   <img [src]="course.thumbnail" alt="" class="aspect-video w-full object-cover" />
                   <span class="block p-3">

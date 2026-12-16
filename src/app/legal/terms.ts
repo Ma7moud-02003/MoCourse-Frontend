@@ -16,7 +16,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
         <h1 class="mt-4 mb-1 text-[34px] font-bold">شروط الاستخدام</h1>
         <p class="mb-6 text-[14px] text-muted">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
 
-        <div class="rounded-[18px] border border-line bg-art/50 px-4 py-3.5 text-[14px]">
+        <div class="rounded-[20px] border border-line bg-art/50 px-4 py-3.5 text-[14px]">
           الخلاصة: المنصة مكان بيجمع المدرّس وطلابه. المدرّس مسؤول عن محتواه وأسعاره، والطالب مسؤول
           عن حسابه وسلوكه، والدفع بيتم بينهم مباشرة. استخدامك للمنصة معناه إنك موافق على الشروط دي.
         </div>

@@ -8,7 +8,7 @@
     <app-page-hero eyebrow="كورسك" title="محتوى الكورس" sub="رتّب الوحدات والدروس. كل درس له نوع: فيديو أو PDF أو نص." art="books" />
 
     <!-- The course and the add-section button -->
-    <section class="mt-5 rounded-[22px] border border-line bg-white p-4 md:p-5">
+    <section class="mt-5 rounded-[20px] border border-line bg-white p-4 md:p-5">
       <div class="flex flex-wrap items-center gap-4">
         @if (courseThumbnail()) {
           <img
@@ -64,7 +64,7 @@
 
     <!-- ===== Publishing: only when there is a lesson with real content ===== -->
     @if (!coursePublished()) {
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
         <div class="flex flex-wrap items-center gap-3">
           <div class="min-w-0 flex-1">
             <h2 class="text-[16px] font-bold">انشر الكورس</h2>
@@ -98,7 +98,7 @@
 
     <!-- ===== Ending the course: that is the moment the certificates go out ===== -->
     <section
-      class="mt-4 rounded-[22px] border p-4 md:p-5"
+      class="mt-4 rounded-[20px] border p-4 md:p-5"
       [class]="courseFinished() ? 'border-mint bg-mint-light' : 'border-coral bg-white'"
     >
       <div class="flex items-start gap-3">
@@ -150,7 +150,7 @@
             }
           </div>
         } @else {
-          <div class="mt-3 rounded-2xl bg-art p-3.5">
+          <div class="mt-3 rounded-[20px] bg-art p-3.5">
             <p class="text-[14px] font-semibold leading-7 text-plum">
               متأكد؟ الكورس هيتقفل ومش هتقدر تضيف دروس جديدة إلا لما تفتحه تاني، وكل طالب خلّص
               الدروس هيتعمله شهادة على طول وتظهر في صفحة شهاداتي عنده.
@@ -187,7 +187,7 @@
             </button>
           </div>
         } @else {
-          <div class="mt-3 rounded-2xl bg-white p-3.5">
+          <div class="mt-3 rounded-[20px] bg-white p-3.5">
             <p class="text-[14px] font-semibold leading-7 text-plum">
               فتح الكورس تاني بيشيل الشهادات اللي اتصدرت، والطلبة اللي خلّصوا بيرجعوا يتعلّموا. شهادتهم تتنزّل
               تاني لما يخلّصوا الدروس الجديدة وتقفل الكورس.
@@ -240,7 +240,7 @@
             </p>
           }
           @for (section of sections(); track section.id) {
-            <section class="rounded-[22px] border border-line bg-white p-5">
+            <section class="rounded-[20px] border border-line bg-white p-5">
               <!-- Section title: tap it to fold or open the section -->
               <div class="flex flex-wrap items-center gap-x-3 gap-y-2.5">
                 <span
@@ -396,7 +396,7 @@
 
                 @if (openSectionId() === section.id) {
                   <!-- ===== new lesson form ===== -->
-                  <div class="mt-3 grid gap-3 rounded-2xl bg-art/50 p-4">
+                  <div class="mt-3 grid gap-3 rounded-[20px] bg-art/50 p-4">
                     <label class="block">
                       <span class="text-[14px] font-medium">اسم الدرس</span>
                       <input
@@ -526,7 +526,7 @@
         </div>
 
         <!-- Summary -->
-        <aside class="rounded-[22px] border border-line bg-white p-5 lg:sticky lg:top-20">
+        <aside class="rounded-[20px] border border-line bg-white p-5 lg:sticky lg:top-20">
           <h2 class="text-[16px] font-bold">ملخص المحتوى</h2>
           <dl class="mt-3 divide-y divide-line text-[14px]">
             <div class="flex justify-between py-2">
@@ -558,7 +558,7 @@
     }
     <!-- ===== Deleted units: nothing was removed, he can restore them ===== -->
     @if (deleted().length > 0) {
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
         <h2 class="text-[16px] font-bold">الوحدات المحذوفة</h2>
         <p class="mt-1 text-[14px] leading-6 text-muted">
           الوحدات دي مختفية من الكورس، لكن دروسها كلها محفوظة. ارجّع اللي تحبه بضغطة.

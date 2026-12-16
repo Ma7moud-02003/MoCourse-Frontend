@@ -17,7 +17,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
         <h2 class="mb-2 text-[20px] font-bold">للطلاب</h2>
         <div class="space-y-2">
           @for (q of student; track q.q) {
-            <details class="rounded-[14px] border border-line bg-white px-4 py-3">
+            <details class="rounded-[12px] border border-line bg-white px-4 py-3">
               <summary class="cursor-pointer text-[14px] font-semibold">{{ q.q }}</summary>
               <p class="mt-2 text-[14px] text-muted">{{ q.a }}</p>
             </details>
@@ -27,7 +27,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
         <h2 class="mt-8 mb-2 text-[20px] font-bold">للمدرّسين</h2>
         <div class="space-y-2">
           @for (q of teacher; track q.q) {
-            <details class="rounded-[14px] border border-line bg-white px-4 py-3">
+            <details class="rounded-[12px] border border-line bg-white px-4 py-3">
               <summary class="cursor-pointer text-[14px] font-semibold">{{ q.q }}</summary>
               <p class="mt-2 text-[14px] text-muted">{{ q.a }}</p>
             </details>
@@ -35,7 +35,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
         </div>
 
         <h2 class="mt-8 mb-2 text-[20px] font-bold">شكاوى واقتراحات</h2>
-        <div class="rounded-[18px] border border-line bg-white p-4">
+        <div class="rounded-[20px] border border-line bg-white p-4">
           @if (isTeacher()) {
             <p>عندك مشكلة أو فكرة؟ ابعتها للإدارة وهنرد عليك وهيجيلك إشعار.</p>
             <a

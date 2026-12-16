@@ -46,7 +46,7 @@
 
     @if (loading()) {
       <p
-        class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
+        class="mt-6 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
       >
         بنجيب الشهادة...
       </p>
@@ -54,7 +54,7 @@
 
     @if (!loading() && errorText()) {
       <p
-        class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
+        class="mt-6 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ errorText() }}
       </p>

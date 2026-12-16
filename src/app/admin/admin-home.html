@@ -18,7 +18,7 @@
         <a
           routerLink="/admin/transfers"
           [queryParams]="{ status: 'WAITING_APPROVAL' }"
-          class="mt-4 flex items-center justify-between gap-3 rounded-[18px] border border-coral/30 bg-alert-bg px-5 py-4 text-alert-ink"
+          class="mt-4 flex items-center justify-between gap-3 rounded-[20px] border border-coral/30 bg-alert-bg px-5 py-4 text-alert-ink"
         >
           <span class="text-[14px] font-semibold">
             فيه {{ s.pendingTransfers }} تحويل مستني قرار
@@ -31,39 +31,39 @@
       }
 
       <section class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <a routerLink="/admin/transfers" class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <a routerLink="/admin/transfers" class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-plum">{{ s.todayTransfers }}</p>
           <p class="mt-1 text-[12px] text-muted">تحويل النهارده</p>
         </a>
-        <a routerLink="/admin/transfers" class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <a routerLink="/admin/transfers" class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-plum">{{ s.todayAmount }}</p>
           <p class="mt-1 text-[12px] text-muted">مبالغ النهارده (ج.م)</p>
         </a>
         <a
           routerLink="/admin/transfers"
           [queryParams]="{ status: 'PAID' }"
-          class="rounded-[18px] border border-line bg-white p-4 text-center"
+          class="rounded-[20px] border border-line bg-white p-4 text-center"
         >
           <p class="text-[26px] font-bold text-mint-ink">{{ s.paidTotal }}</p>
           <p class="mt-1 text-[12px] text-muted">إجمالي المقبول (ج.م)</p>
         </a>
-        <a routerLink="/admin/courses" class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <a routerLink="/admin/courses" class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-plum">{{ s.enrollments }}</p>
           <p class="mt-1 text-[12px] text-muted">اشتراك</p>
         </a>
-        <a routerLink="/admin/users" class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <a routerLink="/admin/users" class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-plum">{{ s.users }}</p>
           <p class="mt-1 text-[12px] text-muted">مستخدم</p>
         </a>
-        <a routerLink="/admin/users" [queryParams]="{ role: 'student' }" class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <a routerLink="/admin/users" [queryParams]="{ role: 'student' }" class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-plum">{{ s.students }}</p>
           <p class="mt-1 text-[12px] text-muted">طالب</p>
         </a>
-        <a routerLink="/admin/teachers" class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <a routerLink="/admin/teachers" class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-plum">{{ s.teachers }}</p>
           <p class="mt-1 text-[12px] text-muted">مدرّس</p>
         </a>
-        <a routerLink="/admin/courses" class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <a routerLink="/admin/courses" class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-plum">{{ s.publishedCourses }} / {{ s.courses }}</p>
           <p class="mt-1 text-[12px] text-muted">كورسات منشورة / الكل</p>
         </a>

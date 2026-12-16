@@ -41,7 +41,7 @@
     } @else {
       <!-- Three tiles -->
       <div
-        class="mt-4 grid grid-cols-3 overflow-hidden rounded-[22px] border border-line text-center"
+        class="mt-4 grid grid-cols-3 overflow-hidden rounded-[20px] border border-line text-center"
       >
         <div class="bg-plum px-3 py-4 text-white">
           <p class="text-[26px] font-bold leading-none">{{ students().length }}</p>
@@ -57,7 +57,7 @@
         </div>
       </div>
 
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-[16px] font-bold">طلاب الكورس</h2>
           <input
@@ -72,7 +72,7 @@
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنحمّل الطلاب...</p>
         } @else if (students().length === 0) {
-          <div class="mt-4 rounded-[14px] bg-bg px-4 py-6 text-center">
+          <div class="mt-4 rounded-[12px] bg-bg px-4 py-6 text-center">
             <app-mini-art kind="people" [small]="true" />
             <p class="mt-1 text-[14px] text-muted">لسه محدش اشترك في الكورس ده.</p>
             <p class="mt-1 text-[12px] leading-6 text-muted">

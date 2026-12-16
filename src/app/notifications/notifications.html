@@ -18,7 +18,7 @@
     <!-- إشعارات الموبايل: the notification that arrives while the site is closed. On iPhone this panel
          explains the home-screen step instead of showing a button, because Safari only delivers push there. -->
     @if (push.state() === 'on') {
-      <section class="mt-5 rounded-[22px] border border-line bg-white p-5">
+      <section class="mt-5 rounded-[20px] border border-line bg-white p-5">
         <div class="flex items-start gap-3">
           <span
             aria-hidden="true"
@@ -55,7 +55,7 @@
     }
 
     @if (push.state() === 'off') {
-      <section class="mt-5 rounded-[22px] border border-line bg-white p-5">
+      <section class="mt-5 rounded-[20px] border border-line bg-white p-5">
         <div class="flex items-start gap-3">
           <span
             aria-hidden="true"
@@ -83,7 +83,7 @@
     }
 
     @if (push.state() === 'ios-install') {
-      <section class="mt-5 rounded-[22px] border border-line bg-white p-5">
+      <section class="mt-5 rounded-[20px] border border-line bg-white p-5">
         <div class="flex items-start gap-3">
           <span
             aria-hidden="true"
@@ -108,7 +108,7 @@
     }
 
     @if (push.state() === 'denied') {
-      <section class="mt-5 rounded-[22px] border border-line bg-white p-5">
+      <section class="mt-5 rounded-[20px] border border-line bg-white p-5">
         <div class="flex items-start gap-3">
           <span
             aria-hidden="true"
@@ -151,7 +151,7 @@
 
     @if (loading()) {
       <p
-        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
+        class="mt-5 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
       >
         بنجيب الإشعارات...
       </p>
@@ -159,7 +159,7 @@
 
     @if (!loading() && error()) {
       <p
-        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
+        class="mt-5 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ error() }}
       </p>
@@ -167,14 +167,14 @@
 
     @if (!loading() && !error() && shown().length === 0) {
       <p
-        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
+        class="mt-5 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ tab() === 'unread' ? 'مفيش إشعارات جديدة.' : 'مفيش إشعارات لسه.' }}
       </p>
     }
 
     @if (shown().length > 0) {
-      <ul class="mt-5 overflow-hidden rounded-[22px] border border-line bg-white">
+      <ul class="mt-5 overflow-hidden rounded-[20px] border border-line bg-white">
         @for (item of shown(); track item.id) {
           <li class="border-b border-line last:border-b-0">
             <button

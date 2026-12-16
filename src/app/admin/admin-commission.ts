@@ -26,7 +26,7 @@ import { adminError } from './admin-text';
         <p class="mt-1 text-[14px] text-muted">١٠٪ من أرباح كل مدرّس في الشهر، وأول شهر ليه مجاني.</p>
 
         <form
-          class="mt-4 flex flex-wrap items-end gap-2 rounded-2xl border border-line bg-white p-3"
+          class="mt-4 flex flex-wrap items-end gap-2 rounded-[20px] border border-line bg-white p-3"
           (submit)="$event.preventDefault(); load()"
         >
           <label class="flex flex-col gap-1 text-[12px] text-muted">
@@ -55,19 +55,19 @@ import { adminError } from './admin-text';
           <p class="mt-4 text-[14px] text-muted">بنجيب المستحقات...</p>
         } @else if (data(); as d) {
           <section class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+            <div class="rounded-[20px] border border-line bg-white p-4 text-center">
               <p class="text-[20px] font-bold text-plum">{{ d.totals.pendingAmount }}</p>
               <p class="mt-1 text-[12px] text-muted">مستحق ({{ d.totals.pending }})</p>
             </div>
-            <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+            <div class="rounded-[20px] border border-line bg-white p-4 text-center">
               <p class="text-[20px] font-bold text-plum">{{ d.totals.submittedAmount }}</p>
               <p class="mt-1 text-[12px] text-muted">مستني تأكيد ({{ d.totals.submitted }})</p>
             </div>
-            <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+            <div class="rounded-[20px] border border-line bg-white p-4 text-center">
               <p class="text-[20px] font-bold text-[#1b7a5c]">{{ d.totals.paidAmount }}</p>
               <p class="mt-1 text-[12px] text-muted">اتحصل ({{ d.totals.paid }})</p>
             </div>
-            <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+            <div class="rounded-[20px] border border-line bg-white p-4 text-center">
               <p class="text-[20px] font-bold text-muted">{{ d.totals.free }}</p>
               <p class="mt-1 text-[12px] text-muted">شهور مجانية</p>
             </div>
@@ -78,7 +78,7 @@ import { adminError } from './admin-text';
           } @else {
             <ul class="mt-4 space-y-3">
               @for (invoice of d.invoices; track invoice.id) {
-                <li class="rounded-[18px] border border-line bg-white p-4">
+                <li class="rounded-[20px] border border-line bg-white p-4">
                   <div class="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <p class="text-[14px] font-semibold">{{ invoice.teacherName || 'مدرّس محذوف' }}</p>

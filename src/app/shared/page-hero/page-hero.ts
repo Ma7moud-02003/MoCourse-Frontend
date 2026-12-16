@@ -10,7 +10,7 @@ import { Component, input } from '@angular/core';
   selector: 'app-page-hero',
   styleUrl: './page-hero.css',
   template: `
-    <section class="relative mt-4 overflow-hidden rounded-[22px] bg-plum text-white">
+    <section class="relative mt-4 overflow-hidden rounded-[20px] bg-plum text-white">
       <div class="pattern absolute inset-0" aria-hidden="true"></div>
       <div class="relative flex items-center justify-between gap-4 px-5 py-5 md:px-8 md:py-6">
         <div class="min-w-0">

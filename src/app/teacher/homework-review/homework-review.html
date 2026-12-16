@@ -26,11 +26,11 @@
     </app-page-hero>
 
     @if (loading()) {
-      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
+      <p class="mt-4 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">
         بنجيب حلول الطلبة...
       </p>
     } @else if (failed()) {
-      <section class="mt-4 rounded-[22px] border border-line bg-white px-5 py-8 text-center">
+      <section class="mt-4 rounded-[20px] border border-line bg-white px-5 py-8 text-center">
         <p class="text-[14px] leading-7 text-ink">{{ failed() }}</p>
         <button
           type="button"
@@ -42,13 +42,13 @@
       </section>
     } @else if (data(); as d) {
       <!-- ===== المطلوب ===== -->
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
         <h2 class="font-kufi text-[14px] font-bold text-plum">المطلوب</h2>
         <p class="mt-1 whitespace-pre-line text-[14px] leading-7 text-ink">{{ d.instructions }}</p>
       </section>
 
       @if (d.students.length === 0) {
-        <section class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center">
+        <section class="mt-4 rounded-[20px] border border-line bg-white px-5 py-10 text-center">
           <app-mini-art kind="people" />
           <p class="mt-2 text-[14px] leading-7 text-muted">لسه مفيش طلبة في الكورس ده.</p>
         </section>
@@ -58,7 +58,7 @@
           مستني تصحيحك ({{ waiting().length }})
         </h2>
         @if (waiting().length === 0) {
-          <p class="mt-2 rounded-[18px] border border-line bg-white px-4 py-4 text-[14px] text-muted">
+          <p class="mt-2 rounded-[20px] border border-line bg-white px-4 py-4 text-[14px] text-muted">
             مفيش حل جديد مستني. أول ما حد يسلّم، هيظهر هنا.
           </p>
         } @else {
@@ -89,7 +89,7 @@
           <ul class="mt-2 grid gap-2 sm:grid-cols-2">
             @for (student of silent(); track student.studentId) {
               <li
-                class="flex items-center justify-between gap-2 rounded-[16px] border border-line bg-white px-4 py-3"
+                class="flex items-center justify-between gap-2 rounded-[20px] border border-line bg-white px-4 py-3"
               >
                 <span class="min-w-0 truncate text-[14px] font-semibold">{{ student.fullName }}</span>
                 <span
@@ -111,7 +111,7 @@
 
 <!-- One student's solution and the correction form. Used for the ones waiting and the ones corrected. -->
 <ng-template #solution let-student>
-  <li class="rounded-[22px] border border-line bg-white p-4 md:p-5">
+  <li class="rounded-[20px] border border-line bg-white p-4 md:p-5">
     <div class="flex flex-wrap items-center gap-2">
       <p class="min-w-0 flex-1 truncate text-[14px] font-bold">{{ student.fullName }}</p>
       @if (student.submission?.reviewedAt) {
@@ -144,7 +144,7 @@
             [href]="photo.url"
             target="_blank"
             rel="noopener"
-            class="block overflow-hidden rounded-[14px] border border-line bg-bg"
+            class="block overflow-hidden rounded-[12px] border border-line bg-bg"
           >
             <img
               [src]="photo.url"

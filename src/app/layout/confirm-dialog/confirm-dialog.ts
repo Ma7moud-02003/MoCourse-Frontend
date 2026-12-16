@@ -20,7 +20,7 @@ import { ConfirmService } from '../../core/confirm.service';
           aria-modal="true"
           aria-labelledby="confirm-message"
           tabindex="-1"
-          class="w-full max-w-[400px] rounded-[22px] border border-line bg-white p-5 shadow-2xl outline-none"
+          class="w-full max-w-[400px] rounded-[20px] border border-line bg-white p-5 shadow-2xl outline-none"
           (click)="$event.stopPropagation()"
           (keydown)="onKeydown($event)"
         >

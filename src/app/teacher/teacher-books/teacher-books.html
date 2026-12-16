@@ -13,11 +13,11 @@
 
     <!-- ===== the students who asked to buy a book ===== -->
     @if (salesLoading()) {
-      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-6 text-center text-[14px] text-muted">
+      <p class="mt-4 rounded-[20px] border border-line bg-white px-5 py-6 text-center text-[14px] text-muted">
         بنجيب طلبات شراء الكتب...
       </p>
     } @else if (sales().length > 0) {
-      <section class="mt-4 rounded-[22px] border border-plum/30 bg-white p-5 md:p-6">
+      <section class="mt-4 rounded-[20px] border border-plum/30 bg-white p-5 md:p-6">
         <h2 class="font-kufi text-[16px] font-bold text-ink">طلبات شراء كتب مستنية موافقتك</h2>
         <p class="mt-1 text-[12px] leading-6 text-muted">
           الطالب حوّل فلوس الكتاب، وراجع الصورة ورقم العملية قبل ما تقبل. القبول بيفتح له الكتاب.
@@ -141,7 +141,7 @@
         + كتاب جديد
       </button>
     } @else {
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-5 md:p-6">
         <h2 class="font-kufi text-[16px] font-bold text-ink">كتاب جديد</h2>
 
         <label class="mt-4 block">
@@ -276,17 +276,17 @@
 
     <section class="mt-4">
       @if (loading()) {
-        <p class="rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[14px] text-muted">بنجيب كتبك...</p>
+        <p class="rounded-[20px] border border-line bg-white px-5 py-8 text-center text-[14px] text-muted">بنجيب كتبك...</p>
       } @else if (loadNote()) {
-        <p class="rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[14px] text-ink">{{ loadNote() }}</p>
+        <p class="rounded-[20px] border border-line bg-white px-5 py-8 text-center text-[14px] text-ink">{{ loadNote() }}</p>
       } @else if (list().length === 0) {
-        <p class="rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[14px] leading-7 text-muted">
+        <p class="rounded-[20px] border border-line bg-white px-5 py-8 text-center text-[14px] leading-7 text-muted">
           لسه مضفتش كتب. اضغط "كتاب جديد" وارفع أول ملزمة.
         </p>
       } @else {
         <ul class="space-y-3">
           @for (book of list(); track book.id) {
-            <li class="rounded-[18px] border border-line bg-white p-3">
+            <li class="rounded-[20px] border border-line bg-white p-3">
               <div class="flex gap-3">
                 @if (book.coverUrl) {
                   <img [src]="book.coverUrl" alt="" loading="lazy" class="h-24 w-[72px] shrink-0 rounded-lg bg-art object-cover" />

@@ -39,7 +39,7 @@
       </app-page-hero>
 
       <!-- ===== the questions ===== -->
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-5 md:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-[16px] font-bold">الأسئلة ({{ questions().length }})</h2>
           @if (!current.isPublished) {
@@ -71,7 +71,7 @@
 
         <ol class="mt-3 flex flex-col gap-3">
           @for (question of questions(); track question.id) {
-            <li class="rounded-2xl bg-art/50 p-4">
+            <li class="rounded-[20px] bg-art/50 p-4">
               <div class="text-[14px] font-semibold">
                 <span>{{ question.order }}.</span>
                 <app-rich-text mode="inline" [text]="question.question" />
@@ -142,7 +142,7 @@
 
       <!-- ===== the exam settings (the backend refuses once a student started it) ===== -->
       <form
-        class="mt-4 grid gap-3 rounded-[22px] border border-line bg-white p-5 md:p-6"
+        class="mt-4 grid gap-3 rounded-[20px] border border-line bg-white p-5 md:p-6"
         (submit)="$event.preventDefault(); saveExam()"
       >
         <h2 class="text-[16px] font-bold">تعديل الامتحان</h2>
@@ -218,7 +218,7 @@
       </form>
 
       <!-- ===== delete the exam ===== -->
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-5 md:p-6">
         <h2 class="text-[16px] font-bold">مسح الامتحان</h2>
         @if (confirmingDelete()) {
           <div

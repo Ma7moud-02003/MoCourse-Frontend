@@ -13,34 +13,34 @@
       <p class="mt-4 text-[14px] text-muted">بنحسب المستحقات...</p>
     } @else if (data(); as d) {
       @if (!d.enabled) {
-        <section class="mt-4 rounded-[22px] border border-line bg-white p-6 text-center">
+        <section class="mt-4 rounded-[20px] border border-line bg-white p-6 text-center">
           <app-mini-art kind="wallet" />
           <p class="mt-2 text-[14px] leading-7 text-muted">مستحقات المنصة مش مفعّلة على المنصة دلوقتي.</p>
         </section>
       } @else {
         @if (d.block?.blocked) {
-          <section class="mt-4 rounded-[18px] bg-alert-bg p-4 text-[14px] leading-7 text-alert-ink">
+          <section class="mt-4 rounded-[20px] bg-alert-bg p-4 text-[14px] leading-7 text-alert-ink">
             {{ d.block?.message }}
           </section>
         }
 
         <section class="mt-4 grid grid-cols-3 gap-3">
-          <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+          <div class="rounded-[20px] border border-line bg-white p-4 text-center">
             <p class="text-[26px] font-bold text-plum">{{ d.totals?.outstanding ?? 0 }}</p>
             <p class="mt-1 text-[12px] text-muted">مستحق عليك (ج.م)</p>
           </div>
-          <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+          <div class="rounded-[20px] border border-line bg-white p-4 text-center">
             <p class="text-[26px] font-bold text-plum">{{ d.totals?.awaitingReview ?? 0 }}</p>
             <p class="mt-1 text-[12px] text-muted">مستني تأكيد الإدارة</p>
           </div>
-          <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+          <div class="rounded-[20px] border border-line bg-white p-4 text-center">
             <p class="text-[26px] font-bold text-[#1b7a5c]">{{ d.totals?.paid ?? 0 }}</p>
             <p class="mt-1 text-[12px] text-muted">اتدفع (ج.م)</p>
           </div>
         </section>
 
         @if (d.current; as now) {
-          <section class="mt-4 rounded-[22px] border border-line bg-white p-5">
+          <section class="mt-4 rounded-[20px] border border-line bg-white p-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-[14px] font-semibold">{{ now.label }}</p>
               <span class="rounded-full bg-art px-3 py-1 text-[12px] font-semibold text-plum">
@@ -64,7 +64,7 @@
           </section>
         }
 
-        <section class="mt-4 rounded-[22px] border border-line bg-white p-5">
+        <section class="mt-4 rounded-[20px] border border-line bg-white p-5">
           <p class="text-[14px] font-semibold">تدفع فين؟</p>
           @if (d.pay && d.pay.length > 0) {
             <ul class="mt-2 space-y-1.5">
@@ -89,7 +89,7 @@
           }
         </section>
 
-        <section class="mt-4 rounded-[22px] border border-line bg-white p-5">
+        <section class="mt-4 rounded-[20px] border border-line bg-white p-5">
           <p class="text-[14px] font-semibold">الشهور</p>
           @if (!d.invoices || d.invoices.length === 0) {
             <p class="mt-2 text-[14px] leading-7 text-muted">مفيش شهور عليها مستحقات لحد دلوقتي.</p>

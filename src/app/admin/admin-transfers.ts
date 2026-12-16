@@ -25,7 +25,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
         </p>
 
         <form
-          class="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white p-3"
+          class="mt-4 flex flex-wrap items-center gap-2 rounded-[20px] border border-line bg-white p-3"
           (submit)="$event.preventDefault(); search()"
         >
           <input
@@ -80,7 +80,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
           }
           <ul class="mt-3 space-y-3">
             @for (t of items(); track t.id) {
-              <li class="rounded-[18px] border border-line bg-white p-4">
+              <li class="rounded-[20px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p class="text-[14px] font-semibold">{{ t.student.name }}</p>

@@ -23,7 +23,7 @@ import { adminError } from './admin-text';
         <h1 class="mt-6 text-[26px] font-bold">المدرّسين</h1>
 
         <!-- فتح حساب مدرّس: الأدمن بيكتب الاسم والرقم، والمدرّس بيحط كلمة السر بنفسه من لينك مرة واحدة -->
-        <section class="mt-4 rounded-[18px] border border-line bg-white p-4">
+        <section class="mt-4 rounded-[20px] border border-line bg-white p-4">
           <button
             type="button"
             (click)="formOpen.set(!formOpen())"
@@ -123,7 +123,7 @@ import { adminError } from './admin-text';
           <p class="mt-4 text-[14px] text-muted">{{ total() }} مدرّس</p>
           <ul class="mt-3 space-y-3">
             @for (t of items(); track t.id) {
-              <li class="rounded-[18px] border border-line bg-white p-4">
+              <li class="rounded-[20px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p class="text-[14px] font-semibold">

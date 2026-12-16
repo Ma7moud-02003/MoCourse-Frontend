@@ -20,7 +20,7 @@
     </app-page-hero>
 
     <!-- ===== the filters ===== -->
-    <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+    <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[12px] font-semibold">الصف</span>
         <button
@@ -131,7 +131,7 @@
     </section>
 
     <!-- ===== the one-click pick ===== -->
-    <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+    <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
       <h2 class="font-kufi text-[14px] font-bold text-plum">هاتلي أسئلة جاهزة</h2>
       <p class="mt-1 text-[12px] leading-6 text-muted">
         حدّد كام سؤال من كل صعوبة، وهنجيبهم عشوائي من اللي في البنك. بعدها تنسخهم في أي امتحان.
@@ -200,7 +200,7 @@
     </section>
 
     <!-- ===== write a question ===== -->
-    <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+    <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-kufi text-[14px] font-bold">
           {{ editingId() ? 'تعديل السؤال' : 'سؤال جديد' }}
@@ -380,7 +380,7 @@
     </section>
 
     <!-- ===== the questions ===== -->
-    <section class="mt-4 rounded-[22px] border border-line bg-white p-4 md:p-5">
+    <section class="mt-4 rounded-[20px] border border-line bg-white p-4 md:p-5">
       <h2 class="font-kufi text-[14px] font-bold">أسئلتك</h2>
 
       @if (loading()) {
@@ -388,7 +388,7 @@
       } @else if (failed()) {
         <p class="mt-3 text-[14px] text-muted">مقدرناش نحمّل بنك الأسئلة. جرّب تاني.</p>
       } @else if (!data()?.items?.length) {
-        <div class="mt-3 rounded-[14px] bg-bg px-4 py-6 text-center">
+        <div class="mt-3 rounded-[12px] bg-bg px-4 py-6 text-center">
           <app-mini-art kind="books" [small]="true" />
           <p class="mt-1 text-[14px] text-muted">
             مفيش أسئلة بالفلتر ده. أي سؤال بتكتبه في امتحان بينزل هنا لوحده.

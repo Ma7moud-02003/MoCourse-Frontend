@@ -9,21 +9,21 @@
     } @else if (data(); as day) {
       <!-- Totals -->
       <section class="mt-4 grid grid-cols-3 gap-3">
-        <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <div class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-plum">{{ day.count }}</p>
           <p class="mt-1 text-[12px] text-muted">تحويل</p>
         </div>
-        <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <div class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-plum">{{ day.totalAmount }}</p>
           <p class="mt-1 text-[12px] text-muted">مجموع اليوم (ج.م)</p>
         </div>
-        <div class="rounded-[18px] border border-line bg-white p-4 text-center">
+        <div class="rounded-[20px] border border-line bg-white p-4 text-center">
           <p class="text-[26px] font-bold text-[#1b7a5c]">{{ day.paidTotal }}</p>
           <p class="mt-1 text-[12px] text-muted">اتقبل منه (ج.م)</p>
         </div>
       </section>
 
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-5 md:p-6">
         @if (day.items.length === 0) {
           <div class="py-4 text-center">
             <app-mini-art kind="wallet" />

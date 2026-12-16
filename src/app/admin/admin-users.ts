@@ -52,7 +52,7 @@ import { adminError, dateText, roleText } from './admin-text';
           <p class="mt-4 text-[14px] text-muted">{{ total() }} حساب</p>
           <ul class="mt-3 space-y-3">
             @for (u of items(); track u.id) {
-              <li class="rounded-[18px] border border-line bg-white p-4">
+              <li class="rounded-[20px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p class="text-[14px] font-semibold">

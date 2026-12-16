@@ -15,7 +15,7 @@
 
     @if (loading()) {
       <div
-        class="mt-5 grid gap-6 rounded-[26px] border border-line bg-white p-5 md:grid-cols-[1fr_0.9fr] md:p-7"
+        class="mt-5 grid gap-6 rounded-[20px] border border-line bg-white p-5 md:grid-cols-[1fr_0.9fr] md:p-7"
       >
         <div class="space-y-4">
           <div class="h-4 w-24 animate-pulse rounded bg-art"></div>
@@ -23,10 +23,10 @@
           <div class="h-4 w-1/2 animate-pulse rounded bg-art"></div>
           <div class="h-20 w-full animate-pulse rounded bg-art"></div>
         </div>
-        <div class="aspect-video animate-pulse rounded-2xl bg-art"></div>
+        <div class="aspect-video animate-pulse rounded-[20px] bg-art"></div>
       </div>
     } @else if (notFound()) {
-      <div class="mt-5 rounded-[26px] border border-line bg-white px-6 py-14 text-center">
+      <div class="mt-5 rounded-[20px] border border-line bg-white px-6 py-14 text-center">
         <h1 class="text-[20px] font-bold">الكورس ده مش موجود</h1>
         <p class="mx-auto mt-2 max-w-[380px] text-[14px] leading-[1.8] text-muted">
           يمكن الكورس اتشال، أو لسه مش منشور. ارجع لقائمة الكورسات واختار كورس تاني.
@@ -41,7 +41,7 @@
     } @else if (error()) {
       <div
         role="alert"
-        class="mt-5 rounded-[26px] border border-line bg-white px-6 py-10 text-center"
+        class="mt-5 rounded-[20px] border border-line bg-white px-6 py-10 text-center"
       >
         <p class="text-[14px] font-medium text-alert-ink">{{ error() }}</p>
         <button
@@ -55,7 +55,7 @@
     } @else if (course(); as c) {
       <!-- ===== Banner ===== -->
       <section
-        class="relative mt-3 overflow-hidden rounded-[26px] bg-plum px-6 py-8 text-white md:px-10 md:py-10"
+        class="relative mt-3 overflow-hidden rounded-[20px] bg-plum px-6 py-8 text-white md:px-10 md:py-10"
       >
         <!-- The course's own picture sits behind the title as a soft wash, never as a readable
              picture: cover art usually has the course title printed on it, and showing it clearly
@@ -112,7 +112,7 @@
       <div class="mt-5 grid items-start gap-5 md:grid-cols-[1fr_320px] xl:grid-cols-[1fr_360px]">
         <!-- ===== The side card: price, join, facts. On a phone it comes first. ===== -->
         <aside class="order-1 space-y-4 md:order-2 md:sticky md:top-20">
-          <section class="rounded-[22px] border border-line bg-white p-5">
+          <section class="rounded-[20px] border border-line bg-white p-5">
             <div class="flex flex-wrap items-center gap-2">
               @if (discountPercent(c); as percent) {
                 <span
@@ -220,7 +220,7 @@
 
           @if (isVisitor()) {
             <!-- a visitor: the price is public, and joining starts with a one-minute sign-up -->
-            <div class="rounded-[18px] border border-line bg-white p-4">
+            <div class="rounded-[20px] border border-line bg-white p-4">
               <p class="font-kufi text-[14px] font-bold text-plum">عايز تشترك في الكورس؟</p>
               <p class="mt-1 text-[12px] leading-6 text-muted">
                 اعمل حساب برقم موبايلك ورقم ولي الأمر، وتدخل على طول من غير كود ولا انتظار.
@@ -263,7 +263,7 @@
         <div class="order-2 min-w-0 space-y-5 md:order-1">
           <!-- ===== He finished every lesson: the certificate comes when the teacher ends the course ===== -->
           @if (waitingForTeacher()) {
-            <section class="flex items-start gap-3 rounded-[22px] border border-line bg-white p-4">
+            <section class="flex items-start gap-3 rounded-[20px] border border-line bg-white p-4">
               <span aria-hidden="true" class="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-art">
                 <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#6b2d86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="8.5" />
@@ -278,7 +278,7 @@
               </div>
             </section>
           } @else if (certificateReady()) {
-            <section class="flex items-start gap-3 rounded-[22px] border border-mint bg-mint-light p-4">
+            <section class="flex items-start gap-3 rounded-[20px] border border-mint bg-mint-light p-4">
               <span aria-hidden="true" class="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-white">
                 <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#2fb58c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="9" r="5.5" />
@@ -298,7 +298,7 @@
           }
 
           <!-- ===== The content first: sections, and the lessons inside each one ===== -->
-          <section class="rounded-[22px] border border-line bg-white p-5">
+          <section class="rounded-[20px] border border-line bg-white p-5">
             <h2 class="text-[20px] font-bold">محتوى الكورس</h2>
             <p class="mt-1 text-[14px] text-muted">
               {{ unitsCountText(sections().length) }} — افتح أي وحدة تشوف دروسها.
@@ -443,7 +443,7 @@
           <h2 class="pt-1 font-kufi text-[14px] font-bold text-plum">تفاصيل الكورس</h2>
 
           @if (c.covers?.length) {
-            <section class="rounded-[22px] border border-line bg-white p-5">
+            <section class="rounded-[20px] border border-line bg-white p-5">
               <h2 class="mb-3 text-[20px] font-bold">هتتعلّم إيه</h2>
               <ul class="grid gap-x-6 gap-y-2.5 md:grid-cols-2">
                 @for (cover of c.covers; track cover) {
@@ -471,7 +471,7 @@
             </section>
           }
 
-          <section class="rounded-[22px] border border-line bg-white p-5">
+          <section class="rounded-[20px] border border-line bg-white p-5">
             <h2 class="text-[20px] font-bold">عن الكورس</h2>
             <div class="mt-3 text-[14px] leading-[1.9] text-muted">
               <app-rich-text [text]="c.describtion" />
@@ -479,7 +479,7 @@
           </section>
 
           @if (c.requirements?.length) {
-            <section class="rounded-[22px] border border-line bg-white p-5">
+            <section class="rounded-[20px] border border-line bg-white p-5">
               <h2 class="mb-3 text-[20px] font-bold">المطلوب قبل ما تبدئي</h2>
               <ul class="grid gap-2 md:grid-cols-2">
                 @for (requirement of c.requirements; track requirement) {
@@ -511,7 +511,7 @@
           @if (quizzesLoading() || quizzesNote() || quizzes().length > 0) {
           <section
             id="course-exams"
-            class="scroll-mt-20 rounded-[22px] border border-line bg-white p-5"
+            class="scroll-mt-20 rounded-[20px] border border-line bg-white p-5"
           >
             <h2 class="flex flex-wrap items-center gap-2 text-[20px] font-bold">
               امتحانات الكورس
@@ -590,7 +590,7 @@
           </section>
           }
 
-          <section class="rounded-[22px] border border-line bg-white p-5">
+          <section class="rounded-[20px] border border-line bg-white p-5">
             <h2 class="text-[20px] font-bold">المدرّس</h2>
             <div class="mt-4 flex items-center gap-4">
               @if (c.Instractor?.slug; as teacherSlug) {

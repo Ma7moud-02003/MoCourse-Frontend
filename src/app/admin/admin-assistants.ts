@@ -24,7 +24,7 @@ import { adminError, dateText } from './admin-text';
         } @else {
           <ul class="mt-4 space-y-3">
             @for (a of items(); track a.id) {
-              <li class="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-line bg-white p-4">
+              <li class="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-line bg-white p-4">
                 <div>
                   <p class="text-[14px] font-semibold">{{ a.assistantName }}</p>
                   <p class="text-[12px] text-muted" dir="ltr">{{ a.assistantEmail }}</p>

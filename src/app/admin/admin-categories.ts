@@ -41,7 +41,7 @@ import { adminError } from './admin-text';
         } @else {
           <ul class="mt-4 space-y-3">
             @for (c of items(); track c.id) {
-              <li class="rounded-[18px] border border-line bg-white p-4">
+              <li class="rounded-[20px] border border-line bg-white p-4">
                 @if (editingId() === c.id) {
                   <form class="flex gap-2" (submit)="$event.preventDefault(); rename(c)">
                     <input

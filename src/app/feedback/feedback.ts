@@ -28,7 +28,7 @@ import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
         </p>
 
         <form
-          class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6"
+          class="mt-4 rounded-[20px] border border-line bg-white p-5 md:p-6"
           (submit)="$event.preventDefault(); send()"
         >
           <div class="flex gap-2" role="radiogroup" aria-label="نوع الرسالة">
@@ -86,7 +86,7 @@ import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
         } @else {
           <ul class="mt-3 space-y-3">
             @for (m of items(); track m.id) {
-              <li class="rounded-[18px] border border-line bg-white p-4">
+              <li class="rounded-[20px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
                     <span class="rounded-full bg-art px-3 py-1 text-[12px] font-semibold text-plum">{{ typeText(m.type) }}</span>

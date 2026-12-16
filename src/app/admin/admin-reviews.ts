@@ -46,7 +46,7 @@ import { adminError, dateText } from './admin-text';
           <p class="mt-4 text-[14px] text-muted">{{ total() }} تقييم</p>
           <ul class="mt-3 space-y-3">
             @for (r of items(); track r.id) {
-              <li class="rounded-[18px] border border-line bg-white p-4">
+              <li class="rounded-[20px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <p class="text-[14px] font-semibold">{{ r.studentName || 'طالب محذوف' }}</p>
                   <span dir="ltr" class="text-[14px] font-semibold text-plum">{{ r.rating }} / 5 ★</span>

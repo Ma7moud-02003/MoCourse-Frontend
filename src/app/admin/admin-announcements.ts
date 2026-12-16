@@ -21,7 +21,7 @@ import { adminError, dateText } from './admin-text';
         <p class="mt-1 text-[14px] text-muted">رسالة توصل للمدرّس في إشعاراته. لمدرّس واحد أو لكل المدرّسين.</p>
 
         <form
-          class="mt-4 rounded-[22px] border border-line bg-white p-5"
+          class="mt-4 rounded-[20px] border border-line bg-white p-5"
           (submit)="$event.preventDefault(); send()"
         >
           <label class="block text-[14px] font-semibold text-muted" for="audience">لمين؟</label>
@@ -104,7 +104,7 @@ import { adminError, dateText } from './admin-text';
         } @else {
           <ul class="mt-3 space-y-3">
             @for (a of items(); track a.id) {
-              <li class="rounded-[18px] border border-line bg-white p-4">
+              <li class="rounded-[20px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <p class="text-[14px] font-semibold">{{ a.title }}</p>
                   <div class="flex items-center gap-2">

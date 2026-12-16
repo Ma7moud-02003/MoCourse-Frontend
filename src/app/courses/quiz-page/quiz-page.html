@@ -24,7 +24,7 @@
 
     @if (loading()) {
       <p
-        class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
+        class="mt-6 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
       >
         بنجهّز الامتحان...
       </p>
@@ -32,7 +32,7 @@
 
     <!-- ===== First screen: what the exam is, before he starts ===== -->
     @if (!loading() && intro() && !errorText() && quiz(); as q) {
-      <section class="mt-4 overflow-hidden rounded-[22px] border border-line bg-white md:flex">
+      <section class="mt-4 overflow-hidden rounded-[20px] border border-line bg-white md:flex">
         <div class="flex items-center justify-center bg-art p-4 md:w-[42%]" aria-hidden="true">
           <app-exam-art class="w-full" />
         </div>
@@ -42,26 +42,26 @@
             <p class="mt-1 text-[14px] leading-7 text-muted">{{ q.description }}</p>
           }
           <div class="mt-4 grid grid-cols-2 gap-3">
-            <div class="rounded-[14px] bg-bg px-4 py-3">
+            <div class="rounded-[12px] bg-bg px-4 py-3">
               <p class="text-[26px] font-bold text-plum">{{ q.totalMarks }}</p>
               <p class="text-[12px] text-muted">الدرجة الكلية</p>
             </div>
-            <div class="rounded-[14px] bg-[#fdeee9] px-4 py-3">
+            <div class="rounded-[12px] bg-[#fdeee9] px-4 py-3">
               <p class="text-[26px] font-bold text-[#a3402a]">{{ q.passMark }}%</p>
               <p class="text-[12px] text-muted">درجة النجاح</p>
             </div>
-            <div class="rounded-[14px] bg-bg px-4 py-3">
+            <div class="rounded-[12px] bg-bg px-4 py-3">
               <p class="text-[20px] font-bold leading-8 text-plum">{{ limitText(q.timeLimit) }}</p>
               <p class="text-[12px] text-muted">مدة كل طالب</p>
             </div>
-            <div class="rounded-[14px] bg-bg px-4 py-3">
+            <div class="rounded-[12px] bg-bg px-4 py-3">
               <p class="text-[26px] font-bold text-plum">1</p>
               <p class="text-[12px] text-muted">محاولة واحدة</p>
             </div>
           </div>
           @if (mine()?.finished) {
             <!-- He already handed this exam in: say so, and take him to the score he has. -->
-            <div class="mt-5 rounded-[14px] bg-art px-5 py-4">
+            <div class="mt-5 rounded-[12px] bg-art px-5 py-4">
               <p class="text-[14px] font-bold text-plum">إنت سلّمت الامتحان ده خلاص.</p>
               @if (mine()?.result; as done) {
                 @if (done.resultHidden) {
@@ -78,20 +78,20 @@
               <button
                 type="button"
                 (click)="showResult()"
-                class="mt-3 cursor-pointer rounded-[14px] bg-plum px-6 py-2.5 text-[14px] font-bold text-white transition-colors hover:bg-plum-dark"
+                class="mt-3 cursor-pointer rounded-[12px] bg-plum px-6 py-2.5 text-[14px] font-bold text-white transition-colors hover:bg-plum-dark"
               >
                 شوف نتيجتك
               </button>
             </div>
           } @else if (notOpenYet(q)) {
-            <p class="mt-5 rounded-[14px] bg-art px-5 py-3 text-[14px] font-semibold text-plum">
+            <p class="mt-5 rounded-[12px] bg-art px-5 py-3 text-[14px] font-semibold text-plum">
               الامتحان لسه مبدأش. بيبدأ {{ whenText(q.opensAt!) }}.
             </p>
           } @else {
             <button
               type="button"
               (click)="begin()"
-              class="mt-5 cursor-pointer rounded-[14px] bg-plum px-8 py-3 text-[14px] font-bold text-white transition-colors hover:bg-plum-dark"
+              class="mt-5 cursor-pointer rounded-[12px] bg-plum px-8 py-3 text-[14px] font-bold text-white transition-colors hover:bg-plum-dark"
             >
               ابدأ الامتحان
             </button>
@@ -99,7 +99,7 @@
         </div>
       </section>
 
-      <section class="mt-4 rounded-[22px] border border-line bg-white p-5">
+      <section class="mt-4 rounded-[20px] border border-line bg-white p-5">
         <h2 class="text-[16px] font-bold">قبل ما تبدأ</h2>
         <ol class="mt-3 space-y-3 text-[14px]">
           <li class="flex items-center gap-3">
@@ -131,7 +131,7 @@
     }
 
     @if (!loading() && errorText() && !result()) {
-      <section class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center">
+      <section class="mt-6 rounded-[20px] border border-line bg-white px-5 py-10 text-center">
         <p class="text-[14px] leading-8 text-ink">{{ errorText() }}</p>
         <a
           routerLink="/courses/{{ courseId }}"
@@ -143,7 +143,7 @@
     }
 
     @if (result(); as r) {
-      <section class="relative mt-4 overflow-hidden rounded-[22px] bg-plum text-white">
+      <section class="relative mt-4 overflow-hidden rounded-[20px] bg-plum text-white">
         <div class="mc-pattern absolute inset-0" aria-hidden="true"></div>
         <div class="absolute -top-14 -end-12 size-44 rounded-full bg-white/10" aria-hidden="true"></div>
         <div
@@ -211,7 +211,7 @@
 
           @if (r.resultHidden) {
             <!-- the teacher holds the result back until the exam closes: no score, no total, no pass state -->
-            <div class="mt-5 rounded-[16px] bg-white/10 px-4 py-4">
+            <div class="mt-5 rounded-[20px] bg-white/10 px-4 py-4">
               <p class="text-[14px] leading-7 font-semibold">تم تسليم الامتحان</p>
               <p class="mt-1 text-[14px] leading-7 text-white/85">
                 النتيجة هتظهر لما الامتحان يقفل {{ cairoWhen(r.resultOpensAt) }}.
@@ -258,15 +258,15 @@
           </div>
 
           <div class="mt-5 grid grid-cols-3 gap-2">
-            <div class="rounded-[14px] bg-white/10 px-2 py-3 text-center">
+            <div class="rounded-[12px] bg-white/10 px-2 py-3 text-center">
               <p class="text-[20px] font-bold text-sun">{{ r.score }}</p>
               <p class="text-[12px] text-white/75">درجتك</p>
             </div>
-            <div class="rounded-[14px] bg-white/10 px-2 py-3 text-center">
+            <div class="rounded-[12px] bg-white/10 px-2 py-3 text-center">
               <p class="text-[20px] font-bold">{{ r.passMark }}%</p>
               <p class="text-[12px] text-white/75">المطلوب</p>
             </div>
-            <div class="rounded-[14px] bg-white/10 px-2 py-3 text-center">
+            <div class="rounded-[12px] bg-white/10 px-2 py-3 text-center">
               <p class="text-[20px] font-bold">{{ r.totalMarks }}</p>
               <p class="text-[12px] text-white/75">الإجمالي</p>
             </div>
@@ -291,7 +291,7 @@
           @if (!r.resultHidden) {
           <!-- The answers review. It opens only after the exam window closes: while other
                students may still be sitting the same exam, the answer key stays on the server. -->
-          <div class="mt-5 rounded-[16px] bg-white/10 px-4 py-4">
+          <div class="mt-5 rounded-[20px] bg-white/10 px-4 py-4">
             @if (review(); as rv) {
               <p class="text-[14px] font-bold text-white">مراجعة إجاباتك</p>
               <div class="mt-3 space-y-2.5">
@@ -359,7 +359,7 @@
             </div>
           }
           <!-- ===== What he is answering: the exam title and what it is worth ===== -->
-          <section class="mt-4 rounded-[22px] border border-line bg-white p-5">
+          <section class="mt-4 rounded-[20px] border border-line bg-white p-5">
             <h1 class="text-[20px] font-bold leading-8">
               {{ quiz() ? quiz()!.title : 'امتحان الكورس' }}
             </h1>
@@ -401,7 +401,7 @@
 
           @for (question of questions(); track question.id; let i = $index) {
             @if (i === current()) {
-              <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
+              <section class="mt-4 rounded-[20px] border border-line bg-white p-5 md:p-6">
                 <div class="flex items-start justify-between gap-3">
                   <div
                     role="heading"
@@ -482,7 +482,7 @@
           </div>
         </div>
         <!-- ===== The question numbers: green = answered, plum = open now ===== -->
-        <aside class="rounded-[22px] border border-line bg-white p-4 lg:sticky lg:top-20">
+        <aside class="rounded-[20px] border border-line bg-white p-4 lg:sticky lg:top-20">
           <p class="text-[14px] font-bold">الأسئلة</p>
           <p class="text-[12px] text-muted">
             جاوبت {{ answeredCount() }} من {{ questions().length }}
@@ -493,7 +493,7 @@
                 type="button"
                 (click)="current.set(n)"
                 [attr.aria-label]="'سؤال ' + (n + 1)"
-                class="cursor-pointer rounded-[10px] py-2 text-[14px] font-bold"
+                class="cursor-pointer rounded-[12px] py-2 text-[14px] font-bold"
                 [class]="
                   n === current()
                     ? 'bg-plum text-white'
@@ -512,7 +512,7 @@
 
     @if (!loading() && !intro() && !result() && !errorText() && questions().length === 0) {
       <p
-        class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
+        class="mt-6 rounded-[20px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted"
       >
         الامتحان ده لسه مفيش فيه أسئلة.
       </p>
