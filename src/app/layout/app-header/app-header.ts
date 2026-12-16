@@ -232,14 +232,14 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
           type="button"
           (click)="auth.logout()"
           aria-label="تسجيل خروج"
-          class="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-2.5 py-2 text-[14px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum sm:px-3"
+          class="hidden cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-2.5 py-2 text-[14px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum sm:flex sm:px-3"
         >
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
             <path d="M10 17l-5-5 5-5" />
             <path d="M5 12h9" />
           </svg>
-          <span class="hidden sm:inline">تسجيل خروج</span>
+          <span>تسجيل خروج</span>
         </button>
       </div>
     </header>
@@ -409,6 +409,31 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
                 </a>
               </li>
             }
+            <li>
+              <button
+                type="button"
+                (click)="moreOpen.set(false); auth.logout()"
+                class="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-medium text-[#a12b2b]"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="shrink-0"
+                >
+                  <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+                  <path d="M10 17l-5-5 5-5" />
+                  <path d="M5 12h9" />
+                </svg>
+                <span class="min-w-0 flex-1">تسجيل الخروج</span>
+              </button>
+            </li>
           </ul>
         </div>
       </div>
