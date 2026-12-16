@@ -13,7 +13,7 @@
       </p>
     } @else if (error()) {
       <p
-        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[15px] text-ink"
+        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ error() }}
       </p>
@@ -27,7 +27,7 @@
           <p class="mt-1 text-[12px] text-muted">تقدر تقيّم الكورسات اللي انت مشترك فيها بس.</p>
 
           @if (editingId() === null && courses().length === 0) {
-            <p class="mt-4 rounded-[14px] bg-bg px-4 py-3 text-[13px] text-muted">
+            <p class="mt-4 rounded-[14px] bg-bg px-4 py-3 text-[14px] text-muted">
               مفيش كورس جديد تقيّمه دلوقتي.
               <a routerLink="/courses" class="font-semibold text-plum">تصفّح الكورسات</a>
             </p>
@@ -68,12 +68,12 @@
               placeholder="اكتبي رأيك هنا"
               class="mt-3 w-full rounded-[14px] border border-line px-4 py-3 text-[14px]"
             ></textarea>
-            <p class="mt-1 text-[11px] text-muted">
+            <p class="mt-1 text-[12px] text-muted">
               التعليق من 5 لـ 200 حرف ({{ comment().length }})
             </p>
 
             @if (formError()) {
-              <p role="alert" class="mt-3 text-[13px] text-[#b3261e]">{{ formError() }}</p>
+              <p role="alert" class="mt-3 text-[14px] text-[#b3261e]">{{ formError() }}</p>
             }
 
             <button
@@ -115,7 +115,7 @@
               </a>
               <p class="mt-1 text-[12px] text-muted">تقييمك · {{ day(review.createdAt) }}</p>
               <p
-                class="mt-3 text-[18px] tracking-wider text-[#d9a82b]"
+                class="mt-3 text-[20px] tracking-wider text-[#d9a82b]"
                 [attr.aria-label]="review.rateing + ' من 5'"
               >
                 {{ '★'.repeat(review.rateing)
@@ -126,14 +126,14 @@
                 <button
                   type="button"
                   (click)="edit(review)"
-                  class="cursor-pointer rounded-full border border-line px-5 py-1.5 text-[13px] font-medium text-plum"
+                  class="cursor-pointer rounded-full border border-line px-5 py-1.5 text-[14px] font-medium text-plum"
                 >
                   تعديل
                 </button>
                 <button
                   type="button"
                   (click)="remove(review)"
-                  class="cursor-pointer rounded-full border border-[#e3a9a9] px-5 py-1.5 text-[13px] font-medium text-[#b3261e]"
+                  class="cursor-pointer rounded-full border border-[#e3a9a9] px-5 py-1.5 text-[14px] font-medium text-[#b3261e]"
                 >
                   مسح
                 </button>

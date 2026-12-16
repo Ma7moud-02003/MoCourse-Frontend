@@ -12,9 +12,9 @@ import { RouterLink } from '@angular/router';
         <div class="flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
           <div class="flex items-center gap-2.5">
             <img src="logo.svg" alt="" width="38" height="38" />
-            <span class="text-[22px] font-bold">MoCourse</span>
+            <span class="text-[26px] font-bold">MoCourse</span>
           </div>
-          <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] font-medium text-ink" aria-label="روابط المنصة">
+          <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] font-medium text-ink" aria-label="روابط المنصة">
             <a routerLink="/about" class="hover:text-plum">عن المنصة</a>
             <a routerLink="/help" class="hover:text-plum">المساعدة</a>
             <a routerLink="/contact" class="hover:text-plum">تواصل معنا</a>
@@ -22,7 +22,7 @@ import { RouterLink } from '@angular/router';
             <a routerLink="/privacy" class="hover:text-plum">الخصوصية</a>
           </nav>
         </div>
-        <p class="mt-5 text-center text-[13px] font-medium text-mint sm:text-start">
+        <p class="mt-5 text-center text-[14px] font-medium text-mint sm:text-start">
           «كل درس بتخلّصه بيقرّبك لهدفك.»
         </p>
         <p class="mt-4 border-t border-line pt-4 text-center text-[12px] text-muted sm:text-start">

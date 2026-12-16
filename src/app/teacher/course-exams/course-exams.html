@@ -16,14 +16,14 @@
     >
       <a
         [routerLink]="['/teacher/courses', courseId, 'exams', 'new']"
-        class="inline-flex items-center gap-1.5 rounded-full bg-sun px-4 py-2 text-[13px] font-bold text-plum-deep"
+        class="inline-flex items-center gap-1.5 rounded-full bg-sun px-4 py-2 text-[14px] font-bold text-plum-deep"
       >
         + امتحان جديد
       </a>
     </app-page-hero>
 
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
-      <p class="text-[13px] leading-7 text-muted">
+      <p class="text-[14px] leading-7 text-muted">
         الامتحان بيتفتح ويتقفل في الوقت اللي تحدده، وللطالب محاولة واحدة. اعمل الامتحان، ضيف أسئلته،
         وبعدين انشره.
       </p>
@@ -34,7 +34,7 @@
         <p class="mt-4 text-[14px] text-muted">مقدرناش نحمّل الامتحانات، جرّب تاني.</p>
       } @else if (list().length === 0) {
         <p
-          class="mt-4 rounded-[14px] border border-dashed border-line bg-bg px-4 py-5 text-center text-[13.5px] text-muted"
+          class="mt-4 rounded-[14px] border border-dashed border-line bg-bg px-4 py-5 text-center text-[14px] text-muted"
         >
           لسه مفيش امتحانات في الكورس ده.
         </p>
@@ -46,7 +46,7 @@
                 <p class="flex flex-wrap items-center gap-2">
                   <span class="truncate text-[14px] font-bold">{{ exam.title }}</span>
                   <span
-                    class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                    class="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold"
                     [class]="status(exam).kind === 'published' ? 'bg-mint-light text-mint' : status(exam).kind === 'ended' ? 'bg-bg text-muted' : 'bg-art text-plum'"
                   >
                     {{ status(exam).label }}
@@ -55,14 +55,14 @@
                 <p class="mt-1 text-[12px] text-muted">
                   من {{ when(exam.opensAt) }} لحد {{ when(exam.closesAt) }}
                 </p>
-                <p class="mt-1.5 flex flex-wrap gap-1.5 text-[11.5px] text-muted">
+                <p class="mt-1.5 flex flex-wrap gap-1.5 text-[12px] text-muted">
                   <span class="rounded-full bg-bg px-2.5 py-0.5">{{ exam.totalMarks }} درجة</span>
                   <span class="rounded-full bg-bg px-2.5 py-0.5">{{ limitText(exam.timeLimit) }}</span>
                 </p>
               </div>
               <a
                 [routerLink]="['/teacher/courses', courseId, 'exams', exam.id]"
-                class="shrink-0 rounded-full border border-line px-3.5 py-1.5 text-[12.5px] font-medium transition-colors hover:border-plum/40 hover:text-plum"
+                class="shrink-0 rounded-full border border-line px-3.5 py-1.5 text-[12px] font-medium transition-colors hover:border-plum/40 hover:text-plum"
               >
                 فتح الامتحان
               </a>

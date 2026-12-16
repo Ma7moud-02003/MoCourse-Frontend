@@ -17,7 +17,7 @@ import { adminError, dateText } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">الشكاوى والاقتراحات</h1>
+        <h1 class="mt-6 text-[26px] font-bold">الشكاوى والاقتراحات</h1>
         <p class="mt-1 text-[14px] text-muted">رسايل المدرّسين والطلاب. ردّك بيوصلهم في إشعار.</p>
 
         <form
@@ -65,9 +65,9 @@ import { adminError, dateText } from './admin-text';
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنجيب الرسايل...</p>
         } @else {
-          <p class="mt-4 text-[13.5px] text-muted">{{ total() }} رسالة</p>
+          <p class="mt-4 text-[14px] text-muted">{{ total() }} رسالة</p>
           @if (items().length === 0) {
-            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] leading-7 text-muted">مفيش رسايل بالفلاتر دي.</p>
+            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[14px] leading-7 text-muted">مفيش رسايل بالفلاتر دي.</p>
           }
           <ul class="mt-3 space-y-3">
             @for (m of items(); track m.id) {
@@ -75,24 +75,24 @@ import { adminError, dateText } from './admin-text';
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <div class="flex flex-wrap items-center gap-2">
-                      <p class="text-[14.5px] font-semibold">{{ m.senderName || 'حساب محذوف' }}</p>
+                      <p class="text-[14px] font-semibold">{{ m.senderName || 'حساب محذوف' }}</p>
                       <span
                         [class]="
-                          'rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ' +
+                          'rounded-full px-2.5 py-0.5 text-[12px] font-semibold ' +
                           (m.senderRole === 'student' ? 'bg-mint-light text-mint' : 'bg-[#efe6f5] text-plum')
                         "
                       >
                         {{ m.senderRole === 'student' ? 'طالب' : 'مدرّس' }}
                       </span>
                     </div>
-                    <p class="mt-0.5 text-[12.5px] text-muted" dir="ltr">{{ m.senderEmail }}</p>
+                    <p class="mt-0.5 text-[12px] text-muted" dir="ltr">{{ m.senderEmail }}</p>
                   </div>
                   <div class="flex items-center gap-2">
-                    <span class="text-[12.5px] text-muted">{{ date(m.createdAt) }}</span>
-                    <span class="rounded-full bg-art px-3 py-1 text-[12.5px] font-semibold text-plum">{{ typeText(m.type) }}</span>
+                    <span class="text-[12px] text-muted">{{ date(m.createdAt) }}</span>
+                    <span class="rounded-full bg-art px-3 py-1 text-[12px] font-semibold text-plum">{{ typeText(m.type) }}</span>
                     <span
                       [class]="
-                        'rounded-full px-3 py-1 text-[12.5px] font-semibold ' +
+                        'rounded-full px-3 py-1 text-[12px] font-semibold ' +
                         (m.status === 'new'
                           ? 'bg-coral text-white'
                           : m.status === 'resolved'
@@ -105,13 +105,13 @@ import { adminError, dateText } from './admin-text';
                   </div>
                 </div>
 
-                <p class="mt-3 text-[14.5px] font-semibold" dir="auto">{{ m.subject }}</p>
-                <p class="mt-1 whitespace-pre-line text-[13.5px] leading-7" dir="auto">{{ m.body }}</p>
+                <p class="mt-3 text-[14px] font-semibold" dir="auto">{{ m.subject }}</p>
+                <p class="mt-1 whitespace-pre-line text-[14px] leading-7" dir="auto">{{ m.body }}</p>
 
                 @if (m.adminReply) {
                   <div class="mt-3 rounded-xl bg-mint-light px-4 py-3">
-                    <p class="text-[12.5px] font-semibold text-mint">ردّك ({{ date(m.repliedAt || m.createdAt) }})</p>
-                    <p class="mt-1 whitespace-pre-line text-[13.5px] leading-7" dir="auto">{{ m.adminReply }}</p>
+                    <p class="text-[12px] font-semibold text-mint">ردّك ({{ date(m.repliedAt || m.createdAt) }})</p>
+                    <p class="mt-1 whitespace-pre-line text-[14px] leading-7" dir="auto">{{ m.adminReply }}</p>
                   </div>
                 }
 
@@ -128,7 +128,7 @@ import { adminError, dateText } from './admin-text';
                     type="button"
                     [disabled]="busyId() === m.id || !draft(m.id).trim()"
                     (click)="reply(m)"
-                    class="cursor-pointer rounded-xl bg-plum px-5 py-2 text-[13.5px] font-semibold text-white disabled:cursor-default disabled:opacity-50"
+                    class="cursor-pointer rounded-xl bg-plum px-5 py-2 text-[14px] font-semibold text-white disabled:cursor-default disabled:opacity-50"
                   >
                     ابعت الرد
                   </button>
@@ -137,7 +137,7 @@ import { adminError, dateText } from './admin-text';
                       type="button"
                       [disabled]="busyId() === m.id"
                       (click)="mark(m, 'read')"
-                      class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-[13.5px] font-medium disabled:opacity-50"
+                      class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-[14px] font-medium disabled:opacity-50"
                     >
                       تمت القراءة
                     </button>
@@ -147,7 +147,7 @@ import { adminError, dateText } from './admin-text';
                       type="button"
                       [disabled]="busyId() === m.id"
                       (click)="mark(m, 'resolved')"
-                      class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-[13.5px] font-medium text-mint disabled:opacity-50"
+                      class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-[14px] font-medium text-mint disabled:opacity-50"
                     >
                       تم الحل
                     </button>
@@ -156,7 +156,7 @@ import { adminError, dateText } from './admin-text';
                       type="button"
                       [disabled]="busyId() === m.id"
                       (click)="mark(m, 'read')"
-                      class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-[13.5px] font-medium disabled:opacity-50"
+                      class="cursor-pointer rounded-xl border border-line bg-white px-4 py-2 text-[14px] font-medium disabled:opacity-50"
                     >
                       إعادة فتح
                     </button>
@@ -169,7 +169,7 @@ import { adminError, dateText } from './admin-text';
         }
 
         @if (note()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
         }
       </main>
       <app-footer />

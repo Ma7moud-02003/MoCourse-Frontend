@@ -41,11 +41,11 @@
       <!-- ===== the questions ===== -->
       <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-[17px] font-bold">الأسئلة ({{ questions().length }})</h2>
+          <h2 class="text-[16px] font-bold">الأسئلة ({{ questions().length }})</h2>
           @if (!current.isPublished) {
             <a
               [routerLink]="['/teacher/courses', courseId, 'exams', current.id, 'questions', 'new']"
-              class="rounded-full bg-plum px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-plum-dark"
+              class="rounded-full bg-plum px-5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark"
             >
               + سؤال جديد
             </a>
@@ -53,7 +53,7 @@
         </div>
 
         @if (questionError()) {
-          <p class="mt-3 text-[13px] text-red-700" role="alert">{{ questionError() }}</p>
+          <p class="mt-3 text-[14px] text-red-700" role="alert">{{ questionError() }}</p>
         }
 
         <!-- the AI writer: it hands him questions to review, and they save through the same flow -->
@@ -75,10 +75,10 @@
               <div class="text-[14px] font-semibold">
                 <span>{{ question.order }}.</span>
                 <app-rich-text mode="inline" [text]="question.question" />
-                <span class="text-[12.5px] font-normal text-muted">({{ question.mark }} درجة)</span>
+                <span class="text-[12px] font-normal text-muted">({{ question.mark }} درجة)</span>
               </div>
               <app-question-picture class="mt-2 max-w-[220px]" [url]="question.imageUrl" />
-              <ul class="mt-2 flex flex-col gap-1 text-[13.5px]">
+              <ul class="mt-2 flex flex-col gap-1 text-[14px]">
                 @for (choice of question.choices; track choice.id) {
                   <li [class]="choice.isCorrect ? 'font-semibold text-plum' : 'text-muted'">
                     <span>{{ choice.isCorrect ? '✓' : '•' }}</span>
@@ -96,7 +96,7 @@
                     'questions',
                     question.id,
                   ]"
-                  class="rounded-full border border-line bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-plum"
+                  class="rounded-full border border-line bg-white px-3.5 py-1.5 text-[12px] font-medium text-plum"
                 >
                   تعديل
                 </a>
@@ -104,7 +104,7 @@
                   <button
                     type="button"
                     (click)="removeQuestion(question)"
-                    class="cursor-pointer rounded-full border border-line bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-muted hover:text-coral"
+                    class="cursor-pointer rounded-full border border-line bg-white px-3.5 py-1.5 text-[12px] font-medium text-muted hover:text-coral"
                   >
                     مسح
                   </button>
@@ -112,7 +112,7 @@
               </div>
             </li>
           } @empty {
-            <li class="text-[13.5px] text-muted">
+            <li class="text-[14px] text-muted">
               لسه مفيش أسئلة.
               @if (!current.isPublished) {
                 دوس "سؤال جديد" وضيف أول سؤال.
@@ -122,12 +122,12 @@
         </ol>
 
         @if (current.isPublished) {
-          <p class="mt-4 text-[13.5px] text-muted">
+          <p class="mt-4 text-[14px] text-muted">
             {{ status(current).kind === 'ended' ? 'الامتحان انتهى' : 'الامتحان منشور' }}، والأسئلة مبقتش تتضاف. لو طالب بدأ الامتحان مفيش تعديل.
           </p>
         } @else {
           @if (publishError()) {
-            <p class="mt-3 text-[13px] text-red-700" role="alert">{{ publishError() }}</p>
+            <p class="mt-3 text-[14px] text-red-700" role="alert">{{ publishError() }}</p>
           }
           <button
             type="button"
@@ -145,9 +145,9 @@
         class="mt-4 grid gap-3 rounded-[22px] border border-line bg-white p-5 md:p-6"
         (submit)="$event.preventDefault(); saveExam()"
       >
-        <h2 class="text-[17px] font-bold">تعديل الامتحان</h2>
+        <h2 class="text-[16px] font-bold">تعديل الامتحان</h2>
         <label class="block">
-          <span class="text-[13px] font-medium">اسم الامتحان</span>
+          <span class="text-[14px] font-medium">اسم الامتحان</span>
           <input
             type="text"
             maxlength="150"
@@ -157,7 +157,7 @@
           />
         </label>
         <label class="block">
-          <span class="text-[13px] font-medium">وصف قصير</span>
+          <span class="text-[14px] font-medium">وصف قصير</span>
           <input
             type="text"
             [value]="editDescription()"
@@ -166,7 +166,7 @@
           />
         </label>
         <label class="block max-w-[200px]">
-          <span class="text-[13px] font-medium">درجة النجاح (من 0 لـ 100)</span>
+          <span class="text-[14px] font-medium">درجة النجاح (من 0 لـ 100)</span>
           <input
             type="number"
             min="0"
@@ -178,7 +178,7 @@
         </label>
         <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl bg-bg px-3.5 py-2.5">
           <span>
-            <span class="block text-[13.5px] font-semibold">إظهار النتيجة للطالب فور التسليم</span>
+            <span class="block text-[14px] font-semibold">إظهار النتيجة للطالب فور التسليم</span>
             <span class="block text-[12px] text-muted"
               >لو قفلتها، الطالب يشوف نتيجته لما الامتحان يقفل.</span
             >
@@ -193,7 +193,7 @@
         </label>
         @if (!current.isPublished) {
           <label class="block max-w-[320px]">
-            <span class="text-[13px] font-medium"
+            <span class="text-[14px] font-medium"
               >المدة الحالية: {{ limitText(current.timeLimit) }}. تغيّرها بالدقايق لـ</span
             >
             <input
@@ -206,12 +206,12 @@
           </label>
         }
         @if (settingsError()) {
-          <p class="text-[13px] text-red-700" role="alert">{{ settingsError() }}</p>
+          <p class="text-[14px] text-red-700" role="alert">{{ settingsError() }}</p>
         }
         <button
           type="submit"
           [disabled]="savingExam()"
-          class="w-fit cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white disabled:opacity-60"
+          class="w-fit cursor-pointer rounded-full bg-plum px-5 py-2 text-[14px] font-semibold text-white disabled:opacity-60"
         >
           {{ savingExam() ? 'بنحفظ...' : 'احفظ التعديل' }}
         </button>
@@ -219,21 +219,21 @@
 
       <!-- ===== delete the exam ===== -->
       <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
-        <h2 class="text-[17px] font-bold">مسح الامتحان</h2>
+        <h2 class="text-[16px] font-bold">مسح الامتحان</h2>
         @if (confirmingDelete()) {
           <div
-            class="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-alert-bg px-3 py-2 text-[13px] text-alert-ink"
+            class="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-alert-bg px-3 py-2 text-[14px] text-alert-ink"
           >
             <span class="flex-1">تمسح الامتحان؟</span>
             <button
               type="button"
               (click)="deleteExam()"
               [disabled]="deleting()"
-              class="cursor-pointer rounded-full bg-coral px-4 py-1.5 text-[12.5px] font-semibold text-white disabled:opacity-60"
+              class="cursor-pointer rounded-full bg-coral px-4 py-1.5 text-[12px] font-semibold text-white disabled:opacity-60"
             >
               {{ deleting() ? 'بنمسح...' : 'أيوه' }}
             </button>
-            <button type="button" (click)="confirmingDelete.set(false)" class="cursor-pointer text-[12.5px]">
+            <button type="button" (click)="confirmingDelete.set(false)" class="cursor-pointer text-[12px]">
               لأ
             </button>
           </div>
@@ -241,7 +241,7 @@
           <button
             type="button"
             (click)="confirmingDelete.set(true)"
-            class="mt-3 cursor-pointer rounded-full border border-line px-5 py-2 text-[13.5px] font-medium text-muted transition-colors hover:border-coral/50 hover:text-coral"
+            class="mt-3 cursor-pointer rounded-full border border-line px-5 py-2 text-[14px] font-medium text-muted transition-colors hover:border-coral/50 hover:text-coral"
           >
             مسح الامتحان
           </button>

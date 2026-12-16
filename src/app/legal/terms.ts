@@ -13,15 +13,15 @@ import { AppFooter } from '../layout/app-footer/app-footer';
     <div class="flex min-h-dvh flex-col">
       <main class="mx-auto w-full max-w-[720px] flex-1 px-5 py-10 leading-[1.9]">
         <a routerLink="/" class="text-[14px] font-bold text-plum">MoCourse</a>
-        <h1 class="mt-4 mb-1 text-[28px] font-bold">شروط الاستخدام</h1>
-        <p class="mb-6 text-[13px] text-muted">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
+        <h1 class="mt-4 mb-1 text-[34px] font-bold">شروط الاستخدام</h1>
+        <p class="mb-6 text-[14px] text-muted">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
 
-        <div class="rounded-[18px] border border-line bg-art/50 px-4 py-3.5 text-[13.5px]">
+        <div class="rounded-[18px] border border-line bg-art/50 px-4 py-3.5 text-[14px]">
           الخلاصة: المنصة مكان بيجمع المدرّس وطلابه. المدرّس مسؤول عن محتواه وأسعاره، والطالب مسؤول
           عن حسابه وسلوكه، والدفع بيتم بينهم مباشرة. استخدامك للمنصة معناه إنك موافق على الشروط دي.
         </div>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">١. القبول</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">١. القبول</h2>
         <p>
           الشروط دي بتنظّم استخدامك لمنصة MoCourse. لما تعمل حساب أو تستخدم المنصة، إنت موافق عليها
           وعلى <a routerLink="/privacy" class="font-bold text-plum">سياسة الخصوصية</a>. لو مش موافق،
@@ -32,7 +32,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <span dir="ltr">mocourseplatform@gmail.com</span>.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٢. الحساب والأهلية</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٢. الحساب والأهلية</h2>
         <ul class="list-disc space-y-1 ps-6">
           <li>لازم تدخل بيانات صحيحة وحديثة، وإنت مسؤول عنها.</li>
           <li>إنت المسؤول عن حسابك وعن أي حاجة بتحصل منه، فخلي كلمة السر معاك لوحدك ومتشاركهاش.</li>
@@ -46,7 +46,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           </li>
         </ul>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٣. دور المنصة</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٣. دور المنصة</h2>
         <p>
           المنصة بتوفّر الأدوات اللي بتخلي المدرّس ينشر كورساته (دروس، ملفات، امتحانات، متابعة طلاب)
           والطالب يذاكر ويتابع تقدّمه وياخد شهادته.
@@ -57,7 +57,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           بيراجع التحويل ويقبله. المنصة بتحسب على المدرّس نسبة ١٠٪ من إجمالي قيمة الاشتراكات اللي اتحسبت له خلال الشهر، وبتدخل اشتراكات الأكواد في الحساب على أساس سعر اللي الكود بيفتحه؛ وأول شهر ليه مجاني بس، وبعده بيسدّد المستحق بتحويل يدوي على إنستاباي، والإدارة بتراجع التحويل، ولو ما دفعش المستحق في معاده بيتوقف عن إضافة كورسات ودروس جديدة لحد ما الدفع يتأكد.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٤. التزامات المدرّس</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٤. التزامات المدرّس</h2>
         <ul class="list-disc space-y-1 ps-6">
           <li>مسؤول عن صحة بياناته وعن محتواه، ولازم يكون من حقه ينشره.</li>
           <li>
@@ -77,7 +77,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           </li>
         </ul>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٥. التزامات الطالب</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٥. التزامات الطالب</h2>
         <ul class="list-disc space-y-1 ps-6">
           <li>
             ممنوع تسجيل الدروس أو تحميلها أو إعادة نشرها أو بيعها. المحتوى للمشترك بس، والاستخدام
@@ -91,7 +91,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <li>ممنوع إساءة استخدام الرسائل أو إزعاج المدرّسين أو أي مستخدم تاني.</li>
         </ul>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٦. الدفع والاسترداد</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٦. الدفع والاسترداد</h2>
         <p>
           بتطلب الاشتراك في الكورس أو الوحدة، بتحوّل المبلغ للمدرّس، بترفع صورة التحويل، والمدرّس
           بيراجع ويقبل أو يرفض. لو الطلب اترفض بيظهرلك السبب وتقدر تعيد المحاولة.
@@ -103,7 +103,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           يوصلوا لحل، وتقدر توقف حساب المدرّس لو ثبت إنه خالف الشروط.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٧. الملكية الفكرية</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٧. الملكية الفكرية</h2>
         <ul class="list-disc space-y-1 ps-6">
           <li>محتوى كل مدرّس ملكه أو مرخّص له، ومينفعش يتنسخ أو يتنشر من غير إذنه.</li>
           <li>اسم MoCourse واللوجو وتصميم المنصة والكود بتاعها ملك المنصة.</li>
@@ -113,14 +113,14 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           </li>
         </ul>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٨. الاستخدام المحظور</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٨. الاستخدام المحظور</h2>
         <p>
           ممنوع تحاول تخترق المنصة أو تدخل على حسابات تانية، أو تجمع بيانات مستخدمين، أو تعطّل
           الخدمة، أو ترفع فيروسات أو ملفات ضارة، أو تستخدم برامج آلية (bots) بشكل مكثف من غير إذن
           مننا.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٩. الإيقاف والحذف</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٩. الإيقاف والحذف</h2>
         <ul class="list-disc space-y-1 ps-6">
           <li>
             ممكن نوقف حساب لو خالف الشروط، أو لو فيه شكوى جدية، أو لو بقى خطر على المنصة أو على
@@ -144,14 +144,14 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           </li>
         </ul>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">١٠. الخدمة والتعديلات</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">١٠. الخدمة والتعديلات</h2>
         <p>
           بنحاول المنصة تفضل شغالة طول الوقت، بس ممكن نتوقف للصيانة أو نغيّر أو نطوّر أي جزء منها.
           ممكن نحدّث الشروط دي، وأي تعديل بيظهر في الصفحة دي، والتعديلات المهمة بنبلّغك بيها قبل
           بدايتها بـ ٧ أيام على الأقل.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">١١. حدود المسؤولية</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">١١. حدود المسؤولية</h2>
         <p>
           المنصة بتقدّم خدمتها زي ما هي. مش مسؤولة عن جودة محتوى المدرّس أو تأخيره أو أخطائه، ولا عن
           أي خلاف بين الطالب والمدرّس حوالين الدفع أو المحتوى، ولا عن انقطاع الإنترنت أو مشاكل
@@ -165,19 +165,19 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           بتقدمها هي بس.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">١٢. القانون الواجب والاختصاص</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">١٢. القانون الواجب والاختصاص</h2>
         <p>
           الشروط دي بتحكمها أحكام القانون المصري، وأي خلاف بينك وبين المنصة بيتحل قدام المحاكم
           المختصة في مصر.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">١٣. التواصل</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">١٣. التواصل</h2>
         <p>
           أي سؤال عن الشروط: <span dir="ltr">mocourseplatform@gmail.com</span>، أو من صفحة
           <a routerLink="/contact" class="font-bold text-plum">تواصل معنا</a>.
         </p>
 
-        <p class="mt-8 text-[13px] text-muted">
+        <p class="mt-8 text-[14px] text-muted">
           طريقة تعاملنا مع بياناتك موجودة في
           <a routerLink="/privacy" class="font-bold text-plum">سياسة الخصوصية</a>.
         </p>

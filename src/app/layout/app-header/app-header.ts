@@ -182,7 +182,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
     <!-- Top bar -->
     <header class="fixed inset-x-0 top-0 z-30 h-16 border-b border-line bg-white/90 backdrop-blur">
       <div class="mx-auto flex h-full w-full items-center gap-2.5 px-4 sm:px-6">
-        <a routerLink="/" class="flex min-w-0 items-center gap-2 text-[19px] font-bold">
+        <a routerLink="/" class="flex min-w-0 items-center gap-2 text-[20px] font-bold">
           <img src="logo.svg" alt="" width="34" height="34" class="shrink-0" />
           <strong class="truncate">MoCourse</strong>
         </a>
@@ -203,7 +203,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
             <path d="M10 20a2 2 0 0 0 4 0" />
           </svg>
           @if (notifications.unread() > 0) {
-            <span class="absolute -top-1 -end-1 flex min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[11px] font-bold leading-[18px] text-white">
+            <span class="absolute -top-1 -end-1 flex min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[12px] font-bold leading-[18px] text-white">
               {{ notifications.unread() > 9 ? '9+' : notifications.unread() }}
             </span>
           }
@@ -213,8 +213,8 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
         <a routerLink="/profile" class="flex items-center gap-2.5" aria-label="حسابي">
           @if (me(); as p) {
             <span class="hidden text-start leading-tight sm:block">
-              <span class="block text-[13px] font-semibold">{{ p.fullName || 'حسابي' }}</span>
-              <span class="block text-[11px] text-muted">{{ roleLabel() }}</span>
+              <span class="block text-[14px] font-semibold">{{ p.fullName || 'حسابي' }}</span>
+              <span class="block text-[12px] text-muted">{{ roleLabel() }}</span>
             </span>
             @if (realAvatar(p.avatar); as pic) {
               <img [src]="pic" alt="" class="size-10 rounded-full object-cover" />
@@ -232,7 +232,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
           type="button"
           (click)="auth.logout()"
           aria-label="تسجيل خروج"
-          class="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-2.5 py-2 text-sm font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum sm:px-3"
+          class="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-2.5 py-2 text-[14px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum sm:px-3"
         >
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
@@ -258,7 +258,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
         (click)="toggleCollapsed()"
         [attr.title]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
         [attr.aria-label]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
-        class="mb-1 flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-medium text-muted transition-colors hover:bg-art hover:text-plum"
+        class="mb-1 flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-muted transition-colors hover:bg-art hover:text-plum"
         [ngClass]="collapsed() ? 'justify-center px-2' : ''"
       >
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
@@ -283,7 +283,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
             <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
           }
           @if (count(item) > 0 && !collapsed()) {
-            <span class="ms-auto rounded-full bg-coral px-1.5 text-[11px] font-bold leading-[18px] text-white">{{ count(item) }}</span>
+            <span class="ms-auto rounded-full bg-coral px-1.5 text-[12px] font-bold leading-[18px] text-white">{{ count(item) }}</span>
           }
         </a>
       }
@@ -402,7 +402,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
                   <span class="min-w-0 flex-1">{{ item.label }}</span>
                   @if (count(item) > 0) {
                     <span
-                      class="rounded-full bg-coral px-1.5 text-[11px] font-bold leading-[18px] text-white"
+                      class="rounded-full bg-coral px-1.5 text-[12px] font-bold leading-[18px] text-white"
                       >{{ count(item) }}</span
                     >
                   }

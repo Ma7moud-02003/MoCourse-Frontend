@@ -15,14 +15,14 @@ import { actionText, adminError, dateText } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">سجل الأدمن</h1>
+        <h1 class="mt-6 text-[26px] font-bold">سجل الأدمن</h1>
 
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنجيب السجل...</p>
         } @else {
           <ul class="mt-4 space-y-2">
             @for (l of items(); track l.id) {
-              <li class="rounded-[14px] border border-line bg-white px-4 py-3 text-[13.5px]">
+              <li class="rounded-[14px] border border-line bg-white px-4 py-3 text-[14px]">
                 <div>
                   <span class="font-semibold">{{ l.adminName || 'أدمن #' + l.adminId }}</span>
                   {{ action(l.action) }}
@@ -36,13 +36,13 @@ import { actionText, adminError, dateText } from './admin-text';
             }
           </ul>
           @if (items().length === 0) {
-            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">لسه مفيش حاجة اتسجّلت.</p>
+            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[14px] text-muted">لسه مفيش حاجة اتسجّلت.</p>
           }
           <app-admin-pager [page]="page()" [pages]="pages()" (change)="goTo($event)" />
         }
 
         @if (note()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
         }
       </main>
       <app-footer />

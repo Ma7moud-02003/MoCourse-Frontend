@@ -77,7 +77,7 @@
 .item.on {
   background: var(--color-sun);
   color: var(--color-plum-deep);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* phones: fewer buttons, so the bar fits (volume is on the phone, skipping is the seek bar) */

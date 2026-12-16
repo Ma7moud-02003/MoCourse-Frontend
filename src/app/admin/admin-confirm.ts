@@ -6,7 +6,7 @@ import { Component, input, output, signal } from '@angular/core';
   selector: 'app-admin-confirm',
   template: `
     @if (asking()) {
-      <span class="inline-flex items-center gap-2 rounded-lg bg-alert-bg px-2.5 py-1 text-[12.5px] text-alert-ink">
+      <span class="inline-flex items-center gap-2 rounded-lg bg-alert-bg px-2.5 py-1 text-[12px] text-alert-ink">
         {{ question() }}
         <button type="button" (click)="yes()" [disabled]="busy()" class="cursor-pointer font-bold underline disabled:opacity-50">
           أيوه
@@ -19,7 +19,7 @@ import { Component, input, output, signal } from '@angular/core';
         (click)="asking.set(true)"
         [disabled]="busy()"
         [class]="
-          'cursor-pointer rounded-full border px-3 py-1 text-[12.5px] font-semibold disabled:cursor-default disabled:opacity-50 ' +
+          'cursor-pointer rounded-full border px-3 py-1 text-[12px] font-semibold disabled:cursor-default disabled:opacity-50 ' +
           (danger() ? 'border-coral/40 text-coral' : 'border-line text-ink hover:text-plum')
         "
       >

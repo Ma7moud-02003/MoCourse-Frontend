@@ -1,5 +1,7 @@
 /* Global styles: the fonts + the Tailwind theme that carries the design. */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700;800;900&family=Aref+Ruqaa:wght@400&display=swap');
+/* One Arabic family for the app. Plus Jakarta Sans and Aref Ruqaa are only used by the
+   printable certificate, so they stay for it and nothing else. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;800&family=Aref+Ruqaa:wght@400&display=swap');
 @import 'tailwindcss';
 
 /* The design values live here once. Tailwind turns each line into classes:
@@ -22,8 +24,8 @@
 
   /* The page font, used by the body below */
   --font-sans: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
-  /* headings of the public teacher page */
-  --font-kufi: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
+  /* headings use the same family as the body: one Arabic family for the whole app */
+  --font-kufi: 'IBM Plex Sans Arabic', sans-serif;
 
   /* The design moves from one column to two at 800px,
      so "md:" means 800px here (instead of Tailwind's default 768px) */
@@ -32,6 +34,9 @@
 
 body {
   @apply bg-bg font-sans text-ink;
+  /* the body size of the scale; every larger size is set where it is used */
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 /* Scrollbars are hidden everywhere: the page and the side menu still scroll, by wheel,

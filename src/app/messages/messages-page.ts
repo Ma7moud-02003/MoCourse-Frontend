@@ -27,15 +27,15 @@ import { AppHeader } from '../layout/app-header/app-header';
       <main class="mx-auto w-full max-w-[1040px] flex-1 px-4 pb-16 sm:px-5">
         <div class="mt-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 class="text-[24px] font-bold">الرسائل</h1>
-            <p class="mt-1 text-[13.5px] text-muted">
+            <h1 class="text-[26px] font-bold">الرسائل</h1>
+            <p class="mt-1 text-[14px] text-muted">
               {{ isStudent() ? 'كلّم مدرّسك اللي بتدرس معاه.' : 'رسايل طلابك، وردّك بيوصلهم هنا.' }}
             </p>
           </div>
           @if (activeId()) {
             <a
               routerLink="/messages"
-              class="rounded-full border border-line bg-white px-4 py-2 text-[13px] font-semibold text-muted transition-colors hover:text-plum"
+              class="rounded-full border border-line bg-white px-4 py-2 text-[14px] font-semibold text-muted transition-colors hover:text-plum"
             >
               كل المحادثات
             </a>
@@ -43,7 +43,7 @@ import { AppHeader } from '../layout/app-header/app-header';
         </div>
 
         @if (listError()) {
-          <p class="mt-4 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ listError() }}</p>
+          <p class="mt-4 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ listError() }}</p>
         }
 
         <div class="mt-4 grid gap-4 md:grid-cols-[320px_1fr]">
@@ -54,9 +54,9 @@ import { AppHeader } from '../layout/app-header/app-header';
             aria-label="المحادثات"
           >
             @if (loadingList()) {
-              <p class="p-4 text-[13.5px] text-muted">بنجيب المحادثات...</p>
+              <p class="p-4 text-[14px] text-muted">بنجيب المحادثات...</p>
             } @else if (conversations().length === 0) {
-              <p class="p-4 text-[13.5px] leading-7 text-muted">
+              <p class="p-4 text-[14px] leading-7 text-muted">
                 {{ isStudent() ? 'لسه مفيش محادثات. اختار مدرّس من تحت وابدأ.' : 'لسه مفيش رسايل من الطلاب.' }}
               </p>
             } @else {
@@ -76,7 +76,7 @@ import { AppHeader } from '../layout/app-header/app-header';
                       } @else {
                         <span
                           aria-hidden="true"
-                          class="grid size-11 shrink-0 place-items-center rounded-full bg-art text-[15px] font-bold text-plum"
+                          class="grid size-11 shrink-0 place-items-center rounded-full bg-art text-[14px] font-bold text-plum"
                         >
                           {{ (c.otherName || '؟').charAt(0) }}
                         </span>
@@ -84,15 +84,15 @@ import { AppHeader } from '../layout/app-header/app-header';
                       <span class="min-w-0 flex-1">
                         <span class="flex items-center justify-between gap-2">
                           <span class="truncate text-[14px] font-semibold">{{ c.otherName || 'حساب محذوف' }}</span>
-                          <span class="shrink-0 text-[11.5px] text-muted">{{ when(c.lastMessageAt) }}</span>
+                          <span class="shrink-0 text-[12px] text-muted">{{ when(c.lastMessageAt) }}</span>
                         </span>
                         <span class="mt-0.5 flex items-center justify-between gap-2">
-                          <span class="truncate text-[12.5px] text-muted">{{
+                          <span class="truncate text-[12px] text-muted">{{
                             c.lastMessage || 'لسه مفيش رسايل'
                           }}</span>
                           @if (c.unreadCount > 0) {
                             <span
-                              class="shrink-0 rounded-full bg-coral px-1.5 text-[11px] font-bold leading-[18px] text-white"
+                              class="shrink-0 rounded-full bg-coral px-1.5 text-[12px] font-bold leading-[18px] text-white"
                               [attr.aria-label]="c.unreadCount + ' رسالة جديدة'"
                             >
                               {{ c.unreadCount > 9 ? '9+' : c.unreadCount }}
@@ -121,10 +121,10 @@ import { AppHeader } from '../layout/app-header/app-header';
                 </p>
               </div>
             } @else if (loadingThread()) {
-              <p class="p-6 text-[13.5px] text-muted">بنجيب الرسايل...</p>
+              <p class="p-6 text-[14px] text-muted">بنجيب الرسايل...</p>
             } @else if (threadError()) {
               <div class="p-6">
-                <p class="rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ threadError() }}</p>
+                <p class="rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ threadError() }}</p>
               </div>
             } @else {
               <!-- who you are talking to -->
@@ -143,12 +143,12 @@ import { AppHeader } from '../layout/app-header/app-header';
                 } @else {
                   <span
                     aria-hidden="true"
-                    class="grid size-9 place-items-center rounded-full bg-art text-[13px] font-bold text-plum"
+                    class="grid size-9 place-items-center rounded-full bg-art text-[14px] font-bold text-plum"
                   >
                     {{ (thread()?.otherName || '؟').charAt(0) }}
                   </span>
                 }
-                <p class="text-[14.5px] font-semibold">{{ thread()?.otherName || 'حساب محذوف' }}</p>
+                <p class="text-[14px] font-semibold">{{ thread()?.otherName || 'حساب محذوف' }}</p>
               </div>
 
               <!-- the messages -->
@@ -157,7 +157,7 @@ import { AppHeader } from '../layout/app-header/app-header';
                   <button
                     type="button"
                     (click)="older()"
-                    class="mx-auto block cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[12.5px] font-medium text-muted"
+                    class="mx-auto block cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[12px] font-medium text-muted"
                   >
                     {{ loadingOlder() ? 'بنجيب...' : 'الرسايل الأقدم' }}
                   </button>
@@ -166,7 +166,7 @@ import { AppHeader } from '../layout/app-header/app-header';
                   <div [class]="'flex ' + (m.senderId === myId() ? 'justify-end' : 'justify-start')">
                     <div
                       [class]="
-                        'max-w-[85%] rounded-2xl px-3.5 py-2 text-[13.5px] leading-7 sm:max-w-[70%] ' +
+                        'max-w-[85%] rounded-2xl px-3.5 py-2 text-[14px] leading-7 sm:max-w-[70%] ' +
                         (m.senderId === myId()
                           ? 'rounded-ee-md bg-plum text-white'
                           : 'rounded-es-md border border-line bg-white text-ink')
@@ -175,7 +175,7 @@ import { AppHeader } from '../layout/app-header/app-header';
                       <p class="whitespace-pre-line break-words" dir="auto">{{ m.body }}</p>
                       <p
                         [class]="
-                          'mt-1 text-[10.5px] ' + (m.senderId === myId() ? 'text-white/70' : 'text-muted')
+                          'mt-1 text-[12px] ' + (m.senderId === myId() ? 'text-white/70' : 'text-muted')
                         "
                       >
                         {{ when(m.createdAt) }}
@@ -200,7 +200,7 @@ import { AppHeader } from '../layout/app-header/app-header';
                   <button
                     type="submit"
                     [disabled]="!canSend()"
-                    class="cursor-pointer rounded-xl bg-plum px-5 py-2.5 text-[13.5px] font-semibold text-white disabled:cursor-default disabled:opacity-50"
+                    class="cursor-pointer rounded-xl bg-plum px-5 py-2.5 text-[14px] font-semibold text-white disabled:cursor-default disabled:opacity-50"
                   >
                     {{ sending() ? '...' : 'ابعت' }}
                   </button>
@@ -214,7 +214,7 @@ import { AppHeader } from '../layout/app-header/app-header';
         @if (isStudent() && newTeachers().length) {
           <section class="mt-5 rounded-[22px] border border-line bg-white p-4">
             <h2 class="text-[16px] font-bold">ابدأ محادثة</h2>
-            <p class="mt-1 text-[13px] text-muted">المدرّسين اللي عندك كورس معاهم.</p>
+            <p class="mt-1 text-[14px] text-muted">المدرّسين اللي عندك كورس معاهم.</p>
             <ul class="mt-3 space-y-2">
               @for (t of newTeachers(); track t.id) {
                 <li class="flex items-center justify-between gap-3 rounded-2xl bg-bg px-3 py-2.5">
@@ -224,18 +224,18 @@ import { AppHeader } from '../layout/app-header/app-header';
                     } @else {
                       <span
                         aria-hidden="true"
-                        class="grid size-9 place-items-center rounded-full bg-art text-[13px] font-bold text-plum"
+                        class="grid size-9 place-items-center rounded-full bg-art text-[14px] font-bold text-plum"
                       >
                         {{ (t.fullName || '؟').charAt(0) }}
                       </span>
                     }
-                    <span class="truncate text-[13.5px] font-semibold">{{ t.fullName }}</span>
+                    <span class="truncate text-[14px] font-semibold">{{ t.fullName }}</span>
                   </span>
                   <button
                     type="button"
                     [disabled]="startingId() === t.id"
                     (click)="startWith(t)"
-                    class="cursor-pointer rounded-xl border border-plum px-4 py-1.5 text-[13px] font-semibold text-plum disabled:opacity-50"
+                    class="cursor-pointer rounded-xl border border-plum px-4 py-1.5 text-[14px] font-semibold text-plum disabled:opacity-50"
                   >
                     {{ startingId() === t.id ? '...' : 'راسله' }}
                   </button>

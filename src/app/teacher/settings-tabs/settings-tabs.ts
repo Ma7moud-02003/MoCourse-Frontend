@@ -9,7 +9,7 @@ import { AuthService } from '../../core/auth.service';
   imports: [RouterLink, RouterLinkActive],
   template: `
     @if (isTeacher()) {
-      <h1 class="mt-6 text-[24px] font-bold">الإعدادات</h1>
+      <h1 class="mt-6 text-[26px] font-bold">الإعدادات</h1>
       <nav
         class="mt-3 flex gap-1.5 overflow-x-auto rounded-full border border-line bg-white p-1.5"
         aria-label="أقسام الإعدادات"
@@ -18,7 +18,7 @@ import { AuthService } from '../../core/auth.service';
           <a
             [routerLink]="tab.path"
             routerLinkActive="bg-plum text-white"
-            class="flex-1 whitespace-nowrap rounded-full px-4 py-2 text-center text-[13.5px] font-semibold text-muted transition-colors hover:text-plum"
+            class="flex-1 whitespace-nowrap rounded-full px-4 py-2 text-center text-[14px] font-semibold text-muted transition-colors hover:text-plum"
           >
             {{ tab.label }}
           </a>

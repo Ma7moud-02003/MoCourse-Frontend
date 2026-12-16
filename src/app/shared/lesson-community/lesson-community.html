@@ -11,8 +11,8 @@
       </svg>
     </span>
     <span class="min-w-0 flex-1">
-      <span class="block font-kufi text-[14px] font-extrabold text-plum">أسئلة الطلبة</span>
-      <span class="block text-[11.5px] text-muted">
+      <span class="block font-kufi text-[14px] font-bold text-plum">أسئلة الطلبة</span>
+      <span class="block text-[12px] text-muted">
         @if (locked()) {
           للمشتركين في الكورس
         } @else if (questions().length > 0) {
@@ -33,7 +33,7 @@
   @if (open()) {
     <div class="border-t border-line px-4 py-4 md:px-5">
       @if (locked()) {
-        <p class="text-[13px] leading-7 text-muted">اشترك في الكورس الأول وبعدها تقدر تسأل وتشارك في الأسئلة.</p>
+        <p class="text-[14px] leading-7 text-muted">اشترك في الكورس الأول وبعدها تقدر تسأل وتشارك في الأسئلة.</p>
       } @else {
         <!-- a new question -->
         <label class="sr-only" for="community-question">سؤال جديد</label>
@@ -47,26 +47,26 @@
           class="w-full resize-y rounded-[14px] border border-line bg-bg px-3.5 py-3 text-[14px] leading-7 text-ink outline-none transition-colors focus:border-plum"
         ></textarea>
         <div class="mt-2 flex items-center justify-between gap-3">
-          <span class="text-[11.5px] text-muted">بيشوفه المشتركين في الكورس والمدرّس.</span>
+          <span class="text-[12px] text-muted">بيشوفه المشتركين في الكورس والمدرّس.</span>
           <button
             type="button"
             (click)="ask()"
             [disabled]="saving() || !text().trim()"
-            class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-50"
+            class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-50"
           >
             {{ saving() ? 'بننشر...' : 'اسأل' }}
           </button>
         </div>
 
         @if (error()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[12.5px] leading-6 text-alert-ink">{{ error() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[12px] leading-6 text-alert-ink">{{ error() }}</p>
         }
 
         <!-- the thread -->
         @if (!loaded()) {
-          <p class="mt-4 text-[13px] text-muted">بنحمّل الأسئلة...</p>
+          <p class="mt-4 text-[14px] text-muted">بنحمّل الأسئلة...</p>
         } @else if (questions().length === 0) {
-          <p class="mt-4 rounded-[14px] border border-dashed border-line bg-bg px-4 py-5 text-center text-[13px] leading-7 text-muted">
+          <p class="mt-4 rounded-[14px] border border-dashed border-line bg-bg px-4 py-5 text-center text-[14px] leading-7 text-muted">
             مفيش أسئلة على الدرس ده لسه. أول سؤال ممكن يكون سؤالك.
           </p>
         } @else {
@@ -74,16 +74,16 @@
             @for (q of questions(); track q.id) {
               <li class="rounded-[16px] border border-line px-4 py-3.5">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-[13px] font-bold text-ink">{{ q.authorName }}</span>
+                  <span class="text-[14px] font-bold text-ink">{{ q.authorName }}</span>
                   @if (roleLabel(q.authorRole)) {
-                    <span class="rounded-full bg-mint-light px-2 py-0.5 text-[11px] font-semibold text-mint">{{ roleLabel(q.authorRole) }}</span>
+                    <span class="rounded-full bg-mint-light px-2 py-0.5 text-[12px] font-semibold text-mint">{{ roleLabel(q.authorRole) }}</span>
                   }
-                  <span class="text-[11.5px] text-muted">{{ messageTime(q.createdAt) }}</span>
+                  <span class="text-[12px] text-muted">{{ messageTime(q.createdAt) }}</span>
                   @if (q.mine || canModerate()) {
                     <button
                       type="button"
                       (click)="remove(q.id)"
-                      class="ms-auto cursor-pointer text-[11.5px] font-semibold text-alert-ink"
+                      class="ms-auto cursor-pointer text-[12px] font-semibold text-alert-ink"
                     >
                       امسح
                     </button>
@@ -96,22 +96,22 @@
                     @for (a of q.answers; track a.id) {
                       <li>
                         <div class="flex flex-wrap items-center gap-2">
-                          <span class="text-[12.5px] font-bold text-plum">{{ a.authorName }}</span>
+                          <span class="text-[12px] font-bold text-plum">{{ a.authorName }}</span>
                           @if (roleLabel(a.authorRole)) {
-                            <span class="rounded-full bg-mint-light px-2 py-0.5 text-[10.5px] font-semibold text-mint">{{ roleLabel(a.authorRole) }}</span>
+                            <span class="rounded-full bg-mint-light px-2 py-0.5 text-[12px] font-semibold text-mint">{{ roleLabel(a.authorRole) }}</span>
                           }
-                          <span class="text-[11px] text-muted">{{ messageTime(a.createdAt) }}</span>
+                          <span class="text-[12px] text-muted">{{ messageTime(a.createdAt) }}</span>
                           @if (a.mine || canModerate()) {
                             <button
                               type="button"
                               (click)="remove(a.id)"
-                              class="ms-auto cursor-pointer text-[11px] font-semibold text-alert-ink"
+                              class="ms-auto cursor-pointer text-[12px] font-semibold text-alert-ink"
                             >
                               امسح
                             </button>
                           }
                         </div>
-                        <p class="mt-1 whitespace-pre-line text-[13.5px] leading-7 text-ink">{{ a.body }}</p>
+                        <p class="mt-1 whitespace-pre-line text-[14px] leading-7 text-ink">{{ a.body }}</p>
                       </li>
                     }
                   </ul>
@@ -127,21 +127,21 @@
                       [value]="answerText()"
                       (input)="answerText.set($any($event.target).value)"
                       placeholder="اكتب ردك..."
-                      class="w-full resize-y rounded-[14px] border border-line bg-bg px-3.5 py-2.5 text-[13.5px] leading-7 text-ink outline-none focus:border-plum"
+                      class="w-full resize-y rounded-[14px] border border-line bg-bg px-3.5 py-2.5 text-[14px] leading-7 text-ink outline-none focus:border-plum"
                     ></textarea>
                     <div class="mt-2 flex gap-2">
                       <button
                         type="button"
                         (click)="sendAnswer(q)"
                         [disabled]="answerSaving() || !answerText().trim()"
-                        class="cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[13px] font-semibold text-white disabled:opacity-50"
+                        class="cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[14px] font-semibold text-white disabled:opacity-50"
                       >
                         {{ answerSaving() ? 'بنبعت...' : 'ابعت الرد' }}
                       </button>
                       <button
                         type="button"
                         (click)="answerTo.set(0)"
-                        class="cursor-pointer rounded-full border border-line px-4 py-1.5 text-[13px] font-medium"
+                        class="cursor-pointer rounded-full border border-line px-4 py-1.5 text-[14px] font-medium"
                       >
                         إلغاء
                       </button>
@@ -151,7 +151,7 @@
                   <button
                     type="button"
                     (click)="startAnswer(q)"
-                    class="mt-2.5 cursor-pointer rounded-full border border-line px-3.5 py-1.5 text-[12.5px] font-semibold text-plum transition-colors hover:border-plum"
+                    class="mt-2.5 cursor-pointer rounded-full border border-line px-3.5 py-1.5 text-[12px] font-semibold text-plum transition-colors hover:border-plum"
                   >
                     رد على السؤال
                   </button>

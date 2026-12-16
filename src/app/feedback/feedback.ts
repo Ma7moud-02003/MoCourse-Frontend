@@ -39,7 +39,7 @@ import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
                 [attr.aria-checked]="type() === t.value"
                 (click)="type.set(t.value)"
                 [class]="
-                  'cursor-pointer rounded-full border-[1.5px] px-5 py-2 text-[13.5px] font-semibold ' +
+                  'cursor-pointer rounded-full border-[1.5px] px-5 py-2 text-[14px] font-semibold ' +
                   (type() === t.value ? 'border-plum bg-plum text-white' : 'border-line bg-white text-muted')
                 "
               >
@@ -74,42 +74,42 @@ import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
             </button>
           </div>
           @if (note()) {
-            <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+            <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
           }
         </form>
 
-        <h2 class="mt-8 text-[18px] font-bold">رسايلك</h2>
+        <h2 class="mt-8 text-[20px] font-bold">رسايلك</h2>
         @if (loading()) {
           <p class="mt-3 text-[14px] text-muted">بنجيب رسايلك...</p>
         } @else if (items().length === 0) {
-          <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] leading-7 text-muted">لسه ما بعتّش حاجة.</p>
+          <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[14px] leading-7 text-muted">لسه ما بعتّش حاجة.</p>
         } @else {
           <ul class="mt-3 space-y-3">
             @for (m of items(); track m.id) {
               <li class="rounded-[18px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
-                    <span class="rounded-full bg-art px-3 py-1 text-[12.5px] font-semibold text-plum">{{ typeText(m.type) }}</span>
+                    <span class="rounded-full bg-art px-3 py-1 text-[12px] font-semibold text-plum">{{ typeText(m.type) }}</span>
                     <span
                       [class]="
-                        'rounded-full px-3 py-1 text-[12.5px] font-semibold ' +
+                        'rounded-full px-3 py-1 text-[12px] font-semibold ' +
                         (m.status === 'resolved' ? 'bg-mint-light text-mint' : 'bg-bg text-muted')
                       "
                     >
                       {{ statusText(m.status) }}
                     </span>
                   </div>
-                  <span class="text-[12.5px] text-muted">{{ date(m.createdAt) }}</span>
+                  <span class="text-[12px] text-muted">{{ date(m.createdAt) }}</span>
                 </div>
-                <p class="mt-2 text-[14.5px] font-semibold" dir="auto">{{ m.subject }}</p>
-                <p class="mt-1 whitespace-pre-line text-[13.5px] leading-7" dir="auto">{{ m.body }}</p>
+                <p class="mt-2 text-[14px] font-semibold" dir="auto">{{ m.subject }}</p>
+                <p class="mt-1 whitespace-pre-line text-[14px] leading-7" dir="auto">{{ m.body }}</p>
                 @if (m.adminReply) {
                   <div class="mt-3 rounded-xl bg-mint-light px-4 py-3">
-                    <p class="text-[12.5px] font-semibold text-mint">رد الإدارة</p>
-                    <p class="mt-1 whitespace-pre-line text-[13.5px] leading-7" dir="auto">{{ m.adminReply }}</p>
+                    <p class="text-[12px] font-semibold text-mint">رد الإدارة</p>
+                    <p class="mt-1 whitespace-pre-line text-[14px] leading-7" dir="auto">{{ m.adminReply }}</p>
                   </div>
                 } @else {
-                  <p class="mt-3 text-[12.5px] text-muted">لسه مفيش رد.</p>
+                  <p class="mt-3 text-[12px] text-muted">لسه مفيش رد.</p>
                 }
               </li>
             }
@@ -118,7 +118,7 @@ import { SettingsTabs } from '../teacher/settings-tabs/settings-tabs';
             <button
               type="button"
               (click)="more()"
-              class="mx-auto mt-4 block cursor-pointer rounded-full border border-line bg-white px-5 py-2 text-[13px] font-medium"
+              class="mx-auto mt-4 block cursor-pointer rounded-full border border-line bg-white px-5 py-2 text-[14px] font-medium"
             >
               {{ loadingMore() ? 'بنجيب...' : 'اعرض أكتر' }}
             </button>

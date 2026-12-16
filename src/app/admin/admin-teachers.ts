@@ -20,7 +20,7 @@ import { adminError } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">المدرّسين</h1>
+        <h1 class="mt-6 text-[26px] font-bold">المدرّسين</h1>
 
         <!-- فتح حساب مدرّس: الأدمن بيكتب الاسم والرقم، والمدرّس بيحط كلمة السر بنفسه من لينك مرة واحدة -->
         <section class="mt-4 rounded-[18px] border border-line bg-white p-4">
@@ -29,14 +29,14 @@ import { adminError } from './admin-text';
             (click)="formOpen.set(!formOpen())"
             class="flex w-full cursor-pointer items-center justify-between gap-2 text-start"
           >
-            <span class="font-kufi text-[15px] font-extrabold text-plum">إضافة مدرّس</span>
-            <span class="text-[12.5px] text-muted">{{ formOpen() ? 'إغلاق' : 'افتح' }}</span>
+            <span class="font-kufi text-[14px] font-bold text-plum">إضافة مدرّس</span>
+            <span class="text-[12px] text-muted">{{ formOpen() ? 'إغلاق' : 'افتح' }}</span>
           </button>
 
           @if (formOpen()) {
             <form class="mt-3 space-y-2.5" [formGroup]="form" (ngSubmit)="create()" novalidate>
               <label class="block">
-                <span class="mb-1 block text-[13px] font-medium">اسم المدرّس</span>
+                <span class="mb-1 block text-[14px] font-medium">اسم المدرّس</span>
                 <input
                   type="text"
                   formControlName="fullName"
@@ -45,7 +45,7 @@ import { adminError } from './admin-text';
                 />
               </label>
               <label class="block">
-                <span class="mb-1 block text-[13px] font-medium">رقم الموبايل (هو اللي هيدخل بيه)</span>
+                <span class="mb-1 block text-[14px] font-medium">رقم الموبايل (هو اللي هيدخل بيه)</span>
                 <input
                   type="tel"
                   formControlName="phone"
@@ -55,7 +55,7 @@ import { adminError } from './admin-text';
                 />
               </label>
               <label class="block">
-                <span class="mb-1 block text-[13px] font-medium">الإيميل <span class="font-normal text-muted">(اختياري)</span></span>
+                <span class="mb-1 block text-[14px] font-medium">الإيميل <span class="font-normal text-muted">(اختياري)</span></span>
                 <input
                   type="email"
                   formControlName="email"
@@ -72,15 +72,15 @@ import { adminError } from './admin-text';
                 {{ creating() ? 'بنفتح الحساب...' : 'افتح الحساب' }}
               </button>
               @if (formNote()) {
-                <p class="text-[13px] leading-6 text-coral">{{ formNote() }}</p>
+                <p class="text-[14px] leading-6 text-coral">{{ formNote() }}</p>
               }
             </form>
           }
 
           @if (created(); as t) {
             <div class="mt-3 rounded-xl bg-mint-light p-3">
-              <p class="text-[13.5px] font-semibold">اتفتح حساب {{ t.fullName }}</p>
-              <p class="mt-1 text-[12.5px] leading-6 text-muted">
+              <p class="text-[14px] font-semibold">اتفتح حساب {{ t.fullName }}</p>
+              <p class="mt-1 text-[12px] leading-6 text-muted">
                 ابعت اللينك ده للمدرّس، وهو يحط كلمة السر بتاعته بنفسه. اللينك صالح 7 أيام ومرة واحدة بس.
               </p>
               <input
@@ -94,11 +94,11 @@ import { adminError } from './admin-text';
                 <button
                   type="button"
                   (click)="copy(t.setupUrl)"
-                  class="cursor-pointer rounded-xl bg-plum px-4 py-2 text-[13px] font-semibold text-white"
+                  class="cursor-pointer rounded-xl bg-plum px-4 py-2 text-[14px] font-semibold text-white"
                 >
                   انسخ اللينك
                 </button>
-                <a [href]="t.setupUrl" target="_blank" rel="noopener" class="rounded-xl border-[1.5px] border-line bg-white px-4 py-2 text-[13px] font-semibold text-ink">
+                <a [href]="t.setupUrl" target="_blank" rel="noopener" class="rounded-xl border-[1.5px] border-line bg-white px-4 py-2 text-[14px] font-semibold text-ink">
                   افتحه
                 </a>
               </div>
@@ -120,41 +120,41 @@ import { adminError } from './admin-text';
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنجيب المدرّسين...</p>
         } @else {
-          <p class="mt-4 text-[13.5px] text-muted">{{ total() }} مدرّس</p>
+          <p class="mt-4 text-[14px] text-muted">{{ total() }} مدرّس</p>
           <ul class="mt-3 space-y-3">
             @for (t of items(); track t.id) {
               <li class="rounded-[18px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p class="text-[15px] font-semibold">
+                    <p class="text-[14px] font-semibold">
                       {{ t.fullName }}
                       @if (t.suspended) {
-                        <span class="ms-2 rounded-full bg-alert-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-alert-ink">موقوف</span>
+                        <span class="ms-2 rounded-full bg-alert-bg px-2.5 py-0.5 text-[12px] font-semibold text-alert-ink">موقوف</span>
                       }
                       @if (t.verified) {
-                        <span class="ms-2 rounded-full bg-mint-light px-2.5 py-0.5 text-[11.5px] font-semibold text-mint">موثّق ✓</span>
+                        <span class="ms-2 rounded-full bg-mint-light px-2.5 py-0.5 text-[12px] font-semibold text-mint">موثّق ✓</span>
                       }
                     </p>
-                    <p class="mt-0.5 text-[12.5px] text-muted" dir="ltr">{{ t.email }}</p>
+                    <p class="mt-0.5 text-[12px] text-muted" dir="ltr">{{ t.email }}</p>
                   </div>
-                  <span class="rounded-full bg-mint-light px-3 py-1 text-[13px] font-semibold text-mint">{{ t.earnings }} ج.م مقبول</span>
+                  <span class="rounded-full bg-mint-light px-3 py-1 text-[14px] font-semibold text-mint">{{ t.earnings }} ج.م مقبول</span>
                 </div>
 
                 <div class="mt-3 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
                   <a routerLink="/admin/courses" [queryParams]="{ teacherId: t.id }" class="rounded-xl bg-bg px-2 py-2">
-                    <p class="text-[17px] font-bold text-plum">{{ t.publishedCourses }} / {{ t.courses }}</p>
+                    <p class="text-[16px] font-bold text-plum">{{ t.publishedCourses }} / {{ t.courses }}</p>
                     <p class="text-[12px] text-muted">كورسات منشورة / الكل</p>
                   </a>
                   <div class="rounded-xl bg-bg px-2 py-2">
-                    <p class="text-[17px] font-bold text-plum">{{ t.students }}</p>
+                    <p class="text-[16px] font-bold text-plum">{{ t.students }}</p>
                     <p class="text-[12px] text-muted">طالب</p>
                   </div>
                   <a routerLink="/admin/transfers" [queryParams]="{ teacherId: t.id, status: 'WAITING_APPROVAL' }" class="rounded-xl bg-bg px-2 py-2">
-                    <p class="text-[17px] font-bold text-plum">{{ t.pendingTransfers }}</p>
+                    <p class="text-[16px] font-bold text-plum">{{ t.pendingTransfers }}</p>
                     <p class="text-[12px] text-muted">تحويل مستني</p>
                   </a>
                   <div class="rounded-xl bg-bg px-2 py-2">
-                    <p class="text-[17px] font-bold text-plum">{{ t.assistants }}</p>
+                    <p class="text-[16px] font-bold text-plum">{{ t.assistants }}</p>
                     <p class="text-[12px] text-muted">مساعد</p>
                   </div>
                 </div>
@@ -182,13 +182,13 @@ import { adminError } from './admin-text';
             }
           </ul>
           @if (items().length === 0) {
-            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">مفيش مدرّسين.</p>
+            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[14px] text-muted">مفيش مدرّسين.</p>
           }
           <app-admin-pager [page]="page()" [pages]="pages()" (change)="goTo($event)" />
         }
 
         @if (note()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
         }
       </main>
       <app-footer />

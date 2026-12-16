@@ -1,8 +1,8 @@
 <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h2 class="text-[17px] font-bold">ولّد أسئلة بالذكاء الاصطناعي</h2>
-      <p class="mt-1 text-[13px] text-muted">
+      <h2 class="text-[16px] font-bold">ولّد أسئلة بالذكاء الاصطناعي</h2>
+      <p class="mt-1 text-[14px] text-muted">
         ارفع ملف الدرس (PDF) أو الصق نصه، وهو يكتب منه أسئلة. تراجعهم وتعدلهم قبل ما يتحفظوا.
       </p>
       <p class="mt-1.5 text-[12px] leading-6 text-muted">
@@ -13,7 +13,7 @@
       <button
         type="button"
         (click)="open.set(true)"
-        class="cursor-pointer rounded-full border border-plum px-5 py-2 text-[13px] font-semibold text-plum transition-colors hover:bg-art"
+        class="cursor-pointer rounded-full border border-plum px-5 py-2 text-[14px] font-semibold text-plum transition-colors hover:bg-art"
       >
         ابدأ التوليد
       </button>
@@ -31,23 +31,23 @@
           (change)="onFile($event)"
           class="sr-only"
         />
-        <span class="text-[13px] font-medium">ملف الدرس (PDF)</span>
+        <span class="text-[14px] font-medium">ملف الدرس (PDF)</span>
 
         @if (file(); as picked) {
           <div class="flex flex-wrap items-center gap-3 rounded-2xl border-[1.5px] border-mint bg-mint-light/40 p-3.5">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[11px] font-bold text-plum">PDF</span>
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[12px] font-bold text-plum">PDF</span>
             <div class="min-w-0 flex-1">
               <p class="truncate text-[14px] font-semibold">{{ picked.name }}</p>
-              <p class="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-muted">
+              <p class="mt-0.5 flex items-center gap-1.5 text-[12px] text-muted">
                 <span class="font-bold text-mint" aria-hidden="true">✓</span>
                 <span>اتحمّل · <span dir="ltr">{{ sizeText(picked.size) }}</span></span>
               </p>
             </div>
-            <label for="exam-ai-file" class="cursor-pointer rounded-full border border-line bg-white px-3.5 py-1.5 text-[12.5px] font-medium hover:border-plum">غيّر الملف</label>
+            <label for="exam-ai-file" class="cursor-pointer rounded-full border border-line bg-white px-3.5 py-1.5 text-[12px] font-medium hover:border-plum">غيّر الملف</label>
             <button
               type="button"
               (click)="clearFile(fileInput)"
-              class="cursor-pointer rounded-full px-3 py-1.5 text-[12.5px] font-medium text-muted hover:text-coral"
+              class="cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-medium text-muted hover:text-coral"
             >
               شيل الملف
             </button>
@@ -58,17 +58,17 @@
             class="grid cursor-pointer place-items-center gap-1 rounded-2xl border-[1.5px] border-dashed border-line bg-bg px-4 py-6 text-center transition-colors hover:border-plum hover:bg-art/40"
           >
             <span class="text-[14px] font-semibold text-plum">دوس هنا واختار ملف الدرس (PDF)</span>
-            <span class="text-[12.5px] text-muted">لحد ١٠ ميجا</span>
+            <span class="text-[12px] text-muted">لحد ١٠ ميجا</span>
           </label>
         }
 
         @if (file()) {
           @if (outlining()) {
-            <p class="text-[12.5px] text-muted">بقرا الملف وأدوّر على الدروس اللي فيه...</p>
+            <p class="text-[12px] text-muted">بقرا الملف وأدوّر على الدروس اللي فيه...</p>
           }
           @if (outline(); as o) {
             <div class="grid gap-2 rounded-xl border border-line p-3">
-              <p class="text-[13px] font-medium">
+              <p class="text-[14px] font-medium">
                 الملف فيه {{ o.pages }} صفحة. اختار الدرس اللي عايز الأسئلة منه، أو سيبه فاضي وهتتولّد من الملف كله.
               </p>
               @if (o.sections.length > 1) {
@@ -77,14 +77,14 @@
                     <button
                       type="button"
                       (click)="pickSection(s.from, s.to)"
-                      [class]="isPicked(s.from, s.to) ? 'cursor-pointer rounded-full border border-plum bg-plum px-3 py-1 text-[12.5px] font-semibold text-white' : 'cursor-pointer rounded-full border border-line px-3 py-1 text-[12.5px] hover:border-plum'"
+                      [class]="isPicked(s.from, s.to) ? 'cursor-pointer rounded-full border border-plum bg-plum px-3 py-1 text-[12px] font-semibold text-white' : 'cursor-pointer rounded-full border border-line px-3 py-1 text-[12px] hover:border-plum'"
                     >
                       {{ s.title || 'الملف كله' }} (ص <span dir="ltr">{{ s.from }}{{ s.to > s.from ? '-' + s.to : '' }}</span>)
                     </button>
                   }
                 </div>
               }
-              <label class="flex flex-wrap items-center gap-2 text-[13px]">
+              <label class="flex flex-wrap items-center gap-2 text-[14px]">
                 <span>أو اكتب الصفحات بنفسك:</span>
                 <input
                   type="text"
@@ -92,7 +92,7 @@
                   [value]="pages()"
                   (input)="pages.set($any($event.target).value)"
                   placeholder="مثال: 2-7 أو 1,3-5"
-                  class="w-40 rounded-xl border-[1.5px] border-line bg-white px-3 py-1.5 text-[13.5px] outline-none focus:border-plum"
+                  class="w-40 rounded-xl border-[1.5px] border-line bg-white px-3 py-1.5 text-[14px] outline-none focus:border-plum"
                 />
               </label>
             </div>
@@ -100,7 +100,7 @@
         }
 
         <label class="block">
-          <span class="text-[13px] font-medium">
+          <span class="text-[14px] font-medium">
             {{ file() ? 'أو الصق نص الدرس (لو حابب تعدل عليه قبل التوليد)' : 'أو الصق نص الدرس' }}
           </span>
           <textarea
@@ -115,7 +115,7 @@
 
         <div class="grid gap-3 sm:grid-cols-2">
           <label class="block">
-            <span class="text-[13px] font-medium">الموضوع (لو مش رافع ملف ولا لاصق نص)</span>
+            <span class="text-[14px] font-medium">الموضوع (لو مش رافع ملف ولا لاصق نص)</span>
             <input
               type="text"
               maxlength="300"
@@ -126,7 +126,7 @@
             />
           </label>
           <label class="block">
-            <span class="text-[13px] font-medium">الصف الدراسي (اختياري)</span>
+            <span class="text-[14px] font-medium">الصف الدراسي (اختياري)</span>
             <input
               type="text"
               maxlength="100"
@@ -141,7 +141,7 @@
 
       <div class="flex flex-wrap items-end gap-4">
         <label class="block max-w-[140px]">
-          <span class="text-[13px] font-medium">عدد الأسئلة</span>
+          <span class="text-[14px] font-medium">عدد الأسئلة</span>
           <input
             type="number"
             min="1"
@@ -153,7 +153,7 @@
         </label>
 
         <div>
-          <span class="text-[13px] font-medium">نوع الأسئلة</span>
+          <span class="text-[14px] font-medium">نوع الأسئلة</span>
           <div class="mt-1.5 flex flex-wrap gap-2">
             @for (kind of kinds; track kind.key) {
               <button
@@ -161,8 +161,8 @@
                 (click)="type.set(kind.key)"
                 [class]="
                   type() === kind.key
-                    ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[13px] font-semibold text-white'
-                    : 'cursor-pointer rounded-full border border-line px-4 py-1.5 text-[13px] font-medium text-muted hover:text-plum'
+                    ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[14px] font-semibold text-white'
+                    : 'cursor-pointer rounded-full border border-line px-4 py-1.5 text-[14px] font-medium text-muted hover:text-plum'
                 "
               >
                 {{ kind.label }}
@@ -172,7 +172,7 @@
         </div>
 
         <div>
-          <span class="text-[13px] font-medium">المستوى</span>
+          <span class="text-[14px] font-medium">المستوى</span>
           <div class="mt-1.5 flex gap-2">
             @for (level of levels; track level.key) {
               <button
@@ -180,8 +180,8 @@
                 (click)="difficulty.set(level.key)"
                 [class]="
                   difficulty() === level.key
-                    ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[13px] font-semibold text-white'
-                    : 'cursor-pointer rounded-full border border-line px-4 py-1.5 text-[13px] font-medium text-muted hover:text-plum'
+                    ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[14px] font-semibold text-white'
+                    : 'cursor-pointer rounded-full border border-line px-4 py-1.5 text-[14px] font-medium text-muted hover:text-plum'
                 "
               >
                 {{ level.label }}
@@ -192,7 +192,7 @@
       </div>
 
       <label class="block">
-        <span class="text-[13px] font-medium">ملاحظة للذكاء الاصطناعي (اختياري)</span>
+        <span class="text-[14px] font-medium">ملاحظة للذكاء الاصطناعي (اختياري)</span>
         <textarea
           rows="2"
           maxlength="600"
@@ -204,7 +204,7 @@
       </label>
 
       @if (error()) {
-        <p class="text-[13px] text-red-700" role="alert">{{ error() }}</p>
+        <p class="text-[14px] text-red-700" role="alert">{{ error() }}</p>
       }
 
       @if (generating()) {
@@ -212,7 +212,7 @@
           <span class="h-9 w-9 shrink-0 animate-spin rounded-full border-4 border-plum/20 border-t-plum" aria-hidden="true"></span>
           <div>
             <p class="text-[14px] font-bold text-plum">بنكتب الأسئلة من الدرس...</p>
-            <p class="mt-0.5 text-[12.5px] text-muted">ده بياخد من ١٥ لـ ٤٠ ثانية. سيب الصفحة مفتوحة، والأسئلة هتظهر هنا أول ما تخلص.</p>
+            <p class="mt-0.5 text-[12px] text-muted">ده بياخد من ١٥ لـ ٤٠ ثانية. سيب الصفحة مفتوحة، والأسئلة هتظهر هنا أول ما تخلص.</p>
           </div>
         </div>
       }
@@ -221,7 +221,7 @@
         <button
           type="submit"
           [disabled]="generating()"
-          class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white disabled:opacity-60"
+          class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[14px] font-semibold text-white disabled:opacity-60"
         >
           @if (generating()) {
             <span class="inline-flex items-center gap-2">
@@ -233,12 +233,12 @@
           }
         </button>
         @if (draft().length) {
-          <span class="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-mint">
+          <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-mint">
             <span aria-hidden="true">✓</span>
             الأسئلة جاهزة تحت — راجعها واحفظها
           </span>
         } @else if (remaining(); as left) {
-          <span class="text-[12.5px] text-muted">
+          <span class="text-[12px] text-muted">
             فاضل لك {{ left.leftToday }} توليد النهاردة
           </span>
         }
@@ -247,27 +247,27 @@
   }
 
   @if (truncated()) {
-    <p class="mt-4 rounded-xl bg-art/60 px-3.5 py-2 text-[13px] text-muted" role="status">
+    <p class="mt-4 rounded-xl bg-art/60 px-3.5 py-2 text-[14px] text-muted" role="status">
       الملف طويل جدًا، فالأسئلة اتولّدت من أجزاء متفرقة منه مش من كله. لو عايز أسئلة من درس معين، اختاره من القائمة وولّد تاني.
     </p>
   }
   @if (pagesUsed() && draft().length) {
-    <p class="mt-4 rounded-xl bg-art/60 px-3.5 py-2 text-[13px] text-muted" role="status">
+    <p class="mt-4 rounded-xl bg-art/60 px-3.5 py-2 text-[14px] text-muted" role="status">
       الأسئلة دي اتولّدت من الصفحات: <span dir="ltr">{{ pagesLabel() }}</span>
     </p>
   }
 
   @if (draft().length) {
     <div #review class="mt-5 scroll-mt-4 border-t border-line pt-4">
-      <h3 class="text-[15px] font-bold">راجع الأسئلة قبل الحفظ ({{ draft().length }})</h3>
+      <h3 class="text-[14px] font-bold">راجع الأسئلة قبل الحفظ ({{ draft().length }})</h3>
 
       <ol class="mt-3 flex flex-col gap-3">
         @for (q of draft(); track $index; let qi = $index) {
           <li class="rounded-2xl bg-art/50 p-4">
             <div class="flex items-start gap-2">
-              <span class="mt-2 text-[13px] font-semibold text-muted">{{ qi + 1 }}</span>
+              <span class="mt-2 text-[14px] font-semibold text-muted">{{ qi + 1 }}</span>
               <div class="flex-1">
-                <span class="text-[11.5px] font-medium text-muted">
+                <span class="text-[12px] font-medium text-muted">
                   {{ q.type === 'true_false' ? 'صح أو خطأ' : 'اختيار من متعدد' }}
                 </span>
                 <textarea
@@ -301,7 +301,7 @@
                     type="text"
                     [value]="c.text"
                     (input)="setChoice(qi, ci, $any($event.target).value)"
-                    class="w-full rounded-xl border-[1.5px] border-line bg-white px-3 py-1.5 text-[13.5px] outline-none focus:border-plum"
+                    class="w-full rounded-xl border-[1.5px] border-line bg-white px-3 py-1.5 text-[14px] outline-none focus:border-plum"
                   />
                 </li>
               }
@@ -314,21 +314,21 @@
         <button
           type="button"
           (click)="addQuestion('mcq')"
-          class="cursor-pointer rounded-full border border-line px-4 py-1.5 text-[12.5px] font-medium text-plum hover:bg-art"
+          class="cursor-pointer rounded-full border border-line px-4 py-1.5 text-[12px] font-medium text-plum hover:bg-art"
         >
           + سؤال اختيار من متعدد
         </button>
         <button
           type="button"
           (click)="addQuestion('true_false')"
-          class="cursor-pointer rounded-full border border-line px-4 py-1.5 text-[12.5px] font-medium text-plum hover:bg-art"
+          class="cursor-pointer rounded-full border border-line px-4 py-1.5 text-[12px] font-medium text-plum hover:bg-art"
         >
           + سؤال صح أو خطأ
         </button>
       </div>
 
       @if (saveError()) {
-        <p class="mt-3 text-[13px] text-red-700" role="alert">{{ saveError() }}</p>
+        <p class="mt-3 text-[14px] text-red-700" role="alert">{{ saveError() }}</p>
       }
 
       <div class="mt-3 flex flex-wrap items-center gap-3">
@@ -336,14 +336,14 @@
           type="button"
           (click)="save()"
           [disabled]="saving()"
-          class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white disabled:opacity-60"
+          class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[14px] font-semibold text-white disabled:opacity-60"
         >
           {{ saving() ? 'بنحفظ...' : 'احفظ الأسئلة دي في الامتحان' }}
         </button>
         <button
           type="button"
           (click)="draft.set([]); truncated.set(false)"
-          class="cursor-pointer text-[12.5px] font-medium text-muted hover:text-coral"
+          class="cursor-pointer text-[12px] font-medium text-muted hover:text-coral"
         >
           ارميهم
         </button>

@@ -27,13 +27,13 @@
 
     <!-- ===== Make codes ===== -->
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
-      <h2 class="font-kufi text-[16px] font-black">اعمل كود جديد</h2>
-      <p class="mt-1 text-[12.5px] leading-6 text-muted">
+      <h2 class="font-kufi text-[16px] font-bold">اعمل كود جديد</h2>
+      <p class="mt-1 text-[12px] leading-6 text-muted">
         الطالب بيكتب الكود في صفحة الكورس، واللي إنت بتختاره بيتفتح له على طول.
       </p>
 
       <div class="mt-4">
-        <p class="block text-[12.5px] font-semibold">الكود بيفتح إيه؟</p>
+        <p class="block text-[12px] font-semibold">الكود بيفتح إيه؟</p>
         <div class="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="الكود بيفتح إيه؟">
           @if (wholeCourse()) {
             <button
@@ -61,7 +61,7 @@
         </div>
 
         @if (!wholeCourse() && sellable().length === 0) {
-          <p class="mt-2 rounded-xl bg-alert-bg px-4 py-3 text-[12.5px] leading-7 text-alert-ink">
+          <p class="mt-2 rounded-xl bg-alert-bg px-4 py-3 text-[12px] leading-7 text-alert-ink">
             الكورس ده بيتباع بالوحدة، ولسه مفيش وحدة ليها سعر. حدّد سعر وحدة الأول من
             <a
               [routerLink]="['/teacher/courses', courseId, 'content']"
@@ -70,13 +70,13 @@
             >، وبعدها اعمل الكود.
           </p>
         } @else {
-          <p class="mt-2 text-[11.5px] leading-6 text-muted">{{ scopeHint() }}</p>
+          <p class="mt-2 text-[12px] leading-6 text-muted">{{ scopeHint() }}</p>
         }
       </div>
 
       <div class="mt-4 grid gap-3 sm:grid-cols-3">
         <div>
-          <label for="count" class="block text-[12.5px] font-semibold">عدد الأكواد</label>
+          <label for="count" class="block text-[12px] font-semibold">عدد الأكواد</label>
           <input
             id="count"
             type="number"
@@ -89,7 +89,7 @@
           />
         </div>
         <div>
-          <label for="expires" class="block text-[12.5px] font-semibold">آخر يوم للكود</label>
+          <label for="expires" class="block text-[12px] font-semibold">آخر يوم للكود</label>
           <input
             id="expires"
             type="date"
@@ -97,10 +97,10 @@
             (input)="expiresOn.set($any($event.target).value)"
             class="mt-1 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-plum"
           />
-          <p class="mt-1 text-[11px] text-muted">سيبه فاضي لو الكود مش هيقف.</p>
+          <p class="mt-1 text-[12px] text-muted">سيبه فاضي لو الكود مش هيقف.</p>
         </div>
         <div>
-          <label for="email" class="block text-[12.5px] font-semibold">لطالب واحد بس (اختياري)</label>
+          <label for="email" class="block text-[12px] font-semibold">لطالب واحد بس (اختياري)</label>
           <input
             id="email"
             type="email"
@@ -108,9 +108,9 @@
             placeholder="student@example.com"
             [value]="email()"
             (input)="email.set($any($event.target).value)"
-            class="mt-1 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[13.5px] outline-none placeholder:text-muted/70 focus:border-plum"
+            class="mt-1 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
           />
-          <p class="mt-1 text-[11px] text-muted">لو كتبت إيميل، الكود مش هيشتغل مع غيره.</p>
+          <p class="mt-1 text-[12px] text-muted">لو كتبت إيميل، الكود مش هيشتغل مع غيره.</p>
         </div>
       </div>
 
@@ -124,19 +124,19 @@
       </button>
 
       @if (problem()) {
-        <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink" role="alert">
+        <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink" role="alert">
           {{ problem() }}
         </p>
       }
 
       @if (made().length > 0) {
         <div class="mt-4 rounded-xl bg-mint-light px-4 py-3">
-          <p class="text-[13px] font-semibold text-mint">{{ note() }}</p>
+          <p class="text-[14px] font-semibold text-mint">{{ note() }}</p>
           <ul class="mt-2 flex flex-wrap gap-2">
             @for (code of made(); track code.id) {
               <li
                 dir="ltr"
-                class="rounded-lg border border-mint/40 bg-white px-3 py-1.5 text-[15px] font-bold tracking-[0.15em] text-ink"
+                class="rounded-lg border border-mint/40 bg-white px-3 py-1.5 text-[14px] font-bold tracking-[0.15em] text-ink"
               >
                 {{ code.code }}
               </li>
@@ -149,10 +149,10 @@
     <!-- ===== The list ===== -->
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-kufi text-[16px] font-black">أكواد الكورس</h2>
+        <h2 class="font-kufi text-[16px] font-bold">أكواد الكورس</h2>
         <a
           [routerLink]="['/teacher/courses', courseId, 'students']"
-          class="text-[12.5px] font-medium text-plum hover:underline"
+          class="text-[12px] font-medium text-plum hover:underline"
           >طلاب الكورس ‹</a
         >
       </div>
@@ -164,7 +164,7 @@
       } @else if (!data()?.codes?.length) {
         <div class="mt-3 rounded-[14px] bg-bg px-4 py-6 text-center">
           <app-mini-art [small]="true" />
-          <p class="mt-1 text-[13.5px] text-muted">لسه مفيش أكواد للكورس ده.</p>
+          <p class="mt-1 text-[14px] text-muted">لسه مفيش أكواد للكورس ده.</p>
         </div>
       } @else {
         <ul class="mt-3 divide-y divide-line">
@@ -173,19 +173,19 @@
               <div class="flex flex-wrap items-center gap-2.5">
                 <span
                   dir="ltr"
-                  class="rounded-lg bg-bg px-2.5 py-1 text-[14.5px] font-bold tracking-[0.15em] text-ink"
+                  class="rounded-lg bg-bg px-2.5 py-1 text-[14px] font-bold tracking-[0.15em] text-ink"
                   >{{ code.code }}</span
                 >
                 <span
-                  class="rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold"
+                  class="rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
                   [class]="stateClass(code.state)"
                   >{{ code.stateLabel }}</span
                 >
-                <span class="rounded-full bg-bg px-2.5 py-0.5 text-[11.5px] font-medium text-plum">{{
+                <span class="rounded-full bg-bg px-2.5 py-0.5 text-[12px] font-medium text-plum">{{
                   scopeLabel(code)
                 }}</span>
                 @if (code.studentEmail) {
-                  <span class="text-[11.5px] text-muted" dir="ltr">{{ code.studentEmail }}</span>
+                  <span class="text-[12px] text-muted" dir="ltr">{{ code.studentEmail }}</span>
                 }
                 <span class="ms-auto flex items-center gap-2">
                   @if (code.state === 'available') {
@@ -226,8 +226,8 @@
 
     <!-- ===== How a code counts in the money ===== -->
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5">
-      <h2 class="font-kufi text-[15px] font-black text-plum">الكود بيتحسب إزاي؟</h2>
-      <p class="mt-2 text-[12.5px] leading-7 text-muted">
+      <h2 class="font-kufi text-[14px] font-bold text-plum">الكود بيتحسب إزاي؟</h2>
+      <p class="mt-2 text-[12px] leading-7 text-muted">
         الكود مش بيدفع فلوس ولا بيتخصم من رصيدك. لما طالب يستخدمه، سعر اللي الكود بيفتحه بيتسجل ضمن أرباحك
         في الشهر: الكورس كله لو الكود للكورس، أو سعر الوحدة لو الكود لوحدة. ونسبة المنصة (١٠٪) بتتحسب على
         المبلغ ده في مستحقات الشهر اللي بتدفعها في آخر الشهر زي المعتاد.

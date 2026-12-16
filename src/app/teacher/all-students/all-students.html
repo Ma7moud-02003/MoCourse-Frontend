@@ -19,14 +19,14 @@
         <button
           type="button"
           (click)="pick(course.id)"
-          class="shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium transition-colors"
+          class="shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[14px] font-medium transition-colors"
           [class]="
             courseId() === course.id ? 'border-plum bg-art text-plum' : 'border-line bg-white'
           "
         >
           {{ course.title }}
           @if (counts()[course.id]; as total) {
-            <span class="ms-1.5 rounded-full bg-mint-light px-1.5 py-0.5 text-[11px] font-bold text-mint"
+            <span class="ms-1.5 rounded-full bg-mint-light px-1.5 py-0.5 text-[12px] font-bold text-mint"
               >{{ total }}</span
             >
           }
@@ -65,7 +65,7 @@
             [value]="search()"
             (input)="search.set($any($event.target).value)"
             placeholder="دوّر على طالب"
-            class="w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2 text-[13.5px] outline-none placeholder:text-muted/70 focus:border-plum sm:w-56"
+            class="w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum sm:w-56"
           />
         </div>
 
@@ -74,8 +74,8 @@
         } @else if (students().length === 0) {
           <div class="mt-4 rounded-[14px] bg-bg px-4 py-6 text-center">
             <app-mini-art kind="people" [small]="true" />
-            <p class="mt-1 text-[13.5px] text-muted">لسه محدش اشترك في الكورس ده.</p>
-            <p class="mt-1 text-[12.5px] leading-6 text-muted">
+            <p class="mt-1 text-[14px] text-muted">لسه محدش اشترك في الكورس ده.</p>
+            <p class="mt-1 text-[12px] leading-6 text-muted">
               لو طالب دخل بكود اشتراك، شوف الكورس الصح فوق: الكورس اللي جنبه رقم فيه طلاب.
             </p>
           </div>

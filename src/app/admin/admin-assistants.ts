@@ -16,7 +16,7 @@ import { adminError, dateText } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">المساعدين</h1>
+        <h1 class="mt-6 text-[26px] font-bold">المساعدين</h1>
         <p class="mt-1 text-[14px] text-muted">كل مساعد مرتبط بمدرّس واحد. شيل الرابط لو في مشكلة، وحسابه كطالب بيفضل زي ما هو.</p>
 
         @if (loading()) {
@@ -26,11 +26,11 @@ import { adminError, dateText } from './admin-text';
             @for (a of items(); track a.id) {
               <li class="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-line bg-white p-4">
                 <div>
-                  <p class="text-[14.5px] font-semibold">{{ a.assistantName }}</p>
-                  <p class="text-[12.5px] text-muted" dir="ltr">{{ a.assistantEmail }}</p>
-                  <p class="mt-1 text-[13px]">
+                  <p class="text-[14px] font-semibold">{{ a.assistantName }}</p>
+                  <p class="text-[12px] text-muted" dir="ltr">{{ a.assistantEmail }}</p>
+                  <p class="mt-1 text-[14px]">
                     مساعد عند <span class="font-semibold">{{ a.teacherName }}</span>
-                    <span class="text-[12.5px] text-muted">— من {{ date(a.createdAt) }}</span>
+                    <span class="text-[12px] text-muted">— من {{ date(a.createdAt) }}</span>
                   </p>
                 </div>
                 <app-admin-confirm label="شيل المساعد" question="تشيله؟" [danger]="true" [busy]="busyId() === a.id" (confirmed)="remove(a)" />
@@ -38,12 +38,12 @@ import { adminError, dateText } from './admin-text';
             }
           </ul>
           @if (items().length === 0) {
-            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">مفيش مساعدين لسه.</p>
+            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[14px] text-muted">مفيش مساعدين لسه.</p>
           }
         }
 
         @if (note()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
         }
       </main>
       <app-footer />

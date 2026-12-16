@@ -17,7 +17,7 @@ import { adminError, dateText } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">التقييمات</h1>
+        <h1 class="mt-6 text-[26px] font-bold">التقييمات</h1>
 
         <form class="mt-4 grid gap-2 sm:grid-cols-4" (submit)="$event.preventDefault(); search()">
           <input
@@ -43,15 +43,15 @@ import { adminError, dateText } from './admin-text';
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنجيب التقييمات...</p>
         } @else {
-          <p class="mt-4 text-[13.5px] text-muted">{{ total() }} تقييم</p>
+          <p class="mt-4 text-[14px] text-muted">{{ total() }} تقييم</p>
           <ul class="mt-3 space-y-3">
             @for (r of items(); track r.id) {
               <li class="rounded-[18px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <p class="text-[14px] font-semibold">{{ r.studentName || 'طالب محذوف' }}</p>
-                  <span dir="ltr" class="text-[13px] font-semibold text-plum">{{ r.rating }} / 5 ★</span>
+                  <span dir="ltr" class="text-[14px] font-semibold text-plum">{{ r.rating }} / 5 ★</span>
                 </div>
-                <p class="mt-1 text-[12.5px] text-muted">{{ r.courseTitle || 'كورس محذوف' }} — {{ date(r.createdAt) }}</p>
+                <p class="mt-1 text-[12px] text-muted">{{ r.courseTitle || 'كورس محذوف' }} — {{ date(r.createdAt) }}</p>
                 <p class="mt-2 text-[14px] leading-7">{{ r.comment }}</p>
                 <div class="mt-2 flex">
                   <app-admin-confirm label="مسح التقييم" question="تمسحه؟" [danger]="true" [busy]="busyId() === r.id" (confirmed)="remove(r)" />
@@ -60,13 +60,13 @@ import { adminError, dateText } from './admin-text';
             }
           </ul>
           @if (items().length === 0) {
-            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">مفيش تقييمات.</p>
+            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[14px] text-muted">مفيش تقييمات.</p>
           }
           <app-admin-pager [page]="page()" [pages]="pages()" (change)="goTo($event)" />
         }
 
         @if (note()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
         }
       </main>
       <app-footer />

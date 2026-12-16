@@ -8,18 +8,18 @@
       sub="ارفع كتاب أو ملزمة PDF على كورس من كورساتك. طلبة الكورس ده بس هما اللي يشوفوه، وتقدر تحدد له سعر أو تسيبه مجاني."
       art="books"
     >
-      <a routerLink="/teacher" class="font-kufi text-[13px] font-extrabold text-sun">رجوع للرئيسية ‹</a>
+      <a routerLink="/teacher" class="font-kufi text-[14px] font-bold text-sun">رجوع للرئيسية ‹</a>
     </app-page-hero>
 
     <!-- ===== the students who asked to buy a book ===== -->
     @if (salesLoading()) {
-      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-6 text-center text-[13.5px] text-muted">
+      <p class="mt-4 rounded-[22px] border border-line bg-white px-5 py-6 text-center text-[14px] text-muted">
         بنجيب طلبات شراء الكتب...
       </p>
     } @else if (sales().length > 0) {
       <section class="mt-4 rounded-[22px] border border-plum/30 bg-white p-5 md:p-6">
-        <h2 class="font-kufi text-[16px] font-extrabold text-ink">طلبات شراء كتب مستنية موافقتك</h2>
-        <p class="mt-1 text-[12.5px] leading-6 text-muted">
+        <h2 class="font-kufi text-[16px] font-bold text-ink">طلبات شراء كتب مستنية موافقتك</h2>
+        <p class="mt-1 text-[12px] leading-6 text-muted">
           الطالب حوّل فلوس الكتاب، وراجع الصورة ورقم العملية قبل ما تقبل. القبول بيفتح له الكتاب.
         </p>
 
@@ -28,24 +28,24 @@
             <li class="rounded-xl border border-line p-4">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p class="text-[14.5px] font-semibold">{{ sale.user.fullName }}</p>
-                  <p class="mt-0.5 text-[12.5px] text-muted">{{ sale.user.email }}</p>
+                  <p class="text-[14px] font-semibold">{{ sale.user.fullName }}</p>
+                  <p class="mt-0.5 text-[12px] text-muted">{{ sale.user.email }}</p>
                 </div>
-                <span class="rounded-full bg-art px-3 py-1 text-[12.5px] font-semibold text-plum">
+                <span class="rounded-full bg-art px-3 py-1 text-[12px] font-semibold text-plum">
                   {{ priceText(sale.amount) }}
                 </span>
               </div>
-              <p class="mt-2 text-[13px]">
+              <p class="mt-2 text-[14px]">
                 الكتاب: <span class="font-semibold">{{ sale.book.title }}</span>
               </p>
-              <p class="mt-1 text-[12.5px] text-muted">
+              <p class="mt-1 text-[12px] text-muted">
                 {{ methodText(sale.paymentMethod) }}
                 @if (sale.transactionId) {
                   — رقم العملية {{ sale.transactionId }}
                 }
               </p>
               @if (sale.suspicious) {
-                <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12.5px] leading-6 text-alert-ink">
+                <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12px] leading-6 text-alert-ink">
                   ⚠️ {{ sale.suspiciousReason || 'الطلب ده محتاج مراجعة زيادة قبل القبول.' }}
                 </p>
               }
@@ -54,13 +54,13 @@
                   [href]="sale.thumbnail"
                   target="_blank"
                   rel="noopener"
-                  class="mt-2 inline-block text-[12.5px] font-medium text-plum underline"
+                  class="mt-2 inline-block text-[12px] font-medium text-plum underline"
                 >
                   شوف صورة التحويل
                 </a>
               }
 
-              <label class="mt-3 flex cursor-pointer items-center gap-2 text-[13px]">
+              <label class="mt-3 flex cursor-pointer items-center gap-2 text-[14px]">
                 <input
                   type="checkbox"
                   class="size-4 accent-[#2fb58c]"
@@ -75,7 +75,7 @@
                   type="button"
                   (click)="decide(sale, 'PAID')"
                   [disabled]="deciding() === sale.id || !confirmed().has(sale.id)"
-                  class="cursor-pointer rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+                  class="cursor-pointer rounded-full bg-plum px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
                 >
                   {{ deciding() === sale.id ? 'بنحفظ...' : 'أكّد الشراء' }}
                 </button>
@@ -83,7 +83,7 @@
                   type="button"
                   (click)="startReason(sale)"
                   [disabled]="deciding() === sale.id"
-                  class="cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-coral/50 hover:text-coral disabled:opacity-60"
+                  class="cursor-pointer rounded-full border border-line px-4 py-2 text-[14px] font-medium text-ink transition-colors hover:border-coral/50 hover:text-coral disabled:opacity-60"
                 >
                   ارفض
                 </button>
@@ -91,7 +91,7 @@
 
               @if (reasonFor() === sale.id) {
                 <div class="mt-3 rounded-xl border border-line bg-bg p-3">
-                  <label [attr.for]="'book-reason-' + sale.id" class="block text-[12.5px] font-medium">
+                  <label [attr.for]="'book-reason-' + sale.id" class="block text-[12px] font-medium">
                     اكتب للطالب سبب الرفض (هيظهر له، ويقدر يطلب تاني)
                   </label>
                   <textarea
@@ -101,21 +101,21 @@
                     rows="2"
                     maxlength="500"
                     placeholder="مثال: صورة التحويل مش واضحة، أو المبلغ ناقص."
-                    class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3 py-2 text-[13px] text-ink outline-none focus:border-plum"
+                    class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3 py-2 text-[14px] text-ink outline-none focus:border-plum"
                   ></textarea>
                   <div class="mt-2 flex flex-wrap gap-2">
                     <button
                       type="button"
                       (click)="decide(sale, 'FAILED')"
                       [disabled]="deciding() === sale.id"
-                      class="cursor-pointer rounded-full bg-coral px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-coral/90 disabled:opacity-60"
+                      class="cursor-pointer rounded-full bg-coral px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-coral/90 disabled:opacity-60"
                     >
                       {{ deciding() === sale.id ? 'بنحفظ...' : 'تأكيد الرفض' }}
                     </button>
                     <button
                       type="button"
                       (click)="cancelReason()"
-                      class="cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink"
+                      class="cursor-pointer rounded-full border border-line px-4 py-2 text-[14px] font-medium text-ink"
                     >
                       رجوع
                     </button>
@@ -127,7 +127,7 @@
         </ul>
 
         @if (salesNote()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ salesNote() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ salesNote() }}</p>
         }
       </section>
     }
@@ -142,10 +142,10 @@
       </button>
     } @else {
       <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
-        <h2 class="font-kufi text-[16px] font-extrabold text-ink">كتاب جديد</h2>
+        <h2 class="font-kufi text-[16px] font-bold text-ink">كتاب جديد</h2>
 
         <label class="mt-4 block">
-          <span class="text-[13px] font-medium">اسم الكتاب</span>
+          <span class="text-[14px] font-medium">اسم الكتاب</span>
           <input
             type="text"
             maxlength="150"
@@ -157,7 +157,7 @@
         </label>
 
         <label class="mt-3 block">
-          <span class="text-[13px] font-medium">وصف قصير (اختياري)</span>
+          <span class="text-[14px] font-medium">وصف قصير (اختياري)</span>
           <textarea
             rows="3"
             maxlength="1000"
@@ -169,9 +169,9 @@
 
         <div class="mt-3 grid gap-3 md:grid-cols-2">
           <label class="block">
-            <span class="text-[13px] font-medium">الكورس اللي الكتاب بتاعه</span>
+            <span class="text-[14px] font-medium">الكورس اللي الكتاب بتاعه</span>
             @if (courses().length === 0) {
-              <p class="mt-1.5 rounded-xl bg-art px-3.5 py-2.5 text-[12.5px] leading-6 text-plum">
+              <p class="mt-1.5 rounded-xl bg-art px-3.5 py-2.5 text-[12px] leading-6 text-plum">
                 لسه مفيش كورسات على حسابك. اعمل كورس الأول، وبعدها تقدر تضيف له كتب.
               </p>
             } @else {
@@ -185,14 +185,14 @@
                   <option [value]="course.id">{{ course.title }}</option>
                 }
               </select>
-              <span class="mt-1 block text-[11.5px] leading-5 text-muted">
+              <span class="mt-1 block text-[12px] leading-5 text-muted">
                 طلبة الكورس ده بس هما اللي هيشوفوا الكتاب.
               </span>
             }
           </label>
 
           <label class="block">
-            <span class="text-[13px] font-medium">سعر الكتاب (اختياري)</span>
+            <span class="text-[14px] font-medium">سعر الكتاب (اختياري)</span>
             <input
               type="number"
               min="0"
@@ -203,7 +203,7 @@
               placeholder="سيبه فاضي لو مجاني"
               class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
             />
-            <span class="mt-1 block text-[11.5px] leading-5 text-muted">
+            <span class="mt-1 block text-[12px] leading-5 text-muted">
               فاضي = مجاني لكل طلبة الكورس. لو حطيت سعر، الطالب بيحوّل لك وبيستنى موافقتك زي الاشتراك.
             </span>
           </label>
@@ -211,26 +211,26 @@
 
         <div class="mt-3 grid gap-3 md:grid-cols-2">
           <label class="block">
-            <span class="text-[13px] font-medium">ملف الـ PDF (لحد 10 م.ب)</span>
+            <span class="text-[14px] font-medium">ملف الـ PDF (لحد 10 م.ب)</span>
             <input
               #pdfInput
               type="file"
               accept="application/pdf,.pdf"
               (change)="pickPdf(pdfInput)"
-              class="mt-1.5 block w-full text-[13px] file:me-3 file:rounded-full file:border-0 file:bg-art file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-plum"
+              class="mt-1.5 block w-full text-[14px] file:me-3 file:rounded-full file:border-0 file:bg-art file:px-4 file:py-2 file:text-[14px] file:font-semibold file:text-plum"
             />
             @if (pdf(); as f) {
               <span class="mt-1 block text-[12px] text-muted">{{ f.name }} · {{ sizeText(f.size) }}</span>
             }
           </label>
           <label class="block">
-            <span class="text-[13px] font-medium">صورة الغلاف (اختياري)</span>
+            <span class="text-[14px] font-medium">صورة الغلاف (اختياري)</span>
             <input
               #coverInput
               type="file"
               accept="image/*"
               (change)="pickCover(coverInput)"
-              class="mt-1.5 block w-full text-[13px] file:me-3 file:rounded-full file:border-0 file:bg-art file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-plum"
+              class="mt-1.5 block w-full text-[14px] file:me-3 file:rounded-full file:border-0 file:bg-art file:px-4 file:py-2 file:text-[14px] file:font-semibold file:text-plum"
             />
             @if (cover(); as f) {
               <span class="mt-1 block text-[12px] text-muted">{{ f.name }}</span>
@@ -239,7 +239,7 @@
         </div>
 
         @if (formNote()) {
-          <p class="mt-3 rounded-xl bg-[#fdecec] px-3.5 py-2.5 text-[13px] leading-6 text-[#a12b2b]" role="alert">
+          <p class="mt-3 rounded-xl bg-[#fdecec] px-3.5 py-2.5 text-[14px] leading-6 text-[#a12b2b]" role="alert">
             {{ formNote() }}
           </p>
         }
@@ -249,7 +249,7 @@
             <div class="h-2 overflow-hidden rounded-full bg-art">
               <div class="h-full rounded-full bg-mint transition-all" [style.width.%]="progress()"></div>
             </div>
-            <p class="mt-1.5 text-[12.5px] text-muted">بنرفع الكتاب... {{ progress() }}%</p>
+            <p class="mt-1.5 text-[12px] text-muted">بنرفع الكتاب... {{ progress() }}%</p>
           </div>
         }
 
@@ -280,7 +280,7 @@
       } @else if (loadNote()) {
         <p class="rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[14px] text-ink">{{ loadNote() }}</p>
       } @else if (list().length === 0) {
-        <p class="rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[13.5px] leading-7 text-muted">
+        <p class="rounded-[22px] border border-line bg-white px-5 py-8 text-center text-[14px] leading-7 text-muted">
           لسه مضفتش كتب. اضغط "كتاب جديد" وارفع أول ملزمة.
         </p>
       } @else {
@@ -291,10 +291,10 @@
                 @if (book.coverUrl) {
                   <img [src]="book.coverUrl" alt="" loading="lazy" class="h-24 w-[72px] shrink-0 rounded-lg bg-art object-cover" />
                 } @else {
-                  <div class="grid h-24 w-[72px] shrink-0 place-items-center rounded-lg bg-art text-[11px] font-semibold text-plum" aria-hidden="true">PDF</div>
+                  <div class="grid h-24 w-[72px] shrink-0 place-items-center rounded-lg bg-art text-[12px] font-semibold text-plum" aria-hidden="true">PDF</div>
                 }
                 <div class="min-w-0 flex-1">
-                  <h3 class="line-clamp-2 text-[14.5px] leading-6 font-bold text-ink">{{ book.title }}</h3>
+                  <h3 class="line-clamp-2 text-[14px] leading-6 font-bold text-ink">{{ book.title }}</h3>
                   <p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
                     <span class="rounded-full bg-art px-2 py-0.5 font-semibold text-plum">
                       {{ book.courseTitle || 'من غير كورس' }}
@@ -307,19 +307,19 @@
                     }
                   </p>
                   @if (book.fileProtected === false) {
-                    <p class="mt-1 rounded-lg bg-alert-bg px-2.5 py-1.5 text-[11.5px] leading-5 text-alert-ink">
+                    <p class="mt-1 rounded-lg bg-alert-bg px-2.5 py-1.5 text-[12px] leading-5 text-alert-ink">
                       ملف الكتاب ده اتضاف قبل ما نحمي الملفات، ولينكه لسه مفتوح لأي حد. ارفع الكتاب تاني بملف جديد لو عايز تحطله سعر.
                     </p>
                   }
                   @if (!book.courseId) {
-                    <p class="mt-1 rounded-lg bg-alert-bg px-2.5 py-1.5 text-[11.5px] leading-5 text-alert-ink">
+                    <p class="mt-1 rounded-lg bg-alert-bg px-2.5 py-1.5 text-[12px] leading-5 text-alert-ink">
                       الكتاب ده اتضاف قبل ما نربط الكتب بالكورسات، ولسه ظاهر لكل الطلاب. اختارله كورس عشان يبقى لطلبة الكورس بس.
                     </p>
                   }
                   <div class="mt-2 flex flex-wrap gap-2">
                     <a
                       [routerLink]="['/books', book.id]"
-                      class="inline-flex min-h-9 items-center rounded-full border border-line px-4 text-[12.5px] font-medium text-plum"
+                      class="inline-flex min-h-9 items-center rounded-full border border-line px-4 text-[12px] font-medium text-plum"
                     >
                       فتح
                     </a>
@@ -327,7 +327,7 @@
                       <button
                         type="button"
                         (click)="askDelete(book.id)"
-                        class="min-h-9 cursor-pointer rounded-full border border-line px-4 text-[12.5px] font-medium text-[#a12b2b]"
+                        class="min-h-9 cursor-pointer rounded-full border border-line px-4 text-[12px] font-medium text-[#a12b2b]"
                       >
                         حذف
                       </button>
@@ -337,20 +337,20 @@
               </div>
               @if (confirmingId() === book.id) {
                 <div class="mt-3 rounded-xl bg-[#fdecec] p-3">
-                  <p class="text-[13px] leading-6 text-[#a12b2b]">تحذف الكتاب ده؟ هيتشال من المكتبة ومن عند كل الطلاب.</p>
+                  <p class="text-[14px] leading-6 text-[#a12b2b]">تحذف الكتاب ده؟ هيتشال من المكتبة ومن عند كل الطلاب.</p>
                   <div class="mt-2 flex gap-2">
                     <button
                       type="button"
                       (click)="remove(book.id)"
                       [disabled]="deleting()"
-                      class="min-h-9 cursor-pointer rounded-full bg-[#a12b2b] px-4 text-[12.5px] font-semibold text-white disabled:opacity-60"
+                      class="min-h-9 cursor-pointer rounded-full bg-[#a12b2b] px-4 text-[12px] font-semibold text-white disabled:opacity-60"
                     >
                       أيوه، احذف
                     </button>
                     <button
                       type="button"
                       (click)="confirmingId.set(null)"
-                      class="min-h-9 cursor-pointer rounded-full border border-line bg-white px-4 text-[12.5px] font-medium text-ink"
+                      class="min-h-9 cursor-pointer rounded-full border border-line bg-white px-4 text-[12px] font-medium text-ink"
                     >
                       لا
                     </button>

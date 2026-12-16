@@ -29,8 +29,8 @@ import { GuardianTone, guardianMessage, whatsappLink } from '../../core/whatsapp
 
     @if (open()) {
       <div class="mt-2 rounded-xl border border-line bg-bg p-3">
-        <p class="text-[12.5px] font-semibold">رسالة جاهزة لولي الأمر</p>
-        <p class="mt-0.5 text-[11.5px] leading-6 text-muted">
+        <p class="text-[12px] font-semibold">رسالة جاهزة لولي الأمر</p>
+        <p class="mt-0.5 text-[12px] leading-6 text-muted">
           هتفتح واتساب على رقم ولي الأمر والرسالة مكتوبة. عدّل زي ما تحب قبل ما تبعتها.
         </p>
 
@@ -40,7 +40,7 @@ import { GuardianTone, guardianMessage, whatsappLink } from '../../core/whatsapp
               type="button"
               (click)="pick(option.key)"
               [attr.aria-pressed]="tone() === option.key"
-              class="cursor-pointer rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-colors"
+              class="cursor-pointer rounded-full px-2.5 py-1 text-[12px] font-semibold transition-colors"
               [class]="tone() === option.key ? 'bg-plum text-white' : 'bg-white text-ink hover:bg-art'"
             >
               {{ option.label }}
@@ -48,7 +48,7 @@ import { GuardianTone, guardianMessage, whatsappLink } from '../../core/whatsapp
           }
         </div>
 
-        <label class="mt-2 block text-[11.5px] font-medium" [attr.for]="'guardian-text-' + uid">
+        <label class="mt-2 block text-[12px] font-medium" [attr.for]="'guardian-text-' + uid">
           الرسالة
         </label>
         <textarea
@@ -57,11 +57,11 @@ import { GuardianTone, guardianMessage, whatsappLink } from '../../core/whatsapp
           dir="auto"
           [value]="text()"
           (input)="text.set($any($event.target).value)"
-          class="mt-1 w-full rounded-xl border-[1.5px] border-line bg-white px-3 py-2 text-[12.5px] leading-6 outline-none focus:border-plum"
+          class="mt-1 w-full rounded-xl border-[1.5px] border-line bg-white px-3 py-2 text-[12px] leading-6 outline-none focus:border-plum"
         ></textarea>
 
         @if (loadingProgress()) {
-          <p class="mt-1 text-[11.5px] text-muted">بنجيب نسبة تقدّمه...</p>
+          <p class="mt-1 text-[12px] text-muted">بنجيب نسبة تقدّمه...</p>
         }
 
         <div class="mt-2 flex flex-wrap items-center gap-2">
@@ -69,7 +69,7 @@ import { GuardianTone, guardianMessage, whatsappLink } from '../../core/whatsapp
             [href]="link()"
             target="_blank"
             rel="noopener"
-            class="rounded-full bg-mint px-4 py-1.5 text-[12.5px] font-semibold text-white hover:bg-mint/90"
+            class="rounded-full bg-mint px-4 py-1.5 text-[12px] font-semibold text-white hover:bg-mint/90"
           >
             افتح واتساب
           </a>

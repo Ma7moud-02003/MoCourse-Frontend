@@ -4,7 +4,7 @@
   <main class="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-16">
     <p class="mt-6 text-[12px] text-muted">الرئيسية ‹ كورساتي</p>
     <app-page-hero eyebrow="رحلتك في التعلّم" title="كورساتي" sub="كل كورساتك وتقدّمك في مكان واحد." art="books">
-      <a routerLink="/my-reviews" class="font-kufi text-[13px] font-extrabold text-sun">تقييماتي ‹</a>
+      <a routerLink="/my-reviews" class="font-kufi text-[14px] font-bold text-sun">تقييماتي ‹</a>
     </app-page-hero>
 
     @if (loading()) {
@@ -17,7 +17,7 @@
 
     @if (!loading() && error()) {
       <p
-        class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[15px] text-ink"
+        class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ error() }}
       </p>
@@ -26,7 +26,7 @@
     @if (!loading() && !error() && items().length === 0) {
       <section class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center">
         <app-mini-art kind="books" />
-        <p class="mt-2 text-[15px] leading-8 text-ink">لسه مااشتركتش في أي كورس.</p>
+        <p class="mt-2 text-[14px] leading-8 text-ink">لسه مااشتركتش في أي كورس.</p>
         <a
           routerLink="/courses"
           class="mt-5 inline-block rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white"
@@ -45,7 +45,7 @@
             role="tab"
             [attr.aria-selected]="tab() === t.id"
             (click)="tab.set(t.id)"
-            class="cursor-pointer rounded-full px-5 py-2 text-[13px] font-semibold"
+            class="cursor-pointer rounded-full px-5 py-2 text-[14px] font-semibold"
             [class]="tab() === t.id ? 'bg-plum text-white' : 'text-muted'"
           >
             {{ t.label }}
@@ -56,7 +56,7 @@
       <div class="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-5 md:grid-cols-[1fr_300px]">
         <!-- The courses -->
         <div class="min-w-0">
-          <h2 class="text-[18px] font-bold">
+          <h2 class="text-[20px] font-bold">
             {{
               tab() === 'done'
                 ? 'خلّصتها'
@@ -127,35 +127,35 @@
                       type="button"
                       (click)="continueCourse(item.course.id)"
                       [disabled]="opening() === item.course.id || !!item.suspendedAt"
-                      class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13px] font-semibold text-white hover:bg-plum-dark disabled:opacity-60"
+                      class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[14px] font-semibold text-white hover:bg-plum-dark disabled:opacity-60"
                     >
                       {{ item.progressPercent > 0 ? 'كمّل التعلّم' : 'ابدأ الكورس' }}
                     </button>
                     <a
                       [routerLink]="['/courses', item.course.id]"
-                      class="text-[13px] font-medium text-plum"
+                      class="text-[14px] font-medium text-plum"
                       >صفحة الكورس والامتحانات ‹</a
                     >
                   </div>
                   @if (item.suspendedAt) {
-                    <p class="mt-3 text-[13px] text-[#a3402a]">
+                    <p class="mt-3 text-[14px] text-[#a3402a]">
                       المدرّس وقّف حسابك في الكورس ده. كلّمه لو عايز ترجع.
                     </p>
                   }
                   @if (item.status !== 'completed' && item.progressPercent >= 90) {
-                    <p class="mt-3 text-[13px] leading-7 text-muted">
+                    <p class="mt-3 text-[14px] leading-7 text-muted">
                       خلّصت كل الدروس. شهادتك بتتصدر لما المدرّس يقفل الكورس.
                     </p>
                   }
                   @if (item.status === 'completed' && certificateOf(item.course.title); as cert) {
                     <a
                       [routerLink]="['/certificates', cert.id]"
-                      class="mt-3 inline-block text-[13px] font-semibold text-mint"
+                      class="mt-3 inline-block text-[14px] font-semibold text-mint"
                       >شهادتك جاهزة ‹</a
                     >
                   }
                   @if (emptyCourse() === item.course.id) {
-                    <p class="mt-3 text-[13px] text-muted">المدرّس لسه مااضافش دروس للكورس ده.</p>
+                    <p class="mt-3 text-[14px] text-muted">المدرّس لسه مااضافش دروس للكورس ده.</p>
                   }
                 </div>
                 @if (item.course.thumbnail) {
@@ -176,7 +176,7 @@
         <!-- The certificates box -->
         @if (finished().length > 0) {
           <aside class="rounded-[22px] bg-[#fdebe4] p-5 md:sticky md:top-20">
-            <h2 class="text-[17px] font-bold text-[#a3402a]">
+            <h2 class="text-[16px] font-bold text-[#a3402a]">
               خلّصتي {{ finished().length }} كورس
             </h2>
             <p class="mt-1 text-[12px] leading-6 text-[#a3402a]">

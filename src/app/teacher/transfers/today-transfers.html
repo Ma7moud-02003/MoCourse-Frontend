@@ -10,15 +10,15 @@
       <!-- Totals -->
       <section class="mt-4 grid grid-cols-3 gap-3">
         <div class="rounded-[18px] border border-line bg-white p-4 text-center">
-          <p class="text-[22px] font-bold text-plum">{{ day.count }}</p>
+          <p class="text-[26px] font-bold text-plum">{{ day.count }}</p>
           <p class="mt-1 text-[12px] text-muted">تحويل</p>
         </div>
         <div class="rounded-[18px] border border-line bg-white p-4 text-center">
-          <p class="text-[22px] font-bold text-plum">{{ day.totalAmount }}</p>
+          <p class="text-[26px] font-bold text-plum">{{ day.totalAmount }}</p>
           <p class="mt-1 text-[12px] text-muted">مجموع اليوم (ج.م)</p>
         </div>
         <div class="rounded-[18px] border border-line bg-white p-4 text-center">
-          <p class="text-[22px] font-bold text-[#2fb58c]">{{ day.paidTotal }}</p>
+          <p class="text-[26px] font-bold text-[#2fb58c]">{{ day.paidTotal }}</p>
           <p class="mt-1 text-[12px] text-muted">اتقبل منه (ج.م)</p>
         </div>
       </section>
@@ -27,7 +27,7 @@
         @if (day.items.length === 0) {
           <div class="py-4 text-center">
             <app-mini-art kind="wallet" />
-            <p class="mt-2 text-[13.5px] leading-7 text-muted">مفيش تحويلات وصلت النهارده لسه.</p>
+            <p class="mt-2 text-[14px] leading-7 text-muted">مفيش تحويلات وصلت النهارده لسه.</p>
           </div>
         } @else {
           <ul class="space-y-3">
@@ -35,24 +35,24 @@
               <li class="rounded-xl border border-line p-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p class="text-[14.5px] font-semibold">{{ item.student.name }}</p>
-                    <p class="mt-0.5 text-[12.5px] text-muted">{{ item.student.email }}</p>
+                    <p class="text-[14px] font-semibold">{{ item.student.name }}</p>
+                    <p class="mt-0.5 text-[12px] text-muted">{{ item.student.email }}</p>
                   </div>
                   <div class="flex items-center gap-2">
-                    <span class="text-[12.5px] text-muted">{{ timeText(item.submittedAt) }}</span>
-                    <span class="rounded-full bg-art px-3 py-1 text-[12.5px] font-semibold text-plum">
+                    <span class="text-[12px] text-muted">{{ timeText(item.submittedAt) }}</span>
+                    <span class="rounded-full bg-art px-3 py-1 text-[12px] font-semibold text-plum">
                       {{ item.amount }} ج.م
                     </span>
                   </div>
                 </div>
 
-                <p class="mt-2 text-[13px]">
+                <p class="mt-2 text-[14px]">
                   الكورس: <span class="font-semibold">{{ item.course.title }}</span>
                   @if (item.section) {
                     <span class="text-muted"> — وحدة: </span><span class="font-semibold">{{ item.section.title }}</span>
                   }
                 </p>
-                <p class="mt-1 text-[12.5px] text-muted">
+                <p class="mt-1 text-[12px] text-muted">
                   {{ methodText(item.paymentMethod) }}
                   @if (item.transactionId) {
                     — رقم العملية <span class="font-semibold text-ink">{{ item.transactionId }}</span>
@@ -61,7 +61,7 @@
                 </p>
 
                 @if (item.suspicious || item.amountMismatch) {
-                  <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12.5px] leading-6 text-alert-ink">
+                  <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12px] leading-6 text-alert-ink">
                     ⚠️
                     @if (item.suspicious && item.suspiciousReason) {
                       {{ item.suspiciousReason }}
@@ -77,7 +77,7 @@
                     [href]="item.proofUrl"
                     target="_blank"
                     rel="noopener"
-                    class="mt-2 inline-block text-[12.5px] font-medium text-plum underline"
+                    class="mt-2 inline-block text-[12px] font-medium text-plum underline"
                   >
                     شوف صورة التحويل
                   </a>
@@ -90,7 +90,7 @@
     }
 
     @if (note()) {
-      <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">
+      <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">
         {{ note() }}
       </p>
     }

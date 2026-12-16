@@ -231,7 +231,7 @@ export class CourseCodes implements OnInit {
 
   pillClass(active: boolean): string {
     const base =
-      'cursor-pointer rounded-full border px-3.5 py-2 text-[12.5px] font-semibold transition-colors';
+      'cursor-pointer rounded-full border px-3.5 py-2 text-[12px] font-semibold transition-colors';
     return active
       ? `${base} border-plum bg-plum text-white`
       : `${base} border-line bg-white text-ink hover:border-plum/40 hover:text-plum`;

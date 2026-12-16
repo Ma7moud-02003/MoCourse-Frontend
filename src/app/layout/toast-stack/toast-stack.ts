@@ -17,7 +17,7 @@ import { Toast, ToastService } from '../../core/toast.service';
         <button
           type="button"
           (click)="toasts.dismiss(toast.id)"
-          class="pointer-events-auto flex max-w-full cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-white shadow-lg"
+          class="pointer-events-auto flex max-w-full cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[14px] font-bold text-white shadow-lg"
           [class.bg-mint]="toast.kind === 'success'"
           [class.bg-coral]="toast.kind === 'error'"
           [class.bg-plum]="toast.kind === 'info'"

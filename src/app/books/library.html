@@ -30,7 +30,7 @@
               class="relative flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-white transition-colors hover:border-plum"
             >
               @if (book.locked) {
-                <span class="absolute top-2 end-2 z-10 rounded-full bg-ink/80 px-2 py-0.5 text-[10.5px] font-semibold text-white">
+                <span class="absolute top-2 end-2 z-10 rounded-full bg-ink/80 px-2 py-0.5 text-[12px] font-semibold text-white">
                   🔒 بسعر
                 </span>
               }
@@ -54,7 +54,7 @@
                 @if (book.teacher) {
                   <p class="mt-0.5 truncate text-[12px] text-muted">{{ book.teacher.fullName }}</p>
                 }
-                <p class="mt-auto flex items-center gap-1 pt-2 text-[11.5px] text-muted">
+                <p class="mt-auto flex items-center gap-1 pt-2 text-[12px] text-muted">
                   <span [class]="isPricedBook(book.price) ? 'font-semibold text-plum' : ''">{{ bookPriceText(book.price) }}</span>
                   @if (sizeText(book.pdfBytes)) {
                     <span>· PDF · {{ sizeText(book.pdfBytes) }}</span>

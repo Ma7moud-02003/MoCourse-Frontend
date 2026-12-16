@@ -16,7 +16,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           [routerLink]="tab.path"
           routerLinkActive="bg-plum text-white"
           [routerLinkActiveOptions]="{ exact: tab.path === '/admin' }"
-          class="whitespace-nowrap rounded-full px-4 py-2 text-center text-[13.5px] font-semibold text-muted transition-colors hover:text-plum"
+          class="whitespace-nowrap rounded-full px-4 py-2 text-center text-[14px] font-semibold text-muted transition-colors hover:text-plum"
         >
           {{ tab.label }}
         </a>

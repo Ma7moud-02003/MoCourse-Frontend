@@ -29,7 +29,7 @@
             (input)="questionText.set($any($event.target).value)"
             class="w-full rounded-xl border-[1.5px] border-line px-3.5 py-2 text-[14px] outline-none focus:border-plum"
           />
-          <label class="block max-w-[160px] text-[13px]">
+          <label class="block max-w-[160px] text-[14px]">
             الدرجة
             <input
               type="number"
@@ -60,20 +60,20 @@
           }
 
           @if (error()) {
-            <p class="text-[13px] text-red-700" role="alert">{{ error() }}</p>
+            <p class="text-[14px] text-red-700" role="alert">{{ error() }}</p>
           }
           <div class="flex gap-2">
             <button
               type="button"
               (click)="save()"
               [disabled]="saving()"
-              class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white disabled:opacity-60"
+              class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[14px] font-semibold text-white disabled:opacity-60"
             >
               {{ saving() ? 'بنحفظ...' : 'احفظ السؤال' }}
             </button>
             <a
               [routerLink]="['/teacher/courses', courseId, 'exams', examId]"
-              class="rounded-full border border-line px-5 py-2 text-[13.5px] font-medium"
+              class="rounded-full border border-line px-5 py-2 text-[14px] font-medium"
             >
               إلغاء
             </a>
@@ -87,8 +87,8 @@
               (click)="chooseKind('mcq')"
               [class]="
                 kind() === 'mcq'
-                  ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[13px] font-semibold text-white'
-                  : 'cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[13px] font-medium'
+                  ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[14px] font-semibold text-white'
+                  : 'cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[14px] font-medium'
               "
             >
               اختيار من متعدد
@@ -98,8 +98,8 @@
               (click)="chooseKind('true_false')"
               [class]="
                 kind() === 'true_false'
-                  ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[13px] font-semibold text-white'
-                  : 'cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[13px] font-medium'
+                  ? 'cursor-pointer rounded-full bg-plum px-4 py-1.5 text-[14px] font-semibold text-white'
+                  : 'cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-[14px] font-medium'
               "
             >
               صح أو غلط
@@ -107,7 +107,7 @@
           </div>
 
           <label class="block">
-            <span class="text-[13px] font-medium">نص السؤال</span>
+            <span class="text-[14px] font-medium">نص السؤال</span>
             <textarea
               rows="2"
               [value]="questionText()"
@@ -121,7 +121,7 @@
           }
 
           <div class="grid gap-2">
-            <span class="text-[13px] font-medium">الاختيارات (علّم على الإجابة الصح)</span>
+            <span class="text-[14px] font-medium">الاختيارات (علّم على الإجابة الصح)</span>
             @if (kind() === 'true_false') {
               @for (label of ['صح', 'غلط']; track label; let i = $index) {
                 <label class="flex items-center gap-2 text-[14px]">
@@ -157,7 +157,7 @@
           </div>
 
           <label class="block max-w-[180px]">
-            <span class="text-[13px] font-medium">درجة السؤال</span>
+            <span class="text-[14px] font-medium">درجة السؤال</span>
             <input
               type="number"
               min="1"
@@ -168,14 +168,14 @@
           </label>
 
           @if (error()) {
-            <p class="text-[13px] text-red-700" role="alert">{{ error() }}</p>
+            <p class="text-[14px] text-red-700" role="alert">{{ error() }}</p>
           }
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
               (click)="save()"
               [disabled]="saving()"
-              class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+              class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
             >
               {{ saving() ? 'بنحفظ...' : 'احفظ السؤال' }}
             </button>
@@ -183,7 +183,7 @@
               type="button"
               (click)="save(true)"
               [disabled]="saving()"
-              class="cursor-pointer rounded-full border border-plum px-5 py-2 text-[13.5px] font-semibold text-plum transition-colors hover:bg-art disabled:opacity-60"
+              class="cursor-pointer rounded-full border border-plum px-5 py-2 text-[14px] font-semibold text-plum transition-colors hover:bg-art disabled:opacity-60"
             >
               احفظ وضيف سؤال تاني
             </button>

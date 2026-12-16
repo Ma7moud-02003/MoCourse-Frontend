@@ -15,7 +15,7 @@
 
     @if (!loading() && error()) {
       <p
-        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[15px] text-ink"
+        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ error() }}
       </p>
@@ -52,16 +52,16 @@
               </g>
             </svg>
           </span>
-          <h2 class="mt-4 font-kufi text-[17px] font-extrabold text-plum">لسه معندكش شهادات</h2>
-          <p class="mt-2 max-w-[420px] text-[13px] leading-7 text-ink">
+          <h2 class="mt-4 font-kufi text-[16px] font-bold text-plum">لسه معندكش شهادات</h2>
+          <p class="mt-2 max-w-[420px] text-[14px] leading-7 text-ink">
             الشهادة بتتصدر لما تخلّص كل دروس الكورس، والمدرّس يقفل الكورس.
           </p>
-          <p class="mt-1 max-w-[420px] text-[12.5px] leading-7 text-muted">
+          <p class="mt-1 max-w-[420px] text-[12px] leading-7 text-muted">
             خلّصت الدروس خلاص؟ استنى المدرّس يقفل الكورس، والشهادة هتظهر هنا على طول.
           </p>
           <a
             routerLink="/my-courses"
-            class="mt-5 inline-block rounded-full bg-plum px-6 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark"
+            class="mt-5 inline-block rounded-full bg-plum px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark"
             >كورساتي</a
           >
         </section>
@@ -104,7 +104,7 @@
                   </div>
 
                   <div class="mt-6 text-center">
-                    <h2 class="font-kufi text-[21px] font-extrabold text-plum-deep">
+                    <h2 class="font-kufi text-[26px] font-bold text-plum-deep">
                       شهادة إتمام كورس
                     </h2>
                     <p class="mt-4 text-[12px] text-muted">بتشهد MoCourse إن</p>
@@ -141,7 +141,7 @@
                   <!-- The number sits on the stub, like the tear-off part of a pass -->
                   <div class="cert-stub">
                     <span class="min-w-0">
-                      <span class="block text-[10.5px] font-semibold text-muted">رقم الشهادة</span>
+                      <span class="block text-[12px] font-semibold text-muted">رقم الشهادة</span>
                       <b dir="ltr" class="cert-stub-num">{{ c.certificateNumber }}</b>
                     </span>
                     <button
@@ -189,7 +189,7 @@
                 </div>
               </article>
             } @else {
-              <p class="cert-frame px-5 py-16 text-center text-[13px] text-muted">بنجيب الشهادة...</p>
+              <p class="cert-frame px-5 py-16 text-center text-[14px] text-muted">بنجيب الشهادة...</p>
             }
 
             <div class="mt-3 grid grid-cols-2 gap-2.5">
@@ -197,7 +197,7 @@
                 type="button"
                 (click)="download(selectedId())"
                 [disabled]="downloading()"
-                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-plum px-4 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+                class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-plum px-4 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">
                   <path
@@ -213,14 +213,14 @@
               </button>
               <a
                 [routerLink]="['/certificates', selectedId()]"
-                class="inline-flex items-center justify-center gap-2 rounded-full border border-plum/35 bg-white px-4 py-3 text-[13.5px] font-semibold text-plum transition-colors hover:border-plum"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-plum/35 bg-white px-4 py-3 text-[14px] font-semibold text-plum transition-colors hover:border-plum"
               >
                 عرض الشهادة
                 <span aria-hidden="true">‹</span>
               </a>
             </div>
             @if (downloadError()) {
-              <p class="mt-2 text-end text-[12.5px] text-alert-ink" role="alert">{{ downloadError() }}</p>
+              <p class="mt-2 text-end text-[12px] text-alert-ink" role="alert">{{ downloadError() }}</p>
             }
           </section>
 
@@ -228,7 +228,7 @@
           <aside class="min-w-0 space-y-4 md:sticky md:top-20">
             @if (items().length > 1) {
               <section>
-                <h2 class="mb-2 font-kufi text-[14px] font-extrabold text-plum">
+                <h2 class="mb-2 font-kufi text-[14px] font-bold text-plum">
                   شهاداتك ({{ items().length }})
                 </h2>
                 <ul class="space-y-2">
@@ -252,10 +252,10 @@
                           </svg>
                         </span>
                         <span class="min-w-0 flex-1 text-start">
-                          <span class="block truncate text-[13px] font-bold text-ink">{{
+                          <span class="block truncate text-[14px] font-bold text-ink">{{
                             item.courseTitle
                           }}</span>
-                          <span class="mt-0.5 block text-[11px] text-muted"
+                          <span class="mt-0.5 block text-[12px] text-muted"
                             ><span dir="ltr">{{ item.certificateNumber }}</span> ·
                             {{ dateText(item.issuedAt) }}</span
                           >
@@ -290,8 +290,8 @@
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <h2 class="font-kufi text-[14px] font-extrabold text-plum">اتأكد من شهادة</h2>
-                  <p class="mt-0.5 text-[11.5px] leading-6 text-muted">
+                  <h2 class="font-kufi text-[14px] font-bold text-plum">اتأكد من شهادة</h2>
+                  <p class="mt-0.5 text-[12px] leading-6 text-muted">
                     اكتب رقم الشهادة ونقولك إذا كانت صحيحة.
                   </p>
                 </div>
@@ -304,38 +304,38 @@
                   dir="ltr"
                   placeholder="Mo-"
                   aria-label="رقم الشهادة"
-                  class="min-w-0 flex-1 rounded-xl border border-line bg-bg/50 px-3 py-2.5 text-[13px] font-semibold tracking-wide focus:border-plum focus:bg-white focus:outline-none"
+                  class="min-w-0 flex-1 rounded-xl border border-line bg-bg/50 px-3 py-2.5 text-[14px] font-semibold tracking-wide focus:border-plum focus:bg-white focus:outline-none"
                 />
                 <button
                   type="submit"
                   [disabled]="checking()"
-                  class="shrink-0 cursor-pointer rounded-xl bg-mint px-4 text-[13px] font-bold text-white transition-opacity disabled:opacity-60"
+                  class="shrink-0 cursor-pointer rounded-xl bg-mint px-4 text-[14px] font-bold text-white transition-opacity disabled:opacity-60"
                 >
                   {{ checking() ? '...' : 'تحقق' }}
                 </button>
               </form>
 
               @if (checkError()) {
-                <p class="mt-3 rounded-xl bg-alert-bg px-3 py-2.5 text-[12.5px] leading-7 text-alert-ink">
+                <p class="mt-3 rounded-xl bg-alert-bg px-3 py-2.5 text-[12px] leading-7 text-alert-ink">
                   {{ checkError() }}
                 </p>
               }
               @if (checkResult(); as r) {
                 @if (r.certificateNumber) {
                   <p
-                    class="mt-3 rounded-xl bg-mint-light px-3 py-2.5 text-[12.5px] leading-7 font-semibold text-mint"
+                    class="mt-3 rounded-xl bg-mint-light px-3 py-2.5 text-[12px] leading-7 font-semibold text-mint"
                   >
                     ✓ الشهادة صحيحة · صادرة لـ {{ r.student?.fullName }} · {{ r.courseTitle }}
                   </p>
                 } @else {
-                  <p class="mt-3 rounded-xl bg-alert-bg px-3 py-2.5 text-[12.5px] leading-7 text-alert-ink">
+                  <p class="mt-3 rounded-xl bg-alert-bg px-3 py-2.5 text-[12px] leading-7 text-alert-ink">
                     مفيش شهادة بالرقم ده. راجِع الرقم وجرّب تاني.
                   </p>
                 }
               }
             </section>
 
-            <p class="px-1 text-[11.5px] leading-7 text-muted">
+            <p class="px-1 text-[12px] leading-7 text-muted">
               كل كورس بتخلّصه بتاخد عليه شهادة برقم فريد، وأي حد يقدر يتأكد منها من هنا.
             </p>
           </aside>
