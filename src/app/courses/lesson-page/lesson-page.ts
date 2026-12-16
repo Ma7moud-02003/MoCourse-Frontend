@@ -387,6 +387,11 @@ export class LessonPage implements OnInit, OnDestroy {
     return line.length > 120 ? line.slice(0, 118).trimEnd() + '…' : line;
   }
 
+  // The hero picture follows the lesson: a play button only when there is something to play.
+  heroArt(item: LessonDetails): 'play' | 'books' {
+    return item.type === 'video' && item.videoUrl ? 'play' : 'books';
+  }
+
   // A short label above the title, so the student knows what he is about to see.
   typeLabel(type: string): string {
     if (type === 'video') return 'فيديو';
