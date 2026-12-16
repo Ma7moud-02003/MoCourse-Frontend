@@ -18,7 +18,7 @@
           />
         }
         <div class="min-w-0 flex-1">
-          <p class="truncate text-[16px] font-bold">{{ courseTitle() }}</p>
+          <p class="line-clamp-2 text-[16px] font-bold leading-6">{{ courseTitle() }}</p>
           <p class="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-muted">
             <span
               class="rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
@@ -99,7 +99,7 @@
     <!-- ===== Ending the course: that is the moment the certificates go out ===== -->
     <section
       class="mt-4 rounded-[22px] border p-4 md:p-5"
-      [class]="courseFinished() ? 'border-mint bg-mint-light' : 'border-line bg-white'"
+      [class]="courseFinished() ? 'border-mint bg-mint-light' : 'border-coral bg-white'"
     >
       <div class="flex items-start gap-3">
         <span
@@ -141,7 +141,7 @@
               type="button"
               (click)="confirmFinish.set(true)"
               [disabled]="summary().lessons === 0"
-              class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-50"
+              class="cursor-pointer rounded-full bg-coral px-5 py-2.5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               إنهاء الكورس
             </button>
@@ -152,7 +152,8 @@
         } @else {
           <div class="mt-3 rounded-2xl bg-art p-3.5">
             <p class="text-[14px] font-semibold leading-7 text-plum">
-              متأكد؟ كل طالب خلّص الدروس هيتعمله شهادة على طول، وهتظهر في صفحة شهاداتي عنده.
+              متأكد؟ الكورس هيتقفل ومش هتقدر تضيف دروس جديدة إلا لما تفتحه تاني، وكل طالب خلّص
+              الدروس هيتعمله شهادة على طول وتظهر في صفحة شهاداتي عنده.
             </p>
             <div class="mt-3 flex flex-wrap gap-2">
               <button
@@ -282,56 +283,63 @@
                       }}
                     </span>
                   </button>
-                  <div class="flex w-full items-center gap-2 sm:w-auto sm:gap-3">
-                  @if (pricingId() === section.id) {
-                      <input
-                        type="number"
-                        min="10"
-                        max="10000"
-                        placeholder="سعر الوحدة"
-                        aria-label="سعر الوحدة"
-                        [value]="priceText()"
-                        (input)="priceText.set($any($event.target).value)"
-                        class="min-w-0 flex-1 rounded-xl sm:w-24 sm:flex-none border-[1.5px] border-line bg-white px-2 py-1.5 text-[14px] outline-none focus:border-plum"
-                      />
-                      <button type="button" (click)="savePrice(section)" [disabled]="sectionBusy()" class="cursor-pointer text-[12px] font-semibold text-plum">احفظ</button>
-                      <button type="button" (click)="pricingId.set(null)" class="cursor-pointer text-[12px] text-muted">إلغاء</button>
-                    } @else {
+                  <div class="relative ms-auto">
+                    <button
+                      type="button"
+                      (click)="toggleSectionMenu(section.id)"
+                      [attr.aria-expanded]="sectionMenu() === section.id"
+                      aria-haspopup="menu"
+                      [attr.aria-label]="'خيارات ' + section.title"
+                      class="grid size-9 cursor-pointer place-items-center rounded-full border border-line text-muted transition-colors hover:border-plum/40 hover:text-plum"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="5" cy="12" r="1.9" />
+                        <circle cx="12" cy="12" r="1.9" />
+                        <circle cx="19" cy="12" r="1.9" />
+                      </svg>
+                    </button>
+                    @if (sectionMenu() === section.id) {
                       <button
                         type="button"
-                        (click)="startPrice(section)"
-                        class="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[12px] font-medium text-muted hover:text-plum sm:border-0 sm:px-0 sm:py-0"
+                        class="fixed inset-0 z-10 cursor-default"
+                        aria-label="إغلاق القائمة"
+                        (click)="sectionMenu.set(null)"
+                      ></button>
+                      <div
+                        class="absolute end-0 top-10 z-20 w-44 rounded-xl border border-line bg-white p-1 shadow-[0_18px_40px_-24px_rgba(42,22,54,0.6)]"
+                        role="menu"
                       >
-                        {{ section.price ? section.price + ' ج.م' : 'السعر' }}
-                      </button>
+                        <button type="button" (click)="sectionMenu.set(null); startRename(section)"
+                          class="flex min-h-10 w-full items-center rounded-lg px-3 text-[12px] font-medium text-ink hover:bg-art" role="menuitem">تعديل الاسم</button>
+                        <button type="button" (click)="sectionMenu.set(null); startPrice(section)"
+                          class="flex min-h-10 w-full items-center rounded-lg px-3 text-[12px] font-medium text-ink hover:bg-art" role="menuitem">
+                          {{ section.price ? 'سعر الوحدة (' + section.price + ' ج.م)' : 'سعر الوحدة' }}
+                        </button>
+                        <button type="button" (click)="sectionMenu.set(null); deletingId.set(section.id)"
+                          class="flex min-h-10 w-full items-center rounded-lg px-3 text-[12px] font-medium text-[#a12b2b] hover:bg-alert-bg" role="menuitem">حذف الوحدة</button>
+                      </div>
                     }
-                    @if (pricingId() !== section.id) {
-                    <button
-                      type="button"
-                      (click)="startRename(section)"
-                      class="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[12px] font-medium text-muted hover:text-plum sm:border-0 sm:px-0 sm:py-0"
-                    >
-                      تعديل
-                    </button>
-                    <button
-                      type="button"
-                      (click)="deletingId.set(section.id)"
-                      class="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[12px] font-medium text-muted hover:text-coral sm:border-0 sm:px-0 sm:py-0"
-                    >
-                      حذف
-                    </button>
-                    }
-                    <button
-                      type="button"
-                      (click)="toggleFold(section.id)"
-                      [attr.aria-label]="folded().has(section.id) ? 'افتح الوحدة' : 'اقفل الوحدة'"
-                      class="ms-auto cursor-pointer px-2 py-1.5 text-[12px] text-muted sm:ms-0 sm:p-0"
-                    >
-                      {{ folded().has(section.id) ? '▾' : '▴' }}
-                    </button>
                   </div>
                 }
               </div>
+
+              @if (pricingId() === section.id) {
+                <div class="mt-2 flex flex-wrap items-center gap-2 rounded-xl bg-bg px-3 py-2">
+                  <label class="text-[12px] font-medium text-ink" [attr.for]="'price-' + section.id">سعر الوحدة</label>
+                  <input
+                    [id]="'price-' + section.id"
+                    type="number"
+                    min="10"
+                    max="10000"
+                    [value]="priceText()"
+                    (input)="priceText.set($any($event.target).value)"
+                    class="w-24 rounded-lg border-[1.5px] border-line bg-white px-2 py-1.5 text-[14px] outline-none focus:border-plum"
+                  />
+                  <button type="button" (click)="savePrice(section)" [disabled]="sectionBusy()"
+                    class="cursor-pointer rounded-full bg-plum px-3 py-1.5 text-[12px] font-semibold text-white disabled:opacity-60">احفظ</button>
+                  <button type="button" (click)="pricingId.set(null)" class="cursor-pointer text-[12px] text-muted">إلغاء</button>
+                </div>
+              }
 
               @if (deletingId() === section.id) {
                 <div
