@@ -147,3 +147,10 @@ body.has-shell {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-width='1.2'%3E%3Cpath d='M36 4l8 14 16-4-4 16 14 8-14 8 4 16-16-4-8 14-8-14-16 4 4-16-14-8 14-8-4-16 16 4z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
   pointer-events: none;
 }
+
+/* Tailwind v4 draws rounded-full with calc(infinity * 1px), which the browser reports
+   as 3.35544e+07px in devtools. The shape is the same pill at any real width, so pin it
+   to a value that reads correctly when someone inspects the page. */
+.rounded-full {
+  border-radius: 9999px;
+}
