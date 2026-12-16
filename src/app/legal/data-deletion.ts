@@ -12,10 +12,10 @@ import { AppFooter } from '../layout/app-footer/app-footer';
     <div class="flex min-h-dvh flex-col">
       <main class="mx-auto w-full max-w-[720px] flex-1 px-5 py-10 leading-[1.9]">
         <a routerLink="/" class="text-[14px] font-bold text-plum">MoCourse</a>
-        <h1 class="mt-4 mb-1 text-[28px] font-bold">مسح بياناتك</h1>
-        <p class="mb-6 text-[13px] text-muted">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
+        <h1 class="mt-4 mb-1 text-[34px] font-bold">مسح بياناتك</h1>
+        <p class="mb-6 text-[14px] text-muted">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
 
-        <h2 class="mt-6 mb-2 text-[18px] font-bold">امسح حسابك بنفسك</h2>
+        <h2 class="mt-6 mb-2 text-[20px] font-bold">امسح حسابك بنفسك</h2>
         <ol class="my-4 list-decimal space-y-1 ps-6">
           <li>سجّل دخولك على MoCourse.</li>
           <li>افتح صفحة «حسابي».</li>
@@ -25,13 +25,13 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           </li>
         </ol>
 
-        <h2 class="mt-6 mb-2 text-[18px] font-bold">إيه اللي بيتمسح</h2>
+        <h2 class="mt-6 mb-2 text-[20px] font-bold">إيه اللي بيتمسح</h2>
         <p>
           بيانات حسابك (الاسم، الإيميل، كلمة السر المشفرة، الصورة)، وتقدّمك في الدروس، وإشعاراتك،
           ومراجعاتك، ورسايلك، وبيانات صفحتك العامة لو كنت مدرّس. المسح نهائي ومش ممكن الرجوع فيه.
         </p>
 
-        <h2 class="mt-6 mb-2 text-[18px] font-bold">إمتى الحذف بيتوقف</h2>
+        <h2 class="mt-6 mb-2 text-[20px] font-bold">إمتى الحذف بيتوقف</h2>
         <p>فيه حالات بنرفض فيها الحذف من المنصة، وكلها مرتبطة بحقوق ناس تانية أو بنتايج مسجلة:</p>
         <ul class="mt-2 list-disc space-y-1 ps-6">
           <li>
@@ -48,7 +48,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <a routerLink="/contact" class="font-bold text-plum">تواصل معنا</a>، وبنشوف الطلب.
         </p>
 
-        <h2 class="mt-6 mb-2 text-[18px] font-bold">حاجات بتفضل بعد الحذف</h2>
+        <h2 class="mt-6 mb-2 text-[20px] font-bold">حاجات بتفضل بعد الحذف</h2>
         <p>
           بيانات حسابك (الاسم والإيميل وكلمة السر والصورة والتقدّم والمراجعات والرسايل) بتتمسح خلال
           ٢٠ يوم من الحذف.
@@ -58,12 +58,12 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           سنين بعد الحذف لأنها سجلات محاسبية مطلوبة قانونًا، وبعدها بتتمسح هي كمان.
         </p>
 
-        <h2 class="mt-6 mb-2 text-[18px] font-bold">بعد حذف الحساب</h2>
+        <h2 class="mt-6 mb-2 text-[20px] font-bold">بعد حذف الحساب</h2>
         <p>
           حذف حساب MoCourse يمسح البيانات المسجلة على المنصة حسب التفاصيل أعلاه.
         </p>
 
-        <p class="mt-8 text-[13px] text-muted">
+        <p class="mt-8 text-[14px] text-muted">
           تفاصيل أكتر عن البيانات وحقوقك في
           <a routerLink="/privacy" class="font-bold text-plum">سياسة الخصوصية</a>.
         </p>

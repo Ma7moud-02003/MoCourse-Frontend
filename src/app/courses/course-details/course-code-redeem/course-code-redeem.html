@@ -8,11 +8,11 @@
         </svg>
       </span>
       <div class="min-w-0">
-        <p class="font-kufi text-[15px] font-extrabold text-mint">الكود اتفعّل</p>
-        <p class="mt-1 text-[13px] leading-7 text-ink">{{ result.message }}</p>
+        <p class="font-kufi text-[14px] font-bold text-mint-ink">الكود اتفعّل</p>
+        <p class="mt-1 text-[14px] leading-7 text-ink">{{ result.message }}</p>
         <a
           [routerLink]="['/courses', result.courseId]"
-          class="mt-2 inline-block rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-plum-dark"
+          class="mt-2 inline-block rounded-full bg-plum px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark"
           >افتح الكورس</a
         >
       </div>
@@ -24,18 +24,18 @@
       class="flex w-full cursor-pointer items-center justify-between gap-3 text-start"
     >
       <span class="min-w-0">
-        <span class="block font-kufi text-[15px] font-black">عندك كود اشتراك؟</span>
-        <span class="mt-0.5 block text-[12.5px] text-muted">المدرّس ممكن يكون باعتك كود بدل الدفع.</span>
+        <span class="block font-kufi text-[14px] font-bold">عندك كود اشتراك؟</span>
+        <span class="mt-0.5 block text-[12px] text-muted">المدرّس ممكن يكون باعتك كود بدل الدفع.</span>
       </span>
       <span
         aria-hidden="true"
-        class="grid size-9 shrink-0 place-items-center rounded-full bg-art text-[18px] font-bold text-plum"
+        class="grid size-9 shrink-0 place-items-center rounded-full bg-art text-[20px] font-bold text-plum"
         >+</span
       >
     </button>
   } @else {
     <div class="flex items-center justify-between gap-3">
-      <p class="font-kufi text-[15px] font-black">فعّل كود الاشتراك</p>
+      <p class="font-kufi text-[14px] font-bold">فعّل كود الاشتراك</p>
       <button
         type="button"
         (click)="open.set(false)"
@@ -44,7 +44,7 @@
         إغلاق
       </button>
     </div>
-    <p class="mt-1 text-[12.5px] leading-6 text-muted">
+    <p class="mt-1 text-[12px] leading-6 text-muted">
       اكتب الكود اللي المدرّس بعتهولك. الكود بيتستخدم مرة واحدة وبيفتح الكورس أو الوحدة اللي المدرّس
       حددها على طول.
     </p>
@@ -63,7 +63,7 @@
         [value]="code()"
         (input)="type($any($event.target).value)"
         (keydown.enter)="redeem()"
-        class="w-full flex-1 rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-center text-[17px] font-bold tracking-[0.35em] text-ink outline-none placeholder:font-normal placeholder:tracking-[0.2em] placeholder:text-muted/60 focus:border-plum"
+        class="w-full flex-1 rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-center text-[16px] font-bold tracking-[0.35em] text-ink outline-none placeholder:font-normal placeholder:tracking-[0.2em] placeholder:text-muted/60 focus:border-plum"
       />
       <button
         type="button"
@@ -75,7 +75,7 @@
       </button>
     </div>
     @if (problem()) {
-      <p class="mt-2 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[12.5px] leading-6 text-alert-ink" role="alert">
+      <p class="mt-2 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[12px] leading-6 text-alert-ink" role="alert">
         {{ problem() }}
       </p>
     }

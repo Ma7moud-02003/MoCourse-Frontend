@@ -15,9 +15,9 @@ import { Component, input } from '@angular/core';
       <div class="relative flex items-center justify-between gap-4 px-5 py-5 md:px-8 md:py-6">
         <div class="min-w-0">
           @if (eyebrow()) {
-            <p class="text-[13px] font-semibold text-sun">{{ eyebrow() }}</p>
+            <p class="text-[14px] font-semibold text-white/80">{{ eyebrow() }}</p>
           }
-          <h1 class="mt-0.5 font-kufi text-[24px] leading-[1.4] font-black md:text-[30px]">
+          <h1 class="mt-0.5 font-kufi text-[26px] leading-[1.4] font-bold md:text-[34px]">
             {{ title() }}
           </h1>
           @if (sub()) {

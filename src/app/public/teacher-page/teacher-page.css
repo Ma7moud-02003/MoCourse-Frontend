@@ -17,8 +17,12 @@
 }
 
 .marker {
-  background: linear-gradient(transparent 62%, var(--color-mint) 62% 92%, transparent 92%);
-  padding: 0 4px;
+  /* A thick rule under the words instead of a band behind them: the band cut the Arabic
+     descenders (ي، ر، ج). The padding keeps the letters clear of the rule. */
+  border-bottom: 6px solid var(--color-mint);
+  padding: 0 2px 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 /* a lecture ticket: two round bites where the price stub is torn off */

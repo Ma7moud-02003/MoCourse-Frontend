@@ -19,7 +19,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">التحويلات</h1>
+        <h1 class="mt-6 text-[26px] font-bold">التحويلات</h1>
         <p class="mt-1 text-[14px] text-muted">
           كل تحويلات المدرّسين، كورسات وكتب. تقدر تقبل أو ترفض بدلهم، والقرار بيتسجّل باسمك.
         </p>
@@ -60,7 +60,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
             aria-label="لحد تاريخ"
             class="rounded-xl border-[1.5px] border-line bg-white px-3 py-2.5 text-[14px] outline-none focus:border-plum"
           />
-          <label class="flex items-center gap-2 whitespace-nowrap px-1 text-[13.5px]">
+          <label class="flex items-center gap-2 whitespace-nowrap px-1 text-[14px]">
             <input type="checkbox" [checked]="suspicious()" (change)="suspicious.set($any($event.target).checked); search()" />
             المشبوهة بس
           </label>
@@ -72,28 +72,28 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنجيب التحويلات...</p>
         } @else {
-          <p class="mt-4 text-[13.5px] text-muted">
+          <p class="mt-4 text-[14px] text-muted">
             {{ total() }} تحويل، مجموعهم {{ totalAmount() }} ج.م
           </p>
           @if (items().length === 0) {
-            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] leading-7 text-muted">مفيش تحويلات بالفلاتر دي.</p>
+            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[14px] leading-7 text-muted">مفيش تحويلات بالفلاتر دي.</p>
           }
           <ul class="mt-3 space-y-3">
             @for (t of items(); track t.id) {
               <li class="rounded-[18px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p class="text-[14.5px] font-semibold">{{ t.student.name }}</p>
-                    <p class="mt-0.5 text-[12.5px] text-muted" dir="ltr">{{ t.student.email }}</p>
+                    <p class="text-[14px] font-semibold">{{ t.student.name }}</p>
+                    <p class="mt-0.5 text-[12px] text-muted" dir="ltr">{{ t.student.email }}</p>
                   </div>
                   <div class="flex items-center gap-2">
-                    <span class="text-[12.5px] text-muted">{{ date(t.submittedAt) }}</span>
-                    <span class="rounded-full bg-art px-3 py-1 text-[12.5px] font-semibold text-plum">{{ t.amount }} ج.م</span>
+                    <span class="text-[12px] text-muted">{{ date(t.submittedAt) }}</span>
+                    <span class="rounded-full bg-art px-3 py-1 text-[12px] font-semibold text-plum">{{ t.amount }} ج.م</span>
                     <span
                       [class]="
-                        'rounded-full px-3 py-1 text-[12.5px] font-semibold ' +
+                        'rounded-full px-3 py-1 text-[12px] font-semibold ' +
                         (t.status === 'PAID'
-                          ? 'bg-mint-light text-mint'
+                          ? 'bg-mint-light text-mint-ink'
                           : t.status === 'FAILED'
                             ? 'bg-alert-bg text-alert-ink'
                             : 'bg-bg text-muted')
@@ -104,7 +104,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
                   </div>
                 </div>
 
-                <p class="mt-2 text-[13px]">
+                <p class="mt-2 text-[14px]">
                   @if (t.kind === 'book') {
                     الكتاب: <span class="font-semibold">{{ t.book?.title }}</span>
                   } @else {
@@ -112,7 +112,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
                   }
                   — المدرّس: <span class="font-semibold">{{ t.teacher.name }}</span>
                 </p>
-                <p class="mt-1 text-[12.5px] text-muted">
+                <p class="mt-1 text-[12px] text-muted">
                   {{ method(t.paymentMethod) }}
                   @if (t.transactionId) {
                     — رقم العملية <span class="font-semibold text-ink">{{ t.transactionId }}</span>
@@ -123,7 +123,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
                 </p>
 
                 @if (t.suspicious || t.amountMismatch) {
-                  <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12.5px] leading-6 text-alert-ink">
+                  <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12px] leading-6 text-alert-ink">
                     ⚠️
                     @if (t.suspicious && t.suspiciousReason) {
                       {{ t.suspiciousReason }}
@@ -136,7 +136,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
 
                 <div class="mt-3 flex flex-wrap items-center gap-2">
                   @if (t.proofUrl) {
-                    <a [href]="t.proofUrl" target="_blank" rel="noopener" class="text-[12.5px] font-medium text-plum underline">
+                    <a [href]="t.proofUrl" target="_blank" rel="noopener" class="text-[12px] font-medium text-plum underline">
                       شوف صورة التحويل
                     </a>
                   }
@@ -165,7 +165,7 @@ import { adminError, dateText, methodText, statusText } from './admin-text';
         }
 
         @if (note()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
         }
       </main>
       <app-footer />

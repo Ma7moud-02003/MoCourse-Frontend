@@ -20,18 +20,18 @@
       <div class="space-y-4">
         <section class="rounded-[22px] border border-line bg-white p-5 md:p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-[17px] font-bold">الأساسيات</h2>
+            <h2 class="text-[16px] font-bold">الأساسيات</h2>
             <span
-              class="flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white"
+              class="flex size-7 items-center justify-center rounded-full bg-plum text-[14px] font-bold text-white"
               >1</span
             >
           </div>
-          <p class="mt-1 text-[13px] text-muted">
+          <p class="mt-1 text-[14px] text-muted">
             اسم واضح ووصف بسيط يخلّوا الطالب يفهم هو هياخد إيه.
           </p>
           <div class="mt-4 grid gap-4 md:grid-cols-2">
             <label class="block md:col-span-2">
-              <span class="text-[13px] font-medium">اسم الكورس</span>
+              <span class="text-[14px] font-medium">اسم الكورس</span>
               <input
                 type="text"
                 [value]="title()"
@@ -39,13 +39,13 @@
                 placeholder="مثال: أساسيات البرمجة بلغة بايثون"
                 class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
               />
-              <span class="mt-1 block text-[11.5px] text-muted"
+              <span class="mt-1 block text-[12px] text-muted"
                 >من 5 إلى 150 حرف · {{ title().length }}</span
               >
             </label>
 
             <label class="block">
-              <span class="text-[13px] font-medium">التصنيف</span>
+              <span class="text-[14px] font-medium">التصنيف</span>
               <select
                 [value]="categoryId() ?? ''"
                 (change)="categoryId.set(+$any($event.target).value)"
@@ -58,16 +58,16 @@
             </label>
 
             <div>
-              <span class="text-[13px] font-medium">الصف الدراسي</span>
+              <span class="text-[14px] font-medium">الصف الدراسي</span>
               <div class="mt-1.5 grid grid-cols-3 gap-2">
                 @for (item of levels; track item.value) {
                   <button
                     type="button"
                     (click)="level.set(item.value)"
-                    class="flex-1 cursor-pointer rounded-xl border-[1.5px] px-2 py-2.5 text-[13.5px] font-medium transition-colors"
+                    class="flex-1 cursor-pointer rounded-xl border-[1.5px] px-2 py-2.5 text-[14px] font-medium transition-colors"
                     [class]="
                       level() === item.value
-                        ? 'border-mint bg-mint-light text-mint'
+                        ? 'border-mint bg-mint-light text-mint-ink'
                         : 'border-line bg-white text-ink hover:border-plum/40'
                     "
                   >
@@ -78,7 +78,7 @@
             </div>
 
             <label class="block md:col-span-2">
-              <span class="text-[13px] font-medium">وصف الكورس</span>
+              <span class="text-[14px] font-medium">وصف الكورس</span>
               <textarea
                 rows="4"
                 [value]="describtion()"
@@ -86,7 +86,7 @@
                 placeholder="الطالب هيتعلم إيه في الكورس ده؟"
                 class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum leading-7"
               ></textarea>
-              <span class="mt-1 block text-[11.5px] text-muted"
+              <span class="mt-1 block text-[12px] text-muted"
                 >من 20 إلى 4000 حرف · {{ describtion().length }}</span
               >
             </label>
@@ -95,13 +95,13 @@
 
         <section class="rounded-[22px] border border-line bg-white p-5 md:p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-[17px] font-bold">صورة الكورس</h2>
+            <h2 class="text-[16px] font-bold">صورة الكورس</h2>
             <span
-              class="flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white"
+              class="flex size-7 items-center justify-center rounded-full bg-plum text-[14px] font-bold text-white"
               >2</span
             >
           </div>
-          <p class="mt-1 text-[13px] text-muted">أول حاجة الطالب بيشوفها. اختار صورة واضحة.</p>
+          <p class="mt-1 text-[14px] text-muted">أول حاجة الطالب بيشوفها. اختار صورة واضحة.</p>
           <label
             class="mt-4 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-colors"
             [class]="dragging() ? 'border-plum bg-art' : 'border-plum/30 bg-bg'"
@@ -115,7 +115,7 @@
                 alt="الصورة المختارة"
                 class="h-32 rounded-xl object-cover"
               />
-              <span class="text-[12.5px] text-mint"
+              <span class="text-[12px] text-mint-ink"
                 >{{ thumbnail()?.name || 'الصورة الحالية' }} · اضغط لتغييرها</span
               >
             } @else {
@@ -128,16 +128,16 @@
 
         <section class="rounded-[22px] border border-line bg-white p-5 md:p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-[17px] font-bold">السعر والمدة</h2>
+            <h2 class="text-[16px] font-bold">السعر والمدة</h2>
             <span
-              class="flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white"
+              class="flex size-7 items-center justify-center rounded-full bg-plum text-[14px] font-bold text-white"
               >3</span
             >
           </div>
-          <p class="mt-1 text-[13px] text-muted">الدفع بيتم بتحويل مباشر ليك، وإنت اللي بتأكده.</p>
+          <p class="mt-1 text-[14px] text-muted">الدفع بيتم بتحويل مباشر ليك، وإنت اللي بتأكده.</p>
           <div class="mt-4 grid gap-4 md:grid-cols-2">
             <label class="block">
-              <span class="text-[13px] font-medium">السعر (جنيه)</span>
+              <span class="text-[14px] font-medium">السعر (جنيه)</span>
               <input
                 type="number"
                 min="100"
@@ -147,10 +147,10 @@
                 placeholder="350"
                 class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
               />
-              <span class="mt-1 block text-[11.5px] text-muted">من 100 إلى 10000</span>
+              <span class="mt-1 block text-[12px] text-muted">من 100 إلى 10000</span>
             </label>
             <label class="block">
-              <span class="text-[13px] font-medium">سعر بعد الخصم (اختياري)</span>
+              <span class="text-[14px] font-medium">سعر بعد الخصم (اختياري)</span>
               <input
                 type="number"
                 min="100"
@@ -160,10 +160,10 @@
                 placeholder="250"
                 class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
               />
-              <span class="mt-1 block text-[11.5px] text-muted">من 100 إلى 10000</span>
+              <span class="mt-1 block text-[12px] text-muted">من 100 إلى 10000</span>
             </label>
             <label class="block">
-              <span class="text-[13px] font-medium">طريقة البيع</span>
+              <span class="text-[14px] font-medium">طريقة البيع</span>
               <select
                 [value]="sellMode()"
                 (change)="sellMode.set($any($event.target).value)"
@@ -173,10 +173,10 @@
                 <option value="SECTION">بالوحدات فقط</option>
                 <option value="BOTH">كامل أو بالوحدة</option>
               </select>
-              <span class="mt-1 block text-[11.5px] text-muted">سعر كل وحدة بتحدده من صفحة محتوى الكورس.</span>
+              <span class="mt-1 block text-[12px] text-muted">سعر كل وحدة بتحدده من صفحة محتوى الكورس.</span>
             </label>
             <label class="block">
-              <span class="text-[13px] font-medium">مدة الكورس (بالساعات)</span>
+              <span class="text-[14px] font-medium">مدة الكورس (بالساعات)</span>
               <input
                 type="number"
                 min="5"
@@ -186,20 +186,20 @@
                 placeholder="24"
                 class="mt-1.5 w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2.5 text-[14px] outline-none placeholder:text-muted/70 focus:border-plum"
               />
-              <span class="mt-1 block text-[11.5px] text-muted">من 5 إلى 1000 ساعة</span>
+              <span class="mt-1 block text-[12px] text-muted">من 5 إلى 1000 ساعة</span>
             </label>
           </div>
         </section>
 
         <section class="rounded-[22px] border border-line bg-white p-5 md:p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-[17px] font-bold">هيتعلم إيه الطالب؟</h2>
+            <h2 class="text-[16px] font-bold">هيتعلم إيه الطالب؟</h2>
             <span
-              class="flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white"
+              class="flex size-7 items-center justify-center rounded-full bg-plum text-[14px] font-bold text-white"
               >4</span
             >
           </div>
-          <p class="mt-1 text-[13px] text-muted">اكتب نقاط قصيرة. لازم نقطة واحدة على الأقل.</p>
+          <p class="mt-1 text-[14px] text-muted">اكتب نقاط قصيرة. لازم نقطة واحدة على الأقل.</p>
           <div class="mt-4 space-y-2.5">
             @for (point of covers(); track $index) {
               <div class="flex items-center gap-2">
@@ -224,7 +224,7 @@
           <button
             type="button"
             (click)="addPoint('covers')"
-            class="mt-3 cursor-pointer text-[13px] font-semibold text-plum"
+            class="mt-3 cursor-pointer text-[14px] font-semibold text-plum"
           >
             + أضف نقطة
           </button>
@@ -232,13 +232,13 @@
 
         <section class="rounded-[22px] border border-line bg-white p-5 md:p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-[17px] font-bold">المتطلبات</h2>
+            <h2 class="text-[16px] font-bold">المتطلبات</h2>
             <span
-              class="flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white"
+              class="flex size-7 items-center justify-center rounded-full bg-plum text-[14px] font-bold text-white"
               >5</span
             >
           </div>
-          <p class="mt-1 text-[13px] text-muted">
+          <p class="mt-1 text-[14px] text-muted">
             إيه اللي الطالب محتاج يعرفه قبل ما يبدأ؟ لازم نقطة واحدة على الأقل.
           </p>
           <div class="mt-4 space-y-2.5">
@@ -265,7 +265,7 @@
           <button
             type="button"
             (click)="addPoint('requirements')"
-            class="mt-3 cursor-pointer text-[13px] font-semibold text-plum"
+            class="mt-3 cursor-pointer text-[14px] font-semibold text-plum"
           >
             + أضف متطلب
           </button>
@@ -273,13 +273,13 @@
 
         <section class="rounded-[22px] border border-line bg-white p-5 md:p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-[17px] font-bold">جروب الكورس على واتساب</h2>
+            <h2 class="text-[16px] font-bold">جروب الكورس على واتساب</h2>
             <span
-              class="flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white"
+              class="flex size-7 items-center justify-center rounded-full bg-plum text-[14px] font-bold text-white"
               >6</span
             >
           </div>
-          <p class="mt-1 text-[13px] text-muted">
+          <p class="mt-1 text-[14px] text-muted">
             اختياري. حط رابط دعوة جروب الكورس، وهيظهر للطلاب المشتركين زرار "جروب الكورس على واتساب" في صفحة الكورس. سيبه فاضي لو مفيش جروب.
           </p>
           <input
@@ -296,19 +296,19 @@
             [class.border-coral]="whatsappWrong()"
           />
           @if (whatsappWrong()) {
-            <p class="mt-2 text-[12.5px] leading-6 text-coral">{{ whatsappHint }}</p>
+            <p class="mt-2 text-[12px] leading-6 text-coral">{{ whatsappHint }}</p>
           }
         </section>
 
         <section class="rounded-[22px] border border-line bg-white p-5 md:p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-[17px] font-bold">النشر</h2>
+            <h2 class="text-[16px] font-bold">النشر</h2>
             <span
-              class="flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white"
+              class="flex size-7 items-center justify-center rounded-full bg-plum text-[14px] font-bold text-white"
               >7</span
             >
           </div>
-          <p class="mt-1 text-[13px] text-muted">
+          <p class="mt-1 text-[14px] text-muted">
             الكورس بيتنشر لما يكون فيه وحدة وفيها درس واحد على الأقل بمحتوى (فيديو مرفوع أو ملف أو نص).
           </p>
           @if (courseId !== null) {
@@ -328,14 +328,14 @@
               />
             </label>
           } @else {
-            <p class="mt-4 rounded-xl bg-bg px-4 py-3.5 text-[13px] leading-7 text-muted">
+            <p class="mt-4 rounded-xl bg-bg px-4 py-3.5 text-[14px] leading-7 text-muted">
               الكورس هيتحفظ مسودة. بعد ما تضيف الدروس بتنشره من صفحة المحتوى بضغطة واحدة.
             </p>
           }
         </section>
 
         @if (errorText()) {
-          <p class="rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">
+          <p class="rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">
             {{ errorText() }}
           </p>
         }
@@ -384,8 +384,8 @@
             }
             <div class="p-4">
               <p class="text-[12px] text-plum">{{ categoryName() || 'التصنيف' }}</p>
-              <p class="mt-1 text-[15px] font-bold leading-7">{{ title() || 'اسم الكورس' }}</p>
-              <p class="mt-1 text-[15px] font-bold">
+              <p class="mt-1 text-[14px] font-bold leading-7">{{ title() || 'اسم الكورس' }}</p>
+              <p class="mt-1 text-[14px] font-bold">
                 {{ shownPrice() || 0 }} ج.م
                 @if (discountPrice() && Number(discountPrice()) > 0) {
                   <span class="ms-1 text-[12px] font-normal text-muted line-through">{{
@@ -405,16 +405,16 @@
               [style.width.%]="percent()"
             ></div>
           </div>
-          <ul class="mt-3 space-y-1.5 text-[13px]">
+          <ul class="mt-3 space-y-1.5 text-[14px]">
             @for (check of checks(); track check.label) {
-              <li [class]="check.done ? 'text-mint font-medium' : 'text-muted'">
+              <li [class]="check.done ? 'text-mint-ink font-medium' : 'text-muted'">
                 {{ check.done ? '✓' : '○' }} {{ check.label }}
               </li>
             }
           </ul>
         </div>
 
-        <p class="rounded-[22px] bg-mint-light p-4 text-[13px] leading-7 text-mint">
+        <p class="rounded-[22px] bg-mint-light p-4 text-[14px] leading-7 text-mint-ink">
           بعد الإنشاء هتضيف الوحدات والدروس. أول درس هو أصعب خطوة، وبعدها بتمشي.
         </p>
       </aside>

@@ -5,7 +5,7 @@ import { Component, input, output } from '@angular/core';
   selector: 'app-admin-pager',
   template: `
     @if (pages() > 1) {
-      <div class="mt-4 flex items-center justify-center gap-3 text-[13px]">
+      <div class="mt-4 flex items-center justify-center gap-3 text-[14px]">
         <button
           type="button"
           [disabled]="page() <= 1"

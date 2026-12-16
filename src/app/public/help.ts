@@ -12,29 +12,29 @@ import { AppFooter } from '../layout/app-footer/app-footer';
     <div class="flex min-h-dvh flex-col">
       <main class="mx-auto w-full max-w-[720px] flex-1 px-5 py-10 leading-[1.9]">
         <a routerLink="/" class="text-[14px] font-bold text-plum">MoCourse</a>
-        <h1 class="mt-4 mb-6 text-[28px] font-bold">المساعدة</h1>
+        <h1 class="mt-4 mb-6 text-[34px] font-bold">المساعدة</h1>
 
-        <h2 class="mb-2 text-[18px] font-bold">للطلاب</h2>
+        <h2 class="mb-2 text-[20px] font-bold">للطلاب</h2>
         <div class="space-y-2">
           @for (q of student; track q.q) {
             <details class="rounded-[14px] border border-line bg-white px-4 py-3">
-              <summary class="cursor-pointer text-[14.5px] font-semibold">{{ q.q }}</summary>
+              <summary class="cursor-pointer text-[14px] font-semibold">{{ q.q }}</summary>
               <p class="mt-2 text-[14px] text-muted">{{ q.a }}</p>
             </details>
           }
         </div>
 
-        <h2 class="mt-8 mb-2 text-[18px] font-bold">للمدرّسين</h2>
+        <h2 class="mt-8 mb-2 text-[20px] font-bold">للمدرّسين</h2>
         <div class="space-y-2">
           @for (q of teacher; track q.q) {
             <details class="rounded-[14px] border border-line bg-white px-4 py-3">
-              <summary class="cursor-pointer text-[14.5px] font-semibold">{{ q.q }}</summary>
+              <summary class="cursor-pointer text-[14px] font-semibold">{{ q.q }}</summary>
               <p class="mt-2 text-[14px] text-muted">{{ q.a }}</p>
             </details>
           }
         </div>
 
-        <h2 class="mt-8 mb-2 text-[18px] font-bold">شكاوى واقتراحات</h2>
+        <h2 class="mt-8 mb-2 text-[20px] font-bold">شكاوى واقتراحات</h2>
         <div class="rounded-[18px] border border-line bg-white p-4">
           @if (isTeacher()) {
             <p>عندك مشكلة أو فكرة؟ ابعتها للإدارة وهنرد عليك وهيجيلك إشعار.</p>

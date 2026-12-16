@@ -15,10 +15,10 @@ import { AppFooter } from '../layout/app-footer/app-footer';
     <div class="flex min-h-dvh flex-col">
       <main class="mx-auto w-full max-w-[720px] flex-1 px-5 py-10 leading-[1.9]">
         <a routerLink="/" class="text-[14px] font-bold text-plum">MoCourse</a>
-        <h1 class="mt-4 mb-1 text-[28px] font-bold">سياسة الخصوصية</h1>
-        <p class="mb-6 text-[13px] text-muted">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
+        <h1 class="mt-4 mb-1 text-[34px] font-bold">سياسة الخصوصية</h1>
+        <p class="mb-6 text-[14px] text-muted">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
 
-        <div class="rounded-[18px] border border-line bg-art/50 px-4 py-3.5 text-[13.5px]">
+        <div class="rounded-[18px] border border-line bg-art/50 px-4 py-3.5 text-[14px]">
           الخلاصة: بنجمع اللي محتاجينه عشان الحساب والكورسات والامتحانات والاشتراكات تشتغل. مبنبيعش
           بياناتك ومبنستخدمهاش في إعلانات، ومفيش أدوات تتبع على المنصة. التفاصيل تحت.
         </div>
@@ -34,9 +34,9 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           المنوفية، مصر، للتواصل: <span dir="ltr">mocourseplatform@gmail.com</span>.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">١. البيانات اللي بنجمعها</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">١. البيانات اللي بنجمعها</h2>
 
-        <h3 class="mt-4 mb-1 text-[15.5px] font-bold">بيانات الحساب</h3>
+        <h3 class="mt-4 mb-1 text-[16px] font-bold">بيانات الحساب</h3>
         <ul class="list-disc space-y-1 ps-6">
           <li>الاسم الكامل، البريد الإلكتروني، ونوع الحساب (طالب، مدرّس، مساعد، أدمن).</li>
           <li>كلمة السر متخزنة مشفّرة (bcrypt)، يعني محدش يقدر يقراها، لا إحنا ولا أي حد تاني.</li>
@@ -48,20 +48,20 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <li>المنصة ملهاش حقل رقم تليفون للحساب.</li>
         </ul>
 
-        <h3 class="mt-4 mb-1 text-[15.5px] font-bold">بيانات المدرّس العامة</h3>
+        <h3 class="mt-4 mb-1 text-[16px] font-bold">بيانات المدرّس العامة</h3>
         <p>
           المدرّس بيقدر يحط صفحة عامة بتظهر لأي زائر: اسمه، صورته، رابط صفحته، نبذة عنه، المدينة،
           والمادة اللي بيدرّسها. البيانات دي اختيارية وبيتحكم فيها من إعداداته.
         </p>
 
-        <h3 class="mt-4 mb-1 text-[15.5px] font-bold">بيانات الدفع الخاصة بالمدرّس</h3>
+        <h3 class="mt-4 mb-1 text-[16px] font-bold">بيانات الدفع الخاصة بالمدرّس</h3>
         <p>
           المدرّس بيحط أرقامه اللي بيستقبل عليها التحويلات (إنستاباي، فودافون كاش، أورنج كاش، أو رقم
           حساب بنكي) واسم صاحب الحساب. الأرقام دي بتظهر للطالب اللي داخل يدفع في كورس من كورسات
           المدرّس ده بس.
         </p>
 
-        <h3 class="mt-4 mb-1 text-[15.5px] font-bold">الاشتراكات والمدفوعات</h3>
+        <h3 class="mt-4 mb-1 text-[16px] font-bold">الاشتراكات والمدفوعات</h3>
         <p>
           لما تطلب اشتراك بنحفظ: الكورس أو الوحدة اللي طلبتها، المبلغ، طريقة الدفع، رقم عملية
           التحويل، صورة إثبات التحويل اللي بترفعها، وقت رفعها، حالة الطلب (منتظر، مقبول، مرفوض)، سبب
@@ -69,7 +69,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           الصورة متستخدمش في طلبين.
         </p>
 
-        <h3 class="mt-4 mb-1 text-[15.5px] font-bold">بيانات التعلّم</h3>
+        <h3 class="mt-4 mb-1 text-[16px] font-bold">بيانات التعلّم</h3>
         <ul class="list-disc space-y-1 ps-6">
           <li>
             تقدّمك: آخر ثانية وصلتلها في كل درس، هل الدرس اتخلّص، وتواريخ البدء والإنهاء ونسبة إتمام
@@ -86,25 +86,25 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <li>الشهادات: رقم الشهادة، تاريخ الإصدار، تاريخ إتمام الكورس، واسم الكورس.</li>
         </ul>
 
-        <h3 class="mt-4 mb-1 text-[15.5px] font-bold">الرسائل والشكاوى</h3>
+        <h3 class="mt-4 mb-1 text-[16px] font-bold">الرسائل والشكاوى</h3>
         <p>
           بنحفظ الرسائل النصية بين الطالب والمدرّس ووقت قراءتها، والشكاوى والاقتراحات اللي بتتبعت
           للإدارة (الموضوع والنص ورد الإدارة).
         </p>
 
-        <h3 class="mt-4 mb-1 text-[15.5px] font-bold">الإشعارات وسجلات الإدارة</h3>
+        <h3 class="mt-4 mb-1 text-[16px] font-bold">الإشعارات وسجلات الإدارة</h3>
         <p>
           بنحفظ الإشعارات اللي بتوصلك، وسجل بالإجراءات اللي بيعملها الأدمن على المنصة (مين عمل إيه
           وامتى)، عشان نقدر نراجع أي قرار.
         </p>
 
-        <h3 class="mt-4 mb-1 text-[15.5px] font-bold">المحتوى اللي بيرفعه المدرّس</h3>
+        <h3 class="mt-4 mb-1 text-[16px] font-bold">المحتوى اللي بيرفعه المدرّس</h3>
         <p>
           فيديوهات الدروس بتتخزن على Bunny Stream، والصور وملفات PDF وإثباتات التحويل بتتخزن على
           Cloudinary.
         </p>
 
-        <h3 class="mt-4 mb-1 text-[15.5px] font-bold">بيانات تقنية</h3>
+        <h3 class="mt-4 mb-1 text-[16px] font-bold">بيانات تقنية</h3>
         <ul class="list-disc space-y-1 ps-6">
           <li>
             توكن تسجيل الدخول بيتخزن في متصفحك (localStorage) مش في كوكي، وصلاحيته ساعتين من الدخول،
@@ -125,7 +125,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <li>مفيش على المنصة أدوات تحليلات أو إعلانات أو بكسل تتبع.</li>
         </ul>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٢. بنستخدم البيانات ليه</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٢. بنستخدم البيانات ليه</h2>
         <ul class="list-disc space-y-1 ps-6">
           <li>تشغيل حسابك: التسجيل، تسجيل الدخول، وتأكيد الإيميل.</li>
           <li>عرض الكورسات والدروس، وحفظ تقدّمك، وإصدار الشهادات.</li>
@@ -144,7 +144,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           المنصة (تحت).
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٣. مين بيشوف إيه</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٣. مين بيشوف إيه</h2>
         <ul class="list-disc space-y-1 ps-6">
           <li>
             <span class="font-semibold">المدرّس:</span> الطلاب المشتركين في كورساته (الاسم والإيميل
@@ -170,7 +170,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           </li>
         </ul>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٤. المشاركة مع مزودي الخدمة</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٤. المشاركة مع مزودي الخدمة</h2>
         <p>بنستخدم خدمات من شركات تانية عشان المنصة تشتغل، ودي اللي بيوصلها جزء من البيانات:</p>
         <ul class="mt-2 list-disc space-y-1 ps-6">
           <li><span class="font-semibold">Vercel:</span> استضافة السيرفر (API).</li>
@@ -197,13 +197,13 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           اتباعت أو اندمجت مع جهة تانية، ممكن البيانات تنتقل، وساعتها بنبلّغك.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٥. فين بتتخزن البيانات</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٥. فين بتتخزن البيانات</h2>
         <p>
           قاعدة البيانات والملفات بتتخزن عند مزودي الخدمة اللي فوق، والتخزين عندهم بره مصر. استخدام
           الخدمة معناه إنك موافق على نقل بياناتك للاستضافة دي، لأنها الطريقة الوحيدة لتشغيل المنصة.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٦. مدة الاحتفاظ</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٦. مدة الاحتفاظ</h2>
         <p>
           بيانات حسابك بتفضل محفوظة طول ما الحساب شغال. لما تمسح حسابك، بيانات الحساب (الاسم
           والإيميل وكلمة السر والصورة والتقدّم والمراجعات والرسايل) بتتمسح خلال ٢٠ يوم من الحذف.
@@ -216,7 +216,7 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           مفيش مدة صلاحية للحساب نفسه: الحساب اللي مش بيتمسح بياناته بتفضل موجودة طول ما هو شغال.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٧. حقوقك</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٧. حقوقك</h2>
         <ul class="list-disc space-y-1 ps-6">
           <li>تعرف إيه البيانات اللي عندنا عنك، وتطلب نسخة منها.</li>
           <li>تصحّح بياناتك الغلط من صفحة حسابك (الاسم والصورة).</li>
@@ -233,14 +233,14 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <li>لو مش راضي عن الرد، تقدر تلجأ لجهة حماية البيانات المختصة في مصر.</li>
         </ul>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٨. الكوكيز والتخزين على المتصفح</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٨. الكوكيز والتخزين على المتصفح</h2>
         <p>
           المنصة مش بتستخدم كوكيز للتتبع أو الإعلانات. بتستخدم تخزين المتصفح لحاجتين: توكن تسجيل
           الدخول وتفضيل عرض القائمة الجانبية في localStorage، وعلامة صغيرة في sessionStorage عشان
           الصفحة متعملش إعادة تحميل غلط. كلها بتتمسح لما تسجل خروج أو تمسح بيانات المتصفح.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">٩. الأطفال والسن</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">٩. الأطفال والسن</h2>
         <p>
           المنصة معمولة لطلاب من أولى إعدادي (١٣ سنة) لتالتة ثانوي، فجزء كبير من المستخدمين أقل من
           ١٨ سنة.
@@ -254,27 +254,27 @@ import { AppFooter } from '../layout/app-footer/app-footer';
           <span dir="ltr">mocourseplatform@gmail.com</span>.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">١٠. الأمان</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">١٠. الأمان</h2>
         <p>
           كلمات السر مشفّرة، والاتصال بالمنصة مشفّر (HTTPS)، والتوكن صلاحيته محدودة، وفيه حد
           لمحاولات الدخول المتكررة، وكل مستخدم بيشوف بياناته هو بس. زي أي خدمة على الإنترنت، مفيش
           نظام آمن ١٠٠٪، بس بنراجع الثغرات وبنصلحها لما نلاقيها.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">١١. تغييرات على السياسة</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">١١. تغييرات على السياسة</h2>
         <p>
           ممكن نحدّث السياسة دي لما المنصة تتغير. أي تغيير مهم بنبلّغك بيه بإشعار على المنصة أو
           إيميل قبل ما يبدأ، والتاريخ فوق بيتغير مع كل تحديث.
         </p>
 
-        <h2 class="mt-7 mb-2 text-[18px] font-bold">١٢. التواصل</h2>
+        <h2 class="mt-7 mb-2 text-[20px] font-bold">١٢. التواصل</h2>
         <p>
           أي سؤال عن بياناتك أو عن السياسة دي:
           <span dir="ltr">mocourseplatform@gmail.com</span>، أو من صفحة
           <a routerLink="/contact" class="font-bold text-plum">تواصل معنا</a>.
         </p>
 
-        <p class="mt-8 text-[13px] text-muted">
+        <p class="mt-8 text-[14px] text-muted">
           الشروط اللي بتحكم استخدام المنصة موجودة في
           <a routerLink="/terms" class="font-bold text-plum">شروط الاستخدام</a>.
         </p>

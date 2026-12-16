@@ -56,7 +56,7 @@ export class BadgeMedal {
       case 'strong':
         return 'border-plum-deep bg-plum text-white';
       case 'special':
-        return 'border-mint bg-mint-light text-mint';
+        return 'border-mint bg-mint-light text-mint-ink';
       default:
         return 'border-line bg-art text-plum';
     }

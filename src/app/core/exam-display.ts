@@ -26,11 +26,11 @@ export function examCloseText(iso: string | null | undefined): string {
   if (!iso) return '';
   const at = new Date(iso);
   const zone = 'Africa/Cairo';
-  const day = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', timeZone: zone }).format(at);
-  const month = new Intl.DateTimeFormat('ar-EG', { month: 'long', timeZone: zone }).format(at);
+  const day = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', timeZone: zone }).format(at);
+  const month = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { month: 'long', timeZone: zone }).format(at);
   const hour24 = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: zone }).format(at));
   const minute = Number(new Intl.DateTimeFormat('en-GB', { minute: '2-digit', timeZone: zone }).format(at));
-  const number = (value: number) => new Intl.NumberFormat('ar-EG').format(value);
+  const number = (value: number) => new Intl.NumberFormat('ar-EG-u-nu-latn').format(value);
   const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
   const half = hour24 < 12 ? 'صباحاً' : 'مساءً';
   const clock = minute === 0 ? `${number(hour12)} ${half}` : `${number(hour12)}:${number(minute)} ${half}`;

@@ -139,7 +139,13 @@ export class CourseContent implements OnInit {
 
   // the price of one section alone
   pricingId = signal<number | null>(null);
+  // which unit's «⋯» menu is open
+  sectionMenu = signal<number | null>(null);
   priceText = signal('');
+  toggleSectionMenu(id: number) {
+    this.sectionMenu.set(this.sectionMenu() === id ? null : id);
+  }
+
   startPrice(section: Section) {
     this.pricingId.set(section.id);
     this.priceText.set(section.price ? String(section.price) : '');

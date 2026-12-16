@@ -16,6 +16,7 @@ import { realAvatar } from '../../core/avatar';
 // One link of the side menu (desktop) and of the bottom tabs (phone).
 interface NavItem {
   also?: string[]; // other pages that belong to this item (the menu item stays lit on them)
+  hash?: string; // a section of the same page (the bottom tab jumps to it)
   label: string;
   path: string;
   icon: string; // the "d" of a simple line icon
@@ -59,10 +60,23 @@ const STUDENT_LINKS: NavItem[] = [
 
 // The bottom tabs of a student stay at six on a phone: badges, notes, certificates and the library live in the
 // side menu (and on the home page / the box on كورساتي / the courses page), so the bar does not squeeze ten labels.
-const STUDENT_TABS: NavItem[] = STUDENT_LINKS.filter(
-  (item) =>
-    item.path !== '/badges' && item.path !== '/my-notes' && item.path !== '/certificates' && item.path !== '/books',
-);
+// The bottom bar carries four destinations and «المزيد». Everything else lives in the sheet,
+// so no label is ever squeezed or cut.
+const STUDENT_TABS: NavItem[] = [
+  { label: 'الرئيسية', path: '/dashboard', icon: ICONS.home },
+  { label: 'كورساتي', path: '/my-courses', icon: ICONS.courses },
+  { label: 'واجباتي', path: '/my-homework', icon: ICONS.books },
+  { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
+];
+
+const STUDENT_MORE: NavItem[] = [
+  { label: 'تصفّح الكورسات', path: '/courses', icon: ICONS.browse },
+  { label: 'شهاداتي', path: '/certificates', icon: ICONS.certificate },
+  { label: 'شاراتي', path: '/badges', icon: ICONS.badge },
+  { label: 'ملاحظاتي', path: '/my-notes', icon: ICONS.note },
+  { label: 'المكتبة', path: '/books', icon: ICONS.books },
+  { label: 'حسابي', path: '/profile', icon: ICONS.profile },
+];
 
 const TEACHER_LINKS: NavItem[] = [
   { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true },
@@ -87,18 +101,31 @@ const TEACHER_LINKS: NavItem[] = [
   },
 ];
 
-// The bottom tabs on a phone: too many items get cramped, so the stats page
-// stays in the desktop side menu only.
-const TEACHER_TABS: NavItem[] = TEACHER_LINKS.filter(
-  (item) =>
-    item.path !== '/teacher/dashboard' &&
-    item.path !== '/teacher/reports' &&
-    item.path !== '/teacher/questions' &&
-    item.path !== '/teacher/community' &&
-    item.path !== '/teacher/books' &&
-    item.path !== '/teacher/transfers' &&
-    item.path !== '/teacher/assistants',
-);
+// Four destinations and «المزيد». «كورساتي» is the course list on the teacher's own home page.
+const TEACHER_TABS: NavItem[] = [
+  { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true },
+  { label: 'كورساتي', path: '/teacher', icon: ICONS.courses, hash: 'courses' },
+  { label: 'الطلبات', path: '/teacher/requests', icon: ICONS.requests, badge: true },
+  { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
+];
+
+const TEACHER_MORE: NavItem[] = [
+  { label: 'الإحصائيات', path: '/teacher/dashboard', icon: ICONS.stats },
+  { label: 'التقارير', path: '/teacher/reports', icon: ICONS.stats },
+  { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer },
+  { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
+  { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
+  { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.books },
+  { label: 'أسئلة الطلبة', path: '/teacher/community', icon: ICONS.chat },
+  { label: 'كتبي', path: '/teacher/books', icon: ICONS.books },
+  { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
+  {
+    label: 'الإعدادات',
+    path: '/profile',
+    icon: ICONS.settings,
+    also: ['/profile', '/teacher/public-page', '/teacher/payment-info', '/teacher/assistants', '/teacher/feedback'],
+  },
+];
 
 // The admin's menu: the sections of the admin area.
 const ADMIN_LINKS: NavItem[] = [
@@ -117,9 +144,13 @@ const ADMIN_LINKS: NavItem[] = [
   { label: 'السجل', path: '/admin/logs', icon: ICONS.exams },
 ];
 
-// On a phone the admin gets the five main sections; the strip on top of each admin page reaches the rest.
+// On a phone the admin gets the four main sections; the strip on top of each admin page reaches the rest.
 const ADMIN_TABS: NavItem[] = ADMIN_LINKS.filter((item) =>
   ['/admin', '/admin/transfers', '/admin/users', '/admin/courses'].includes(item.path),
+);
+
+const ADMIN_MORE: NavItem[] = ADMIN_LINKS.filter(
+  (item) => !['/admin', '/admin/transfers', '/admin/users', '/admin/courses'].includes(item.path),
 );
 
 // The assistant sees only the two things he is allowed to do.
@@ -151,7 +182,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
     <!-- Top bar -->
     <header class="fixed inset-x-0 top-0 z-30 h-16 border-b border-line bg-white/90 backdrop-blur">
       <div class="mx-auto flex h-full w-full items-center gap-2.5 px-4 sm:px-6">
-        <a routerLink="/" class="flex min-w-0 items-center gap-2 text-[19px] font-bold">
+        <a routerLink="/" class="flex min-w-0 items-center gap-2 text-[20px] font-bold">
           <img src="logo.svg" alt="" width="34" height="34" class="shrink-0" />
           <strong class="truncate">MoCourse</strong>
         </a>
@@ -172,7 +203,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
             <path d="M10 20a2 2 0 0 0 4 0" />
           </svg>
           @if (notifications.unread() > 0) {
-            <span class="absolute -top-1 -end-1 flex min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[11px] font-bold leading-[18px] text-white">
+            <span class="absolute -top-1 -end-1 flex min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[12px] font-bold leading-[18px] text-white">
               {{ notifications.unread() > 9 ? '9+' : notifications.unread() }}
             </span>
           }
@@ -182,8 +213,8 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
         <a routerLink="/profile" class="flex items-center gap-2.5" aria-label="حسابي">
           @if (me(); as p) {
             <span class="hidden text-start leading-tight sm:block">
-              <span class="block text-[13px] font-semibold">{{ p.fullName || 'حسابي' }}</span>
-              <span class="block text-[11px] text-muted">{{ roleLabel() }}</span>
+              <span class="block text-[14px] font-semibold">{{ p.fullName || 'حسابي' }}</span>
+              <span class="block text-[12px] text-muted">{{ roleLabel() }}</span>
             </span>
             @if (realAvatar(p.avatar); as pic) {
               <img [src]="pic" alt="" class="size-10 rounded-full object-cover" />
@@ -201,7 +232,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
           type="button"
           (click)="auth.logout()"
           aria-label="تسجيل خروج"
-          class="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-2.5 py-2 text-sm font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum sm:px-3"
+          class="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-2.5 py-2 text-[14px] font-medium text-ink transition-colors hover:border-plum/40 hover:text-plum sm:px-3"
         >
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
@@ -227,7 +258,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
         (click)="toggleCollapsed()"
         [attr.title]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
         [attr.aria-label]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
-        class="mb-1 flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-medium text-muted transition-colors hover:bg-art hover:text-plum"
+        class="mb-1 flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-muted transition-colors hover:bg-art hover:text-plum"
         [ngClass]="collapsed() ? 'justify-center px-2' : ''"
       >
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
@@ -252,33 +283,136 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
             <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
           }
           @if (count(item) > 0 && !collapsed()) {
-            <span class="ms-auto rounded-full bg-coral px-1.5 text-[11px] font-bold leading-[18px] text-white">{{ count(item) }}</span>
+            <span class="ms-auto rounded-full bg-coral px-1.5 text-[12px] font-bold leading-[18px] text-white">{{ count(item) }}</span>
           }
         </a>
       }
     </nav>
 
-    <!-- Tabs at the bottom: phone and tablet only -->
+    <!-- Tabs at the bottom: phone and tablet only. Four destinations and «المزيد», 56px tall,
+         a fixed 10px label, and every cell is at least 44px so a thumb hits it. -->
     <nav
-      class="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-white lg:hidden"
+      class="fixed inset-x-0 bottom-0 z-30 h-14 border-t border-line bg-white lg:hidden"
       aria-label="التنقل السفلي"
     >
-      @for (item of tabs(); track item.path) {
-        <a
-          [routerLink]="item.path"
-          [ngClass]="isOn(item) ? 'text-plum' : ''"
-          class="relative flex min-w-0 flex-1 flex-col items-center gap-1 px-1 pb-2 pt-2.5 text-[11px] font-medium text-muted"
-        >
-          @if (count(item) > 0) {
-            <span class="absolute end-[22%] top-1.5 rounded-full bg-coral px-1 text-[10px] font-bold leading-[16px] text-white">{{ count(item) }}</span>
-          }
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path [attr.d]="item.icon" />
-          </svg>
-          <span class="max-w-full truncate">{{ item.label.replace('تصفّح ', '') }}</span>
-        </a>
-      }
+      <ul class="flex h-14 items-stretch">
+        @for (item of tabs(); track item.label) {
+          <li class="min-w-0 flex-1">
+            <a
+              [routerLink]="item.path"
+              [fragment]="item.hash"
+              [ngClass]="isOn(item) ? 'text-plum' : ''"
+              class="relative flex h-14 min-h-11 w-full flex-col items-center justify-center gap-1 px-0.5 text-[10px] font-medium leading-none text-muted"
+            >
+              @if (count(item) > 0) {
+                <span
+                  class="absolute end-[22%] top-1.5 rounded-full bg-coral px-1 text-[10px] font-bold leading-[16px] text-white"
+                  >{{ count(item) }}</span
+                >
+              }
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path [attr.d]="item.icon" />
+              </svg>
+              <span class="whitespace-nowrap">{{ item.label }}</span>
+            </a>
+          </li>
+        }
+        @if (moreItems().length > 0) {
+          <li class="min-w-0 flex-1">
+            <button
+              type="button"
+              (click)="moreOpen.set(true)"
+              [attr.aria-expanded]="moreOpen()"
+              aria-haspopup="dialog"
+              class="relative flex h-14 min-h-11 w-full cursor-pointer flex-col items-center justify-center gap-1 px-0.5 text-[10px] font-medium leading-none text-muted"
+            >
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <circle cx="5" cy="12" r="1.9" />
+                <circle cx="12" cy="12" r="1.9" />
+                <circle cx="19" cy="12" r="1.9" />
+              </svg>
+              <span class="whitespace-nowrap">المزيد</span>
+            </button>
+          </li>
+        }
+      </ul>
     </nav>
+
+    <!-- The «المزيد» sheet: every destination the bar has no room for, in one list. -->
+    @if (moreOpen()) {
+      <div class="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="المزيد">
+        <button
+          type="button"
+          (click)="moreOpen.set(false)"
+          aria-label="إغلاق"
+          class="absolute inset-0 cursor-default bg-ink/40"
+        ></button>
+        <div
+          class="absolute inset-x-0 bottom-0 max-h-[80dvh] overflow-y-auto rounded-t-[20px] bg-white px-4 pb-6 pt-3"
+        >
+          <div class="mb-2 flex items-center justify-between">
+            <p class="text-[16px] font-bold">المزيد</p>
+            <button
+              type="button"
+              (click)="moreOpen.set(false)"
+              class="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[12px] font-medium text-muted"
+            >
+              إغلاق
+            </button>
+          </div>
+          <ul class="grid gap-1">
+            @for (item of moreItems(); track item.label) {
+              <li>
+                <a
+                  [routerLink]="item.path"
+                  [ngClass]="isOn(item) ? 'bg-[#efe6f5] text-plum font-semibold' : 'text-ink'"
+                  (click)="moreOpen.set(false)"
+                  class="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-medium"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0"
+                  >
+                    <path [attr.d]="item.icon" />
+                  </svg>
+                  <span class="min-w-0 flex-1">{{ item.label }}</span>
+                  @if (count(item) > 0) {
+                    <span
+                      class="rounded-full bg-coral px-1.5 text-[12px] font-bold leading-[18px] text-white"
+                      >{{ count(item) }}</span
+                    >
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
   `,
 })
 export class AppHeader implements OnInit, OnDestroy {
@@ -323,10 +457,17 @@ export class AppHeader implements OnInit, OnDestroy {
   tabs = computed(() => {
     const role = this.auth.role();
     if (role === 'admin') return this.withCommission(ADMIN_TABS);
-    // on a phone only the transfers tab is added; the students list stays in the desktop menu
-    if (role === 'student' && this.isAssistant()) return withAssistant(STUDENT_TABS, ASSISTANT_EXTRA.slice(0, 1));
     return role === 'student' ? STUDENT_TABS : role === 'assistant' ? ASSISTANT_LINKS : this.withCommission(TEACHER_TABS);
   });
+  // the «المزيد» sheet: every destination the bottom bar has no room for
+  moreItems = computed(() => {
+    const role = this.auth.role();
+    if (role === 'admin') return this.withCommission(ADMIN_MORE);
+    if (role === 'student') return this.isAssistant() ? [...STUDENT_MORE, ...ASSISTANT_EXTRA] : STUDENT_MORE;
+    if (role === 'assistant') return [];
+    return this.withCommission(TEACHER_MORE);
+  });
+  moreOpen = signal(false);
   roleLabel = computed(() => {
     const role = this.auth.role();
     if (role === 'admin') return 'أدمن';
@@ -352,7 +493,10 @@ export class AppHeader implements OnInit, OnDestroy {
   }
 
   isOn(item: NavItem): boolean {
-    const now = this.url().split('?')[0].split('#')[0];
+    const full = this.url();
+    const now = full.split('?')[0].split('#')[0];
+    const hash = full.includes('#') ? full.split('#')[1] : '';
+    if (item.hash) return now === item.path && hash === item.hash;
     if (item.exact) return now === item.path;
     return (item.also ?? [item.path]).some((p) => now === p || now.startsWith(p + '/'));
   }

@@ -19,7 +19,7 @@ import { adminError, levelText } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">الكورسات</h1>
+        <h1 class="mt-6 text-[26px] font-bold">الكورسات</h1>
 
         <form class="mt-4 grid gap-2 sm:grid-cols-4" (submit)="$event.preventDefault(); search()">
           <input
@@ -42,7 +42,7 @@ import { adminError, levelText } from './admin-text';
           <button type="submit" class="cursor-pointer rounded-xl bg-plum px-5 py-2.5 text-[14px] font-semibold text-white">بحث</button>
         </form>
         @if (teacherId()) {
-          <p class="mt-2 text-[13px] text-muted">
+          <p class="mt-2 text-[14px] text-muted">
             كورسات مدرّس واحد بس.
             <a routerLink="/admin/courses" (click)="clearTeacher()" class="font-semibold text-plum underline">اعرض الكل</a>
           </p>
@@ -51,7 +51,7 @@ import { adminError, levelText } from './admin-text';
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنجيب الكورسات...</p>
         } @else {
-          <p class="mt-4 text-[13.5px] text-muted">{{ total() }} كورس</p>
+          <p class="mt-4 text-[14px] text-muted">{{ total() }} كورس</p>
           <ul class="mt-3 space-y-3">
             @for (c of items(); track c.id) {
               <li class="flex gap-3 rounded-[18px] border border-line bg-white p-4">
@@ -60,25 +60,25 @@ import { adminError, levelText } from './admin-text';
                 }
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-start justify-between gap-2">
-                    <p class="text-[14.5px] font-semibold">{{ c.title }}</p>
+                    <p class="text-[14px] font-semibold">{{ c.title }}</p>
                     @if (c.adminHiddenReason === 'admin') {
-                      <span class="rounded-full bg-alert-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-alert-ink">مخفي بقرار إداري</span>
+                      <span class="rounded-full bg-alert-bg px-2.5 py-0.5 text-[12px] font-semibold text-alert-ink">مخفي بقرار إداري</span>
                     } @else if (c.adminHiddenReason === 'teacher_suspended') {
-                      <span class="rounded-full bg-alert-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-alert-ink">مخفي (المدرّس موقوف)</span>
+                      <span class="rounded-full bg-alert-bg px-2.5 py-0.5 text-[12px] font-semibold text-alert-ink">مخفي (المدرّس موقوف)</span>
                     } @else if (c.isPublished) {
-                      <span class="rounded-full bg-mint-light px-2.5 py-0.5 text-[11.5px] font-semibold text-mint">منشور</span>
+                      <span class="rounded-full bg-mint-light px-2.5 py-0.5 text-[12px] font-semibold text-mint-ink">منشور</span>
                     } @else {
-                      <span class="rounded-full bg-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-muted">مسودة</span>
+                      <span class="rounded-full bg-bg px-2.5 py-0.5 text-[12px] font-semibold text-muted">مسودة</span>
                     }
                   </div>
-                  <p class="mt-1 text-[12.5px] text-muted">
+                  <p class="mt-1 text-[12px] text-muted">
                     {{ c.teacherName }} — {{ c.categoryName || 'بدون تصنيف' }} — {{ level(c.level) }}
                   </p>
-                  <p class="mt-1 text-[12.5px] text-muted">
+                  <p class="mt-1 text-[12px] text-muted">
                     {{ c.discountPrice ?? c.price }} ج.م — {{ c.students }} طالب
                   </p>
                   <div class="mt-3 flex flex-wrap items-center gap-2">
-                    <a [routerLink]="['/courses', c.id]" class="text-[12.5px] font-medium text-plum underline">افتح الكورس</a>
+                    <a [routerLink]="['/courses', c.id]" class="text-[12px] font-medium text-plum underline">افتح الكورس</a>
                     <span class="ms-auto flex flex-wrap gap-2">
                       @if (c.adminHiddenReason) {
                         <app-admin-confirm label="أظهر الكورس" question="تظهره؟" [busy]="busyId() === c.id" (confirmed)="hide(c, false)" />
@@ -99,13 +99,13 @@ import { adminError, levelText } from './admin-text';
             }
           </ul>
           @if (items().length === 0) {
-            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">مفيش كورسات.</p>
+            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[14px] text-muted">مفيش كورسات.</p>
           }
           <app-admin-pager [page]="page()" [pages]="pages()" (change)="goTo($event)" />
         }
 
         @if (note()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
         }
       </main>
       <app-footer />

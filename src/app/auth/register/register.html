@@ -20,7 +20,7 @@
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     @if (serverError()) {
-      <div role="alert" class="mb-[18px] rounded-xl bg-alert-bg px-3.5 py-3 text-sm text-alert-ink">
+      <div role="alert" class="mb-[18px] rounded-xl bg-alert-bg px-3.5 py-3 text-[14px] text-alert-ink">
         {{ serverError() }}
       </div>
     }
@@ -29,7 +29,7 @@
       <!-- the four names, one field each -->
       <div class="mb-[18px] grid grid-cols-2 gap-3">
         <label class="block">
-          <span class="mb-1.5 block text-sm font-medium">الاسم الأول</span>
+          <span class="mb-1.5 block text-[14px] font-medium">الاسم الأول</span>
           <input
             type="text"
             formControlName="firstName"
@@ -40,7 +40,7 @@
           />
         </label>
         <label class="block">
-          <span class="mb-1.5 block text-sm font-medium">الاسم الثاني</span>
+          <span class="mb-1.5 block text-[14px] font-medium">الاسم الثاني</span>
           <input
             type="text"
             formControlName="secondName"
@@ -51,7 +51,7 @@
           />
         </label>
         <label class="block">
-          <span class="mb-1.5 block text-sm font-medium">الاسم الثالث</span>
+          <span class="mb-1.5 block text-[14px] font-medium">الاسم الثالث</span>
           <input
             type="text"
             formControlName="thirdName"
@@ -62,7 +62,7 @@
           />
         </label>
         <label class="block">
-          <span class="mb-1.5 block text-sm font-medium">الاسم الرابع</span>
+          <span class="mb-1.5 block text-[14px] font-medium">الاسم الرابع</span>
           <input
             type="text"
             formControlName="fourthName"
@@ -74,7 +74,7 @@
         </label>
       </div>
       @if (showError('firstName') || showError('secondName') || showError('thirdName') || showError('fourthName')) {
-        <p class="-mt-2 mb-4 text-[13px] text-coral">اكتب الأربع أسماء كلها.</p>
+        <p class="-mt-2 mb-4 text-[14px] text-coral">اكتب الأربع أسماء كلها.</p>
       }
 
       <button
@@ -85,7 +85,7 @@
       </button>
     } @else {
       <label class="mb-[18px] block">
-        <span class="mb-1.5 block text-sm font-medium">رقم الموبايل</span>
+        <span class="mb-1.5 block text-[14px] font-medium">رقم الموبايل</span>
         <input
           type="tel"
           formControlName="phone"
@@ -96,14 +96,14 @@
           [ngClass]="showError('phone') ? 'border-coral' : 'border-line focus:border-plum'"
         />
         @if (showError('phone')) {
-          <p class="mt-1.5 text-[13px] text-coral">اكتب رقم موبايل صح، مثلاً 01012345678.</p>
+          <p class="mt-1.5 text-[14px] text-coral">اكتب رقم موبايل صح، مثلاً 01012345678.</p>
         } @else {
-          <p class="mt-1.5 text-[12.5px] text-muted">هو ده اللي هتدخل بيه، فخليه رقمك.</p>
+          <p class="mt-1.5 text-[12px] text-muted">هو ده اللي هتدخل بيه، فخليه رقمك.</p>
         }
       </label>
 
       <label class="mb-[18px] block">
-        <span class="mb-1.5 block text-sm font-medium">رقم ولي الأمر</span>
+        <span class="mb-1.5 block text-[14px] font-medium">رقم ولي الأمر</span>
         <input
           type="tel"
           formControlName="guardianPhone"
@@ -114,12 +114,12 @@
           [ngClass]="showError('guardianPhone') ? 'border-coral' : 'border-line focus:border-plum'"
         />
         @if (showError('guardianPhone')) {
-          <p class="mt-1.5 text-[13px] text-coral">اكتب رقم موبايل ولي الأمر، مثلاً 01012345678.</p>
+          <p class="mt-1.5 text-[14px] text-coral">اكتب رقم موبايل ولي الأمر، مثلاً 01012345678.</p>
         }
       </label>
 
       <label class="mb-[18px] block">
-        <span class="mb-1.5 block text-sm font-medium">كلمة السر</span>
+        <span class="mb-1.5 block text-[14px] font-medium">كلمة السر</span>
         <input
           type="password"
           formControlName="password"
@@ -129,12 +129,12 @@
           [ngClass]="showError('password') ? 'border-coral' : 'border-line focus:border-plum'"
         />
         @if (showError('password')) {
-          <p class="mt-1.5 text-[13px] text-coral">كلمة السر لازم تكون 6 حروف أو أكتر.</p>
+          <p class="mt-1.5 text-[14px] text-coral">كلمة السر لازم تكون 6 حروف أو أكتر.</p>
         }
       </label>
 
       <label class="mb-[18px] block">
-        <span class="mb-1.5 block text-sm font-medium">الإيميل <span class="font-normal text-muted">(اختياري)</span></span>
+        <span class="mb-1.5 block text-[14px] font-medium">الإيميل <span class="font-normal text-muted">(اختياري)</span></span>
         <input
           type="email"
           formControlName="email"
@@ -144,9 +144,9 @@
           [ngClass]="emailWrong() ? 'border-coral' : 'border-line focus:border-plum'"
         />
         @if (emailWrong()) {
-          <p class="mt-1.5 text-[13px] text-coral">اكتب إيميل صح، أو سيبه فاضي.</p>
+          <p class="mt-1.5 text-[14px] text-coral">اكتب إيميل صح، أو سيبه فاضي.</p>
         } @else {
-          <p class="mt-1.5 text-[12.5px] text-muted">مش مطلوب، بس لو نسيته كلمة السر بنبعتهولك عليه.</p>
+          <p class="mt-1.5 text-[12px] text-muted">مش مطلوب، بس لو نسيته كلمة السر بنبعتهولك عليه.</p>
         }
       </label>
 
@@ -167,7 +167,7 @@
     }
   </form>
 
-  <p class="mt-5 text-center text-sm text-muted">
+  <p class="mt-5 text-center text-[14px] text-muted">
     عندك حساب؟ <a routerLink="/login" class="font-bold text-plum">سجّل دخولك</a>
   </p>
 </app-auth-shell>

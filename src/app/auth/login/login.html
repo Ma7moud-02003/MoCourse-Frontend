@@ -9,7 +9,7 @@
   @if (demo()) {
     <!-- The demo entry: his own demo teacher account, already typed in and one tap away. -->
     <div
-      class="mb-[18px] rounded-xl border-[1.5px] border-line bg-white px-3.5 py-3 text-[13px] text-muted"
+      class="mb-[18px] rounded-xl border-[1.5px] border-line bg-white px-3.5 py-3 text-[14px] text-muted"
     >
       ده حساب مدرّس تجريبي: تدخل بضغطة واحدة وتشوف لوحة المدرّس وإزاي بتنظّم الكورسات والدروس والامتحانات.
       الإيميل وكلمة السر مكتوبين تحت، دوس «دخول تجريبي».
@@ -20,13 +20,13 @@
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     @if (serverError()) {
       <!-- The red box that shows the server's answer (wrong password, etc.) -->
-      <div role="alert" class="mb-[18px] rounded-xl bg-alert-bg px-3.5 py-3 text-sm text-alert-ink">
+      <div role="alert" class="mb-[18px] rounded-xl bg-alert-bg px-3.5 py-3 text-[14px] text-alert-ink">
         {{ serverError() }}
       </div>
     }
 
     <label class="mb-[18px] block">
-      <span class="mb-1.5 block text-sm font-medium">رقم الموبايل أو الإيميل</span>
+      <span class="mb-1.5 block text-[14px] font-medium">رقم الموبايل أو الإيميل</span>
       <!-- Students use their phone; teachers and admins may use either the email or the number. -->
       <input
         type="text"
@@ -38,14 +38,14 @@
         [ngClass]="showError('identifier') ? 'border-coral' : 'border-line focus:border-plum'"
       />
       @if (showError('identifier')) {
-        <p class="mt-1.5 text-[13px] text-coral">اكتب رقم الموبايل أو الإيميل.</p>
+        <p class="mt-1.5 text-[14px] text-coral">اكتب رقم الموبايل أو الإيميل.</p>
       } @else {
-        <p class="mt-1.5 text-[12.5px] text-muted">الطالب بالرقم، والمدرّس أو الإدارة بالإيميل أو الرقم.</p>
+        <p class="mt-1.5 text-[12px] text-muted">الطالب بالرقم، والمدرّس أو الإدارة بالإيميل أو الرقم.</p>
       }
     </label>
 
     <label class="mb-[18px] block">
-      <span class="mb-1.5 block text-sm font-medium">كلمة السر</span>
+      <span class="mb-1.5 block text-[14px] font-medium">كلمة السر</span>
       <input
         type="password"
         formControlName="password"
@@ -55,16 +55,16 @@
         [ngClass]="showError('password') ? 'border-coral' : 'border-line focus:border-plum'"
       />
       @if (showError('password')) {
-        <p class="mt-1.5 text-[13px] text-coral">كلمة السر لازم تكون 6 حروف أو أكتر.</p>
+        <p class="mt-1.5 text-[14px] text-coral">كلمة السر لازم تكون 6 حروف أو أكتر.</p>
       }
     </label>
 
     @if (demo()) {
-      <p class="-mt-2 mb-[18px] text-[13px]">
+      <p class="-mt-2 mb-[18px] text-[14px]">
         <a routerLink="/login" class="font-semibold text-plum">مش ده حسابك؟ دخول عادي</a>
       </p>
     } @else {
-      <p class="-mt-2 mb-[18px] text-[13px]">
+      <p class="-mt-2 mb-[18px] text-[14px]">
         <a routerLink="/forgot-password" class="font-semibold text-plum">نسيت كلمة السر؟</a>
       </p>
     }
@@ -79,7 +79,7 @@
   </form>
 
   @if (!demo()) {
-    <p class="mt-5 text-center text-sm text-muted">
+    <p class="mt-5 text-center text-[14px] text-muted">
       أول مرة هنا؟ <a routerLink="/register" class="font-bold text-plum">أنشئ حسابك</a>
     </p>
   }

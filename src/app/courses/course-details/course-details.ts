@@ -239,6 +239,11 @@ export class CourseDetailsPage implements OnInit {
     return whatsappGroupLink(c.whatsappGroupUrl);
   }
 
+  // The phone bar's button: brings the join card into view instead of jumping to the top.
+  scrollToEnroll() {
+    document.getElementById('enroll')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   continueLearning(courseId: number) {
     this.progress.resume(courseId).subscribe({
       next: (point) =>

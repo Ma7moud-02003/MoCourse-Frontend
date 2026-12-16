@@ -6,7 +6,7 @@
     <div class="mt-5 flex items-center justify-between gap-3 print:hidden">
       <a
         routerLink="/certificates"
-        class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:border-plum/40"
+        class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-[12px] font-semibold text-ink transition-colors hover:border-plum/40"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" class="size-3.5">
           <path
@@ -21,7 +21,7 @@
         شهاداتي
       </a>
       @if (certificate()) {
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3 py-1.5 text-[11.5px] font-bold text-mint">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3 py-1.5 text-[12px] font-bold text-mint-ink">
           <svg viewBox="0 0 24 24" aria-hidden="true" class="size-3.5">
             <path
               d="M12 3l7.5 2.8v5.4c0 4.4-3.1 7.6-7.5 8.8-4.4-1.2-7.5-4.4-7.5-8.8V5.8z"
@@ -54,7 +54,7 @@
 
     @if (!loading() && errorText()) {
       <p
-        class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[15px] text-ink"
+        class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ errorText() }}
       </p>
@@ -157,7 +157,7 @@
           type="button"
           (click)="download(c.id)"
           [disabled]="downloading()"
-          class="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-plum px-4 py-3 lg:flex-none lg:px-7 text-[13.5px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+          class="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-plum px-4 py-3 lg:flex-none lg:px-7 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">
             <path
@@ -174,7 +174,7 @@
         <button
           type="button"
           (click)="print()"
-          class="inline-flex h-[46px] min-w-[46px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-[13px] font-semibold text-plum hover:border-plum lg:h-11"
+          class="inline-flex h-[46px] min-w-[46px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-[14px] font-semibold text-plum hover:border-plum lg:h-11"
           aria-label="طباعة الشهادة"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" class="size-5">
@@ -193,7 +193,7 @@
         <button
           type="button"
           (click)="copyNumber(c.certificateNumber)"
-          class="inline-flex h-[46px] min-w-[46px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-[13px] font-semibold text-plum hover:border-plum lg:h-11"
+          class="inline-flex h-[46px] min-w-[46px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-[14px] font-semibold text-plum hover:border-plum lg:h-11"
           [attr.aria-label]="'نسخ رقم الشهادة ' + c.certificateNumber"
         >
           @if (copied()) {
@@ -223,7 +223,7 @@
         </button>
       </div>
       @if (downloadError()) {
-        <p class="mt-3 text-[13px] text-red-700" role="alert">{{ downloadError() }}</p>
+        <p class="mt-3 text-[14px] text-red-700" role="alert">{{ downloadError() }}</p>
       }
     }
   </main>

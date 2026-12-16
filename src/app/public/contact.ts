@@ -19,7 +19,7 @@ interface ContactLine {
     <div class="flex min-h-dvh flex-col">
       <main class="mx-auto w-full max-w-[720px] flex-1 px-5 py-10 leading-[1.9]">
         <a routerLink="/" class="text-[14px] font-bold text-plum">MoCourse</a>
-        <h1 class="mt-4 mb-6 text-[28px] font-bold">تواصل معنا</h1>
+        <h1 class="mt-4 mb-6 text-[34px] font-bold">تواصل معنا</h1>
 
         <p>لو عندك سؤال أو مشكلة، كلّمنا من أي طريقة من دول:</p>
 
@@ -40,7 +40,7 @@ interface ContactLine {
             }
           </ul>
         } @else {
-          <p class="mt-4 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">
+          <p class="mt-4 rounded-xl bg-bg px-4 py-3 text-[14px] text-muted">
             وسائل التواصل هتتضاف هنا قريب.
           </p>
         }

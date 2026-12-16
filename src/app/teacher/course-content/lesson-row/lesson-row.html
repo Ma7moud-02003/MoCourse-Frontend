@@ -1,8 +1,8 @@
 <div class="py-3">
   <div class="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap">
-    <span class="w-5 shrink-0 text-center text-[12.5px] text-muted">{{ lesson().order }}</span>
+    <span class="w-5 shrink-0 text-center text-[12px] text-muted">{{ lesson().order }}</span>
     <span
-      class="flex h-10 w-12 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold text-white"
+      class="flex h-10 w-12 shrink-0 items-center justify-center rounded-xl text-[12px] font-bold text-white"
       [class]="iconColor()"
     >
       {{ iconText() }}
@@ -13,16 +13,16 @@
       <p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
         {{ subtitle() }}
         @if (lesson().isPreview) {
-          <span class="rounded-full bg-art px-2 py-0.5 text-[11px] font-medium text-plum"
+          <span class="rounded-full bg-art px-2 py-0.5 text-[12px] font-medium text-plum"
             >معاينة مجانية</span
           >
         }
         @if (needsFile()) {
-          <span class="rounded-full bg-[#fdf0d5] px-2 py-0.5 text-[11px] font-medium text-[#8a5a00]"
+          <span class="rounded-full bg-[#fdf0d5] px-2 py-0.5 text-[12px] font-medium text-[#8a5a00]"
             >محتاج رفع الملف</span
           >
         } @else if (lesson().type !== 'text') {
-          <span class="rounded-full bg-mint-light px-2 py-0.5 text-[11px] font-medium text-mint"
+          <span class="rounded-full bg-mint-light px-2 py-0.5 text-[12px] font-medium text-mint-ink"
             >مرفوع</span
           >
         }
@@ -56,7 +56,7 @@
 
   @if (confirmingDelete()) {
     <div
-      class="mt-2.5 flex flex-wrap items-center gap-2 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[13px] text-alert-ink"
+      class="mt-2.5 flex flex-wrap items-center gap-2 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[14px] text-alert-ink"
     >
       <span class="flex-1">تحذف الدرس ده؟ مينفعش ترجعه.</span>
       <button
@@ -80,7 +80,7 @@
   @if (editing()) {
     <div class="mt-3 grid gap-3 rounded-2xl bg-art/50 p-4">
       <label class="block">
-        <span class="text-[13px] font-medium">اسم الدرس</span>
+        <span class="text-[14px] font-medium">اسم الدرس</span>
         <input
           type="text"
           [value]="title()"
@@ -89,7 +89,7 @@
         />
       </label>
       <label class="block">
-        <span class="text-[13px] font-medium">وصف قصير</span>
+        <span class="text-[14px] font-medium">وصف قصير</span>
         <textarea
           rows="2"
           [value]="description()"
@@ -99,7 +99,7 @@
       </label>
       @if (lesson().type === 'text') {
         <label class="block">
-          <span class="text-[13px] font-medium">نص الدرس</span>
+          <span class="text-[14px] font-medium">نص الدرس</span>
           <textarea
             rows="5"
             [value]="content()"
@@ -110,16 +110,16 @@
       }
       @if (lesson().type !== 'text') {
         <div class="block">
-          <span class="text-[13px] font-medium">
+          <span class="text-[14px] font-medium">
             {{ lesson().type === 'video' ? 'الفيديو الحالي' : 'الملف الحالي' }}
           </span>
           @if (needsFile()) {
-            <p class="mt-1.5 text-[13px] text-muted">لسه مفيش ملف مرفوع للدرس ده.</p>
+            <p class="mt-1.5 text-[14px] text-muted">لسه مفيش ملف مرفوع للدرس ده.</p>
           } @else if (lesson().type === 'video') {
             @if (videoFailed()) {
               <div class="mt-1.5 flex max-w-md items-center gap-3 rounded-xl bg-bg px-4 py-3">
                 <div class="h-5 w-5 shrink-0 animate-spin rounded-full border-[3px] border-line border-t-plum"></div>
-                <p class="flex-1 text-[13px] text-muted">
+                <p class="flex-1 text-[14px] text-muted">
                   الفيديو لسه بيتجهز (بعد الرفع بيحتاج شوية وقت). جرّب تاني بعد دقايق.
                 </p>
                 <button
@@ -145,27 +145,27 @@
               [href]="lesson().pdfUrl"
               target="_blank"
               rel="noopener"
-              class="mt-1.5 inline-block text-[13px] font-semibold text-plum underline"
+              class="mt-1.5 inline-block text-[14px] font-semibold text-plum underline"
               >افتح الملف الحالي</a
             >
           }
           <label class="mt-3 block">
-            <span class="text-[13px] font-medium">
+            <span class="text-[14px] font-medium">
               {{ lesson().type === 'video' ? 'غيّر الفيديو (اختياري)' : 'غيّر الملف (اختياري)' }}
             </span>
             <input
               type="file"
               [accept]="lesson().type === 'video' ? 'video/*' : 'application/pdf'"
               (change)="onFile($event)"
-              class="mt-1.5 block w-full text-[13px]"
+              class="mt-1.5 block w-full text-[14px]"
             />
           </label>
           @if (progress() !== null) {
-            <p class="mt-1.5 text-[13px] text-muted">بنرفع الملف... {{ progress() }}%</p>
+            <p class="mt-1.5 text-[14px] text-muted">بنرفع الملف... {{ progress() }}%</p>
           }
         </div>
       }
-      <label class="flex items-center gap-2 text-[13.5px]">
+      <label class="flex items-center gap-2 text-[14px]">
         <input
           type="checkbox"
           class="size-4 accent-[#2fb58c]"
@@ -179,14 +179,14 @@
           type="button"
           (click)="save()"
           [disabled]="busy()"
-          class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
+          class="cursor-pointer rounded-full bg-plum px-5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-plum-dark disabled:opacity-60"
         >
           {{ busy() ? 'بنحفظ...' : 'احفظ' }}
         </button>
         <button
           type="button"
           (click)="editing.set(false)"
-          class="cursor-pointer rounded-full border border-line bg-white px-5 py-2 text-[13px] font-medium"
+          class="cursor-pointer rounded-full border border-line bg-white px-5 py-2 text-[14px] font-medium"
         >
           إلغاء
         </button>
@@ -196,7 +196,7 @@
 
   @if (note()) {
     <p
-      class="mt-2 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[12.5px] leading-6 text-alert-ink"
+      class="mt-2 rounded-xl bg-alert-bg px-3.5 py-2.5 text-[12px] leading-6 text-alert-ink"
       role="alert"
     >
       {{ note() }}

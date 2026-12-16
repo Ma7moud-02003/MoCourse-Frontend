@@ -22,14 +22,14 @@ import { adminError } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[860px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">مستحقات المدرّسين</h1>
+        <h1 class="mt-6 text-[26px] font-bold">مستحقات المدرّسين</h1>
         <p class="mt-1 text-[14px] text-muted">١٠٪ من أرباح كل مدرّس في الشهر، وأول شهر ليه مجاني.</p>
 
         <form
           class="mt-4 flex flex-wrap items-end gap-2 rounded-2xl border border-line bg-white p-3"
           (submit)="$event.preventDefault(); load()"
         >
-          <label class="flex flex-col gap-1 text-[12.5px] text-muted">
+          <label class="flex flex-col gap-1 text-[12px] text-muted">
             الشهر (سيبه فاضي لكل الشهور)
             <input
               type="month"
@@ -64,7 +64,7 @@ import { adminError } from './admin-text';
               <p class="mt-1 text-[12px] text-muted">مستني تأكيد ({{ d.totals.submitted }})</p>
             </div>
             <div class="rounded-[18px] border border-line bg-white p-4 text-center">
-              <p class="text-[20px] font-bold text-[#2fb58c]">{{ d.totals.paidAmount }}</p>
+              <p class="text-[20px] font-bold text-[#1b7a5c]">{{ d.totals.paidAmount }}</p>
               <p class="mt-1 text-[12px] text-muted">اتحصل ({{ d.totals.paid }})</p>
             </div>
             <div class="rounded-[18px] border border-line bg-white p-4 text-center">
@@ -74,23 +74,23 @@ import { adminError } from './admin-text';
           </section>
 
           @if (d.invoices.length === 0) {
-            <p class="mt-4 rounded-xl bg-bg px-4 py-3 text-[13.5px] leading-7 text-muted">مفيش مستحقات على الشهر ده.</p>
+            <p class="mt-4 rounded-xl bg-bg px-4 py-3 text-[14px] leading-7 text-muted">مفيش مستحقات على الشهر ده.</p>
           } @else {
             <ul class="mt-4 space-y-3">
               @for (invoice of d.invoices; track invoice.id) {
                 <li class="rounded-[18px] border border-line bg-white p-4">
                   <div class="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <p class="text-[14.5px] font-semibold">{{ invoice.teacherName || 'مدرّس محذوف' }}</p>
-                      <p class="mt-0.5 text-[12.5px] text-muted" dir="ltr">{{ invoice.teacherEmail }}</p>
+                      <p class="text-[14px] font-semibold">{{ invoice.teacherName || 'مدرّس محذوف' }}</p>
+                      <p class="mt-0.5 text-[12px] text-muted" dir="ltr">{{ invoice.teacherEmail }}</p>
                     </div>
                     <div class="flex items-center gap-2">
-                      <span class="text-[15px] font-bold text-plum">{{ invoice.amount }} ج.م</span>
+                      <span class="text-[14px] font-bold text-plum">{{ invoice.amount }} ج.م</span>
                       <span
                         [class]="
-                          'rounded-full px-3 py-1 text-[12.5px] font-semibold ' +
+                          'rounded-full px-3 py-1 text-[12px] font-semibold ' +
                           (invoice.status === 'paid'
-                            ? 'bg-mint-light text-mint'
+                            ? 'bg-mint-light text-mint-ink'
                             : invoice.status === 'submitted'
                               ? 'bg-art text-plum'
                               : invoice.status === 'pending'
@@ -103,17 +103,17 @@ import { adminError } from './admin-text';
                     </div>
                   </div>
 
-                  <p class="mt-1.5 text-[12.5px] text-muted">
+                  <p class="mt-1.5 text-[12px] text-muted">
                     {{ invoice.periodLabel }} — أرباحه {{ invoice.earnings }} ج.م — النسبة {{ invoice.ratePercent }}٪
                     @if (invoice.dueLabel) {
                       — آخر موعد {{ invoice.dueLabel }}
                     }
                   </p>
                   @if (invoice.teacherNote) {
-                    <p class="mt-1 text-[12.5px] text-muted">المدرّس كتب: {{ invoice.teacherNote }}</p>
+                    <p class="mt-1 text-[12px] text-muted">المدرّس كتب: {{ invoice.teacherNote }}</p>
                   }
                   @if (invoice.drift; as drift) {
-                    <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12.5px] leading-6 text-alert-ink">
+                    <p class="mt-2 rounded-lg bg-alert-bg px-3 py-2 text-[12px] leading-6 text-alert-ink">
                       ⚠️ الحساب دلوقتي بيقول {{ drift.recalculated }} ج.م بدل {{ drift.recorded }} ج.م اللي اتسجلت.
                       الشهر ده متسجل كمدفوع، راجعه.
                     </p>
@@ -125,7 +125,7 @@ import { adminError } from './admin-text';
                         type="button"
                         (click)="decide(invoice, 'paid')"
                         [disabled]="busy()"
-                        class="cursor-pointer rounded-xl bg-plum px-4 py-2 text-[13.5px] font-semibold text-white disabled:opacity-60"
+                        class="cursor-pointer rounded-xl bg-plum px-4 py-2 text-[14px] font-semibold text-white disabled:opacity-60"
                       >
                         تم الدفع
                       </button>
@@ -135,7 +135,7 @@ import { adminError } from './admin-text';
                         type="button"
                         (click)="decide(invoice, 'pending')"
                         [disabled]="busy()"
-                        class="cursor-pointer rounded-xl border border-line px-4 py-2 text-[13.5px] font-semibold text-muted disabled:opacity-60"
+                        class="cursor-pointer rounded-xl border border-line px-4 py-2 text-[14px] font-semibold text-muted disabled:opacity-60"
                       >
                         تراجع
                       </button>
@@ -148,10 +148,10 @@ import { adminError } from './admin-text';
         }
 
         @if (done()) {
-          <p class="mt-3 rounded-xl bg-mint-light px-4 py-3 text-[13px] leading-7 text-mint">{{ done() }}</p>
+          <p class="mt-3 rounded-xl bg-mint-light px-4 py-3 text-[14px] leading-7 text-mint-ink">{{ done() }}</p>
         }
         @if (note()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
         }
       </main>
       <app-footer />

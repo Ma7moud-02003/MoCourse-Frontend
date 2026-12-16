@@ -2,7 +2,7 @@
   <app-header />
 
   <main class="mx-auto w-full max-w-[940px] flex-1 px-4 pb-16">
-    <a routerLink="/books" class="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-plum">
+    <a routerLink="/books" class="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-plum">
       <span aria-hidden="true">→</span> المكتبة
     </a>
 
@@ -14,10 +14,10 @@
       @if (book(); as b) {
         <h1 class="mt-2 text-[20px] leading-8 font-bold text-ink">{{ b.title }}</h1>
         @if (b.teacher) {
-          <p class="text-[13px] text-muted">{{ b.teacher.fullName }}</p>
+          <p class="text-[14px] text-muted">{{ b.teacher.fullName }}</p>
         }
         @if (b.description) {
-          <p class="mt-2 text-[13.5px] leading-7 text-muted">{{ b.description }}</p>
+          <p class="mt-2 text-[14px] leading-7 text-muted">{{ b.description }}</p>
         }
         @if (b.courseTitle || b.price) {
           <p class="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-muted">
@@ -58,7 +58,7 @@
         <div
           class="sticky top-2 z-10 mt-4 flex items-center justify-between rounded-full border border-line bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur"
         >
-          <span class="px-2 text-[13px] font-semibold text-ink" dir="ltr">{{ current() }} / {{ pages().length }}</span>
+          <span class="px-2 text-[14px] font-semibold text-ink" dir="ltr">{{ current() }} / {{ pages().length }}</span>
           <span class="flex items-center gap-1">
             <button
               type="button"

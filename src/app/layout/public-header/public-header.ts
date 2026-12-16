@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <header class="sticky top-0 z-30 h-16 border-b border-line bg-white/90 backdrop-blur">
       <div class="mx-auto flex h-full w-full max-w-[1120px] items-center gap-2.5 px-4 sm:px-6">
-        <a routerLink="/" class="flex min-w-0 items-center gap-2 text-[19px] font-bold">
+        <a routerLink="/" class="flex min-w-0 items-center gap-2 text-[20px] font-bold">
           <img src="logo.svg" alt="" width="34" height="34" class="shrink-0" />
           <strong class="truncate">MoCourse</strong>
         </a>

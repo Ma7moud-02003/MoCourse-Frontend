@@ -12,14 +12,14 @@
     />
 
     <p
-      class="mt-3 rounded-[14px] border border-dashed border-line bg-white px-4 py-3 text-[12.5px] leading-7 text-muted"
+      class="mt-3 rounded-[14px] border border-dashed border-line bg-white px-4 py-3 text-[12px] leading-7 text-muted"
     >
       المساعد مايقدرش يعدّل كورساتك ولا أرقام الدفع، ومايشوفش مجموع الفلوس.
     </p>
 
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
-      <h2 class="font-kufi text-[15px] font-extrabold text-plum">ضيف مساعد</h2>
-      <p class="mt-1 text-[13px] leading-6 text-muted">
+      <h2 class="font-kufi text-[14px] font-bold text-plum">ضيف مساعد</h2>
+      <p class="mt-1 text-[14px] leading-6 text-muted">
         اكتب إيميل حساب طالب مسجّل عندنا ومأكّد إيميله. المساعد يفضل طالب عادي بكورساته، ويظهرله
         في القايمة قسم المساعد. لو الصفحة مفتوحة عنده يفتحها من جديد.
       </p>
@@ -42,23 +42,23 @@
       </form>
 
       @if (ok()) {
-        <p class="mt-3 rounded-xl bg-mint-light px-4 py-3 text-[13px] leading-7 text-mint">{{ ok() }}</p>
+        <p class="mt-3 rounded-xl bg-mint-light px-4 py-3 text-[14px] leading-7 text-mint-ink">{{ ok() }}</p>
       }
       @if (note()) {
-        <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">
+        <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">
           {{ note() }}
         </p>
       }
     </section>
 
     <section class="mt-4 rounded-[22px] border border-line bg-white p-5 md:p-6">
-      <h2 class="font-kufi text-[15px] font-extrabold text-plum">مساعديني</h2>
+      <h2 class="font-kufi text-[14px] font-bold text-plum">مساعديني</h2>
       @if (loading()) {
         <p class="mt-3 text-[14px] text-muted">بنجيب المساعدين...</p>
       } @else if (assistants().length === 0) {
         <div class="mt-2 rounded-[14px] bg-bg px-4 py-6 text-center">
           <app-mini-art kind="people" [small]="true" />
-          <p class="mt-1 text-[13.5px] leading-7 text-muted">لسه معندكش مساعدين.</p>
+          <p class="mt-1 text-[14px] leading-7 text-muted">لسه معندكش مساعدين.</p>
         </div>
       } @else {
         <ul class="mt-3 divide-y divide-line">
@@ -71,13 +71,13 @@
               </span>
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-[14px] font-semibold">{{ item.assistant.fullName }}</span>
-                <span class="block truncate text-[12.5px] text-muted" dir="ltr">{{ item.assistant.email }}</span>
+                <span class="block truncate text-[12px] text-muted" dir="ltr">{{ item.assistant.email }}</span>
               </span>
               <button
                 type="button"
                 (click)="remove(item)"
                 [disabled]="removing() === item.assistant.id"
-                class="shrink-0 cursor-pointer rounded-full border border-line px-4 py-1.5 text-[12.5px] font-medium text-alert-ink hover:border-alert-ink/40 disabled:opacity-50"
+                class="shrink-0 cursor-pointer rounded-full border border-line px-4 py-1.5 text-[12px] font-medium text-alert-ink hover:border-alert-ink/40 disabled:opacity-50"
               >
                 {{ removing() === item.assistant.id ? 'بنحذف...' : 'حذف' }}
               </button>

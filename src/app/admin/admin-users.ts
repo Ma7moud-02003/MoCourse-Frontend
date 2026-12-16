@@ -20,7 +20,7 @@ import { adminError, dateText, roleText } from './admin-text';
       <app-header />
       <main class="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-16">
         <app-admin-tabs />
-        <h1 class="mt-6 text-[24px] font-bold">المستخدمين</h1>
+        <h1 class="mt-6 text-[26px] font-bold">المستخدمين</h1>
 
         <form class="mt-4 grid gap-2 sm:grid-cols-4" (submit)="$event.preventDefault(); search()">
           <input
@@ -40,7 +40,7 @@ import { adminError, dateText, roleText } from './admin-text';
             <option value="Instructor">مدرّس</option>
             <option value="admin">أدمن</option>
           </select>
-          <label class="flex items-center gap-2 text-[13.5px]">
+          <label class="flex items-center gap-2 text-[14px]">
             <input type="checkbox" [checked]="suspended()" (change)="suspended.set($any($event.target).checked); search()" />
             الموقوفين بس
           </label>
@@ -49,26 +49,26 @@ import { adminError, dateText, roleText } from './admin-text';
         @if (loading()) {
           <p class="mt-4 text-[14px] text-muted">بنجيب المستخدمين...</p>
         } @else {
-          <p class="mt-4 text-[13.5px] text-muted">{{ total() }} حساب</p>
+          <p class="mt-4 text-[14px] text-muted">{{ total() }} حساب</p>
           <ul class="mt-3 space-y-3">
             @for (u of items(); track u.id) {
               <li class="rounded-[18px] border border-line bg-white p-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p class="text-[14.5px] font-semibold">
+                    <p class="text-[14px] font-semibold">
                       {{ u.fullName }}
                       @if (u.suspended) {
-                        <span class="ms-2 rounded-full bg-alert-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-alert-ink">موقوف</span>
+                        <span class="ms-2 rounded-full bg-alert-bg px-2.5 py-0.5 text-[12px] font-semibold text-alert-ink">موقوف</span>
                       }
                     </p>
-                    <p class="mt-0.5 text-[12.5px] text-muted" dir="ltr">{{ u.email }}</p>
+                    <p class="mt-0.5 text-[12px] text-muted" dir="ltr">{{ u.email }}</p>
                   </div>
-                  <div class="flex items-center gap-2 text-[12.5px]">
+                  <div class="flex items-center gap-2 text-[12px]">
                     <span class="rounded-full bg-art px-3 py-1 font-semibold text-plum">{{ roleLabel(u.role) }}</span>
                     <span class="text-muted">{{ date(u.createdAt) }}</span>
                   </div>
                 </div>
-                <p class="mt-2 text-[12.5px] text-muted">
+                <p class="mt-2 text-[12px] text-muted">
                   {{ u.enrollments }} اشتراك — {{ u.courses }} كورس
                   @if (!u.isVerified) {
                     — الإيميل مش مأكّد
@@ -113,21 +113,21 @@ import { adminError, dateText, roleText } from './admin-text';
             }
           </ul>
           @if (items().length === 0) {
-            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[13.5px] text-muted">مفيش نتايج.</p>
+            <p class="mt-3 rounded-xl bg-bg px-4 py-3 text-[14px] text-muted">مفيش نتايج.</p>
           }
           <app-admin-pager [page]="page()" [pages]="pages()" (change)="goTo($event)" />
         }
 
         @if (newPassword(); as np) {
           <div class="mt-3 rounded-xl bg-mint-light px-4 py-3">
-            <p class="text-[13.5px] font-semibold">كلمة السر الجديدة لـ {{ np.name }}</p>
-            <p class="mt-1 text-[12.5px] text-muted">بتظهر مرة واحدة بس، ابعتها للطالب دلوقتي.</p>
+            <p class="text-[14px] font-semibold">كلمة السر الجديدة لـ {{ np.name }}</p>
+            <p class="mt-1 text-[12px] text-muted">بتظهر مرة واحدة بس، ابعتها للطالب دلوقتي.</p>
             <div class="mt-2 flex flex-wrap items-center gap-2">
-              <code dir="ltr" class="rounded-lg border border-line bg-white px-3 py-2 text-[15px] font-bold tracking-wide">{{ np.password }}</code>
-              <button type="button" (click)="copyPassword()" class="cursor-pointer rounded-xl bg-plum px-4 py-2 text-[13px] font-semibold text-white">
+              <code dir="ltr" class="rounded-lg border border-line bg-white px-3 py-2 text-[14px] font-bold tracking-wide">{{ np.password }}</code>
+              <button type="button" (click)="copyPassword()" class="cursor-pointer rounded-xl bg-plum px-4 py-2 text-[14px] font-semibold text-white">
                 انسخها
               </button>
-              <button type="button" (click)="newPassword.set(null)" class="cursor-pointer rounded-xl border-[1.5px] border-line bg-white px-4 py-2 text-[13px] font-semibold text-ink">
+              <button type="button" (click)="newPassword.set(null)" class="cursor-pointer rounded-xl border-[1.5px] border-line bg-white px-4 py-2 text-[14px] font-semibold text-ink">
                 خلاص
               </button>
             </div>
@@ -135,7 +135,7 @@ import { adminError, dateText, roleText } from './admin-text';
         }
 
         @if (note()) {
-          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[13px] leading-7 text-alert-ink">{{ note() }}</p>
+          <p class="mt-3 rounded-xl bg-alert-bg px-4 py-3 text-[14px] leading-7 text-alert-ink">{{ note() }}</p>
         }
       </main>
       <app-footer />

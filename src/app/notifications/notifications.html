@@ -8,7 +8,7 @@
         <button
           type="button"
           (click)="readAll()"
-          class="cursor-pointer rounded-xl border-[1.5px] border-white/55 px-4 py-1.5 text-[13px] font-medium text-white"
+          class="cursor-pointer rounded-xl border-[1.5px] border-white/55 px-4 py-1.5 text-[14px] font-medium text-white"
         >
           علّم الكل كمقروء
         </button>
@@ -22,13 +22,13 @@
         <div class="flex items-start gap-3">
           <span
             aria-hidden="true"
-            class="grid size-10 shrink-0 place-items-center rounded-xl bg-mint-light text-[18px] text-mint"
+            class="grid size-10 shrink-0 place-items-center rounded-xl bg-mint-light text-[20px] text-mint-ink"
           >
             ✓
           </span>
           <div class="min-w-0 flex-1">
-            <h2 class="text-[15px] font-bold">إشعارات الموبايل شغالة</h2>
-            <p class="mt-1 text-[13px] leading-7 text-muted">
+            <h2 class="text-[14px] font-bold">إشعارات الموبايل شغالة</h2>
+            <p class="mt-1 text-[14px] leading-7 text-muted">
               هنبعتلك إشعار على الجهاز ده أول ما يحصل حاجة تخصك، حتى لو المنصة مقفولة.
             </p>
             <div class="mt-3 flex flex-wrap gap-2">
@@ -36,7 +36,7 @@
                 type="button"
                 (click)="testPush()"
                 [disabled]="push.busy()"
-                class="cursor-pointer rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white disabled:opacity-60"
+                class="cursor-pointer rounded-full bg-plum px-4 py-2 text-[14px] font-semibold text-white disabled:opacity-60"
               >
                 {{ push.busy() ? 'بنجرب...' : 'جرّب إشعار' }}
               </button>
@@ -44,7 +44,7 @@
                 type="button"
                 (click)="disablePush()"
                 [disabled]="push.busy()"
-                class="cursor-pointer rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink disabled:opacity-60"
+                class="cursor-pointer rounded-full border border-line px-4 py-2 text-[14px] font-medium text-ink disabled:opacity-60"
               >
                 اقفل الإشعارات
               </button>
@@ -59,13 +59,13 @@
         <div class="flex items-start gap-3">
           <span
             aria-hidden="true"
-            class="grid size-10 shrink-0 place-items-center rounded-xl bg-art text-[18px] text-plum"
+            class="grid size-10 shrink-0 place-items-center rounded-xl bg-art text-[20px] text-plum"
           >
             ★
           </span>
           <div class="min-w-0 flex-1">
-            <h2 class="text-[15px] font-bold">فعّل إشعارات الموبايل</h2>
-            <p class="mt-1 text-[13px] leading-7 text-muted">
+            <h2 class="text-[14px] font-bold">فعّل إشعارات الموبايل</h2>
+            <p class="mt-1 text-[14px] leading-7 text-muted">
               عشان تعرف أول ما يحصل حاجة تخصك — طالب دفع، مدرس صحّح واجبك، رسالة جديدة — من غير ما تفتح
               المنصة كل شوية.
             </p>
@@ -73,7 +73,7 @@
               type="button"
               (click)="enablePush()"
               [disabled]="push.busy()"
-              class="mt-3 cursor-pointer rounded-full bg-plum px-4 py-2 text-[13px] font-semibold text-white disabled:opacity-60"
+              class="mt-3 cursor-pointer rounded-full bg-plum px-4 py-2 text-[14px] font-semibold text-white disabled:opacity-60"
             >
               {{ push.busy() ? 'بنفعّل...' : 'فعّل الإشعارات' }}
             </button>
@@ -87,16 +87,16 @@
         <div class="flex items-start gap-3">
           <span
             aria-hidden="true"
-            class="grid size-10 shrink-0 place-items-center rounded-xl bg-art text-[18px] text-plum"
+            class="grid size-10 shrink-0 place-items-center rounded-xl bg-art text-[20px] text-plum"
           >
             ★
           </span>
           <div class="min-w-0 flex-1">
-            <h2 class="text-[15px] font-bold">إشعارات الموبايل على الآيفون</h2>
-            <p class="mt-1 text-[13px] leading-7 text-muted">
+            <h2 class="text-[14px] font-bold">إشعارات الموبايل على الآيفون</h2>
+            <p class="mt-1 text-[14px] leading-7 text-muted">
               على الآيفون الإشعارات مش بتشتغل من سفاري على طول. لازم تضيف المنصة لشاشة الموبايل الأول:
             </p>
-            <ol class="mt-2 list-decimal space-y-1 ps-5 text-[13px] leading-7 text-ink">
+            <ol class="mt-2 list-decimal space-y-1 ps-5 text-[14px] leading-7 text-ink">
               <li>افتح المنصة في سفاري.</li>
               <li>دوس زرار المشاركة (المربع اللي فيه سهم لفوق).</li>
               <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
@@ -112,13 +112,13 @@
         <div class="flex items-start gap-3">
           <span
             aria-hidden="true"
-            class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fdebe4] text-[18px] text-[#a3402a]"
+            class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fdebe4] text-[20px] text-[#a3402a]"
           >
             ✕
           </span>
           <div class="min-w-0 flex-1">
-            <h2 class="text-[15px] font-bold">الإشعارات مقفولة من المتصفح</h2>
-            <p class="mt-1 text-[13px] leading-7 text-muted">
+            <h2 class="text-[14px] font-bold">الإشعارات مقفولة من المتصفح</h2>
+            <p class="mt-1 text-[14px] leading-7 text-muted">
               افتح إعدادات الموقع في المتصفح، اسمح بالإشعارات، وارجع للصفحة دي.
             </p>
           </div>
@@ -132,7 +132,7 @@
         role="tab"
         [attr.aria-selected]="tab() === 'all'"
         (click)="tab.set('all')"
-        class="cursor-pointer rounded-full px-5 py-2 text-[13px] font-semibold"
+        class="cursor-pointer rounded-full px-5 py-2 text-[14px] font-semibold"
         [class]="tab() === 'all' ? 'bg-plum text-white' : 'text-muted'"
       >
         الكل
@@ -142,7 +142,7 @@
         role="tab"
         [attr.aria-selected]="tab() === 'unread'"
         (click)="tab.set('unread')"
-        class="cursor-pointer rounded-full px-5 py-2 text-[13px] font-semibold"
+        class="cursor-pointer rounded-full px-5 py-2 text-[14px] font-semibold"
         [class]="tab() === 'unread' ? 'bg-plum text-white' : 'text-muted'"
       >
         غير المقروء
@@ -159,7 +159,7 @@
 
     @if (!loading() && error()) {
       <p
-        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[15px] text-ink"
+        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ error() }}
       </p>
@@ -167,7 +167,7 @@
 
     @if (!loading() && !error() && shown().length === 0) {
       <p
-        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[15px] text-ink"
+        class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ tab() === 'unread' ? 'مفيش إشعارات جديدة.' : 'مفيش إشعارات لسه.' }}
       </p>
@@ -191,11 +191,11 @@
                 {{ icon(item.type).sign }}
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-[15px] font-bold">{{ item.title }}</span>
-                <span class="mt-0.5 block text-[13px] leading-7 text-muted">{{
+                <span class="block text-[14px] font-bold">{{ item.title }}</span>
+                <span class="mt-0.5 block text-[14px] leading-7 text-muted">{{
                   item.message
                 }}</span>
-                <span class="mt-1 block text-[11px] text-muted">{{
+                <span class="mt-1 block text-[12px] text-muted">{{
                   dateText(item.createdAt)
                 }}</span>
               </span>

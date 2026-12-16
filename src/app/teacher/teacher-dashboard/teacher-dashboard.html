@@ -23,7 +23,7 @@
     }
 
     @if (!loading() && error()) {
-      <p class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[15px] text-ink">
+      <p class="mt-6 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink">
         {{ error() }}
       </p>
     }
@@ -33,27 +33,27 @@
       <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3">
         <div class="rounded-[16px] border border-line bg-white p-4">
           <p class="text-[12px] font-medium text-muted">كورساتك</p>
-          <p class="mt-1 font-kufi text-[25px] font-black text-plum">{{ n.coursesCount }}</p>
+          <p class="mt-1 font-kufi text-[26px] font-bold text-plum">{{ n.coursesCount }}</p>
         </div>
         <div class="rounded-[16px] border border-line bg-white p-4">
           <p class="text-[12px] font-medium text-muted">الطلاب المشتركين</p>
-          <p class="mt-1 font-kufi text-[25px] font-black text-plum">{{ n.enrolledStudents }}</p>
+          <p class="mt-1 font-kufi text-[26px] font-bold text-plum">{{ n.enrolledStudents }}</p>
         </div>
         <div class="rounded-[16px] border border-line bg-white p-4">
           <p class="text-[12px] font-medium text-muted">إجمالي الأرباح</p>
-          <p class="mt-1 font-kufi text-[25px] font-black text-mint">{{ n.totalProfite }} ج.م</p>
+          <p class="mt-1 font-kufi text-[26px] font-bold text-mint-ink">{{ n.totalProfite }} ج.م</p>
         </div>
         <div class="rounded-[16px] border border-line bg-white p-4">
           <p class="text-[12px] font-medium text-muted">طلبات مستنية موافقتك</p>
-          <p class="mt-1 font-kufi text-[25px] font-black text-plum">{{ n.wateing_aproave }}</p>
+          <p class="mt-1 font-kufi text-[26px] font-bold text-plum">{{ n.wateing_aproave }}</p>
         </div>
         <div class="rounded-[16px] border border-line bg-white p-4">
           <p class="text-[12px] font-medium text-muted">طلاب خلّصوا كورس</p>
-          <p dir="ltr" class="mt-1 font-kufi text-[25px] font-black text-plum">{{ n.completedStudents }} / {{ n.totalStudents }}</p>
+          <p dir="ltr" class="mt-1 font-kufi text-[26px] font-bold text-plum">{{ n.completedStudents }} / {{ n.totalStudents }}</p>
         </div>
         <div class="rounded-[16px] border border-line bg-white p-4">
           <p class="text-[12px] font-medium text-muted">نسبة الإكمال</p>
-          <p class="mt-1 font-kufi text-[25px] font-black text-plum">{{ n.completionPercentage | number: '1.0-0' }}%</p>
+          <p class="mt-1 font-kufi text-[26px] font-bold text-plum">{{ n.completionPercentage | number: '1.0-0' }}%</p>
         </div>
       </div>
 
@@ -61,13 +61,13 @@
         <div class="mt-5 grid gap-3 md:grid-cols-2">
           <!-- The newest purchase waiting for his answer -->
           <section class="rounded-[22px] border border-line bg-white p-5">
-            <h2 class="text-[18px] font-bold">آخر طلب مستني</h2>
+            <h2 class="text-[20px] font-bold">آخر طلب مستني</h2>
             @if (l.lastPurchase.length > 0) {
-              <p class="mt-3 text-[15px] font-semibold">{{ l.lastPurchase[0].user.fullName }}</p>
-              <p class="mt-1 text-[13px] leading-7 text-muted">
+              <p class="mt-3 text-[14px] font-semibold">{{ l.lastPurchase[0].user.fullName }}</p>
+              <p class="mt-1 text-[14px] leading-7 text-muted">
                 {{ l.lastPurchase[0].course.title }} · {{ l.lastPurchase[0].amount }} ج.م
               </p>
-              <a routerLink="/teacher" class="mt-3 inline-block text-[13px] font-medium text-plum">
+              <a routerLink="/teacher" class="mt-3 inline-block text-[14px] font-medium text-plum">
                 افتح كورساتي وراجع الطلبات
               </a>
             } @else {
@@ -77,10 +77,10 @@
 
           <!-- The course students buy most -->
           <section class="rounded-[22px] border border-line bg-white p-5">
-            <h2 class="text-[18px] font-bold">أكتر كورس اتباع</h2>
+            <h2 class="text-[20px] font-bold">أكتر كورس اتباع</h2>
             @if (l.mostCoursePurshaced; as c) {
-              <p class="mt-3 text-[15px] font-semibold">{{ c.courseTitle }}</p>
-              <p class="mt-1 text-[13px] text-muted">{{ c.purchaseCount }} طلب</p>
+              <p class="mt-3 text-[14px] font-semibold">{{ c.courseTitle }}</p>
+              <p class="mt-1 text-[14px] text-muted">{{ c.purchaseCount }} طلب</p>
             } @else {
               <p class="mt-3 text-[14px] text-muted">لسه مفيش مبيعات.</p>
             }
@@ -88,10 +88,10 @@
 
           <!-- The lesson watched most -->
           <section class="rounded-[22px] border border-line bg-white p-5 md:col-span-2">
-            <h2 class="text-[18px] font-bold">أكتر درس اتشاف</h2>
+            <h2 class="text-[20px] font-bold">أكتر درس اتشاف</h2>
             @if (l.mostCompletedLesson; as m) {
-              <p class="mt-3 text-[15px] font-semibold">{{ m.lessonTitle }}</p>
-              <p class="mt-1 text-[13px] text-muted">اتشاف {{ m.watchedCount }} مرة</p>
+              <p class="mt-3 text-[14px] font-semibold">{{ m.lessonTitle }}</p>
+              <p class="mt-1 text-[14px] text-muted">اتشاف {{ m.watchedCount }} مرة</p>
             } @else {
               <p class="mt-3 text-[14px] text-muted">لسه محدش خلّص درس.</p>
             }

@@ -14,7 +14,7 @@
 
     @if (!loading() && error()) {
       <p
-        class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[15px] text-ink"
+        class="mt-4 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-ink"
       >
         {{ error() }}
       </p>
@@ -27,17 +27,17 @@
       >
         <div class="pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
         <div class="relative min-w-0 p-6 md:p-8">
-          <p class="text-[13px] font-semibold text-sun">أهلًا يا {{ firstName() || 'صديقي' }}</p>
+          <p class="text-[14px] font-semibold text-white/80">أهلًا يا {{ firstName() || 'صديقي' }}</p>
           @if (d.coursesNumDetails.total > 0 && d.lastCourses.length > 0) {
-            <h1 class="mt-1 font-kufi text-[24px] leading-10 font-black md:text-[28px]">
+            <h1 class="mt-1 font-kufi text-[26px] leading-10 font-bold md:text-[34px]">
               كمّل من آخر مكان وقفت فيه
             </h1>
-            <p class="mt-1 text-[13px] text-[#efe3f6]">درس واحد النهارده بيفرق. افتح درسك وكمّل.</p>
+            <p class="mt-1 text-[14px] text-[#efe3f6]">درس واحد النهارده بيفرق. افتح درسك وكمّل.</p>
 
             <div class="mt-5 rounded-[18px] bg-white p-4 text-ink">
               <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                  <p class="truncate text-[15px] font-bold">{{ d.lastCourses[0].course.title }}</p>
+                  <p class="truncate text-[14px] font-bold">{{ d.lastCourses[0].course.title }}</p>
                   @if (d.lastLesson) {
                     <p class="mt-1 truncate text-[12px] text-muted">
                       آخر درس: {{ d.lastLesson.lesson.title }}
@@ -67,12 +67,12 @@
             <button
               type="button"
               (click)="continueLearning(d.lastCourses[0].course.id)"
-              class="mt-5 cursor-pointer rounded-xl bg-sun px-6 py-2.5 font-kufi text-[14px] font-extrabold text-plum-deep shadow-[0_2px_0_#c9a22f]"
+              class="mt-5 cursor-pointer rounded-xl bg-sun px-6 py-2.5 font-kufi text-[14px] font-bold text-plum-deep shadow-[0_2px_0_#c9a22f]"
             >
               كمّل الدرس
             </button>
           } @else {
-            <h1 class="mt-1 font-kufi text-[24px] leading-10 font-black md:text-[28px]">
+            <h1 class="mt-1 font-kufi text-[26px] leading-10 font-bold md:text-[34px]">
               يلا نبدأ أول كورس
             </h1>
             <p class="mt-2 text-[14px] leading-7 text-[#efe3f6]">
@@ -80,7 +80,7 @@
             </p>
             <a
               routerLink="/courses"
-              class="mt-5 inline-block rounded-xl bg-sun px-6 py-2.5 font-kufi text-[14px] font-extrabold text-plum-deep shadow-[0_2px_0_#c9a22f]"
+              class="mt-5 inline-block rounded-xl bg-sun px-6 py-2.5 font-kufi text-[14px] font-bold text-plum-deep shadow-[0_2px_0_#c9a22f]"
             >
               تصفّح الكورسات
             </a>
@@ -96,19 +96,19 @@
       <!-- ===== The numbers ===== -->
       <div class="mt-4 grid grid-cols-3 gap-3 md:grid-cols-4">
         <div class="rounded-[18px] border border-line bg-white p-3 md:p-4">
-          <p class="text-[24px] font-bold text-plum md:text-[28px]">
+          <p class="text-[26px] font-bold text-plum md:text-[34px]">
             {{ d.coursesNumDetails.total }}
           </p>
           <p class="text-[12px] text-muted">كورسات اشتركت فيها</p>
         </div>
         <div class="rounded-[18px] border border-line bg-white p-3 md:p-4">
-          <p class="text-[24px] font-bold text-plum md:text-[28px]">
+          <p class="text-[26px] font-bold text-plum md:text-[34px]">
             {{ d.coursesNumDetails.inProgress }}
           </p>
           <p class="text-[12px] text-muted">بتعلمها دلوقتي</p>
         </div>
         <div class="rounded-[18px] border border-line bg-white p-3 md:p-4">
-          <p class="text-[24px] font-bold text-mint md:text-[28px]">
+          <p class="text-[26px] font-bold text-mint-ink md:text-[34px]">
             {{ d.coursesNumDetails.completed }}
           </p>
           <p class="text-[12px] text-muted">خلّصتهم</p>
@@ -132,7 +132,7 @@
                 [attr.stroke-dasharray]="d.coursesNumDetails.persentage + ' 100'"
               />
             </svg>
-            <span class="text-[13px] font-bold text-[#a3402a]"
+            <span class="text-[14px] font-bold text-[#a3402a]"
               >{{ d.coursesNumDetails.persentage }}%</span
             >
           </div>
@@ -146,7 +146,7 @@
             <path d="M8 6l-5 6 5 6M16 6l5 6-5 6" />
           </svg>
         </span>
-        <p class="rounded-[18px] rounded-br-[6px] bg-[#e8f7f1] px-4 py-2.5 text-[13.5px] leading-7 text-[#1d6e57]">
+        <p class="rounded-[18px] rounded-br-[6px] bg-[#e8f7f1] px-4 py-2.5 text-[14px] leading-7 text-[#1d6e57]">
           @if (d.coursesNumDetails.inProgress > 0) {
             عندك {{ d.coursesNumDetails.inProgress }} كورس شغّال. درس كل يوم كفاية.
           } @else if (d.coursesNumDetails.total > 0) {
@@ -161,20 +161,20 @@
       <!-- His newest badges -->
       <section class="mt-8">
         <div class="flex items-center justify-between gap-3">
-          <h2 class="font-kufi text-[17px] font-extrabold text-plum">شاراتك</h2>
-          <a routerLink="/badges" class="text-[12.5px] font-semibold text-plum">كل الشارات ‹</a>
+          <h2 class="font-kufi text-[16px] font-bold text-plum">شاراتك</h2>
+          <a routerLink="/badges" class="text-[12px] font-semibold text-plum">كل الشارات ‹</a>
         </div>
         @if (newestBadges().length > 0) {
           <ul class="mt-3 flex flex-wrap gap-2.5">
             @for (b of newestBadges(); track b.code) {
               <li class="flex items-center gap-2 rounded-full border border-line bg-white py-1 pe-4 ps-1">
                 <app-badge-medal [code]="b.code" [tier]="b.tier" [size]="38" />
-                <span class="text-[13px] font-semibold text-ink">{{ b.name }}</span>
+                <span class="text-[14px] font-semibold text-ink">{{ b.name }}</span>
               </li>
             }
           </ul>
         } @else {
-          <p class="mt-2 rounded-[18px] border border-line bg-white px-4 py-3 text-[13px] leading-7 text-muted">
+          <p class="mt-2 rounded-[18px] border border-line bg-white px-4 py-3 text-[14px] leading-7 text-muted">
             خلّص أول درس أو سلّم أول امتحان وأول شارة هتظهر هنا.
           </p>
         }
@@ -184,7 +184,7 @@
         <section class="mt-8">
           <div class="flex items-center justify-between gap-3">
             <h2 class="text-[20px] font-bold">آخر كورساتك</h2>
-            <a routerLink="/my-courses" class="text-[13px] font-medium text-plum">كل كورساتي ‹</a>
+            <a routerLink="/my-courses" class="text-[14px] font-medium text-plum">كل كورساتي ‹</a>
           </div>
           <ul class="mt-3 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
             @for (item of d.lastCourses; track item.id) {
@@ -199,12 +199,12 @@
                     class="h-24 w-28 shrink-0 self-start object-cover sm:h-auto sm:self-stretch"
                   />
                   <span class="min-w-0 flex-1 p-4">
-                    <span class="block truncate text-[15px] font-bold">{{
+                    <span class="block truncate text-[14px] font-bold">{{
                       item.course.title
                     }}</span>
                     @if (item.status === 'completed') {
                       <span
-                        class="mt-2 inline-block rounded-full bg-mint-light px-3 py-1 text-[12px] font-semibold text-mint"
+                        class="mt-2 inline-block rounded-full bg-mint-light px-3 py-1 text-[12px] font-semibold text-mint-ink"
                         >خلّصته</span
                       >
                     } @else {
@@ -231,7 +231,7 @@
         <section class="mt-8">
           <div class="flex items-center justify-between gap-3">
             <h2 class="text-[20px] font-bold">اقتراحات من تخصّصك</h2>
-            <a routerLink="/courses" class="text-[13px] font-medium text-plum">تصفّح الكل ‹</a>
+            <a routerLink="/courses" class="text-[14px] font-medium text-plum">تصفّح الكل ‹</a>
           </div>
           <ul class="mt-3 grid grid-cols-3 gap-3 md:grid-cols-4">
             @for (course of suggestions(); track course.id) {
@@ -246,7 +246,7 @@
                       course.title
                     }}</span>
                     <span class="mt-2 flex items-baseline gap-2">
-                      <span class="text-[15px] font-bold">{{ price(course) }} ج.م</span>
+                      <span class="text-[14px] font-bold">{{ price(course) }} ج.م</span>
                       @if (price(course) !== course.price) {
                         <span class="text-[12px] text-muted line-through">{{ course.price }}</span>
                       }

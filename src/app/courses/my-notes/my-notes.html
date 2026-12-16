@@ -14,7 +14,7 @@
       <p class="mt-5 rounded-[22px] border border-line bg-white px-5 py-10 text-center text-[14px] text-muted">بنجيب ملاحظاتك...</p>
     }
     @if (!loading() && error()) {
-      <p class="mt-5 rounded-[12px] bg-alert-bg px-4 py-3 text-[13px] text-alert-ink">{{ error() }}</p>
+      <p class="mt-5 rounded-[12px] bg-alert-bg px-4 py-3 text-[14px] text-alert-ink">{{ error() }}</p>
     }
 
     @if (!loading() && notes().length === 0 && !error()) {
@@ -26,10 +26,10 @@
     @if (notes().length > 0) {
       @if (courses().length > 1) {
         <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="الكورس">
-          <button type="button" (click)="courseFilter.set(0)" class="cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold"
+          <button type="button" (click)="courseFilter.set(0)" class="cursor-pointer rounded-full border px-3.5 py-1.5 text-[12px] font-semibold"
             [class]="courseFilter() === 0 ? 'border-plum bg-plum text-white' : 'border-line bg-white text-ink'">كل الكورسات</button>
           @for (c of courses(); track c.id) {
-            <button type="button" (click)="courseFilter.set(c.id)" class="cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold"
+            <button type="button" (click)="courseFilter.set(c.id)" class="cursor-pointer rounded-full border px-3.5 py-1.5 text-[12px] font-semibold"
               [class]="courseFilter() === c.id ? 'border-plum bg-plum text-white' : 'border-line bg-white text-ink'">{{ c.title }}</button>
           }
         </div>
@@ -40,8 +40,8 @@
           <section class="rounded-[22px] border border-line bg-white p-4 md:p-5">
             <a [routerLink]="['/courses', g.courseId, 'lessons', g.lessonId]" class="flex items-center gap-2">
               <span class="min-w-0 flex-1">
-                <span class="block truncate font-kufi text-[15px] font-extrabold text-plum">{{ g.lessonTitle }}</span>
-                <span class="block truncate text-[11.5px] text-muted">{{ g.courseTitle }}</span>
+                <span class="block truncate font-kufi text-[14px] font-bold text-plum">{{ g.lessonTitle }}</span>
+                <span class="block truncate text-[12px] text-muted">{{ g.courseTitle }}</span>
               </span>
               <span class="text-[12px] font-semibold text-plum">افتح الدرس ‹</span>
             </a>

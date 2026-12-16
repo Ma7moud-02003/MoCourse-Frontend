@@ -70,7 +70,7 @@
       />
     </div>
 
-    <div class="mt-0.5 flex items-center gap-1 text-[13px]">
+    <div class="mt-0.5 flex items-center gap-1 text-[14px]">
       <button type="button" (click)="toggle()" [attr.aria-label]="playing() ? 'إيقاف' : 'تشغيل'" class="ctl">
         @if (playing()) {
           <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
@@ -82,10 +82,10 @@
           </svg>
         }
       </button>
-      <button type="button" (click)="skip(-10)" aria-label="ارجع 10 ثواني" class="ctl skip font-kufi text-[12px] font-extrabold">
+      <button type="button" (click)="skip(-10)" aria-label="ارجع 10 ثواني" class="ctl skip font-kufi text-[12px] font-bold">
         ‹ 10
       </button>
-      <button type="button" (click)="skip(10)" aria-label="قدّم 10 ثواني" class="ctl skip font-kufi text-[12px] font-extrabold">
+      <button type="button" (click)="skip(10)" aria-label="قدّم 10 ثواني" class="ctl skip font-kufi text-[12px] font-bold">
         10 ›
       </button>
       <button type="button" (click)="toggleMute()" [attr.aria-label]="muted() ? 'تشغيل الصوت' : 'كتم الصوت'" class="ctl skip">
@@ -103,7 +103,7 @@
 
       <!-- speed -->
       <div class="relative">
-        <button type="button" (click)="openMenu('speed')" aria-label="السرعة" class="ctl font-kufi text-[12px] font-extrabold">
+        <button type="button" (click)="openMenu('speed')" aria-label="السرعة" class="ctl font-kufi text-[12px] font-bold">
           {{ speed() }}x
         </button>
         @if (menu() === 'speed') {
@@ -118,7 +118,7 @@
       <!-- quality: only when Bunny made more than one size -->
       @if (levels().length > 1) {
         <div class="relative">
-          <button type="button" (click)="openMenu('quality')" aria-label="الجودة" class="ctl font-kufi text-[12px] font-extrabold">
+          <button type="button" (click)="openMenu('quality')" aria-label="الجودة" class="ctl font-kufi text-[12px] font-bold">
             <span class="max-sm:hidden">{{ qualityLabel() }}</span>
             <span class="sm:hidden">{{ qualityShort() }}</span>
           </button>
