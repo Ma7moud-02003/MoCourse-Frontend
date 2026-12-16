@@ -13,12 +13,12 @@
 }
 @media (min-width: 560px) {
   .course-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* auto-fit, so one or two courses do not leave empty columns beside them */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   }
-}
-@media (min-width: 800px) {
-  .course-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* a single card stops at a card's width instead of stretching across the page */
+  .course-grid > * {
+    max-width: 420px;
   }
 }
 
