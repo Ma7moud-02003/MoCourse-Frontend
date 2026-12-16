@@ -1,24 +1,104 @@
-<!-- Two columns on a big screen, one column on a phone (md: = 800px, see styles.css) -->
-<main class="grid min-h-screen md:grid-cols-2">
-  <!-- Picture side: on phones it is only a small picture on top, the texts are hidden -->
-  <aside class="flex flex-col items-center justify-center px-5 pt-4 text-center md:bg-art md:p-8">
-    <img
-      [src]="image()"
-      alt=""
-      class="max-h-[190px] w-full rounded-[20px] object-cover md:max-h-[56vh] md:w-[min(440px,100%)] md:rounded-[20px] md:object-contain"
-    />
-    <h2 class="mt-6 mb-2 hidden text-[26px] font-bold text-plum md:block">{{ headline() }}</h2>
-    <p class="hidden max-w-[360px] leading-[1.7] text-muted md:block">{{ caption() }}</p>
+<!-- One frame, two looks, picked by the page that uses the shell (see the variant input in auth-shell.ts).
+     'classic' (register and the password pages): the picture on one side, the form on the other,
+       exactly as before.
+     'card' (the sign-in page): no picture at all on a phone, the white card is the whole screen;
+       on a big screen the brand sits in a plum panel with the picture kept small inside it, and
+       the form floats on the lavender ground.
+     The markup is shared, so the form is projected once; only the classes change. -->
+<main
+  [ngClass]="
+    variant() === 'card'
+      ? 'flex min-h-screen flex-col bg-bg min-[900px]:flex-row-reverse'
+      : 'grid min-h-screen md:grid-cols-2'
+  "
+>
+  <aside
+    [ngClass]="
+      variant() === 'card'
+        ? 'hidden bg-plum px-12 py-14 text-white min-[900px]:flex min-[900px]:w-[520px] min-[900px]:shrink-0 min-[900px]:flex-col'
+        : 'flex flex-col items-center justify-center px-5 pt-4 text-center md:bg-art md:p-8'
+    "
+  >
+    <!-- the brand inside the panel: the sign-in page only -->
+    <div
+      [ngClass]="variant() === 'card' ? 'flex items-center gap-2.5 text-[20px]' : 'hidden'"
+    >
+      <img src="logo.svg" alt="" width="30" height="30" />
+      <strong>MoCourse</strong>
+    </div>
+
+    <!-- on the sign-in page this group sits in the middle of the panel; on the other pages it
+         is the picture column itself, so the wrapper takes no part in the layout ('contents') -->
+    <div [ngClass]="variant() === 'card' ? 'my-auto' : 'contents'">
+      <img
+        [src]="image()"
+        alt=""
+        [ngClass]="
+          variant() === 'card'
+            ? 'mb-8 w-[190px] rounded-[20px]'
+            : 'max-h-[190px] w-full rounded-[20px] object-cover md:max-h-[56vh] md:w-[min(440px,100%)] md:object-contain'
+        "
+      />
+      <h2
+        [ngClass]="
+          variant() === 'card'
+            ? 'text-[26px] font-bold leading-[1.5]'
+            : 'mt-6 mb-2 hidden text-[26px] font-bold text-plum md:block'
+        "
+      >
+        {{ headline() }}
+      </h2>
+      <div
+        [ngClass]="variant() === 'card' ? 'my-3.5 h-1.5 w-14 rounded-full bg-mint' : 'hidden'"
+      ></div>
+      <p
+        [ngClass]="
+          variant() === 'card'
+            ? 'max-w-[34ch] text-[16px] leading-[1.8] text-white/90'
+            : 'hidden max-w-[360px] leading-[1.7] text-muted md:block'
+        "
+      >
+        {{ caption() }}
+      </p>
+    </div>
+
+    <!-- the small line at the bottom of the panel: the sign-in page only -->
+    <p [ngClass]="variant() === 'card' ? 'text-[12px] text-white/55' : 'hidden'">© 2026 MoCourse</p>
   </aside>
 
   <!-- Form side -->
-  <section class="flex items-start justify-center px-5 pt-6 pb-8 md:items-center md:py-8">
-    <div class="w-full max-w-[400px]">
-      <div class="mb-7 flex items-center gap-2.5 text-[26px]">
-        <img src="logo.svg" alt="" width="44" height="44" />
+  <section
+    [ngClass]="
+      variant() === 'card'
+        ? 'flex flex-1 justify-center p-4 min-[900px]:items-center min-[900px]:p-10'
+        : 'flex items-start justify-center px-5 pt-6 pb-8 md:items-center md:py-8'
+    "
+  >
+    <div
+      [ngClass]="
+        variant() === 'card'
+          ? 'flex min-h-[calc(100vh-2rem)] w-full max-w-[400px] flex-col rounded-[20px] border border-line bg-white px-[18px] py-[22px] min-[900px]:min-h-0 min-[900px]:w-[420px] min-[900px]:max-w-[420px] min-[900px]:px-8 min-[900px]:py-8 min-[900px]:shadow-[0_18px_40px_-28px_rgba(42,22,54,0.35)]'
+          : 'w-full max-w-[400px]'
+      "
+    >
+      <div
+        [ngClass]="
+          variant() === 'card'
+            ? 'mb-[22px] flex items-center justify-center gap-2.5 text-[20px] min-[900px]:hidden'
+            : 'mb-7 flex items-center gap-2.5 text-[26px]'
+        "
+      >
+        <img
+          src="logo.svg"
+          alt=""
+          [attr.width]="variant() === 'card' ? 30 : 44"
+          [attr.height]="variant() === 'card' ? 30 : 44"
+        />
         <strong>MoCourse</strong>
       </div>
-      <ng-content />
+      <div [ngClass]="variant() === 'card' ? 'my-auto min-[900px]:my-0' : 'contents'">
+        <ng-content />
+      </div>
     </div>
   </section>
 </main>

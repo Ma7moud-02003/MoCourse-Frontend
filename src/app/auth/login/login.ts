@@ -29,6 +29,10 @@ export class Login {
   loading = signal(false); // true while we wait for the server
   serverError = signal(''); // the server's answer when it fails
 
+  // The eye on the password field: show the characters while he checks what he typed.
+  // It only changes what the screen shows, the value that is sent is the same.
+  showPassword = signal(false);
+
   // The demo entry (/demo or /login?demo=1): the demo teacher account is already typed in,
   // so a teacher only has to tap one button. A normal login never sets this.
   demo = signal(false);
@@ -87,5 +91,10 @@ export class Login {
   showError(name: 'identifier' | 'password') {
     const c = this.form.controls[name];
     return c.invalid && c.touched;
+  }
+
+  // the eye next to the password: plain text on, dots off
+  togglePassword() {
+    this.showPassword.set(!this.showPassword());
   }
 }

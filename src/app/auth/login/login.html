@@ -2,9 +2,14 @@
   image="images/5-login.jpg"
   headline="كل درس بيقرّبك خطوة من هدفك"
   caption="كمّل رحلتك من حيث وقفت، وخلّي النهارده يوم مذاكرة حلو."
+  [variant]="demo() ? 'classic' : 'card'"
 >
-  <h1 class="mb-1.5 text-[26px] font-bold">أهلًا بيك، يلا نكمّل</h1>
-  <p class="mb-6 text-muted">الطالب يدخل برقم الموبايل، والمدرّس أو الإدارة بالإيميل أو الرقم، مع كلمة السر.</p>
+  <h1 class="mb-1.5 text-[26px] font-bold" [ngClass]="demo() ? '' : 'text-center min-[900px]:text-right'">
+    أهلًا بيك، يلا نكمّل
+  </h1>
+  <p class="mb-6 text-muted" [ngClass]="demo() ? '' : 'text-center min-[900px]:text-right'">
+    الطالب يدخل برقم الموبايل، والمدرّس أو الإدارة بالإيميل أو الرقم، مع كلمة السر.
+  </p>
 
   @if (demo()) {
     <!-- The demo entry: his own demo teacher account, already typed in and one tap away. -->
@@ -46,14 +51,58 @@
 
     <label class="mb-[18px] block">
       <span class="mb-1.5 block text-[14px] font-medium">كلمة السر</span>
-      <input
-        type="password"
-        formControlName="password"
-        placeholder="6 حروف على الأقل"
-        autocomplete="current-password"
-        class="[direction:ltr] w-full rounded-xl border-[1.5px] bg-white px-3.5 py-[13px] text-left text-ink focus:outline-none focus:ring-3 focus:ring-plum/15"
-        [ngClass]="showError('password') ? 'border-coral' : 'border-line focus:border-plum'"
-      />
+      <!-- the eye shows what he typed, so a wrong character is easy to catch before he sends it -->
+      <div
+        class="flex items-center rounded-xl border-[1.5px] bg-white focus-within:ring-3 focus-within:ring-plum/15"
+        [ngClass]="showError('password') ? 'border-coral' : 'border-line focus-within:border-plum'"
+      >
+        <input
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="6 حروف على الأقل"
+          autocomplete="current-password"
+          class="[direction:ltr] min-w-0 flex-1 rounded-xl bg-transparent px-3.5 py-[13px] text-left text-ink focus:outline-none"
+        />
+        <button
+          type="button"
+          (click)="togglePassword()"
+          class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-muted hover:text-plum"
+          [attr.aria-label]="showPassword() ? 'إخفاء كلمة السر' : 'إظهار كلمة السر'"
+          [attr.aria-pressed]="showPassword()"
+        >
+          @if (showPassword()) {
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-5"
+              aria-hidden="true"
+            >
+              <path d="M3 3l18 18" />
+              <path d="M10.6 6.1A9.9 9.9 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-2.7 3.3" />
+              <path d="M6.2 7.9A17.3 17.3 0 0 0 2 12s3.6 6 10 6a10 10 0 0 0 4.2-.9" />
+              <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+            </svg>
+          } @else {
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-5"
+              aria-hidden="true"
+            >
+              <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" />
+              <circle cx="12" cy="12" r="2.6" />
+            </svg>
+          }
+        </button>
+      </div>
       @if (showError('password')) {
         <p class="mt-1.5 text-[14px] text-coral">كلمة السر لازم تكون 6 حروف أو أكتر.</p>
       }
