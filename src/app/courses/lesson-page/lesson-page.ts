@@ -376,7 +376,9 @@ export class LessonPage implements OnInit, OnDestroy {
     const section = this.outline().find((group) =>
       group.lessons.some((lesson) => lesson.id === this.lessonId),
     );
-    return [section?.section.title, this.typeLabel(item.type)].filter(Boolean).join(' · ');
+    // only the section: the lesson's kind already has its own chip inside the hero,
+    // so writing it here too put «قراءة» on the page twice
+    return section?.section.title ?? '';
   }
 
   // The description as one short line for the hero; the whole text stays out of the way.
