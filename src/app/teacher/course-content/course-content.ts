@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { MyPaymentInfo, TeacherService } from '../../core/teacher.service';
 import { CourseService } from '../../core/course.service';
 import { CurriculumService, DeletedSection, Lesson, Section } from '../../core/curriculum.service';
 import { UploadService } from '../../core/upload.service';
@@ -26,6 +27,7 @@ export class CourseContent implements OnInit {
   private courses = inject(CourseService);
   private uploads = inject(UploadService);
   private toasts = inject(ToastService);
+  private teacher = inject(TeacherService);
 
   courseId = 0;
   courseTitle = signal('');
@@ -78,6 +80,26 @@ export class CourseContent implements OnInit {
   publish() {
     this.publishBusy.set(true);
     this.publishNote.set('');
+    // The backend refuses to publish a course whose teacher has no payment numbers, and its answer
+    // comes back as a generic error. Ask first, so he is told what is actually missing.
+    this.teacher.myPaymentInfo().subscribe({
+      next: (info: MyPaymentInfo) => {
+        const numbers = [info.instapay, info.vodafonCach, info.orangeCash, info.bankAccount];
+        if (!numbers.some((value) => (value ?? '').trim().length > 0)) {
+          this.publishBusy.set(false);
+          this.publishNote.set(
+            'قبل النشر لازم تحط أرقام الدفع بتاعتك (إنستاباي أو محفظة أو حساب بنكي) عشان الطلاب يعرفوا يدفعوا. حطها من «الإعدادات ‹ أرقام الدفع» وبعدين انشر.',
+          );
+          return;
+        }
+        this.sendPublish();
+      },
+      // the numbers could not be read: let the backend answer, as before
+      error: () => this.sendPublish(),
+    });
+  }
+
+  private sendPublish() {
     this.courses.setPublished(this.courseId, true).subscribe({
       next: () => {
         this.coursePublished.set(true);
