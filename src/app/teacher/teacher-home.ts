@@ -15,6 +15,7 @@ import { UserService } from '../core/user.service';
 import { AppFooter } from '../layout/app-footer/app-footer';
 import { AppHeader } from '../layout/app-header/app-header';
 import { PushService } from '../core/push.service';
+import { CourseReport, ReportsService } from '../core/reports.service';
 
 // Where a teacher lands after login: his courses, the students asking to join them,
 // and the payment numbers his students need.
@@ -31,6 +32,7 @@ export class TeacherHome implements OnInit {
   private courseApi = inject(CourseService);
   private confirms = inject(ConfirmService);
   private push = inject(PushService);
+  private reports = inject(ReportsService);
 
   // the greeting, the numbers and the two small boxes
   name = signal('');
@@ -41,6 +43,9 @@ export class TeacherHome implements OnInit {
   confirmed = signal<Set<number>>(new Set());
 
   courses = signal<TeacherCourse[]>([]);
+  // the numbers under each course title, from the teacher's own report (one call for all courses)
+  courseNumbers = signal<Record<number, CourseReport>>({});
+  menuFor = signal<number | null>(null);
   coursesLoading = signal(true);
   // which course is being removed right now, and what the backend answered
   deleting = signal<number | null>(null);
@@ -55,6 +60,15 @@ export class TeacherHome implements OnInit {
   decideNote = signal('');
 
   ngOnInit() {
+    // one call gives every course its students, its money and how far its students got
+    this.reports.teacher('all').subscribe({
+      next: (report) => {
+        const map: Record<number, CourseReport> = {};
+        for (const course of report.courses) map[course.id] = course;
+        this.courseNumbers.set(map);
+      },
+      error: () => undefined,
+    });
     // where a teacher lands after login: ask for the phone notifications once per device
     this.push.promptOnce();
     this.user.me().subscribe({ next: (r) => this.name.set(r.personalInfo.fullName ?? '') });
@@ -125,6 +139,14 @@ export class TeacherHome implements OnInit {
 
   // Removing a course. The backend deletes it when nothing hangs on it, and hides it when students
   // or requests do: they keep their access, nobody new finds it. Both answers are shown as they are.
+  toggleMenu(id: number) {
+    this.menuFor.set(this.menuFor() === id ? null : id);
+  }
+
+  numbersOf(id: number): CourseReport | null {
+    return this.courseNumbers()[id] ?? null;
+  }
+
   async removeCourse(course: TeacherCourse) {
     const sure = await this.confirms.ask({
       message: `تحذف «${course.title}»؟\n\nلو عليه طلاب أو طلبات مش هيتحذف — هيتخبّى: طلابك بيفضلوا فاتحينه، ومش هيظهر لحد جديد.`,
