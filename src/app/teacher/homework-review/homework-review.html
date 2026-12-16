@@ -207,7 +207,7 @@
         type="button"
         (click)="save(student)"
         [disabled]="saving() === student.studentId"
-        class="mt-3 cursor-pointer rounded-full bg-mint px-5 py-2.5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+        class="mt-3 cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
       >
         {{ saving() === student.studentId ? 'بنحفظ...' : student.submission?.reviewedAt ? 'احفظ التعديل' : 'احفظ التصحيح' }}
       </button>

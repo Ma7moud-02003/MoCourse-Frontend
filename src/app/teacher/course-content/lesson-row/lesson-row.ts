@@ -188,6 +188,6 @@ export class LessonRow {
 
   iconColor(): string {
     const type = this.lesson().type;
-    return type === 'video' ? 'bg-plum' : type === 'pdf' ? 'bg-coral' : 'bg-[#3f5bb0]';
+    return type === 'video' ? 'bg-plum' : type === 'pdf' ? 'bg-plum-dark' : 'bg-plum-deep';
   }
 }

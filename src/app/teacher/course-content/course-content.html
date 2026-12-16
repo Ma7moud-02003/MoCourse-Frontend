@@ -32,7 +32,7 @@
         <button
           type="button"
           (click)="showSectionForm.set(!showSectionForm())"
-          class="cursor-pointer rounded-full bg-mint px-5 py-2.5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90"
+          class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90"
         >
           + إضافة وحدة
         </button>
@@ -83,7 +83,7 @@
             type="button"
             (click)="publish()"
             [disabled]="publishBusy() || readyLessons() === 0"
-            class="cursor-pointer rounded-full bg-mint px-5 py-2.5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {{ publishBusy() ? 'بننشر...' : 'انشر الكورس' }}
           </button>
@@ -159,7 +159,7 @@
                 type="button"
                 (click)="closeCourse()"
                 [disabled]="finishBusy()"
-                class="cursor-pointer rounded-full bg-mint px-5 py-2.5 text-[14px] font-semibold text-white disabled:opacity-60"
+                class="cursor-pointer rounded-full bg-plum px-5 py-2.5 text-[14px] font-semibold text-white disabled:opacity-60"
               >
                 {{ finishBusy() ? 'بنقفل...' : 'أيوه، اقفل الكورس' }}
               </button>
