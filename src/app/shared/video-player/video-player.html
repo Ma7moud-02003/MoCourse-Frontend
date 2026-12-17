@@ -102,8 +102,14 @@
       <span class="flex-1"></span>
 
       <!-- speed -->
-      <div class="relative">
-        <button type="button" (click)="openMenu('speed')" aria-label="السرعة" class="ctl font-kufi text-[12px] font-bold">
+      <div class="sm:relative">
+        <button
+          type="button"
+          (click)="openMenu('speed')"
+          [attr.aria-expanded]="menu() === 'speed'"
+          aria-label="السرعة"
+          class="ctl font-kufi text-[12px] font-bold"
+        >
           {{ speed() }}x
         </button>
         @if (menu() === 'speed') {
@@ -117,8 +123,14 @@
 
       <!-- quality: only when Bunny made more than one size -->
       @if (levels().length > 1) {
-        <div class="relative">
-          <button type="button" (click)="openMenu('quality')" aria-label="الجودة" class="ctl font-kufi text-[12px] font-bold">
+        <div class="sm:relative">
+          <button
+            type="button"
+            (click)="openMenu('quality')"
+            [attr.aria-expanded]="menu() === 'quality'"
+            aria-label="الجودة"
+            class="ctl font-kufi text-[12px] font-bold"
+          >
             <span class="max-sm:hidden">{{ qualityLabel() }}</span>
             <span class="sm:hidden">{{ qualityShort() }}</span>
           </button>
