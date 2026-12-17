@@ -85,4 +85,20 @@
   .skip {
     display: none;
   }
+
+  /* A five-row popup is taller than the video on a phone. Anchor one scrollable
+     row to the full control bar so the frame cannot cut off the first choices. */
+  .menu {
+    inset-inline: 12px;
+    bottom: 64px;
+    min-width: 0;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .item {
+    flex: 1 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 5px;
+  }
 }
