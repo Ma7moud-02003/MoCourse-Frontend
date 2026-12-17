@@ -191,7 +191,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
         <a
           routerLink="/notifications"
           routerLinkActive="text-plum"
-          class="relative ms-auto flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-plum/40 hover:text-plum"
+          class="relative ms-auto flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-plum/40 hover:text-plum md:size-10"
           [attr.aria-label]="
             notifications.unread() > 0
               ? 'الإشعارات، ' + notifications.unread() + ' جديد'
@@ -210,7 +210,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
         </a>
 
         <!-- His name and role; opens his account -->
-        <a routerLink="/profile" class="flex items-center gap-2.5" aria-label="حسابي">
+        <a routerLink="/profile" class="flex min-h-11 min-w-11 items-center justify-center gap-2.5 md:min-h-0 md:min-w-0" aria-label="حسابي">
           @if (me(); as p) {
             <span class="hidden text-start leading-tight sm:block">
               <span class="block text-[14px] font-semibold">{{ p.fullName || 'حسابي' }}</span>
