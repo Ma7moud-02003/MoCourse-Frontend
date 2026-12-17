@@ -69,7 +69,7 @@
 
     <!-- ===== The filters, in one short bar at the top: the school grade and the price ===== -->
     <div class="mt-4 rounded-[20px] border border-line bg-white px-3 py-2">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <!-- The school grade: one button that opens a small menu (a sheet on a phone) -->
         <div class="relative">
           <button
@@ -77,7 +77,7 @@
             (click)="levelOpen.set(!levelOpen())"
             [attr.aria-expanded]="levelOpen()"
             aria-haspopup="listbox"
-            class="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium"
+            class="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium md:min-h-0"
             [class]="level() ? 'border-plum bg-art text-plum' : 'border-line bg-white text-ink'"
           >
             <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
@@ -113,13 +113,12 @@
             </div>
           }
         </div>
-        <div class="flex-1"></div>
         <!-- The price hides behind this chip so it does not take a column of its own -->
         <button
           type="button"
           (click)="priceOpen.set(!priceOpen())"
           [attr.aria-expanded]="priceOpen()"
-          class="shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[12px] font-medium"
+          class="min-h-11 shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[12px] font-medium md:min-h-0"
           [class]="priceIsSet() ? 'border-plum bg-art text-plum' : 'border-line bg-white text-ink'"
         >
           {{ priceIsSet() ? priceText(minPrice()) + ' – ' + priceText(maxPrice()) : 'السعر' }}
@@ -171,7 +170,7 @@
         <button
           type="button"
           (click)="clearFilters()"
-          class="mt-2 cursor-pointer text-[12px] font-semibold text-plum"
+          class="mt-2 min-h-11 px-1 cursor-pointer text-[12px] font-semibold text-plum md:min-h-0"
         >
           مسح الفلاتر
         </button>

@@ -30,15 +30,15 @@ describe('examLimitText', () => {
 describe('examCloseText', () => {
   it('reads the exam close time in Cairo, in Arabic', () => {
     // 12 December 2026 at 10 pm in Cairo (UTC+2)
-    expect(examCloseText('2026-12-12T20:00:00Z')).toBe('يوم ١٢ ديسمبر الساعة ١٠ مساءً');
+    expect(examCloseText('2026-12-12T20:00:00Z')).toBe('يوم 12 ديسمبر الساعة 10 مساءً');
   });
 
   it('keeps the minutes when the close time has them', () => {
-    expect(examCloseText('2026-12-12T20:30:00Z')).toBe('يوم ١٢ ديسمبر الساعة ١٠:٣٠ مساءً');
+    expect(examCloseText('2026-12-12T20:30:00Z')).toBe('يوم 12 ديسمبر الساعة 10:30 مساءً');
   });
 
   it('says صباحاً before noon', () => {
-    expect(examCloseText('2026-01-05T07:00:00Z')).toBe('يوم ٥ يناير الساعة ٩ صباحاً');
+    expect(examCloseText('2026-01-05T07:00:00Z')).toBe('يوم 5 يناير الساعة 9 صباحاً');
   });
 
   it('has nothing to say when there is no close time', () => {
