@@ -37,6 +37,13 @@ export class Login {
   // so a teacher only has to tap one button. A normal login never sets this.
   demo = signal(false);
 
+  // The demo account as it is written on the page, so «ملء تلقائي» types the same two values.
+  readonly DEMO_EMAIL = DEMO_EMAIL;
+  readonly DEMO_PASSWORD = DEMO_PASSWORD;
+
+  // true once the button has typed the account in, so its label says it happened
+  filled = signal(false);
+
   constructor() {
     if (!isDemoEntry(this.route.snapshot.queryParamMap.get('demo'), this.route.snapshot.data)) {
       return;
@@ -91,6 +98,15 @@ export class Login {
   showError(name: 'identifier' | 'password') {
     const c = this.form.controls[name];
     return c.invalid && c.touched;
+  }
+
+  // «ملء تلقائي»: type the demo account into the two fields when he taps it. The page already
+  // fills them on load, but a phone browser sometimes holds that back, so the button is the way
+  // he can always do it himself.
+  fillDemo() {
+    this.form.setValue({ identifier: DEMO_EMAIL, password: DEMO_PASSWORD });
+    this.form.markAsUntouched();
+    this.filled.set(true);
   }
 
   // the eye next to the password: plain text on, dots off
