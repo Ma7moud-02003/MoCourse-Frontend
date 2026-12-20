@@ -280,9 +280,9 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
 
       @for (section of sections(); track section.label) {
         @if (section.label && !collapsed()) {
-          <p class="mb-1 mt-3 px-3 text-[11px] font-semibold text-muted">{{ section.label }}</p>
+          <p class="mb-1 mt-2.5 px-3 text-[11px] font-semibold text-muted">{{ section.label }}</p>
         } @else if (section.label) {
-          <div class="mx-2 mb-1 mt-3 border-t border-line"></div>
+          <div class="mx-2 mb-1 mt-2.5 border-t border-line"></div>
         }
 
         @for (item of section.items; track item.path) {
@@ -308,6 +308,14 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
           </a>
         }
       }
+
+      <!-- A soft edge at the bottom: the list keeps scrolling under it, so a short laptop
+           window shows that there is more below instead of hiding two links silently. -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none sticky bottom-0 -mt-8 h-8"
+        style="background: linear-gradient(to top, #fff 30%, rgba(255, 255, 255, 0))"
+      ></div>
     </nav>
 
     <!-- Tabs at the bottom: phone and tablet only. Four destinations and «المزيد», 56px tall,
