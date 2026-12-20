@@ -22,6 +22,7 @@ interface NavItem {
   icon: string; // the "d" of a simple line icon
   exact?: boolean;
   badge?: boolean | 'feedback' | 'messages'; // shows how many requests (or new messages) are waiting
+  group?: string; // the small heading this link sits under in the side menu
 }
 
 const ICONS = {
@@ -38,6 +39,9 @@ const ICONS = {
   books: 'M4 4h5v16H4zM10.5 4h3.5v16h-3.5zM16 5.4l4 1.1-3.7 14.3-4-1.1z',
   wallet: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13h3',
   stats: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  reports: 'M6 3h9l4 4v14H6zM14 3v5h5M9 17v-2.5M12 17v-4M15 17v-1.5',
+  questions: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.6 9.4a2.4 2.4 0 1 1 3.5 2.1c-.7.4-1.1 1-1.1 1.8M12 16.6h.01',
+  community: 'M4 5h16v10H9l-5 4zM9.6 8.4a2.4 2.4 0 1 1 3.5 2.1c-.7.4-1.1 1-1.1 1.8M12 14.6h.01',
   assistants: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
   settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6',
@@ -78,25 +82,28 @@ const STUDENT_MORE: NavItem[] = [
   { label: 'حسابي', path: '/profile', icon: ICONS.profile },
 ];
 
+// The teacher's menu, in five short sections: the headings are the menu's outline, so thirteen
+// links read at a glance instead of as one long list. The items themselves are unchanged.
 const TEACHER_LINKS: NavItem[] = [
-  { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true },
-  { label: 'الإحصائيات', path: '/teacher/dashboard', icon: ICONS.stats },
-  { label: 'التقارير', path: '/teacher/reports', icon: ICONS.stats },
-  { label: 'الطلبات', path: '/teacher/requests', icon: ICONS.requests, badge: true },
-  { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer },
-  { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
-  { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages' },
-  { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
-  { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.books },
-  { label: 'أسئلة الطلبة', path: '/teacher/community', icon: ICONS.chat },
-  { label: 'كتبي', path: '/teacher/books', icon: ICONS.books },
+  { label: 'الرئيسية', path: '/teacher', icon: ICONS.home, exact: true, group: 'نظرة عامة' },
+  { label: 'الإحصائيات', path: '/teacher/dashboard', icon: ICONS.stats, group: 'نظرة عامة' },
+  { label: 'التقارير', path: '/teacher/reports', icon: ICONS.reports, group: 'نظرة عامة' },
+  { label: 'الطلبات', path: '/teacher/requests', icon: ICONS.requests, badge: true, group: 'الطلبات والفلوس' },
+  { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer, group: 'الطلبات والفلوس' },
   // shown only while the server has the platform commission switched on
-  { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
+  { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet, group: 'الطلبات والفلوس' },
+  { label: 'طلابي', path: '/teacher/students', icon: ICONS.students, group: 'الطلاب والتواصل' },
+  { label: 'أسئلة الطلبة', path: '/teacher/community', icon: ICONS.community, group: 'الطلاب والتواصل' },
+  { label: 'الرسائل', path: '/messages', icon: ICONS.chat, badge: 'messages', group: 'الطلاب والتواصل' },
+  { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams, group: 'المحتوى' },
+  { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.questions, group: 'المحتوى' },
+  { label: 'كتبي', path: '/teacher/books', icon: ICONS.books, group: 'المحتوى' },
   // account, payment numbers and assistants live together in the settings section
   {
     label: 'الإعدادات',
     path: '/profile',
     icon: ICONS.settings,
+    group: 'الحساب',
     also: ['/profile', '/teacher/public-page', '/teacher/payment-info', '/teacher/assistants', '/teacher/feedback'],
   },
 ];
@@ -110,19 +117,20 @@ const TEACHER_TABS: NavItem[] = [
 ];
 
 const TEACHER_MORE: NavItem[] = [
-  { label: 'الإحصائيات', path: '/teacher/dashboard', icon: ICONS.stats },
-  { label: 'التقارير', path: '/teacher/reports', icon: ICONS.stats },
-  { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer },
-  { label: 'طلابي', path: '/teacher/students', icon: ICONS.students },
-  { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams },
-  { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.books },
-  { label: 'أسئلة الطلبة', path: '/teacher/community', icon: ICONS.chat },
-  { label: 'كتبي', path: '/teacher/books', icon: ICONS.books },
-  { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet },
+  { label: 'الإحصائيات', path: '/teacher/dashboard', icon: ICONS.stats, group: 'نظرة عامة' },
+  { label: 'التقارير', path: '/teacher/reports', icon: ICONS.reports, group: 'نظرة عامة' },
+  { label: 'تحويلات النهارده', path: '/teacher/transfers', icon: ICONS.transfer, group: 'الطلبات والفلوس' },
+  { label: 'مستحقات المنصة', path: '/teacher/commission', icon: ICONS.wallet, group: 'الطلبات والفلوس' },
+  { label: 'طلابي', path: '/teacher/students', icon: ICONS.students, group: 'الطلاب والتواصل' },
+  { label: 'أسئلة الطلبة', path: '/teacher/community', icon: ICONS.community, group: 'الطلاب والتواصل' },
+  { label: 'الامتحانات', path: '/teacher/exams', icon: ICONS.exams, group: 'المحتوى' },
+  { label: 'بنك الأسئلة', path: '/teacher/questions', icon: ICONS.questions, group: 'المحتوى' },
+  { label: 'كتبي', path: '/teacher/books', icon: ICONS.books, group: 'المحتوى' },
   {
     label: 'الإعدادات',
     path: '/profile',
     icon: ICONS.settings,
+    group: 'الحساب',
     also: ['/profile', '/teacher/public-page', '/teacher/payment-info', '/teacher/assistants', '/teacher/feedback'],
   },
 ];
@@ -252,40 +260,53 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
       [ngClass]="collapsed() ? 'w-[76px]' : 'w-[220px]'"
       aria-label="التنقل الرئيسي"
     >
-      <!-- fold the menu to icons, so the page gets the width back -->
-      <button
-        type="button"
-        (click)="toggleCollapsed()"
-        [attr.title]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
-        [attr.aria-label]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
-        class="mb-1 flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-muted transition-colors hover:bg-art hover:text-plum"
-        [ngClass]="collapsed() ? 'justify-center px-2' : ''"
-      >
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-          <path d="M4 6h16M4 12h10M4 18h16" />
-        </svg>
+      <!-- the head of the menu: what it is, and the button that folds it to icons -->
+      <div class="mb-1 flex items-center gap-1.5 px-2 pt-1.5" [ngClass]="collapsed() ? 'justify-center' : ''">
         @if (!collapsed()) {
-          <span>صغّر القائمة</span>
+          <p class="flex-1 ps-1 text-[11px] font-semibold text-muted">القائمة</p>
         }
-      </button>
-
-      @for (item of links(); track item.path) {
-        <a
-          [routerLink]="item.path"
-          [ngClass]="[isOn(item) ? 'bg-[#efe6f5] text-plum font-semibold' : '', collapsed() ? 'justify-center px-2' : '']"
-          [attr.title]="collapsed() ? item.label : null"
-          class="mb-1 flex items-center gap-3 rounded-xl px-3.5 py-3 text-[14px] font-medium text-muted transition-colors hover:text-plum"
+        <button
+          type="button"
+          (click)="toggleCollapsed()"
+          [attr.title]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
+          [attr.aria-label]="collapsed() ? 'وسّع القائمة' : 'صغّر القائمة'"
+          class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-muted transition-colors hover:bg-art hover:text-plum"
         >
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path [attr.d]="item.icon" />
+            <path d="M4 6h16M4 12h10M4 18h16" />
           </svg>
-          @if (!collapsed()) {
-            <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
-          }
-          @if (count(item) > 0 && !collapsed()) {
-            <span class="ms-auto rounded-full bg-coral px-1.5 text-[12px] font-bold leading-[18px] text-white">{{ count(item) }}</span>
-          }
-        </a>
+        </button>
+      </div>
+
+      @for (section of sections(); track section.label) {
+        @if (section.label && !collapsed()) {
+          <p class="mb-1 mt-3 px-3 text-[11px] font-semibold text-muted">{{ section.label }}</p>
+        } @else if (section.label) {
+          <div class="mx-2 mb-1 mt-3 border-t border-line"></div>
+        }
+
+        @for (item of section.items; track item.path) {
+          <a
+            [routerLink]="item.path"
+            [ngClass]="[isOn(item) ? 'bg-plum/10 text-plum font-semibold' : '', collapsed() ? 'justify-center px-0' : '']"
+            [attr.title]="collapsed() ? item.label : null"
+            [attr.aria-current]="isOn(item) ? 'page' : null"
+            class="relative mb-0.5 flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-[14px] font-medium text-muted transition-colors hover:bg-art hover:text-plum"
+          >
+            @if (isOn(item)) {
+              <span aria-hidden="true" class="absolute inset-y-2 end-0 w-[3px] rounded-full bg-plum"></span>
+            }
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+              <path [attr.d]="item.icon" />
+            </svg>
+            @if (!collapsed()) {
+              <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+            }
+            @if (count(item) > 0 && !collapsed()) {
+              <span class="shrink-0 rounded-full bg-coral px-1.5 text-[11px] font-bold leading-[18px] text-white">{{ count(item) }}</span>
+            }
+          </a>
+        }
       }
     </nav>
 
@@ -302,7 +323,8 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
               [routerLink]="item.path"
               [fragment]="item.hash"
               [ngClass]="isOn(item) ? 'text-plum' : ''"
-              class="relative flex h-14 min-h-11 w-full flex-col items-center justify-center gap-1 px-0.5 text-[10px] font-medium leading-none text-muted"
+              [attr.aria-current]="isOn(item) ? 'page' : null"
+              class="relative flex h-14 min-h-11 w-full flex-col items-center justify-center gap-1 px-0.5 text-[11px] font-medium leading-none text-muted"
             >
               @if (count(item) > 0) {
                 <span
@@ -312,19 +334,24 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
               }
               <!-- The stroke is a plain hex value, not currentColor: the icon has to draw even
                    when the stylesheet's colour variables do not resolve on an older phone. -->
-              <svg
-                aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                [attr.stroke]="isOn(item) ? '#6b2d86' : '#6b5c78'"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+              <span
+                class="flex items-center justify-center rounded-full px-2.5 py-0.5 transition-colors"
+                [ngClass]="isOn(item) ? 'bg-plum/10' : ''"
               >
-                <path [attr.d]="item.icon" />
-              </svg>
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  [attr.stroke]="isOn(item) ? '#6b2d86' : '#6b5c78'"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path [attr.d]="item.icon" />
+                </svg>
+              </span>
               <span class="whitespace-nowrap">{{ item.label }}</span>
             </a>
           </li>
@@ -378,8 +405,12 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
               إغلاق
             </button>
           </div>
-          <ul class="grid gap-1">
-            @for (item of moreItems(); track item.label) {
+          <ul class="grid gap-0.5">
+            @for (section of moreSections(); track section.label) {
+              @if (section.label) {
+                <li class="px-3 pb-1 pt-2 text-[11px] font-semibold text-muted">{{ section.label }}</li>
+              }
+              @for (item of section.items; track item.path) {
               <li>
                 <a
                   [routerLink]="item.path"
@@ -410,6 +441,7 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
                   }
                 </a>
               </li>
+              }
             }
             <li>
               <button
@@ -495,6 +527,19 @@ export class AppHeader implements OnInit, OnDestroy {
     return this.withCommission(TEACHER_MORE);
   });
   moreOpen = signal(false);
+  // The same sections for the phone's «المزيد» sheet: ten links read as five short groups.
+  private static sectionsOf(items: NavItem[]): { label: string; items: NavItem[] }[] {
+    const sections: { label: string; items: NavItem[] }[] = [];
+    for (const item of items) {
+      const label = item.group ?? '';
+      const last = sections[sections.length - 1];
+      if (last && last.label === label) last.items.push(item);
+      else sections.push({ label, items: [item] });
+    }
+    return sections;
+  }
+  sections = computed(() => AppHeader.sectionsOf(this.links()));
+  moreSections = computed(() => AppHeader.sectionsOf(this.moreItems()));
   roleLabel = computed(() => {
     const role = this.auth.role();
     if (role === 'admin') return 'أدمن';
