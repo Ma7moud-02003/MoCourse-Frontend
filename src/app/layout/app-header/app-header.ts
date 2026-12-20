@@ -401,9 +401,9 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
           class="absolute inset-0 cursor-default bg-ink/40"
         ></button>
         <div
-          class="absolute inset-x-0 bottom-0 max-h-[80dvh] overflow-y-auto rounded-t-[20px] bg-white px-4 pb-6 pt-3"
+          class="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-[20px] bg-white px-4 pb-4 pt-2"
         >
-          <div class="mb-2 flex items-center justify-between">
+          <div class="mb-1 flex items-center justify-between">
             <p class="text-[16px] font-bold">المزيد</p>
             <button
               type="button"
@@ -413,10 +413,10 @@ function withAssistant(base: NavItem[], extra: NavItem[]): NavItem[] {
               إغلاق
             </button>
           </div>
-          <ul class="grid gap-0.5">
+          <ul class="grid">
             @for (section of moreSections(); track section.label) {
               @if (section.label) {
-                <li class="px-3 pb-1 pt-2 text-[11px] font-semibold text-muted">{{ section.label }}</li>
+                <li class="px-3 pb-0.5 pt-1.5 text-[10px] font-semibold text-muted">{{ section.label }}</li>
               }
               @for (item of section.items; track item.path) {
               <li>
